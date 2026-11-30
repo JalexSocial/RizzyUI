@@ -1,0 +1,10 @@
+@attribute [RzAlpineCodeBehind]
+@* Code-behind test component for CAC-003: init() waits on a page-controlled gate, ready() records
+   which instance ran it. Lets a test remove the component while init() is still pending. *@
+<RzAlpineComponent For="this" Props="@(new { Label })" data-testid="slow-ready" data-label="@Label">
+    <span data-testid="slow-ready-state" x-text="state"></span>
+</RzAlpineComponent>
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+}

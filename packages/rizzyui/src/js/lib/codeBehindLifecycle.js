@@ -60,16 +60,19 @@ function childComponents(root) {
 
 /**
  * Resolves when the children of `root` that load immediately have started, or after
- * {@link READY_TIMEOUT_MS} with a warning.
+ * {@link READY_TIMEOUT_MS} with a warning. Stops early, without a warning, once `isLive()` turns
+ * false (the component was destroyed while it waited).
  * @param {Element} root
  * @param {string} name Data name, for the warning.
+ * @param {() => boolean} [isLive]
  */
-async function childrenStarted(root, name) {
+async function childrenStarted(root, name, isLive = () => true) {
     await nextTick();
-    if (!root || typeof root.querySelectorAll !== 'function') return;
+    if (!isLive() || !root || typeof root.querySelectorAll !== 'function') return;
 
     const deadline = Date.now() + READY_TIMEOUT_MS;
     for (;;) {
+        if (!isLive()) return;
         const pending = childComponents(root).filter(isLoadingNow);
         if (pending.length === 0) break;
         if (Date.now() > deadline) {
@@ -86,6 +89,11 @@ async function childrenStarted(root, name) {
  * once the component and its children have started. Factories without `ready()` are unchanged.
  * The promise of the pending `ready()` call is on the root element as `_rz_ready` (used by the
  * test helper).
+ *
+ * `ready()` belongs to the instance that scheduled it: if Alpine destroys the component first
+ * (an htmx swap removed it while `init()` or a child was still loading), `ready()` is skipped,
+ * child polling stops, and `_rz_ready` still settles. The module's own `destroy()` keeps running
+ * unchanged. A replacement rendered with the same id is a new instance with its own `ready()`.
  * @template {(...args: any[]) => any} T
  * @param {T} factory
  * @param {string} [name]
@@ -98,16 +106,26 @@ export function withCodeBehindLifecycle(factory, name = 'code-behind component')
         const data = factory.apply(this, args);
         if (!data || typeof data !== 'object' || typeof data.ready !== 'function') return data;
 
+        // Per instance: set synchronously by destroy(), before any pending continuation resumes.
+        let disposed = false;
+        const isLive = () => !disposed;
+
         const init = data.init;
         data.init = function (...initArgs) {
             const result = typeof init === 'function' ? init.apply(this, initArgs) : undefined;
             const root = this.$el;
             const ready = Promise.resolve(result)
-                .then(() => childrenStarted(root, name))
-                .then(() => this.ready());
+                .then(() => (disposed ? undefined : childrenStarted(root, name, isLive)))
+                .then(() => (disposed ? undefined : this.ready()));
             ready.catch(error => console.error(`[RizzyUI] '${name}': ready() failed.`, error));
             if (root) root._rz_ready = ready;
             return result;
+        };
+
+        const destroy = data.destroy;
+        data.destroy = function (...destroyArgs) {
+            disposed = true;
+            return typeof destroy === 'function' ? destroy.apply(this, destroyArgs) : undefined;
         };
         return data;
     };

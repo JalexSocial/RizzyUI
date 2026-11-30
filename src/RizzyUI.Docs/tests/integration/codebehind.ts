@@ -120,6 +120,23 @@ export function defineCodeBehindSpecs(runtime: string) {
       expect(await violations()).toEqual([]);
     });
 
+    test('a component removed while init() is pending never runs ready(); a live one runs it once (CAC-003)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await openHarness(page);
+      // Both slow modules are waiting in init().
+      await expect.poll(() => page.evaluate(() => (window as any).__slowReadyGates?.length ?? 0)).toBe(2);
+
+      // Remove one component's plain wrapper (as an htmx swap of an ancestor would), then let init finish.
+      await page.evaluate(() => document.getElementById('slow-removed')!.remove());
+      await expect.poll(() => page.evaluate(() => (window as any).__slowReadyDestroyed ?? [])).toEqual(['removed']);
+      await page.evaluate(() => (window as any).__slowReadyGates.forEach((release: () => void) => release()));
+
+      await expect(page.locator('#slow-kept [data-testid="slow-ready-state"]')).toHaveText('ready');
+      await page.waitForTimeout(200);
+      expect(await page.evaluate(() => (window as any).__slowReadyLog)).toEqual(['kept:connected']);
+      expect(errors).toEqual([]);
+    });
+
     test('a page older than the deployment falls back to the plain module URL', async ({ page }) => {
       const warnings: string[] = [];
       page.on('console', message => { if (message.type() === 'warning') warnings.push(message.text()); });
