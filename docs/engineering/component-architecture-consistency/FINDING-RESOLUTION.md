@@ -21,7 +21,7 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-008 | Resolved, rendered defect shown and fixed (.NET; browser directive suite passes) | Yes (rendered ARIA defect) |
 | CAC-009 | Open (P1 corrections, P6) | Yes (guide corrections) |
 | CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
-| CAC-011 | Open (P4b) | Only on a demonstrated wrong-owner result |
+| CAC-011 | Resolved: two wrong-owner results demonstrated and fixed; sync-prop fallback characterized, unchanged | Yes (wrong-owner results) |
 | CAC-012 | Resolved: Calendar and Combobox guarded and browser-verified (remove-before-asset, both builds) | No (risk), fixed |
 | CAC-013 | Open (characterization only, P5) | No (intentional behavior) |
 | CAC-014 | Resolved, verified both builds | Yes |
@@ -151,9 +151,22 @@ session by running the new regression against assets built from the unfixed sour
   events are still delivered on both the calendar and the provider path, as before.
 - **Status:** documentation and listener-count characterization pending (P4c/P6).
 
-### CAC-011 · Discovery and readiness rules for incomplete roots
+### CAC-011 · Discovery and readiness for incomplete roots
 
-- **Status:** not started (P4b).
+- **Demonstrated (JS, happy-dom + Alpine):** `Rizzy.$data(wrapperElement)` for a component whose state is
+  on an inner element (`id="X"` wrapper, `data-alpine-root="X"` inner root: Tabs, Calendar, Chart, ...)
+  returned the **parent** scope's data even when started; an element inside an unstarted root also
+  returned the parent's data; `waitForRoot` resolved immediately for an unstarted root (its check
+  `Alpine.$data(root) !== undefined` is satisfied by the parent scope).
+- **Change:** `alpineData.js` resolves a wrapper to its own inner root, reports "not started" for an
+  element inside an unstarted root, and `waitForRoot` waits for the root to start (and uses `Date.now`).
+  String-id lookup, proxies, plain descendants and the global fallback are unchanged.
+- **Tests:** `packages/rizzyui/tests/alpineData.test.mjs` (4; 2 failed before, the waiter case hung on the
+  old check); browser suites using `$data` (code-behind, overlay, composition) pass in both builds.
+- **Characterized, not changed:** `sync-prop.js resolveStateElement` falls back to the first descendant
+  `[data-alpine-root]`. An inventory shows all 46 component roots use `data-alpine-root="@Id"` inside a
+  wrapper with `id="@Id"`, so the fallback is reachable only for non-component elements; no wrong-owner
+  result on a supported path, so it is left as is (documented in the composability guide).
 
 ### CAC-012 · Widget asset-completion guards
 

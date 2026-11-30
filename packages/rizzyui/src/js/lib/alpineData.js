@@ -39,12 +39,19 @@ function $data(idOrElement) {
 
     // ── Element path (supports proxies & teleports) ─────────────────────────────
     if (idOrElement instanceof Element) {
-        const target = resolveProxy(idOrElement) || idOrElement;
+        const resolved = resolveProxy(idOrElement) || idOrElement;
+        // CAC-011: a component's wrapper element (id="X") whose Alpine root is an inner element
+        // (data-alpine-root="X") stands for that root. Asking Alpine about the wrapper itself would
+        // return the parent's data.
+        const target = ownInnerRoot(resolved) || resolved;
 
         // A component root that has not started yet (its code is still loading) has no data of its
-        // own, and Alpine.$data would return its parent's data instead. Report "not ready".
-        if (isUnstartedRoot(target)) {
-            warnNotStarted(target);
+        // own, and Alpine.$data would return its parent's data instead. Report "not ready". The same
+        // holds for an element inside such a root.
+        const unstarted = isUnstartedRoot(target) ? target
+            : target.hasAttribute('x-data') ? null : unstartedOwner(target);
+        if (unstarted) {
+            warnNotStarted(unstarted);
             return undefined;
         }
 
@@ -135,11 +142,12 @@ function $data(idOrElement) {
  * }
  */
 async function waitForRoot(componentId, { timeout = 3000, interval = 50 } = {}) {
-    const start = performance.now();
+    const start = Date.now();
 
-    while (performance.now() - start < timeout) {
+    while (Date.now() - start < timeout) {
         const root = findAlpineRootById(componentId);
-        if (root) {
+        // CAC-011: an unstarted root has no data of its own; Alpine.$data would return its parent's.
+        if (root && !isUnstartedRoot(root) && (root.hasAttribute('x-data') || !unstartedOwner(root))) {
             const data = Alpine.$data(root);
             if (data !== undefined) return root;
         }
@@ -157,6 +165,27 @@ async function waitForRoot(componentId, { timeout = 3000, interval = 50 } = {}) 
  */
 function isUnstartedRoot(el) {
     return el instanceof Element && el.hasAttribute('x-data') && !el._x_dataStack;
+}
+
+/**
+ * The inner Alpine root a component wrapper stands for: `el` has an id, no `x-data` of its own, and
+ * contains `[data-alpine-root="<id>"][x-data]` (Tabs, Calendar and Chart put their state on an inner
+ * element). Null otherwise.
+ * @param {Element} el
+ */
+function ownInnerRoot(el) {
+    if (!(el instanceof Element) || el.hasAttribute('x-data') || !el.id) return null;
+    return el.querySelector(`[data-alpine-root="${cssEscapeSafe(el.id)}"][x-data]`);
+}
+
+/**
+ * The nearest enclosing component root of `el` when that root has not started (so `el` belongs to a
+ * component without data yet), or null.
+ * @param {Element} el
+ */
+function unstartedOwner(el) {
+    const owner = el instanceof Element ? el.parentElement?.closest?.('[x-data]') : null;
+    return owner && !owner._x_dataStack ? owner : null;
 }
 
 function warnNotStarted(el) {
