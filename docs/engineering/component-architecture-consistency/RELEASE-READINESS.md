@@ -57,7 +57,7 @@ tagging needs separate owner authorization.
   event docs: a close command that arrives within the same tick as an open produces
   before-open, before-close, after-open, after-close; listeners should not assume strict pairing in that
   case.
-- **CI on the final head:** _pending_
+- **CI on the final head:** head `53784b66`: **all five jobs passed** (JS tests and drift check; .NET build, test, pack, consumer smoke and template; browser tests in both projects; docs scan; Summit). Between `fb778432` and this head, CI exposed a real race in the popover-in-dialog focus fix (a fixed 20 ms delay against Alpine's deferred trap activation); it is now a bounded retry, verified 60/60 in repeated runs.
 - **Dependencies:** the five open Dependabot alerts were all `happy-dom` (test-only); upgraded to
   21.0.4; `npm audit` reports 0 vulnerabilities in `packages/rizzyui`.
 
@@ -89,4 +89,20 @@ These are in `CHANGELOG.md` under Unreleased.
 
 ## 6. Recommendation
 
-_Filled in after §3._
+**Ready for the next 1.0 pre-release, subject to owner review of four items.** Every CAC-D1 release gate
+is closed with failing-before / passing-after evidence in both runtimes. All 15 audit findings and seven
+follow-up findings have dispositions, every component family has a conformance status, the authoring
+guide is version 4.0, and the full local and CI validation (JS, .NET, real-app browser in standard and
+CSP, accessibility fixtures, docs scan, package validation, consumer smoke, template, Summit) passes.
+
+Owner review before tagging:
+
+1. **Breaking changes** in Unreleased: the Dialog constant values and the removed Calendar constants
+   (this initiative), plus the Summit-remediation breaks already listed.
+2. **Exceptions and deferrals** in §5: the Tooltip Escape exception, and Menubar or Sheet opened from inside
+   a modal Dialog.
+3. **Manual assistive-technology check** of the changed keyboard and focus patterns (nested Tabs,
+   DropdownMenu and Popover inside a Dialog), which automated tests cannot replace.
+4. **Release-time docs:** the upgrade section and release note in `rizzy.docs`.
+
+No release, tag or merge was made; those need separate authorization.

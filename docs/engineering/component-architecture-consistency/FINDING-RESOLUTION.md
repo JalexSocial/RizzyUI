@@ -261,7 +261,7 @@ Development warning in `RzAsChildComponent`; four unrendered docs examples fixed
 - **Change:** `dismissableLayer.registerDismissableLayer` removes `aria-hidden="true"` from a layer root
   when it opens. `rzDropdownMenu` activates its existing content trap while open inside an
   `[aria-modal="true"]` ancestor; `PopoverContent` gains `x-trap="trapActive"`, active only while open
-  inside a modal, and `rzPopover` moves focus into the content once the trap is active. focus-trap's trap
+  inside a modal, and `rzPopover` enters the content with a bounded retry (each frame, up to 500 ms) until focus stays inside, i.e. the nested trap is active; a fixed delay raced Alpine's deferred trap activation in CI. focus-trap's trap
   stack pauses the dialog's trap and resumes it on close; focus returns to the trigger.
 - **Tests:** `dismissableLayer.test.mjs` (aria-hidden); `composition.ts` "in a dialog the menu works from
   the keyboard ..." and "in a dialog a popover takes keyboard focus and gives it back on Escape".

@@ -20,7 +20,7 @@ Work packages keep the audit's identifiers ([IMPLEMENTATION-PLAN](../../audits/2
 | P4c · Families | CAC-009/010/012 | **Done** | All 104 families evaluated in [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv); follow-up findings CAC-F1 to F7 fixed. | Exceptions recorded (Tooltip Escape; internal building blocks). |
 | P5 · Automation | all | **Done** | Every fix has its regression in the existing CI suites; conformance tests added (late assets, static families, event constants, directive table with C# bindings). | — |
 | P6 · Guide v4.0 | CAC-009/010 | **Done** | AGENTS.md v4.0 and all delegates; three new delegates; one checklist. | — |
-| P7 · Release decision | all | Not started | [RELEASE-READINESS.md](RELEASE-READINESS.md) kept current. | Full validation incl. pack, consumer smoke, template, Summit. |
+| P7 · Release decision | all | **Done** (assessment) | [RELEASE-READINESS.md](RELEASE-READINESS.md): all gates closed; local and CI validation green; recommendation with four owner-review items. | Owner review; release not authorized. |
 
 ## Sequencing adjustments
 
@@ -32,8 +32,7 @@ Work packages keep the audit's identifiers ([IMPLEMENTATION-PLAN](../../audits/2
 
 ## Next steps
 
-1. P7: full release validation (pack, consumer smoke, template, Summit, CI) and the readiness review in
-   [RELEASE-READINESS.md](RELEASE-READINESS.md).
+1. Owner review of the four items in [RELEASE-READINESS.md](RELEASE-READINESS.md) §6.
 2. Deferred items listed there (Menubar/Sheet inside a modal Dialog; Tooltip Escape exception).
 
 ## Branch state

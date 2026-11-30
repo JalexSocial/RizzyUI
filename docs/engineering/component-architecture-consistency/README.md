@@ -39,7 +39,7 @@ code-behind contracts are kept.
 - **P0 to P6 done.** All 15 audit findings have an evidence-backed disposition; seven follow-up findings
   (CAC-F1 to F7) found while building the fixtures are fixed. Every component family has a conformance
   status. `AGENTS.md` is version 4.0.
-- **P7 in progress:** see [RELEASE-READINESS.md](RELEASE-READINESS.md).
+- **P7 done:** all release gates closed; CI green; recommendation and owner-review items in [RELEASE-READINESS.md](RELEASE-READINESS.md).
 - Work is on `feat/component-architecture-consistency` (draft PR #104), committed in slices.
 
 ## Where the evidence lives
