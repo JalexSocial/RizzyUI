@@ -30,6 +30,9 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-F2 | Resolved, verified both builds + .NET | Yes (form submission on a supported composition) |
 | CAC-F3 | Resolved, verified both builds | Yes (keyboard and AT access in dialogs) |
 | CAC-F4 | Resolved, verified both builds | Yes (CAC-014 class) |
+| CAC-F5 | Resolved, verified both builds | Yes (multiple instances) |
+| CAC-F6 | Resolved, verified both builds + JS | Yes (CAC-001 class) |
+| CAC-F7 | Resolved, JS conformance (5 adapters failed before) | No (risk), fixed |
 
 ---
 
@@ -260,3 +263,40 @@ Development warning in `RzAsChildComponent`; four unrendered docs examples fixed
   as CAC-014 for the root menu).
 - **Tests:** `composition.ts` dialog menu spec: vetoed Escape keeps the submenu, then each Escape closes one
   layer (submenu, menu, dialog) with focus on the right trigger.
+
+### CAC-F5 · Menubars sharing a menu value
+
+- **Observed (both builds):** two `RzMenubar`s with `MenubarMenu Value="file"`: opening the second focused
+  nothing because positioning and focus used `document.querySelector('[data-menu-content="file"]')`,
+  which returned the first menubar's teleported content. The docs Menubar page already avoided it by
+  naming its second example's menu `file-shortcuts`.
+- **Change:** `MenubarContent` renders `data-menubar="<menubar id>"`; `rzMenubar.menuContentFor(value)`
+  looks in its own subtree first, then only for content naming its menubar, with the value CSS-escaped.
+- **Tests:** `composition.ts` "two menubars with the same menu value each open their own menu".
+
+### CAC-F6 · Nested accordion keyboard navigation
+
+- **Observed (both builds):** ArrowDown on an outer accordion trigger moved focus to a trigger of an
+  accordion nested in the item's content (same defect class as CAC-001).
+- **Change:** `accordionItem.handleKeydown` keeps only triggers whose nearest `[data-slot="accordion"]` is
+  its own accordion.
+- **Tests:** `composition.ts` nested accordion spec; `rzAccordion.test.mjs` nested unit test.
+
+### CAC-F7 · Remaining asset adapters (CAC-012 class)
+
+- **Observed (JS conformance, stubbed loader):** Chart, Confetti, Highlighter, ColorPicker and
+  ColorPickerProvider ran their setup when the asset load finished after `destroy()`. Confetti then
+  added a window listener and Highlighter an annotation and observers that nothing released.
+- **Change:** each has the DateEdit closure flag, checked at the load callback and in the setup method;
+  CodeViewer likewise.
+- **Tests:** `packages/rizzyui/tests/lateAssetConformance.test.mjs` (8 adapters x destroyed/live).
+
+### Sweep results without a code change
+
+- **Timers:** NavigationMenu, Alert, QuickReference and Clipboard timers are bounded and touch only the
+  component's own elements; no global acquisition after removal.
+- **Escape outside the layer stack:** Tooltip (justified exception, see CONFORMANCE-STATUS) and
+  NavigationMenu (closes its own menu only).
+- **Teleported content in a modal (CAC-F3 class):** Menubar and Sheet opened from inside a Dialog are not
+  covered; deferred as uncommon compositions.
+- **x-syncprop first-descendant fallback:** see CAC-011.
