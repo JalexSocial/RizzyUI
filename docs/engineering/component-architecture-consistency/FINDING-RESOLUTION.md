@@ -23,7 +23,7 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
 | CAC-011 | Resolved: two wrong-owner results demonstrated and fixed; sync-prop fallback characterized, unchanged | Yes (wrong-owner results) |
 | CAC-012 | Resolved: Calendar and Combobox guarded and browser-verified (remove-before-asset, both builds) | No (risk), fixed |
-| CAC-013 | Open (characterization only, P5) | No (intentional behavior) |
+| CAC-013 | Characterized, intentional behavior kept | No |
 | CAC-014 | Resolved, verified both builds | Yes |
 | CAC-015 | Resolved, verified both builds + .NET | Yes |
 | CAC-F1 | Resolved (Development warning + docs examples) | No |
@@ -179,8 +179,14 @@ session by running the new regression against assets built from the unfixed sour
 
 ### CAC-013 · Command close broadcast on navigation
 
-- **Status:** intentional; unchanged by the CAC-005 work (`execute` path untouched). Failed-navigation
-  characterization pending (P5).
+- **Characterized (both builds):** executing an item without `href` leaves open dialogs open; an item with
+  `href` broadcasts `rz:dialog-close` before navigating. A failed navigation (404) does not strand the old
+  page with closed dialogs: htmx 4 swaps the error response into `<body>` too, and the page scroll lock is
+  released. Kept as intended (D-29); no targeted-close rewrite.
+- **Tests:** `composition.ts` "a command item without href leaves open dialogs alone; one with href closes
+  them before navigating, even if navigation fails".
+- **Residual:** a network failure (no response) leaves the page with its dialogs closed; acceptable for an
+  explicit navigation command and documented in the Command docs.
 
 ### CAC-014 · Dropdown Escape bypasses a vetoed dismissal
 

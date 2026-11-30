@@ -300,5 +300,27 @@ export function defineCompositionSpecs(runtime: string) {
       await expect(dialog).toBeVisible();
       expect(errors).toEqual([]);
     });
+
+    test('a command item without href leaves open dialogs alone; one with href closes them before navigating, even if navigation fails (CAC-013 characterization)', async ({ page }) => {
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      await expect.poll(() => started(page, 'command-ordered')).toBe(true);
+      const dialogOpen = () => page.evaluate(() => (window as any).Rizzy.$data('menu-dialog').modalOpen);
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
+      await expect.poll(dialogOpen).toBe(true);
+
+      await page.evaluate(() => (window as any).Rizzy.$data('command-ordered').executeItem({ value: 'local' }));
+      await page.waitForTimeout(150);
+      expect(await dialogOpen()).toBe(true);
+
+      // Intentional (D-29 broadcast before leaving the page): dialogs close before the request. With
+      // htmx 4 an error response is swapped into <body> as well, so a failed navigation does not leave
+      // the old page behind with closed dialogs; the page scroll lock is released either way.
+      const failed = page.waitForResponse(r => r.url().endsWith('/_tests/composition/no-such-page'));
+      await page.evaluate(() => (window as any).Rizzy.$data('command-ordered').executeItem({ value: 'away', href: '/_tests/composition/no-such-page' }));
+      expect((await failed).status()).toBe(404);
+      await expect(page.getByRole('dialog', { name: 'Menu dialog' })).toBeHidden();
+      await expect.poll(() => page.evaluate(() => document.body.classList.contains('overflow-hidden'))).toBe(false);
+    });
   });
 }
