@@ -60,6 +60,62 @@
         </form>
     </section>
 
+    <section aria-labelledby="popover-providers-heading" class="space-y-3">
+        <h2 id="popover-providers-heading" class="text-lg font-medium">Provider around a provider whose calendar is in a popover (CAC-006)</h2>
+        <form id="popover-providers-form" class="space-y-4">
+            <RzCalendarProvider Id="host-provider" Name="Host" Value="@_outerDate">
+                <p>Host: <span id="host-date" x-text="date"></span></p>
+                <RzCalendarProvider Id="trip-provider" Name="Trip" Value="@_innerDate">
+                    <RzPopover>
+                        <PopoverTrigger AsChild>
+                            <RzButton Outline id="trip-trigger"><span id="trip-date" x-text="date"></span></RzButton>
+                        </PopoverTrigger>
+                        <PopoverContent class="w-auto p-0">
+                            <div id="trip-calendar"><RzCalendar /></div>
+                        </PopoverContent>
+                    </RzPopover>
+                </RzCalendarProvider>
+            </RzCalendarProvider>
+        </form>
+    </section>
+
+    <section aria-labelledby="late-widgets-heading" class="space-y-3">
+        <h2 id="late-widgets-heading" class="text-lg font-medium">Calendar and combobox lifetime (CAC-012)</h2>
+        <div id="late-calendar-wrapper"><RzCalendar Id="late-calendar" /></div>
+        <div id="late-combobox-wrapper">
+            <EditForm Model="_comboModel" FormName="composition-combobox">
+                <RzCombobox TItem="string" TValue="string" Items="@_fruits" For="@(() => _comboModel.Fruit)" Placeholder="Pick a fruit..." />
+            </EditForm>
+        </div>
+    </section>
+
+    <section aria-labelledby="dialog-menu-heading" class="space-y-3">
+        <h2 id="dialog-menu-heading" class="text-lg font-medium">Submenu in a dialog (CAC-014)</h2>
+        <RzDialog Id="menu-dialog" EventTriggerName="composition:open-menu-dialog">
+            <DialogContent AriaLabel="Menu dialog">
+                <RzDropdownMenu Id="dialog-menu">
+                    <DropdownMenuTrigger AsChild><RzButton Outline>Dialog menu</RzButton></DropdownMenuTrigger>
+                    <DropdownMenuContent class="w-48">
+                        <DropdownMenuItem>Copy</DropdownMenuItem>
+                        <DropdownMenuSub>
+                            <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent>
+                                <DropdownMenuItem>Email</DropdownMenuItem>
+                                <DropdownMenuItem>Message</DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                        </DropdownMenuSub>
+                    </DropdownMenuContent>
+                </RzDropdownMenu>
+                <RzPopover>
+                    <PopoverTrigger AsChild><RzButton Outline>Dialog popover</RzButton></PopoverTrigger>
+                    <PopoverContent class="w-56 p-3">
+                        <RzButton id="popover-action">Popover action</RzButton>
+                    </PopoverContent>
+                </RzPopover>
+            </DialogContent>
+        </RzDialog>
+    </section>
+
     <section aria-labelledby="carousel-heading" class="space-y-3">
         <h2 id="carousel-heading" class="text-lg font-medium">Carousel lifetime (CAC-004)</h2>
         <div id="carousel-wrapper">
@@ -74,7 +130,7 @@
         </div>
     </section>
 
-    <section aria-labelledby="command-heading" class="space-y-3">
+    <section aria-labelledby="command-heading" class="space-y-3" id="command-section">
         <h2 id="command-heading" class="text-lg font-medium">Remote command ordering (CAC-005)</h2>
         <RzCommand Id="command-ordered" class="rounded-lg border" ItemsUrl="/_tests/composition/command-items"
                    ServerFiltering AriaLabel="Ordered remote commands">
@@ -92,4 +148,11 @@
 @code {
     private readonly DateOnly _outerDate = new(2026, 3, 10);
     private readonly DateOnly _innerDate = new(2026, 3, 20);
+    private readonly ComboModel _comboModel = new();
+    private readonly List<string> _fruits = ["Apple", "Banana", "Cherry"];
+
+    private sealed class ComboModel
+    {
+        public string? Fruit { get; set; }
+    }
 }

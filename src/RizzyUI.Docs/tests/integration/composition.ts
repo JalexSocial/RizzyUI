@@ -155,5 +155,150 @@ export function defineCompositionSpecs(runtime: string) {
       await expect(list).not.toContainText('Result for slow');
       expect(errors).toEqual([]);
     });
+
+    test('an inner provider whose calendar is in a popover leaves the outer provider alone (CAC-006)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect(page.locator('#host-date')).toHaveText('2026-03-10');
+      await page.locator('#trip-trigger').click();
+      const day = page.locator('#trip-calendar [role="gridcell"] button').filter({ hasText: /^22$/ }).first();
+      await expect(day).toBeVisible();
+      await day.click();
+      await expect(page.locator('#trip-date')).toHaveText('2026-03-22');
+      await expect(page.locator('#host-date')).toHaveText('2026-03-10');
+      const fields = await page.evaluate(() => [...new FormData(document.getElementById('popover-providers-form') as HTMLFormElement).entries()]);
+      expect(fields).toEqual([['Host', '2026-03-10'], ['Trip', '2026-03-22']]);
+      expect(errors).toEqual([]);
+    });
+
+    test('a calendar and a combobox removed while their scripts load build no widget (CAC-012)', async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as any;
+        w.__widgets = [];
+        const watch = (name: string, wrap: (value: any) => any) => {
+          let real: any;
+          Object.defineProperty(window, name, { configurable: true, get: () => real, set: v => { real = wrap(v); } });
+        };
+        const record = (kind: string, el: Element | null) => w.__widgets.push(`${kind}:${el?.isConnected ? 'connected' : 'detached'}`);
+        watch('TomSelect', ctor => new Proxy(ctor, {
+          construct(target, args) { record('combobox', args[0]); return Reflect.construct(target, args); },
+        }));
+        watch('VanillaCalendarPro', mod => new Proxy(mod, {
+          get(target, prop) {
+            const value = target[prop];
+            return prop === 'Calendar'
+              ? new Proxy(value, { construct(t, args) { record(`calendar#${(args[0] as Element)?.closest('[id]')?.id}`, args[0]); return Reflect.construct(t, args); } })
+              : value;
+          },
+        }));
+      });
+      const assets = /tom-select@[^/]+\/dist\/js\/tom-select\.complete\.min\.js|vanilla-calendar-pro@[^/]+\/index\.js/;
+      let release!: () => void;
+      const held = new Promise<void>(resolve => (release = resolve));
+      await page.route(assets, async route => {
+        const response = await route.fetch();
+        await held;
+        await route.fulfill({ response });
+      });
+
+      await page.goto('/_tests/composition', { waitUntil: 'domcontentloaded' });
+      await expect.poll(() => started(page, 'late-calendar')).toBe(true);
+      await expect.poll(() => page.evaluate(() => Boolean((document.querySelector('#late-combobox-wrapper [x-data]') as any)?._x_dataStack))).toBe(true);
+      await page.evaluate(() => {
+        document.getElementById('late-calendar-wrapper')!.remove();
+        document.getElementById('late-combobox-wrapper')!.remove();
+      });
+      await page.waitForTimeout(100);
+      release();
+      // The page's other calendars (the providers') start once the script arrives.
+      await expect.poll(() => page.evaluate(() => (window as any).__widgets.length)).toBeGreaterThanOrEqual(3);
+      await page.waitForTimeout(300);
+      const widgets: string[] = await page.evaluate(() => (window as any).__widgets);
+      expect(widgets.filter(w => w.endsWith(':detached'))).toEqual([]);
+      expect(widgets.filter(w => w.startsWith('combobox'))).toEqual([]);
+      expect(widgets.some(w => w.includes('late-calendar'))).toBe(false);
+    });
+
+    test('an older failing search does not show its error over newer results (CAC-005)', async ({ page }) => {
+      await page.goto('/_tests/composition');
+      const input = page.getByPlaceholder('Search ordered items');
+      await expect.poll(() => started(page, 'command-ordered')).toBe(true);
+      const slowSent = page.waitForRequest(r => r.url().includes('command-items?q=slowfail'));
+      await input.fill('slowfail');
+      await slowSent;
+      await input.fill('fast');
+      const list = page.locator('#command-ordered');
+      await expect(list).toContainText('Result for fast');
+      await page.waitForTimeout(1700);
+      await expect(list).toContainText('Result for fast');
+      expect(await page.evaluate(() => (window as any).Rizzy.$data('command-ordered').error)).toBeNull();
+    });
+
+    test('a command removed while a search is pending sends no request (CAC-005)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'command-ordered')).toBe(true);
+      const sent: string[] = [];
+      page.on('request', r => { if (r.url().includes('command-items?q=')) sent.push(r.url()); });
+      await page.getByPlaceholder('Search ordered items').fill('gone');
+      await page.evaluate(() => document.getElementById('command-section')!.remove());
+      await page.waitForTimeout(700);
+      expect(sent).toEqual([]);
+      expect(errors).toEqual([]);
+    });
+
+    test('in a dialog the menu works from the keyboard; a vetoed Escape keeps the submenu; each Escape closes one layer (CAC-014)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
+      const dialog = page.getByRole('dialog', { name: 'Menu dialog' });
+      await expect(dialog).toBeVisible();
+      const trigger = dialog.getByRole('button', { name: 'Dialog menu' });
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      // The menu is teleported to <body>, outside the dialog: it must still be exposed and focusable.
+      await expect(page.getByRole('menuitem', { name: 'Copy' })).toBeFocused();
+      expect(await page.locator('#dialog-menu-content').getAttribute('aria-hidden')).toBeNull();
+      await page.keyboard.press('ArrowDown');
+      const share = page.getByRole('menuitem', { name: 'Share' });
+      await expect(share).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      const email = page.getByRole('menuitem', { name: 'Email' });
+      await expect(email).toBeVisible();
+
+      await page.evaluate(() => document.addEventListener('rz:dismiss', e => e.preventDefault(), { once: true }));
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+      await expect(email).toBeVisible();
+
+      await page.keyboard.press('Escape');
+      await expect(email).toBeHidden();
+      await expect(share).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(share).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      expect(errors).toEqual([]);
+    });
+
+    test('in a dialog a popover takes keyboard focus and gives it back on Escape', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
+      const dialog = page.getByRole('dialog', { name: 'Menu dialog' });
+      const trigger = dialog.getByRole('button', { name: 'Dialog popover' });
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#popover-action')).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#popover-action')).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expect(dialog).toBeVisible();
+      expect(errors).toEqual([]);
+    });
   });
 }

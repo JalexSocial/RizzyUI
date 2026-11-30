@@ -22,10 +22,14 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-009 | Open (P1 corrections, P6) | Yes (guide corrections) |
 | CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
 | CAC-011 | Open (P4b) | Only on a demonstrated wrong-owner result |
-| CAC-012 | Partly resolved: Calendar, Combobox guarded; Calendar browser-covered via CAC-006 suite only for live behavior; removal regressions for Calendar/Combobox still to add | No (risk), fix applied |
+| CAC-012 | Resolved: Calendar and Combobox guarded and browser-verified (remove-before-asset, both builds) | No (risk), fixed |
 | CAC-013 | Open (characterization only, P5) | No (intentional behavior) |
 | CAC-014 | Resolved, verified both builds | Yes |
 | CAC-015 | Resolved, verified both builds + .NET | Yes |
+| CAC-F1 | Resolved (Development warning + docs examples) | No |
+| CAC-F2 | Resolved, verified both builds + .NET | Yes (form submission on a supported composition) |
+| CAC-F3 | Resolved, verified both builds | Yes (keyboard and AT access in dialogs) |
+| CAC-F4 | Resolved, verified both builds | Yes (CAC-014 class) |
 
 ---
 
@@ -176,3 +180,55 @@ session by running the new regression against assets built from the unfixed sour
 - **Docs:** CHANGELOG Breaking (rebuild requirement; removal with migration note).
 - **Compatibility:** const values are inlined; callers must rebuild. `dotnet pack` package validation
   passes with the two CP0002 suppressions; the value changes raise no diagnostic.
+
+---
+
+## Follow-up findings (found while building the fixtures, 2026-11-30)
+
+### CAC-F1 · Interactive child inside a button trigger
+
+See [DECISIONS I-8](DECISIONS.md#i-8--interactive-child-inside-a-trigger-follow-up-finding-cac-f1).
+Development warning in `RzAsChildComponent`; four unrendered docs examples fixed. Tests:
+`NestedInteractiveChildTests` (5).
+
+### CAC-F2 · AsChild trigger submits its form
+
+- **Observed:** the nested-provider fixture's date-picker popover (`PopoverTrigger AsChild` around an
+  `RzButton`) inside a `<form>` reloaded the page on click: `RzButton` renders no `type`, so the native
+  default (submit) applied. Every trigger renders `type="button"` without `AsChild`, so this was an
+  AsChild-only inconsistency affecting the D-32 date-field-in-a-form use case.
+- **Change:** `RzAsChildComponent.ChildButtonIsTypeButton` (protected virtual; true for components named
+  `*Trigger` that render a button, and for `CarouselPrevious`/`CarouselNext`) adds `type="button"` when the
+  child root is `<button>` or `RzButton` and declares no type. The child's explicit `type` wins (D-20
+  precedence). `DialogClose`, `SheetClose`, `AlertDialogAction`/`Cancel` keep the native default because a
+  form in a dialog may submit through them.
+- **Tests:** `AsChildTriggerTypeTests` (5); `composition.ts` popover-in-provider spec (form context).
+
+### CAC-F3 · Floating content inside a modal dialog
+
+- **Observed:** in `/_tests/composition`, a dropdown menu inside an `RzDialog` opened by Enter but focus
+  went straight back to the trigger (outside a dialog the first item is focused), and its content was
+  `aria-hidden="true"`. Cause: Dropdown and Popover content is teleported to `<body>`; the dialog's
+  `x-trap.inert` (focus-trap) treats it as outside and pulls focus back, and hides `<body>`'s other
+  children from assistive technology. A popover inside a dialog likewise could not be entered from the
+  keyboard.
+- **Change:** `dismissableLayer.registerDismissableLayer` removes `aria-hidden="true"` from a layer root
+  when it opens. `rzDropdownMenu` activates its existing content trap while open inside an
+  `[aria-modal="true"]` ancestor; `PopoverContent` gains `x-trap="trapActive"`, active only while open
+  inside a modal, and `rzPopover` moves focus into the content once the trap is active. focus-trap's trap
+  stack pauses the dialog's trap and resumes it on close; focus returns to the trigger.
+- **Tests:** `dismissableLayer.test.mjs` (aria-hidden); `composition.ts` "in a dialog the menu works from
+  the keyboard ..." and "in a dialog a popover takes keyboard focus and gives it back on Escape".
+- **Scope and residual:** Menubar content and a Sheet opened from inside a Dialog are also teleported but
+  are not covered; both are uncommon compositions. Recorded in CONFORMANCE-STATUS as deferred. Manual
+  screen-reader verification not performed.
+
+### CAC-F4 · Submenu not a dismissable layer
+
+- **Observed:** `rzDropdownSubmenu.registerDismissableLayer` existed but was never called, so Escape in a
+  submenu was decided by the parent menu's layer and the submenu's own element handler, and a canceled
+  `rz:dismiss` could not keep the submenu open.
+- **Change:** the submenu registers its layer when it opens; `handleSubmenuEscape` defers to it (same rule
+  as CAC-014 for the root menu).
+- **Tests:** `composition.ts` dialog menu spec: vetoed Escape keeps the submenu, then each Escape closes one
+  layer (submenu, menu, dialog) with focus on the right trigger.

@@ -60,6 +60,7 @@ public static class IntegrationTestEndpoints
         group.MapGet("/composition/command-items", async (string? q) =>
         {
             if (q?.Contains("slow", StringComparison.OrdinalIgnoreCase) == true) await Task.Delay(1500);
+            if (q?.Contains("fail", StringComparison.OrdinalIgnoreCase) == true) return Results.StatusCode(500);
             return Results.Json(new[] { new { value = $"result-{q}", name = $"Result for {q}" } });
         });
 
