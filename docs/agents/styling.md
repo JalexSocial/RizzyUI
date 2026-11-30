@@ -1,5 +1,7 @@
 ## 6. Styling with TailwindVariants.NET
 
+Class precedence for `AsChild` children and caller classes is in `docs/agents/component-authoring.md` §3–§4.
+
 RizzyUI uses its own **Tailwind 4 plugin** that defines a palette of **CSS custom-property tokens** (e.g., `--background`, `--primary`).
 
 ### 6.1 Semantic tokens, not raw palette colors

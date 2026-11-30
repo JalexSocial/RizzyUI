@@ -1,5 +1,8 @@
 ## 10. Alpine.js Integration & Asset Bundling
 
+Read with `docs/agents/composability.md` (ownership, events, layers) and
+`docs/agents/htmx-lifetime.md` (insertion, removal, late work).
+
 RizzyUI components that require client-side interactivity leverage Alpine.js. The integration follows a specific pattern for defining components, managing their assets, and ensuring CSP compliance.
 
 ### 10.1 Alpine.js API Restrictions (CSP Build)
@@ -67,26 +70,43 @@ Alpine.data('counter', () => ({
   `x-model="foo.bar"`) fail in the CSP build. Put the change in a method.
 * Bind `x-bind:style` to an object, not a CSS string.
 
-### 10.2 Alpine Child-Container Convention (in `.razor` file)
+### 10.2 Where the Alpine state lives (state root)
 
-If a RizzyUI component uses Alpine.js, its root `<HtmlElement>` in the `.razor` file MUST contain a direct child `<div>` with the following attributes. This `div` serves as the root for the Alpine component.
+A component with client behavior has exactly one **state root**: the element that carries
+`x-data="rzComponentName"`. Choose its position by layout (composability §1.1):
 
-```razor
-<HtmlElement Element="@EffectiveElement" id="@Id" @attributes="@AdditionalAttributes" class="@SlotClasses.GetBase()">
-    <div data-alpine-root="@Id" @* Crucial: Must match the Blazor component's @Id *@
-         x-data="rzFancyThing"   @* Alpine component name, e.g., 'rzComponentName' *@
-         x-load="@LoadStrategyOrNull" @* Required next to x-data; rendered only when LoadStrategy is set *@
-         data-assets="@_assets"   @* Serialized JSON string of asset URLs for this component *@
-         data-nonce="@Nonce">     @* CSP nonce for inline scripts/styles loaded by this component *@
-        @* Alpine-interactive content, x-ref, x-on:, :class, etc. goes here *@
-    </div>
-</HtmlElement>
-```
+* **On the rendered root** when the root is the natural owner (overlays, providers):
 
-* `data-alpine-root="@Id"`: This attribute is **essential**. It MUST exactly match the Blazor component's `@Id`. It's used by the `Rizzy.$data()` helper to locate the Alpine component's scope.
-* `x-data="rzComponentName"`: Specifies the name of the Alpine.js component to initialize on this `div`. The name should follow the `rzComponentName` convention, where `rz` corresponds to `Rz` prefixed Blazor components.
-* `data-assets="@_assets"`: A JSON stringified array of asset URLs (JavaScript/CSS) that this specific Alpine component instance needs. This is populated from the C# code-behind.
-* `data-nonce="@Nonce"`: The CSP nonce value, passed from the C# `RzComponent` base. This is used by the `require` utility to load assets in a CSP-compliant manner.
+  ```razor
+  <div data-slot="dialog" @attributes="RootAttributes"
+       x-data="rzModal" x-load="@LoadStrategyOrNull"
+       id="@Id" data-alpine-root="@Id" ...>
+  ```
+
+* **On an inner element** when the wrapper is a semantic or layout element the caller restyles or
+  retags (Tabs, Calendar, Chart):
+
+  ```razor
+  <HtmlElement Element="@EffectiveElement" data-slot="tabs" @attributes="@AdditionalAttributes"
+               id="@Id" class="@SlotClasses.GetBase()">
+      <div x-data="rzTabs" x-load="@LoadStrategyOrNull" data-alpine-root="@Id" class="contents"
+           data-assets="@_assets" data-nonce="@Nonce">
+          @ChildContent
+      </div>
+  </HtmlElement>
+  ```
+
+Rules for the state root:
+
+* `x-data` and `x-load="@LoadStrategyOrNull"` MUST be on the same element. `LoadStrategyOrNull` omits
+  `x-load` when `LoadStrategy` is empty (`RzAlpineComponent` treats an empty strategy as `eager`, because
+  it must load its module).
+* `data-alpine-root="@Id"` MUST be on the state root and MUST equal the component's effective id
+  (`Rizzy.$data(id)`, `Rizzy.$data(wrapper)` and `x-syncprop` resolve through it).
+* `data-assets` and `data-nonce` go on the state root when the component loads assets.
+* The caller's `x-data`, `x-init` and `x-load` are reserved (D-24) and throw; never let unmatched
+  attributes reach the state root unchecked (`RzComponent.AdditionalAttributes` applies the rules).
+* The name follows `rzComponentName` (`RzFancyThing` → `rzFancyThing`).
 
 ### 10.3 Asset Declaration and Loading (Centralized)
 
@@ -103,35 +123,23 @@ Components **do not** hardcode asset URLs. Instead, they declare their dependenc
      public string[] ComponentAssetKeys { get; set; } = ["FancyThingCoreScript", "SomeOtherDependency"];
      ```
 
-2. **Inject Configuration (`.razor.cs`):**
+2. **Resolve and serialize the URLs (`.razor.cs`)** with `SerializeAssetUrls` from `RzComponent`, which
+   looks each key up in `RizzyUIConfig.AssetUrls` (with its SRI hash when configured) and returns the
+   JSON for `data-assets`. Call it in `OnParametersSet`:
 
-   * The component injects `IOptions<RizzyUIConfig>` to access the central asset URL mapping.
+   ```csharp
+   // In RzFancyThing.razor.cs
+   private string _assets = "[]";
 
-     ```csharp
-     // In RzFancyThing.razor.cs
-     [Inject]
-     private IOptions<RizzyUIConfig> RizzyUIConfig { get; set; } = default!;
-     ```
+   protected override void OnParametersSet()
+   {
+       base.OnParametersSet();
+       _assets = SerializeAssetUrls(ComponentAssetKeys);
+   }
+   ```
 
-3. **Resolve and Serialize URLs (`.razor.cs`):**
-
-   * A private method (e.g., `UpdateAssets`) is called in `OnInitialized` and `OnParametersSet`.
-   * This method looks up the URLs for each key in `ComponentAssetKeys` from `RizzyUIConfig.Value.AssetUrls`.
-   * The resolved URLs are serialized into a JSON string and stored in a private field (e.g., `_assets`), which is then bound to the `data-assets` attribute in the Razor markup.
-
-     ```csharp
-     // In RzFancyThing.razor.cs
-     private string _assets = "[]";
-
-     private void UpdateAssets()
-     {
-         var assetUrls = ComponentAssetKeys
-             .Select(key => RizzyUIConfig.Value.AssetUrls.TryGetValue(key, out var url) ? url : null)
-             .Where(url => !string.IsNullOrEmpty(url))
-             .ToList();
-         _assets = System.Text.Json.JsonSerializer.Serialize(assetUrls);
-     }
-     ```
+3. **Load them in the factory** with `require()` (10.4). The runtime shares one in-flight load per URL
+   across instances; never cancel a shared load for one instance, skip only your own continuation.
 
 ### 10.4 Alpine Component Definition (Individual JavaScript File)
 
@@ -148,10 +156,15 @@ Components **do not** hardcode asset URLs. Instead, they declare their dependenc
 * **Work that finishes after `init()` belongs to the instance that started it.** htmx can remove the
   element while an asset, a fetch or a timer is pending, and Alpine's `destroy()` does not cancel it.
   Keep a `destroyed` flag in the factory closure, set it first in `destroy()`, and check it when the
-  pending work completes, before creating a widget, writing state or dispatching events (audit
-  findings CAC-003, CAC-004; reference implementations: `rzDateEdit.js`, `rzCarousel.js`). For
-  overlapping requests a live instance is not enough: number each request and drop any answer that is
-  not the latest (`rzCommand.js`, CAC-005).
+  pending work completes (in the load callback and in the setup method), before creating a widget,
+  writing state or dispatching events. For overlapping requests a live instance is not enough: number
+  each request and drop any answer that is not the latest. The full contract, with examples, is in
+  `docs/agents/htmx-lifetime.md` §2; `tests/lateAssetConformance.test.mjs` checks every asset adapter.
+* Keep third-party widget instances in the factory **closure**, not in the returned data object:
+  Alpine wraps returned data in a reactive proxy, and some libraries (Chart.js) break when proxied.
+* Keep the state root in the closure (`let root; init() { root = this.$el; }`) when a method may run
+  from a handler bound on a part: there `this.$el` is the part, not the root (composability §1.2).
+* Own only your parts: filter enumerated parts by their nearest owner (composability §1.2).
 
 **Example: `packages/rizzyui/src/js/lib/components/rzFancyThing.js`**
 
@@ -215,7 +228,32 @@ time an element with that `x-data` name appears. There is no eager registration.
    rzFancyThing: 'menu-runtime',
    ```
 3. Put `x-data="rzFancyThing"` and `x-load="@LoadStrategyOrNull"` on the same element in the
-   `.razor` file (10.2).
+   `.razor` file (10.2), with `data-alpine-root="@Id"`.
 4. Run `npm run build` in `packages/rizzyui` and commit the regenerated `dist/` and
    `src/RizzyUI/wwwroot` files; CI checks that they match a fresh build.
 
+### 10.6 Application code-behind modules
+
+Applications put page-specific Alpine logic next to their own Razor components with
+`RzAlpineComponent` and a `Component.razor.js` / `.razor.ts` module (`[RzAlpineCodeBehind]`). These are
+application code, not library components: they own business state and orchestrate RizzyUI components
+through documented methods and events.
+
+* Props arrive through `this.$props` (C# names by default).
+* `init()` runs before child components start. Read child components in **`ready()`**, which runs after
+  `init()` (and its promise) and after eager children, including teleported ones reached through
+  `<rz-proxy>`. `ready()` never runs after the component was removed (htmx-lifetime §3).
+* The reference is `docs/engineering/alpine-code-behind.md`; the test helper
+  `@jalexsocial/rizzyui/testing` (`mountCodeBehind`) mounts a module under happy-dom or jsdom.
+
+### 10.7 Reaching a component from script: `Rizzy.$data`
+
+`Rizzy.$data(idOrElement)` returns a component's Alpine data:
+
+* by **id**: the element with `data-alpine-root="<id>"` (teleported roots included);
+* by **element**: the element's own component, a component wrapper's inner state root, or the root an
+  `<rz-proxy data-for>` stands for; a plain element returns its nearest component.
+
+It returns `undefined` (and warns) when the component has not started: its code may still be loading.
+It never returns an ancestor's data for a component that has not started or for a component wrapper
+(CAC-011). Call only documented methods and read only documented state; everything else is internal.

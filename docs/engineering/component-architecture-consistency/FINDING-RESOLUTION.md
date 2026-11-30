@@ -19,8 +19,8 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-006 | Resolved, verified both builds (inline calendars) | Yes |
 | CAC-007 | Resolved, verified both builds + JS | Yes |
 | CAC-008 | Resolved, rendered defect shown and fixed (.NET; browser directive suite passes) | Yes (rendered ARIA defect) |
-| CAC-009 | Open (P1 corrections, P6) | Yes (guide corrections) |
-| CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
+| CAC-009 | Resolved: AGENTS.md v4.0 and delegates rewritten; checklist unified | Yes (guide corrections) |
+| CAC-010 | Resolved by documentation: event catalog with browser-local fields and delivery counts | No |
 | CAC-011 | Resolved: two wrong-owner results demonstrated and fixed; sync-prop fallback characterized, unchanged | Yes (wrong-owner results) |
 | CAC-012 | Resolved: Calendar and Combobox guarded and browser-verified (remove-before-asset, both builds) | No (risk), fixed |
 | CAC-013 | Characterized, intentional behavior kept | No |
@@ -145,14 +145,29 @@ session by running the new regression against assets built from the unfixed sour
 
 ### CAC-009 · Authoring guide contradictions
 
-- **Applicability:** applies (guides unchanged).
-- **Status:** not started. P1 factual corrections, then P6 v4.0.
+- **Change:** `AGENTS.md` rewritten as version 4.0 (architecture, rule levels, non-negotiables, decision
+  register, routing, canonical examples, communication table, shared-infrastructure policy, governance).
+  New delegates `docs/agents/composability.md`, `htmx-lifetime.md`, `forms.md`. `alpine.md` replaces the
+  mandatory child container with state ownership by layout and adds code-behind and `Rizzy.$data`
+  rules; `component-authoring.md` gains the attribute/directive/id table (§3) and the AsChild matrix
+  (§4); `testing.md` states responsibilities, the capability matrix and harness patterns;
+  `checklists.md` is the single sign-off checklist (the duplicate in AGENTS.md is gone, as are the
+  "directives on their original elements" and universal `npm install` rules); `output.md` limits the
+  XML block to copy/paste delivery; `accessibility.md` adds primitives by capability (§8.1) and layers in
+  modals (§8.2) and corrects the localized-default pattern that contradicted component-authoring.
+  Report 07 dispositions F-01 to F-24 are all addressed; the sync-prop intro comment now matches the
+  implementation.
+- **Verification:** every repository path the guides cite exists (script check; only illustrative
+  `RzFancyThing` paths are hypothetical); every guarantee the guides state is pinned by a test named in
+  the guide or in this ledger.
 
 ### CAC-010 · Browser-local payloads and dual delivery
 
-- **Applicability:** applies. The CAC-006 change does not alter calendar payloads; teleported calendar
-  events are still delivered on both the calendar and the provider path, as before.
-- **Status:** documentation and listener-count characterization pending (P4c/P6).
+- **Change (documentation):** `docs/agents/composability.md` §3 classifies events, states the
+  conventions (CAC-D4), the documentation fields, the delivery counts for teleported dual dispatch
+  (Menubar checked-change, Calendar events) and a catalog of every public event with target, bubbling,
+  cancelation and browser-local fields; `documentation.md` §12.5 requires the same fields on component
+  pages. No payload or delivery count changed.
 
 ### CAC-011 · Discovery and readiness for incomplete roots
 

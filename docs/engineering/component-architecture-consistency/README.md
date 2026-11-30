@@ -34,17 +34,13 @@ code-behind contracts are kept.
 | [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv) | Component-family conformance ledger derived from the audit's `family-conformance.csv`. |
 | [RELEASE-READINESS.md](RELEASE-READINESS.md) | Release gates and the evidence for each, kept current during the work. |
 
-## Current status (2026-11-24, end of session 1)
+## Current status (2026-11-30)
 
-- **P0, P2 (a, b, c) and P3 (a–e) and P4d done**, with failing-before / passing-after regressions in
-  both the standard and CSP browser projects. CAC-001 to CAC-007, CAC-014 and CAC-015 are resolved;
-  CAC-012 is resolved for Calendar (browser-covered) and Combobox (guard applied, browser regression
-  still to add).
-- **P1 is partly done**: decisions recorded and interpreted; the authoring-guide corrections (CAC-009)
-  have not started.
-- **Next:** P1 guide corrections, then P4a (CAC-008), P4b (CAC-011), P4c family reconciliation, P5,
-  P6, P7. See [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md#next-session).
-- Nothing is committed or pushed. All changes are in the working tree of the implementation branch.
+- **P0 to P6 done.** All 15 audit findings have an evidence-backed disposition; seven follow-up findings
+  (CAC-F1 to F7) found while building the fixtures are fixed. Every component family has a conformance
+  status. `AGENTS.md` is version 4.0.
+- **P7 in progress:** see [RELEASE-READINESS.md](RELEASE-READINESS.md).
+- Work is on `feat/component-architecture-consistency` (draft PR #104), committed in slices.
 
 ## Where the evidence lives
 
