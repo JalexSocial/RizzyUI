@@ -428,6 +428,53 @@ public abstract partial class RzAsChildComponent : RzComponent
         return null;
     }
 
+    private static readonly HashSet<string> InteractiveElements = new(StringComparer.OrdinalIgnoreCase)
+        { "button", "a", "input", "select", "textarea" };
+
+    /// <summary>
+    /// The interactive root of <paramref name="content"/> (an element such as <c>button</c> or <c>a</c>, or a
+    /// RizzyUI component that renders one, such as <see cref="RzButton"/>), or null. Leading whitespace is
+    /// skipped; text or non-interactive roots return null.
+    /// </summary>
+    internal static string? InteractiveChildRoot(RenderFragment? content)
+    {
+        if (content is null) return null;
+        var probe = new RenderTreeBuilder();
+        content(probe);
+        var range = probe.GetFrames();
+        var frames = range.Array;
+        var i = 0;
+        while (i < range.Count)
+        {
+            var frame = frames[i];
+            switch (frame.FrameType)
+            {
+                case RenderTreeFrameType.Markup:
+                case RenderTreeFrameType.Text:
+                    var text = frame.FrameType == RenderTreeFrameType.Markup ? frame.MarkupContent : frame.TextContent;
+                    if (string.IsNullOrWhiteSpace(text)) { i++; continue; }
+                    var tag = MarkupRootTag().Match(text);
+                    return tag.Success && InteractiveElements.Contains(tag.Groups[1].Value) ? $"<{tag.Groups[1].Value.ToLowerInvariant()}>" : null;
+                case RenderTreeFrameType.Element:
+                    return InteractiveElements.Contains(frame.ElementName) ? $"<{frame.ElementName.ToLowerInvariant()}>" : null;
+                case RenderTreeFrameType.Component:
+                    return frame.ComponentType == typeof(RzButton) || frame.ComponentType == typeof(RzLink)
+                        ? frame.ComponentType.Name
+                        : null;
+                case RenderTreeFrameType.Region:
+                    i++; // look inside the region
+                    continue;
+                default:
+                    return null;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>The tag name of a markup child's root element.</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\s*<([A-Za-z][\w-]*)")]
+    private static partial System.Text.RegularExpressions.Regex MarkupRootTag();
+
     /// <summary>Whether the single root of <paramref name="content"/> is an element or markup (not a component).</summary>
     protected static bool ChildRootIsElement(RenderFragment? content)
     {

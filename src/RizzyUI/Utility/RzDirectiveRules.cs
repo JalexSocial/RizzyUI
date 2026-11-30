@@ -182,6 +182,22 @@ internal static partial class RzDirectiveRules
     /// <summary>Development warning for a child binding that the component's own binding replaced (D-25).</summary>
     internal static void WarnAsChild(IServiceProvider? services, Type type, string key) => Warn(services, type, key, BoundAttribute(key.ToLowerInvariant()) ?? key);
 
+    /// <summary>
+    /// Development warning for an interactive child inside a component that renders its own button or
+    /// link without <c>AsChild</c> (nested interactive content; component architecture audit follow-up).
+    /// </summary>
+    internal static void WarnNestedInteractive(IServiceProvider? services, Type type, string element, string child)
+    {
+        if (services?.GetService<IHostEnvironment>()?.IsDevelopment() != true)
+            return;
+
+        services.GetService<ILoggerFactory>()?.CreateLogger("RizzyUI.Composition").LogWarning(
+            "{Component} renders a <{Element}> and its child is {Child}. Interactive content inside a button or link is invalid HTML: " +
+            "the browser splits them, so the trigger renders empty and the child does not trigger it. " +
+            "Set AsChild on {Fix} to put its behavior on the child.",
+            ComponentName(type), element, child, ComponentName(type));
+    }
+
     private static void Warn(IServiceProvider? services, Type type, string key, string attribute)
     {
         if (services?.GetService<IHostEnvironment>()?.IsDevelopment() != true)

@@ -54,6 +54,30 @@ public abstract partial class RzAsChildComponent : RzComponent
     /// </remarks>
     [Parameter] public bool AsChild { get; set; }
 
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (!AsChild) WarnInteractiveChild();
+    }
+
+    /// <summary>
+    /// A component that renders its own <c>&lt;button&gt;</c> or <c>&lt;a&gt;</c> around a child that is itself
+    /// interactive (<c>&lt;DialogTrigger&gt;&lt;RzButton&gt;</c> without <c>AsChild</c>) produces invalid HTML. The
+    /// browser closes the outer button when the inner one starts, so the trigger renders empty and the
+    /// visible child does nothing. Reported as a Development warning naming the fix.
+    /// </summary>
+    private void WarnInteractiveChild()
+    {
+        var element = EffectiveElement;
+        if (!string.Equals(element, "button", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(element, "a", StringComparison.OrdinalIgnoreCase))
+            return;
+        if (InteractiveChildRoot(GetAsChildContent()) is not { } child)
+            return;
+        RzDirectiveRules.WarnNestedInteractive(DirectiveServices, GetType(), element.ToLowerInvariant(), child);
+    }
+
     /// <summary>
     /// Renders the component in asChild mode by cloning the specified child content and merging component attributes onto it.
     /// Throws an <see cref="InvalidOperationException"/> if <see cref="AsChild"/> is &lt;c&gt;false&lt;/c&gt; or if the required content is missing.

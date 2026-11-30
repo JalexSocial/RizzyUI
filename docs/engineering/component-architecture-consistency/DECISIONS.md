@@ -97,10 +97,25 @@ Carousel (CAC-004), Calendar and Combobox use the DateEdit pattern: a closure `d
 `destroy()` and checked when the asset load completes and before construction. Construction is also
 skipped when a widget already exists. The shared asset promise is untouched.
 
+### I-8 · Interactive child inside a trigger (follow-up finding CAC-F1)
+
+Verified in Chromium: `<button data-slot="dropdown-menu-trigger"><button>Open</button></button>` parses
+as an empty trigger button followed by an inert "Open" button, so the demo would not open its menu and
+would add an empty tab stop. `DropdownMenuDemo`, `PopoverDemo`, `DialogDemo` (`DialogClose`) and
+`DrawerDemo` (`SheetClose`) had the pattern; none of the 52 components under
+`src/RizzyUI.Docs/Components/Examples` is rendered by any docs page (they compile only), so no live
+page was broken. A crawl of all 128 docs routes in Development produced no warning, and the Hugo user
+docs and templates contain no instance. Fixes: `AsChild` on the four examples, and a Development
+warning in `RzAsChildComponent` (category `RizzyUI.Composition`) for a component whose element is
+`button` or `a`, rendered without `AsChild`, whose child root is `RzButton`, `RzLink`, or a
+`button`/`a`/`input`/`select`/`textarea` element or markup. A warning, not an exception: it is
+consistent with the D-25 binding warnings and does not break an application on upgrade.
+Unrendered examples remain as docs debt (P6 decides whether to wire or remove them).
+
 ## Items for owner review
 
 | Item | Why it needs review | Status |
 |---|---|---|
 | `CalendarEvents.ChangeView` / `SelectDate` (I-6) | Public API removal. | **Decided 2026-11-30: removed.** |
 | Dialog open ignores `detail.id` | A targeted Dialog open would be a new live contract (D-29 covers close only). Not changed. | No change proposed; raise only if needed. |
-| Docs example `DropdownMenuDemo` nests `RzButton` in a non-`AsChild` `DropdownMenuTrigger` (`<button>` inside `<button>`) | Observed while building the CAC-014 fixture; docs content, not library behavior. | To verify and fix in P4c/P6. |
+| Docs example `DropdownMenuDemo` nests `RzButton` in a non-`AsChild` `DropdownMenuTrigger` | Observed while building the CAC-014 fixture. | **Resolved 2026-11-30**, see I-8. |
