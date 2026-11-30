@@ -25,6 +25,9 @@ function wait(ms) {
 }
 
 export default function rzConfetti() {
+    // Set by destroy(): an asset load that finishes later must not set anything up (CAC-004 class).
+    let destroyed = false;
+
     return {
         confettiFactory: null,
         trigger: 'click',
@@ -54,10 +57,10 @@ export default function rzConfetti() {
 
             if (assets.length > 0 && typeof require === 'function') {
                 require(assets, {
-                    success: () => this.setup(),
+                    success: () => { if (!destroyed) this.setup(); },
                     error: (error) => {
                         console.error('[rzConfetti] Failed to load confetti assets.', error);
-                        this.setup();
+                        if (!destroyed) this.setup();
                     }
                 }, nonce);
                 return;
@@ -90,6 +93,7 @@ export default function rzConfetti() {
         },
 
         setup() {
+            if (destroyed) return;
             this.bindTriggers();
             this.exposeManualApi();
 
@@ -295,6 +299,7 @@ export default function rzConfetti() {
         },
 
         destroy() {
+            destroyed = true;
             if (this.customEventHandler) {
                 window.removeEventListener(this.eventName, this.customEventHandler);
                 this.customEventHandler = null;
