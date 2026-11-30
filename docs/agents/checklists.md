@@ -34,7 +34,7 @@
 
 **Agent-only enforcement (CRITICAL):**
 
-* AGENTS ONLY — run `npm install` in any directory containing `packages.json` (and do not skip equivalent Node manifest directories) except if it has a path prefixed with `src/RizzyUI/wwwroot/vendor/`.  
+* AGENTS ONLY — run `npm install` in any directory containing `package.json` except if it has a path prefixed with `src/RizzyUI/wwwroot/vendor/`.  
 
 ---
 

@@ -145,6 +145,13 @@ Components **do not** hardcode asset URLs. Instead, they declare their dependenc
 * Implement `destroy()` for anything that outlives the element (observers, timers, window or
   document listeners, third-party instances). Alpine calls it when htmx or Alpine removes the
   element; a method with another name (for example `cleanup()`) is never called.
+* **Work that finishes after `init()` belongs to the instance that started it.** htmx can remove the
+  element while an asset, a fetch or a timer is pending, and Alpine's `destroy()` does not cancel it.
+  Keep a `destroyed` flag in the factory closure, set it first in `destroy()`, and check it when the
+  pending work completes, before creating a widget, writing state or dispatching events (audit
+  findings CAC-003, CAC-004; reference implementations: `rzDateEdit.js`, `rzCarousel.js`). For
+  overlapping requests a live instance is not enough: number each request and drop any answer that is
+  not the latest (`rzCommand.js`, CAC-005).
 
 **Example: `packages/rizzyui/src/js/lib/components/rzFancyThing.js`**
 
@@ -152,6 +159,9 @@ Components **do not** hardcode asset URLs. Instead, they declare their dependenc
 import { require } from '../../runtime/rizzyRequire.js';
 
 export default function rzFancyThing() {
+    // Set by destroy(); a load that finishes later must not set anything up.
+    let destroyed = false;
+
     return {
         someProperty: '',
         observer: null,
@@ -172,6 +182,7 @@ export default function rzFancyThing() {
         },
 
         setup() {
+            if (destroyed) return;
             this.observer = new ResizeObserver(() => this.layout());
             this.observer.observe(this.$el);
         },
@@ -179,6 +190,7 @@ export default function rzFancyThing() {
         layout() { /* ... */ },
 
         destroy() {
+            destroyed = true;
             this.observer?.disconnect();
             this.observer = null;
         },

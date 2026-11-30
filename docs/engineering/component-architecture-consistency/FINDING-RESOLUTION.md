@@ -1,0 +1,178 @@
+# Finding resolution
+
+One entry per audit finding ([FINDINGS](../../audits/2026-11-24-component-architecture-consistency/FINDINGS.md)).
+"Both builds" means the `chromium` (standard runtime) and `chromium-csp` (rizzyui-csp.js under an
+enforced CSP) projects of `src/RizzyUI.Docs/playwright.integration.config.ts`, run against the real
+docs app with real RizzyUI Razor components.
+
+**Applicability.** The implementation branch starts at the audited commit (no source drift), so every
+finding applied as written at the start. Each "failing before" claim below was observed in this
+session by running the new regression against assets built from the unfixed source.
+
+| ID | Status | Release blocker (CAC-D1) |
+|---|---|---|
+| CAC-001 | Resolved, verified both builds | Yes |
+| CAC-002 | Resolved, verified both builds | Yes |
+| CAC-003 | Resolved, verified both builds + JS | Yes |
+| CAC-004 | Resolved, verified both builds | Yes |
+| CAC-005 | Resolved, verified both builds | Yes |
+| CAC-006 | Resolved, verified both builds (inline calendars) | Yes |
+| CAC-007 | Resolved, verified both builds + JS | Yes |
+| CAC-008 | Open (P4a) | Investigate; blocker only if a rendered defect is shown |
+| CAC-009 | Open (P1 corrections, P6) | Yes (guide corrections) |
+| CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
+| CAC-011 | Open (P4b) | Only on a demonstrated wrong-owner result |
+| CAC-012 | Partly resolved: Calendar, Combobox guarded; Calendar browser-covered via CAC-006 suite only for live behavior; removal regressions for Calendar/Combobox still to add | No (risk), fix applied |
+| CAC-013 | Open (characterization only, P5) | No (intentional behavior) |
+| CAC-014 | Resolved, verified both builds | Yes |
+| CAC-015 | Resolved, verified both builds + .NET | Yes |
+
+---
+
+### CAC-001 · Outer Tabs selects an inner trigger
+
+- **Applicability:** confirmed. Before the fix, End in the outer list of the real nested `RzTabs`
+  fixture left "Outer two" unselected (both builds).
+- **Change:** `rzTabs.js` captures its root in a closure and keeps only triggers whose nearest
+  `[x-data="rzTabs"]` is that root; `onListKeydown` ignores keys from another tab list. (Alpine's
+  `this.$el` inside a handler bound on the tab list is the list, so the root must be captured in `init`.)
+- **Tests:** `composition.ts` "End in the outer tab list selects the last outer tab, not a nested one"
+  (Home/End/arrows on outer and inner, panels, focus); `rzTabs.test.mjs` nested-set unit test;
+  existing tabs unit and `phase3Regression` tests (mocks now model DOM ownership).
+- **Docs:** CHANGELOG Fixed. Tabs nesting note in component docs: pending (P6).
+- **Compatibility:** none; single tab sets behave as before (orientation, disabled skipping, mutation
+  refresh, AsChild trigger IDs untouched).
+- **Residual:** dynamic insertion of a nested set is covered by the existing MutationObserver refresh
+  plus the ownership filter; no dedicated browser test yet.
+
+### CAC-002 · Disposing an unrelated dialog releases the active scroll lock
+
+- **Applicability:** confirmed in both builds (closed sibling removal, two open dialogs, vetoed close,
+  pre-existing body styling all failed before).
+- **Change:** new internal `runtime/documentScrollLock.js` (owner-counted acquire/release, restores
+  the page's own class and `--page-scrollbar-width`); `rzModal.js` acquires on open, releases on close,
+  close-internally and destroy.
+- **Tests:** `overlay-events.ts` three CAC-002 specs.
+- **Docs:** CHANGELOG Fixed; [DECISIONS I-2](DECISIONS.md#i-2--document-scroll-lock-cac-d6-cac-002).
+- **Compatibility:** after the last dialog closes, `--page-scrollbar-width` is removed (or restored to
+  the page's value) instead of being left at `0px`; the theme default is `0px`, so rendering is the same.
+- **Residual:** a modal Sheet does not lock page scroll (unchanged, never did). Focus/dismiss stacks
+  unchanged and covered by existing suites.
+
+### CAC-003 · Code-behind `ready()` after destruction
+
+- **Applicability:** confirmed in both builds (removed module still logged `ready`).
+- **Change:** `codeBehindLifecycle.js` per-instance `disposed` flag set by a chained `destroy()`;
+  checked after `init()`, between child polls and before `ready()`; `_rz_ready` still settles.
+- **Tests:** `codeBehindLifecycle.test.mjs` (pending init, pending eager child with prompt settle and no
+  timeout warning, same-id replacement runs once, rejected init still reported, live module unchanged);
+  `codebehind.ts` "a component removed while init() is pending never runs ready()" using the new
+  `HarnessSlowReady` code-behind component.
+- **Docs:** CHANGELOG Fixed; JSDoc in `codeBehindLifecycle.js`. Code-behind lifecycle page update: P6.
+- **Compatibility:** a module's `destroy()` runs as before. Modules gain a wrapper `destroy` property
+  even if they did not define one (only for modules with `ready()`).
+- **Residual:** teleported/deferred children during disposal covered by unit logic only.
+
+### CAC-004 · Carousel constructs a widget on a detached viewport
+
+- **Applicability:** confirmed in both builds (instrumented `EmblaCarousel` saw a detached viewport).
+- **Change:** `rzCarousel.js` closure `destroyed` flag; skip construction after destroy or when a
+  widget exists; viewport taken from its own `$refs` first; `emblaApi` cleared on destroy.
+- **Tests:** `composition.ts` "a carousel removed while Embla loads never builds a widget; a live one
+  builds one" (real Embla from the CDN, held by `page.route`, construction counted via a property setter).
+- **Docs:** CHANGELOG Fixed. Widget authoring example: P6.
+- **Compatibility:** none.
+
+### CAC-005 · Older Command search results replace a newer response
+
+- **Applicability:** confirmed in both builds (final list showed the slow, older query's result).
+- **Change:** `rzCommand.js` closure request sequence and `AbortController`; stale success, error and
+  `finally` are ignored; new `destroy()` clears the debounce timer and aborts.
+- **Tests:** `composition.ts` "an older search that answers last does not replace newer results" with a
+  delay-controlled endpoint `/_tests/composition/command-items`.
+- **Docs:** CHANGELOG Fixed.
+- **Compatibility:** a superseded request is aborted (servers see a cancelled request).
+- **Residual:** stale-error and removal-while-pending have no dedicated browser spec yet (logic shared
+  with the stale-success path).
+
+### CAC-006 · Nested CalendarProvider adopts the inner selection
+
+- **Applicability:** confirmed in both builds with real inline calendars (outer date became the inner
+  selection).
+- **Change:** `rzCalendar.js` marks its events with the owning provider; `rzCalendarProvider.js` acts
+  only on its own events ([DECISIONS I-4](DECISIONS.md#i-4--calendar-provider-ownership-cac-d2-cac-006)).
+- **Tests:** `composition.ts` "nested independent providers each keep their own date and form field"
+  (visible dates, `FormData`, and a native POST to `/_tests/composition/echo`). Existing
+  `calendar-popover` SF-057 spec passes (teleported delivery preserved).
+- **Docs:** CHANGELOG Fixed. Forms guide and component docs statement of the guarantee: P6.
+- **Compatibility:** event payloads unchanged; events still bubble to every ancestor.
+- **Residual:** nested providers where the **inner** calendar is in a popover are not yet covered by a
+  browser test (the mechanism is the same marker).
+
+### CAC-007 · Early targeted Sheet command lost when a sibling shares the name
+
+- **Applicability:** confirmed in both builds.
+- **Change:** target-aware buffer in `lazyEvents.js` ([DECISIONS I-1](DECISIONS.md#i-1--targeted-replay-contract-cac-d3-cac-007));
+  `rzSheet.js` and `rzModal.js` pass their identity when replaying.
+- **Tests:** `lazyEvents.test.mjs` (sibling, live-handled, latest-wins per target, bound element
+  removed, arrival after dispatch, expiry, Dialog non-consumption, untargeted SF-039);
+  `overlay-events.ts` three CAC-007 specs (deferred target replay, wrong id not replayed plus live
+  broadcast to both, removal before start). Existing SF-039 spec passes.
+- **Docs:** CHANGELOG Fixed; JSDoc of `lazyEvents.js`. Overlay/event docs: P6.
+- **Compatibility:** untargeted behavior unchanged.
+
+### CAC-008 · Directive metadata omits computed C# bindings
+
+- **Applicability:** applies (generator and `TabsTrigger.razor.cs` unchanged).
+- **Status:** not started (P4a). First step: rendered bUnit test of both binding spellings on
+  `TabsTrigger` element and component child paths.
+
+### CAC-009 · Authoring guide contradictions
+
+- **Applicability:** applies (guides unchanged).
+- **Status:** not started. P1 factual corrections, then P6 v4.0.
+
+### CAC-010 · Browser-local payloads and dual delivery
+
+- **Applicability:** applies. The CAC-006 change does not alter calendar payloads; teleported calendar
+  events are still delivered on both the calendar and the provider path, as before.
+- **Status:** documentation and listener-count characterization pending (P4c/P6).
+
+### CAC-011 · Discovery and readiness rules for incomplete roots
+
+- **Status:** not started (P4b).
+
+### CAC-012 · Widget asset-completion guards
+
+- **Change:** Calendar and Combobox now carry the same guard as Carousel/DateEdit
+  ([DECISIONS I-7](DECISIONS.md#i-7--asset-completion-guards-cac-012)). Chart left as is (audit
+  negative control; existing `chart.ts` suite covers same-id replacement).
+- **Tests:** full integration suite passes (calendar-popover, combobox via a11y fixtures). Dedicated
+  remove-before-asset browser specs for Calendar and Combobox: pending (P5).
+- **Residual:** the guard is source-verified for Calendar/Combobox, not yet browser-verified for removal.
+
+### CAC-013 · Command close broadcast on navigation
+
+- **Status:** intentional; unchanged by the CAC-005 work (`execute` path untouched). Failed-navigation
+  characterization pending (P5).
+
+### CAC-014 · Dropdown Escape bypasses a vetoed dismissal
+
+- **Applicability:** confirmed in both builds.
+- **Change:** `rzDropdownMenu.js` `handleWindowEscape` defers to the registered dismissable layer.
+- **Tests:** `composition.ts` "a vetoed rz:dismiss keeps the dropdown open; the next Escape closes it and
+  restores focus". Existing dropdown and overlay-regression a11y fixture specs pass.
+- **Compatibility:** none for uncanceled Escape.
+- **Residual:** submenu-in-dialog veto not separately browser-tested in the real app.
+
+### CAC-015 · Dialog constants disagree with emitted names
+
+- **Applicability:** confirmed in both builds (subscriptions through the C# values received nothing).
+- **Change:** five `Constants.Events.Dialog*` values corrected to `rz:modal-*`;
+  `CalendarEvents.ChangeView`/`SelectDate` marked `[Obsolete]`.
+- **Tests:** `overlay-events.ts` "the public C# Dialog lifecycle constants name the events dialogs raise,
+  and before-open can veto" (constants rendered by Razor into the page); `PublicEventConstantsTests`
+  (every non-obsolete constant has a producer or listener in the runtime source; Dialog values pinned).
+- **Docs:** CHANGELOG Breaking (rebuild requirement) and Deprecated.
+- **Compatibility:** const values are inlined; callers must rebuild. Package validation impact to
+  confirm at `dotnet pack` (P7).

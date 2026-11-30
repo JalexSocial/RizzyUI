@@ -20,6 +20,7 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Breaking
 
+- **`Constants.Events.Dialog*` lifecycle constants name the events dialogs raise** (CAC-015). `DialogInitialized`, `DialogBeforeOpen`, `DialogAfterOpen`, `DialogBeforeClose` and `DialogAfterClose` were `rz:dialog-*`, which no component raised, so a listener bound through them never ran. They are now `rz:modal-initialized`, `rz:modal-before-open`, `rz:modal-after-open`, `rz:modal-before-close` and `rz:modal-after-close`, the names `RzDialog` and `RzAlertDialog` have always raised; the wire events are unchanged. Constant values are compiled into the calling assembly: rebuild code that uses them. Code that listened for the literal `rz:dialog-after-open` etc. never received anything and should use the constants or the `rz:modal-*` names.
 - **`RzCollapsible` derives from `RzAsChildComponent`** (Summit SF-080). It supports `AsChild` now, so its base type and theme descriptor changed: `RzCollapsible.DefaultDescriptor` and `RzTheme.RzCollapsible` are typed for the new base. Markup is unaffected; a custom theme that overrides `RzCollapsible` builds its descriptor for `RzAsChildComponent<RzCollapsible.Slots>`. The break is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
 - **`RzDateEdit` has no default accessible name** (Summit SF-068). Its input had `aria-label="Select date"`, which screen readers announced instead of the field's `FieldLabel`, and the wrapper was a group labelled "Date picker". A labelled field now gets its name from the label. Migration: set the new `AriaLabel` parameter on a date field without a visible label.
 - **Alpine directive rules on components** (decisions D-24 and D-27). `x-data`, `x-init` and `x-load` passed to a RizzyUI component throw a descriptive exception instead of being silently replaced: put application state on an ancestor element. `x-model` throws on components without a model value (form inputs, input-group inputs, `CommandInput` and `RzColorSwatch` accept it); `x-show`, `x-cloak` and `x-transition` throw on components that manage their own visibility (overlay and collapsible content); `x-ref` throws for the ref names a component uses itself; an `x-bind` of an attribute the component computes (for example `aria-pressed` on `RzToggle`) is dropped with a Development warning. Migration: move `x-data` to a wrapper element (`<span x-data class="contents">`), and use `x-syncprop` or the component's events instead of `x-model`. See the new docs page "Parent Property Synchronization".
@@ -68,10 +69,20 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Deprecated
 
+- **`Constants.CalendarEvents.ChangeView` and `SelectDate`** (CAC-015): `RzCalendar` never raised `rz:calendar:change-view` or `rz:calendar:select-date`. Listen for `ClickArrow`/`ClickMonth`/`ClickYear`, `ClickDay`, or `change` on an `RzCalendarProvider`.
 - **`TableRequestModel`** (decision D-31): use `RzDataTableState`; it will be removed after 1.0.
 
 ### Fixed
 
+- **Component composition and lifetime** ([2026-11-24 component architecture audit](docs/audits/2026-11-24-component-architecture-consistency/README.md); progress in [docs/engineering/component-architecture-consistency](docs/engineering/component-architecture-consistency/README.md)):
+  - A code-behind module's `ready()` no longer runs after its component was removed while `init()` or an eager child was still loading; child polling stops on removal (CAC-003).
+  - Removing a closed dialog no longer unlocks page scrolling while another dialog is open. The page scroll lock is shared by all open dialogs and, when the last one closes, restores the page's own `overflow-hidden` class and `--page-scrollbar-width` (CAC-002).
+  - An open event with `detail.id`, sent before its sheet started, reaches that sheet although a started sheet shares the event name, and is never taken by a sibling. Untargeted early events keep their behavior (CAC-007).
+  - Home, End and the arrow keys in an outer `RzTabs` list no longer select a trigger of a tab set nested in one of its panels (CAC-001).
+  - `RzCarousel`, `RzCalendar` and `RzCombobox` no longer create their widget when they were removed while its script loaded (CAC-004, CAC-012).
+  - `RzCommand` with `ItemsUrl` shows the results of the latest search when an older request answers last, aborts superseded requests, and stops a pending search when removed (CAC-005).
+  - An `RzCalendarProvider` nested in another keeps its own dates and form field: the outer provider no longer adopts the inner calendar's selection (CAC-006). The `rz:calendar:*` events still bubble to application listeners.
+  - `RzDropdownMenu` stays open when a listener cancels `rz:dismiss` for Escape (CAC-014).
 - **Vertical tabs stack at their own height** (Summit SF-087). `TabsList Orientation="Vertical"` only set `aria-orientation`; the list kept its horizontal height and every trigger kept `flex-1` and full height, so next to a panel the triggers stretched with it. A vertical list now renders `data-orientation="vertical"`, stacks its triggers and is as tall as they are.
 - **A collapsed icon sidebar shows only icons** (Summit SF-086). `SidebarMenuButton` and `SidebarMenuSubButton` had two classes run together (`truncate[&>svg]:size-4`), so icons were 24px and labels did not truncate, and a sliver of each label showed beside the icon. A unit test now checks every component's classes for this.
 - **The shine border follows rounded corners** (Summit SF-085). `RzShineBorder`'s root did not inherit its parent's radius, so the ring was square and a rounded, `overflow-hidden` card cut off its corners.

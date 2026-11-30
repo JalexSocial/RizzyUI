@@ -16,7 +16,7 @@
 
 2. **AGENTS ONLY — Node install rule**
 
-   * Run `npm install` in **any directory that contains a `packages.json`**.
+   * Run `npm install` in **any directory that contains a `package.json`**.
      *(If the repository uses `package.json` in practice, treat it as the same intent; do not skip installs.)*
 
 3. **Documentation is Mandatory**
@@ -31,7 +31,7 @@
    * Do **not** use `EventCallback` for browser-only post-render interaction flows.
    * Event payloads must use serializable primitives and stable identifiers.
    * Never emit full `TItem` instances or server object graphs in browser event payloads.
-   * For table-like stateful primitives, emit granular events and a table-level aggregate state event when useful (for example `rz:table:on-state-change`).
+   * For table-like stateful primitives, emit granular events and a table-level aggregate state event when useful (for example `rz:datatable:state-changed`).
 
 5. **Accessibility contract for root-level interactive components (mandatory)**
 
@@ -72,7 +72,7 @@
 
 ## Node Manifest Clarification (Mandatory)
 
-The original repository guidance refers to `packages.json`. In practice, agents should also check for `package.json` and treat it as the same intent.
+Node manifests in this repository are named `package.json` (earlier guidance said `packages.json`, which does not exist).
 
 ---
 
@@ -318,7 +318,7 @@ For the full syntax, examples, and cross-file edit rules, read `docs/agents/outp
 
 **Agent-only enforcement (CRITICAL):**
 
-* AGENTS ONLY — run `npm install` in any directory containing `packages.json` (and do not skip equivalent Node manifest directories) except if it has a path prefixed with `src/RizzyUI/wwwroot/vendor/`.
+* AGENTS ONLY — run `npm install` in any directory containing `package.json` except if it has a path prefixed with `src/RizzyUI/wwwroot/vendor/`.
 
 ---
 

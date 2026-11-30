@@ -32,7 +32,7 @@ Detailed primitive guides now live in `docs/internal/runtime-primitives/`:
 
 These guides include API references, focused examples, caveats, and cross-primitive integration advice for SSR/CSP-safe component authoring.
 
-## Planned primitives
+## Shipped primitives
 
 - `focusScope.js`: Focus containment, initial focus, and focus restore helpers.
 - `dismissableLayer.js`: Outside interaction + escape-key dismissal orchestration.
