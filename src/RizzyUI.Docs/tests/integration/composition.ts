@@ -4,6 +4,20 @@ import { collectPageErrors } from './helpers';
 // Component architecture consistency audit (CAC-001, CAC-004, CAC-005, CAC-006, CAC-014) on real
 // RizzyUI components: /_tests/composition (Components/IntegrationTests/CompositionHarness.razor).
 
+/**
+ * Opens the composition dialog and waits until it has settled: visible, focus moved inside, and its
+ * focus trap (which Alpine activates a few milliseconds after opening) in place, as it is by the time a
+ * user acts in it.
+ */
+async function openMenuDialog(page: Page) {
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
+  const dialog = page.getByRole('dialog', { name: 'Menu dialog' });
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')))).toBe(true);
+  await page.waitForTimeout(50);
+  return dialog;
+}
+
 const started = (page: Page, id: string) =>
   page.evaluate(i => Boolean((document.getElementById(i) as any)?._x_dataStack
     ?? (document.querySelector(`[data-alpine-root="${i}"]`) as any)?._x_dataStack), id);
@@ -251,9 +265,7 @@ export function defineCompositionSpecs(runtime: string) {
       const errors = collectPageErrors(page);
       await page.goto('/_tests/composition');
       await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
-      const dialog = page.getByRole('dialog', { name: 'Menu dialog' });
-      await expect(dialog).toBeVisible();
+      const dialog = await openMenuDialog(page);
       const trigger = dialog.getByRole('button', { name: 'Dialog menu' });
       await trigger.focus();
       await page.keyboard.press('Enter');
@@ -288,8 +300,7 @@ export function defineCompositionSpecs(runtime: string) {
       const errors = collectPageErrors(page);
       await page.goto('/_tests/composition');
       await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('composition:open-menu-dialog')));
-      const dialog = page.getByRole('dialog', { name: 'Menu dialog' });
+      const dialog = await openMenuDialog(page);
       const trigger = dialog.getByRole('button', { name: 'Dialog popover' });
       await trigger.focus();
       await page.keyboard.press('Enter');

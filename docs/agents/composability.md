@@ -190,6 +190,10 @@ when a component dispatches on both a physical and a logical target:
 | `rz:theme-change` | theme | `window` | — | `{ mode, darkMode, prefersDark, source }` |
 | `rz:server-error` | Rizzy | `document` | — | failed request info (see Rizzy docs) |
 
+**Ordering.** Dialog `after-open` and `after-close` are dispatched one tick after the state changes. A
+close command that arrives in the same tick as an open therefore yields before-open, before-close,
+after-open, after-close; do not assume strict open/close pairing for such back-to-back commands.
+
 "Cancelable (not honored)" means the event object is cancelable because `$dispatch` makes every event
 cancelable, but canceling has no effect. Do not document it as a veto.
 
