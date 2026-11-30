@@ -170,6 +170,15 @@ internal static partial class RzDirectiveRules
     /// <summary>True for <c>x-bind:attr</c> and <c>:attr</c>.</summary>
     internal static bool IsBinding(string key) => BoundAttribute(key.ToLowerInvariant()) is not null;
 
+    /// <summary>
+    /// The other Alpine spelling of a binding (<c>x-bind:attr</c> and <c>:attr</c>, modifiers kept), or
+    /// null for a key that is not a binding (CAC-008).
+    /// </summary>
+    internal static string? BindingAlias(string key) =>
+        key.StartsWith("x-bind:", StringComparison.OrdinalIgnoreCase) ? ":" + key["x-bind:".Length..]
+        : key.StartsWith(':') && key.Length > 1 ? "x-bind" + key
+        : null;
+
     /// <summary>The <c>@event</c> form of an <c>x-on:event</c> attribute, or the key unchanged.</summary>
     internal static string ToShorthand(string key) =>
         key.StartsWith("x-on:", StringComparison.OrdinalIgnoreCase) ? "@" + key["x-on:".Length..] : key;

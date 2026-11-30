@@ -118,10 +118,19 @@ public abstract partial class RzAsChildComponent : RzComponent
             }
 
             // Use the new utility to merge attributes into the markup string.
+            // CAC-008: the same binding in the other Alpine spelling (":attr" for "x-bind:attr") is
+            // removed from the child (a null value removes it), so only the component's binding stays.
+            var markupAttributes = new Dictionary<string, object?>(attributes, StringComparer.OrdinalIgnoreCase);
+            foreach (var key in attributes.Keys)
+            {
+                if (RzDirectiveRules.BindingAlias(key) is { } alias && !markupAttributes.ContainsKey(alias))
+                    markupAttributes[alias] = null;
+            }
+
             var mergedMarkup = HtmlUtils.MergeRootElementAttributes(
                 TwMerge,
                 root.MarkupContent,
-                attributes,
+                markupAttributes,
                 new HtmlUtils.MergeOptions
                 {
                     // The element's own attributes win, as on the element path below (class is merged
@@ -256,6 +265,14 @@ public abstract partial class RzAsChildComponent : RzComponent
                 RzDirectiveRules.WarnAsChild(DirectiveServices, GetType(), name);
                 val = computed;
                 baseAttrs.Remove(name);
+            }
+            else if (RzDirectiveRules.BindingAlias(name) is { } alias && baseAttrs.ContainsKey(alias))
+            {
+                // CAC-008: the same binding in the other spelling (":aria-selected" for the component's
+                // "x-bind:aria-selected"): drop the child's; the component's is appended below.
+                RzDirectiveRules.WarnAsChild(DirectiveServices, GetType(), name);
+                i++;
+                continue;
             }
             else
             {

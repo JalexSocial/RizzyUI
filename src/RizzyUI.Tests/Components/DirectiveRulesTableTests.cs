@@ -18,6 +18,9 @@ public partial class DirectiveRulesTableTests
     [GeneratedRegex(@"\s(?:x-bind:|:)([a-zA-Z][\w-]*)=")]
     private static partial Regex Binding();
 
+    [GeneratedRegex(@"\[""(?:x-bind:|:)([a-zA-Z][\w-]*)""\]\s*=")]
+    private static partial Regex CodeBinding();
+
     [GeneratedRegex(@"\sx-ref=""([A-Za-z_][\w]*)""")]
     private static partial Regex Ref();
 
@@ -33,7 +36,12 @@ public partial class DirectiveRulesTableTests
             var source = File.ReadAllText(file);
             var roots = Tag().Matches(source).Select(m => m.Value).Where(t => t.Contains("@attributes")).ToList();
             var visibility = roots.Any(t => Visibility().IsMatch(t));
-            var computed = roots.SelectMany(t => Binding().Matches(t).Select(m => m.Groups[1].Value))
+            // CAC-008: bindings built in C# (GetComponentAttributes) count too.
+            var code = file + ".cs";
+            var codeBindings = File.Exists(code)
+                ? CodeBinding().Matches(File.ReadAllText(code)).Select(m => m.Groups[1].Value)
+                : [];
+            var computed = roots.SelectMany(t => Binding().Matches(t).Select(m => m.Groups[1].Value)).Concat(codeBindings)
                 .Where(a => !Overridable.Contains(a)).Distinct().Order(StringComparer.Ordinal).ToArray();
             var refs = Ref().Matches(source).Select(m => m.Groups[1].Value).Distinct().Order(StringComparer.Ordinal).ToArray();
             if (visibility || computed.Length > 0 || refs.Length > 0)

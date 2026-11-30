@@ -18,7 +18,7 @@ session by running the new regression against assets built from the unfixed sour
 | CAC-005 | Resolved, verified both builds | Yes |
 | CAC-006 | Resolved, verified both builds (inline calendars) | Yes |
 | CAC-007 | Resolved, verified both builds + JS | Yes |
-| CAC-008 | Open (P4a) | Investigate; blocker only if a rendered defect is shown |
+| CAC-008 | Resolved, rendered defect shown and fixed (.NET; browser directive suite passes) | Yes (rendered ARIA defect) |
 | CAC-009 | Open (P1 corrections, P6) | Yes (guide corrections) |
 | CAC-010 | Open (P4c / P6 documentation) | No (documentation and compatibility) |
 | CAC-011 | Open (P4b) | Only on a demonstrated wrong-owner result |
@@ -127,9 +127,18 @@ session by running the new regression against assets built from the unfixed sour
 
 ### CAC-008 · Directive metadata omits computed C# bindings
 
-- **Applicability:** applies (generator and `TabsTrigger.razor.cs` unchanged).
-- **Status:** not started (P4a). First step: rendered bUnit test of both binding spellings on
-  `TabsTrigger` element and component child paths.
+- **Applicability:** confirmed as a rendered defect. A caller's `:aria-selected` on `TabsTrigger` survived
+  beside the component's `x-bind:aria-selected` on all four paths (component, AsChild element, markup and
+  component child); Alpine evaluates both, so the caller could override the tab's selected state. The
+  `x-bind:` spelling was already handled (same dictionary key).
+- **Change:** `eng/generate-directive-rules.py` also reads `["x-bind:attr"]` / `[":attr"]` entries in the
+  companion `.razor.cs` (no general parser; one regex, mirrored in `DirectiveRulesTableTests`); the table
+  grew from 44 to 52 rows. `RzAsChildComponent.CloneFragment` treats `x-bind:attr` and `:attr` as the same
+  binding (`RzDirectiveRules.BindingAlias`) on the element, component and markup paths; the component's
+  binding wins with the existing D-25 Development warning.
+- **Tests:** `ComputedBindingAliasTests` (9; 4 failed before); `DirectiveRulesTableTests` with the C#
+  source; `directives.ts` and `real-components.a11y.ts` browser suites pass in both builds.
+- **Compatibility:** only drops a caller binding that targets an attribute the component computes (D-20/D-25).
 
 ### CAC-009 · Authoring guide contradictions
 
