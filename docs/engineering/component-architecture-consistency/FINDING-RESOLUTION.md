@@ -169,10 +169,10 @@ session by running the new regression against assets built from the unfixed sour
 
 - **Applicability:** confirmed in both builds (subscriptions through the C# values received nothing).
 - **Change:** five `Constants.Events.Dialog*` values corrected to `rz:modal-*`;
-  `CalendarEvents.ChangeView`/`SelectDate` marked `[Obsolete]`.
+  `CalendarEvents.ChangeView`/`SelectDate` removed (owner decision 2026-11-30; CP0002 suppressed).
 - **Tests:** `overlay-events.ts` "the public C# Dialog lifecycle constants name the events dialogs raise,
   and before-open can veto" (constants rendered by Razor into the page); `PublicEventConstantsTests`
   (every non-obsolete constant has a producer or listener in the runtime source; Dialog values pinned).
-- **Docs:** CHANGELOG Breaking (rebuild requirement) and Deprecated.
-- **Compatibility:** const values are inlined; callers must rebuild. Package validation impact to
-  confirm at `dotnet pack` (P7).
+- **Docs:** CHANGELOG Breaking (rebuild requirement; removal with migration note).
+- **Compatibility:** const values are inlined; callers must rebuild. `dotnet pack` package validation
+  passes with the two CP0002 suppressions; the value changes raise no diagnostic.

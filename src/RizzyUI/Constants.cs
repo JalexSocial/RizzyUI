@@ -141,14 +141,6 @@ public static class Constants
         /// <summary>Fired when time is changed (maps to VCP onChangeTime).</summary>
         public const string ChangeTime = "rz:calendar:change-time";
 
-        /// <summary>Not raised by RzCalendar. Listen for <see cref="ClickArrow"/>, <see cref="ClickMonth"/> or <see cref="ClickYear"/> instead.</summary>
-        [Obsolete("RzCalendar never raises rz:calendar:change-view (CAC-015). Listen for ClickArrow, ClickMonth or ClickYear instead.")]
-        public const string ChangeView = "rz:calendar:change-view";
-
-        /// <summary>Not raised by RzCalendar. Listen for <see cref="ClickDay"/>, or for <c>change</c> on an RzCalendarProvider.</summary>
-        [Obsolete("RzCalendar never raises rz:calendar:select-date (CAC-015). Listen for ClickDay, or for change on an RzCalendarProvider.")]
-        public const string SelectDate = "rz:calendar:select-date";
-
         /// <summary>
         /// Fired by the RzCalendarProvider when a range selection is completed (both start and end dates are set).
         /// This event bubbles and is composed, making it suitable for closing popovers.

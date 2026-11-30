@@ -84,9 +84,12 @@ registered layer. No Razor markup changed.
 
 ### I-6 · Calendar constants without a producer (CAC-D4, CAC-015)
 
-`Constants.CalendarEvents.ChangeView` and `SelectDate` are marked `[Obsolete]` (a compiler warning,
-not an error) because `RzCalendar` never raises them. Removing them would be a binary break; changing
-them to another event would silently change meaning. Flagged for owner review below.
+`Constants.CalendarEvents.ChangeView` and `SelectDate` named events `RzCalendar` never raises. First
+marked `[Obsolete]`; on 2026-11-30 the owner directed their **removal** before 1.0. Package validation
+reports CP0002 for each, suppressed in `CompatibilitySuppressions.xml`; CHANGELOG lists the break with
+a migration note. (Changing the five Dialog constant *values* produces no package-validation
+diagnostic: ApiCompat compares signatures, not literal values, so the rebuild requirement is
+documented in the CHANGELOG instead.)
 
 ### I-7 · Asset-completion guards (CAC-012)
 
@@ -98,6 +101,6 @@ skipped when a widget already exists. The shared asset promise is untouched.
 
 | Item | Why it needs review | Status |
 |---|---|---|
-| `[Obsolete]` on `CalendarEvents.ChangeView` / `SelectDate` (I-6) | Public API annotation; consumers see a new warning. | Implemented; confirm at P7 or choose removal/retarget. |
+| `CalendarEvents.ChangeView` / `SelectDate` (I-6) | Public API removal. | **Decided 2026-11-30: removed.** |
 | Dialog open ignores `detail.id` | A targeted Dialog open would be a new live contract (D-29 covers close only). Not changed. | No change proposed; raise only if needed. |
 | Docs example `DropdownMenuDemo` nests `RzButton` in a non-`AsChild` `DropdownMenuTrigger` (`<button>` inside `<button>`) | Observed while building the CAC-014 fixture; docs content, not library behavior. | To verify and fix in P4c/P6. |

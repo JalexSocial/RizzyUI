@@ -20,6 +20,7 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Breaking
 
+- **`Constants.CalendarEvents.ChangeView` and `SelectDate` are removed** (CAC-015). `RzCalendar` never raised `rz:calendar:change-view` or `rz:calendar:select-date`, so a listener bound through them never ran. Migration: listen for `ClickArrow`/`ClickMonth`/`ClickYear` (view changes), `ClickDay`, or `change` on an `RzCalendarProvider`. The removal is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
 - **`Constants.Events.Dialog*` lifecycle constants name the events dialogs raise** (CAC-015). `DialogInitialized`, `DialogBeforeOpen`, `DialogAfterOpen`, `DialogBeforeClose` and `DialogAfterClose` were `rz:dialog-*`, which no component raised, so a listener bound through them never ran. They are now `rz:modal-initialized`, `rz:modal-before-open`, `rz:modal-after-open`, `rz:modal-before-close` and `rz:modal-after-close`, the names `RzDialog` and `RzAlertDialog` have always raised; the wire events are unchanged. Constant values are compiled into the calling assembly: rebuild code that uses them. Code that listened for the literal `rz:dialog-after-open` etc. never received anything and should use the constants or the `rz:modal-*` names.
 - **`RzCollapsible` derives from `RzAsChildComponent`** (Summit SF-080). It supports `AsChild` now, so its base type and theme descriptor changed: `RzCollapsible.DefaultDescriptor` and `RzTheme.RzCollapsible` are typed for the new base. Markup is unaffected; a custom theme that overrides `RzCollapsible` builds its descriptor for `RzAsChildComponent<RzCollapsible.Slots>`. The break is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
 - **`RzDateEdit` has no default accessible name** (Summit SF-068). Its input had `aria-label="Select date"`, which screen readers announced instead of the field's `FieldLabel`, and the wrapper was a group labelled "Date picker". A labelled field now gets its name from the label. Migration: set the new `AriaLabel` parameter on a date field without a visible label.
@@ -69,7 +70,6 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Deprecated
 
-- **`Constants.CalendarEvents.ChangeView` and `SelectDate`** (CAC-015): `RzCalendar` never raised `rz:calendar:change-view` or `rz:calendar:select-date`. Listen for `ClickArrow`/`ClickMonth`/`ClickYear`, `ClickDay`, or `change` on an `RzCalendarProvider`.
 - **`TableRequestModel`** (decision D-31): use `RzDataTableState`; it will be removed after 1.0.
 
 ### Fixed
