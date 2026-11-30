@@ -18,6 +18,8 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+## [1.0.0-preview.4] - 2026-11-30
+
 ### Breaking
 
 - **`Constants.CalendarEvents.ChangeView` and `SelectDate` are removed** (CAC-015). `RzCalendar` never raised `rz:calendar:change-view` or `rz:calendar:select-date`, so a listener bound through them never ran. Migration: listen for `ClickArrow`/`ClickMonth`/`ClickYear` (view changes), `ClickDay`, or `change` on an `RzCalendarProvider`. The removal is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
