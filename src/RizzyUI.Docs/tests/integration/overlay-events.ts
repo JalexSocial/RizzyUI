@@ -175,6 +175,8 @@ export function defineOverlayEventSpecs(runtime: string) {
 
       await fire(page, 'harness:open-a');
       await expect(page.getByRole('dialog', { name: 'Dialog A' })).toBeVisible();
+      // after-open is dispatched a tick after the dialog shows; wait for it before closing.
+      await expect.poll(async () => (await forA()).length).toBe(3);
       await fire(page, 'rz:dialog-close', { id: 'dialog-a' });
       await expect(page.getByRole('dialog', { name: 'Dialog A' })).toBeHidden();
       await expect.poll(async () => (await forA()).length).toBe(5);
