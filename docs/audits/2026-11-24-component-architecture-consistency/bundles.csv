@@ -1,0 +1,55 @@
+export or manifest key,manifest bundle,exporting bundles,source,Razor or code-behind references
+accordionItem,core-common,core-common,packages/rizzyui/src/js/lib/components/accordionItem.js,AccordionItem
+rzAccordion,core-common,core-common,packages/rizzyui/src/js/lib/components/rzAccordion.js,RzAccordion
+rzAlert,core-common,core-common,packages/rizzyui/src/js/lib/components/rzAlert.js,RzAlert
+rzAspectRatio,core-common,core-common,packages/rizzyui/src/js/lib/components/rzAspectRatio.js,RzAspectRatio
+rzBackToTop,core-common,core-common,packages/rizzyui/src/js/lib/components/rzBackToTop.js,RzBackToTop
+rzBrowser,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzBrowser.js,RzBrowser
+rzCalendar,calendar-runtime,calendar-runtime,packages/rizzyui/src/js/lib/components/rzCalendar.js,RzCalendar
+rzCalendarProvider,calendar-runtime,calendar-runtime,packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,RzCalendarProvider
+rzCarousel,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzCarousel.js,RzCarousel
+rzChart,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzChart.js,RzChart
+rzClipboard,core-common,core-common,packages/rizzyui/src/js/lib/components/rzClipboard.js,RzClipboard
+rzCodeViewer,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzCodeViewer.js,RzCodeViewer
+rzCollapsible,core-common,core-common,packages/rizzyui/src/js/lib/components/rzCollapsible.js,RzCollapsible
+rzColorPicker,color-runtime,color-runtime,packages/rizzyui/src/js/lib/components/rzColorPicker.js,
+rzColorPickerProvider,color-runtime,color-runtime,packages/rizzyui/src/js/lib/components/rzColorPickerProvider.js,RzColorPickerProvider
+rzColorSwatch,color-runtime,color-runtime,packages/rizzyui/src/js/lib/components/rzColorSwatch.js,RzColorSwatch
+rzCombobox,advanced-input-runtime,advanced-input-runtime,packages/rizzyui/src/js/lib/components/rzCombobox.js,RzCombobox
+rzCommand,command-runtime,command-runtime,packages/rizzyui/src/js/lib/components/rzCommand.js,RzCommand
+rzCommandGroup,command-runtime,command-runtime,packages/rizzyui/src/js/lib/components/rzCommandGroup.js,CommandGroup
+rzCommandItem,command-runtime,command-runtime,packages/rizzyui/src/js/lib/components/rzCommandItem.js,CommandItem
+rzCommandList,command-runtime,command-runtime,packages/rizzyui/src/js/lib/components/rzCommandList.js,CommandList
+rzConfetti,effects-runtime,effects-runtime,packages/rizzyui/src/js/lib/components/rzConfetti.js,RzConfetti
+rzDarkModeToggle,core-common,core-common,packages/rizzyui/src/js/lib/components/rzDarkModeToggle.js,RzDarkModeToggle
+rzDataTable,table-runtime,table-runtime,packages/rizzyui/src/js/lib/components/rzDataTable.js,RzDataTable
+rzDateEdit,calendar-runtime,calendar-runtime,packages/rizzyui/src/js/lib/components/rzDateEdit.js,RzDateEdit
+rzDropdownMenu,menu-runtime,menu-runtime,packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,RzDropdownMenu
+rzDropdownSubmenu,menu-runtime,menu-runtime,packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,DropdownMenuSub
+rzEmbeddedPreview,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,RzEmbeddedPreview
+rzEventViewer,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzEventViewer.js,RzEventViewer
+rzFileInput,advanced-input-runtime,advanced-input-runtime,packages/rizzyui/src/js/lib/components/rzFileInput.js,RzFileInput
+rzFocusFirstInvalid,core-common,core-common,packages/rizzyui/src/js/lib/components/rzFocusFirstInvalid.js,RzFocusFirstInvalid
+rzHeading,core-common,core-common,packages/rizzyui/src/js/lib/components/rzHeading.js,RzMarkdown | RzHeading
+rzHighlighter,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzHighlighter.js,RzHighlighter
+rzIndicator,core-common,core-common,packages/rizzyui/src/js/lib/components/rzIndicator.js,RzIndicator
+rzInputGroupAddon,core-common,core-common,packages/rizzyui/src/js/lib/components/rzInputGroupAddon.js,InputGroupAddon
+rzInputOTP,advanced-input-runtime,advanced-input-runtime,packages/rizzyui/src/js/lib/components/rzInputOTP.js,RzInputOTP
+rzMarkdown,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzMarkdown.js,RzMarkdown
+rzMenubar,menu-runtime,menu-runtime,packages/rizzyui/src/js/lib/components/rzMenubar.js,RzMenubar
+rzModal,dialogs-panels-runtime,dialogs-panels-runtime,packages/rizzyui/src/js/lib/components/rzModal.js,RzAlertDialog | RzDialog
+rzNavigationMenu,menu-runtime,menu-runtime,packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,RzNavigationMenu
+rzNumberTicker,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzNumberTicker.js,RzNumberTicker
+rzPopover,popover-tooltip-runtime,popover-tooltip-runtime,packages/rizzyui/src/js/lib/components/rzPopover.js,RzPopover
+rzPrependInput,core-common,core-common,packages/rizzyui/src/js/lib/components/rzPrependInput.js,RzDateEdit
+rzProgress,core-common,core-common,packages/rizzyui/src/js/lib/components/rzProgress.js,ProgressIndicator | RzProgress
+rzQuickReferenceContainer,docs-runtime,docs-runtime,packages/rizzyui/src/js/lib/components/rzQuickReferenceContainer.js,RzQuickReferenceContainer
+rzScrollArea,advanced-input-runtime,advanced-input-runtime,packages/rizzyui/src/js/lib/components/rzScrollArea.js,RzScrollArea
+rzSheet,dialogs-panels-runtime,dialogs-panels-runtime,packages/rizzyui/src/js/lib/components/rzSheet.js,RzSheet
+rzShineBorder,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzShineBorder.js,RzShineBorder
+rzSidebar,dialogs-panels-runtime,dialogs-panels-runtime,packages/rizzyui/src/js/lib/components/rzSidebar.js,RzSidebarProvider
+rzSlider,advanced-input-runtime,advanced-input-runtime,packages/rizzyui/src/js/lib/components/rzSlider.js,RzSlider
+rzTabs,core-common,core-common,packages/rizzyui/src/js/lib/components/rzTabs.js,RzTabs
+rzToggle,core-common,core-common,packages/rizzyui/src/js/lib/components/rzToggle.js,RzToggle
+rzTooltip,popover-tooltip-runtime,popover-tooltip-runtime,packages/rizzyui/src/js/lib/components/rzTooltip.js,RzTooltip
+rzTypingAnimation,content-visual-runtime,content-visual-runtime,packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,RzTypingAnimation
