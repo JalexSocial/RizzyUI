@@ -51,7 +51,10 @@ export default function rzDropdownMenu() {
                     });
                     this.ariaExpanded = 'true';
                     this.triggerEl.dataset.state = 'open';
-                    this.trapActive = this.isModal;
+                    // Inside a modal dialog the menu (teleported to <body>) is outside the dialog's focus
+                    // trap, which would pull keyboard focus straight back to the trigger. A nested trap
+                    // while open pauses the dialog's trap and resumes it on close.
+                    this.trapActive = this.isModal || !!this.$el.closest?.('[aria-modal="true"]');
                 } else {
                     this.focusedIndex = null;
                     this.closeAllSubmenus();
@@ -383,6 +386,9 @@ export function rzDropdownSubmenu() {
 
                         this.updatePosition(this.contentEl);
                         this.menuItems = Array.from(this.contentEl.querySelectorAll('[role^="menuitem"]:not([disabled], [aria-disabled="true"])'));
+                        // CAC-014: the open submenu is the top dismissable layer, so Escape and outside
+                        // clicks close it alone (and honor a vetoed rz:dismiss) before the parent menu.
+                        this.registerDismissableLayer();
                     });
                     this.ariaExpanded = 'true';
                     this.triggerEl.dataset.state = 'open';
@@ -676,6 +682,9 @@ export function rzDropdownSubmenu() {
          * @returns {any} Returns the result of `handleSubmenuEscape` when applicable.
          */
         handleSubmenuEscape() {
+            // The registered dismissable layer decides Escape (CAC-014); this only covers a submenu
+            // that opened without one.
+            if (this._unregisterLayer) return;
             if (this.open) {
                 this.open = false;
                 this.$nextTick(() => this.triggerEl?.focus());

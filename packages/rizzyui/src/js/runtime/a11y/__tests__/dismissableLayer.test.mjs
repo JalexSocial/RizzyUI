@@ -200,3 +200,15 @@ test('outside focus dismissal is optional via dismissOnOutsideFocus', () => {
 
   unregister();
 });
+
+test('an open layer hidden by a modal trap (aria-hidden on a body child) is exposed to assistive technology', () => {
+  const doc = globalThis.document;
+  const root = new FakeElement('menu-content', doc);
+  const attributes = new Map([['aria-hidden', 'true']]);
+  root.getAttribute = (name) => attributes.get(name) ?? null;
+  root.removeAttribute = (name) => attributes.delete(name);
+
+  const unregister = registerDismissableLayer({ root, onDismiss() {} });
+  assert.equal(root.getAttribute('aria-hidden'), null);
+  unregister();
+});
