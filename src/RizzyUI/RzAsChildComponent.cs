@@ -54,6 +54,17 @@ public abstract partial class RzAsChildComponent : RzComponent
     /// </remarks>
     [Parameter] public bool AsChild { get; set; }
 
+    /// <summary>
+    /// Whether an <c>AsChild</c> button child gets <c>type="button"</c> when it declares no type, so that
+    /// it does not submit a surrounding form. True for triggers (components whose name ends in
+    /// <c>Trigger</c> and that render a <c>&lt;button&gt;</c>): they open or toggle something and never
+    /// submit. Close and action components (<c>DialogClose</c>, <c>AlertDialogAction</c>) keep the native
+    /// default, because a form in a dialog may use them as its submit button.
+    /// </summary>
+    protected virtual bool ChildButtonIsTypeButton =>
+        string.Equals(DefaultElement, "button", StringComparison.OrdinalIgnoreCase)
+        && GetType().Name.EndsWith("Trigger", StringComparison.Ordinal);
+
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
@@ -94,6 +105,13 @@ public abstract partial class RzAsChildComponent : RzComponent
         if (asChildContent != null)
         {
             var attributes = GetComponentAttributes();
+            // A trigger's own <button> is type="button"; its AsChild button child must not submit a
+            // surrounding form either. An explicit type on the child still wins (D-20).
+            if (ChildButtonIsTypeButton && !attributes.ContainsKey("type")
+                && InteractiveChildRoot(asChildContent) is "<button>" or nameof(RzButton))
+            {
+                attributes = new Dictionary<string, object?>(attributes, StringComparer.OrdinalIgnoreCase) { ["type"] = "button" };
+            }
             var cloned = CloneFragment(asChildContent, attributes);
             builder.AddContent(0, cloned);
         }
