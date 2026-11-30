@@ -1,4 +1,8 @@
 export default function rzTabs() {
+    // The tabs root (the x-data element). In a handler bound on a part (the tab list, a trigger),
+    // Alpine's `this.$el` is that part, so ownership checks use this captured root instead.
+    let root = null;
+
     return {
         selectedTab: '',
         _triggers: [],
@@ -9,6 +13,7 @@ export default function rzTabs() {
          * @returns {void}
          */
         init() {
+            root = this.$el;
             const defaultValue = this.$el.dataset.defaultValue;
 
             this._observer = new MutationObserver(() => {
@@ -42,7 +47,20 @@ export default function rzTabs() {
          * @returns {void}
          */
         refreshTriggers() {
-            this._triggers = Array.from(this.$el.querySelectorAll('[role="tab"]'));
+            // CAC-001: only this tab set's triggers. A tab set nested in one of this set's panels has
+            // its own triggers, which belong to the nearest tabs root around them.
+            const tabsRoot = root ?? this.$el;
+            this._triggers = Array.from(tabsRoot.querySelectorAll('[role="tab"]'))
+                .filter(trigger => this._ownsElement(trigger));
+        },
+
+        /**
+         * Whether `element` belongs to this tab set rather than to a nested one.
+         * @param {Element} element
+         * @returns {boolean}
+         */
+        _ownsElement(element) {
+            return element?.closest?.('[x-data="rzTabs"]') === (root ?? this.$el);
         },
 
         /**
@@ -161,6 +179,10 @@ export default function rzTabs() {
         onListKeydown(e) {
             const handledKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
             if (!handledKeys.includes(e.key)) {
+                return;
+            }
+            // CAC-001: a key from a nested tab list is that list's business.
+            if (e.target?.closest?.('[role="tablist"]') !== e.currentTarget || !this._ownsElement(e.currentTarget)) {
                 return;
             }
 

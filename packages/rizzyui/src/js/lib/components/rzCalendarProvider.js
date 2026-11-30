@@ -79,14 +79,26 @@ export default function rzCalendarProvider() {
                 this.dates = []; 
             }
 
+            // CAC-006: calendar events bubble through every provider around the calendar. Only the
+            // calendar's own provider (named on the event, or else the nearest provider element
+            // around its target) adopts them; an outer provider leaves its state and fields alone.
+            // The events still bubble on, so application listeners keep hearing them.
+            const ownEvent = (e) => {
+                const owner = e.rzCalendarProvider
+                    ?? (typeof e.target?.closest === 'function' ? e.target.closest('[x-data="rzCalendarProvider"]') : null);
+                return !owner || owner === this.$el;
+            };
+
             const initHandler = (e) => {
+                if (!ownEvent(e)) return;
                 this.calendarApi = e.detail.instance;
                 this.syncToCalendar();
             };
             this.$el.addEventListener('rz:calendar:init', initHandler);
             this._handlers.push({ type: 'rz:calendar:init', fn: initHandler });
 
-            const destroyHandler = () => {
+            const destroyHandler = (e) => {
+                if (!ownEvent(e)) return;
                 this.calendarApi = null;
                 this._lastAppliedState = null;
             };
@@ -94,6 +106,7 @@ export default function rzCalendarProvider() {
             this._handlers.push({ type: 'rz:calendar:destroy', fn: destroyHandler });
 
             const clickHandler = (e) => {
+                if (!ownEvent(e)) return;
                 this._isUpdatingFromCalendar = true;
                 const wasComplete = this.isRangeComplete;
                 

@@ -77,10 +77,12 @@ test('tabs keyboard handling preserves APG roving focus and change event detail'
   first.focus = () => { focused = first; };
   second.focus = () => { focused = second; };
 
-  const list = { getAttribute: (name) => (name === 'aria-orientation' ? 'horizontal' : null) };
   const component = rzTabs();
   const events = [];
   component.$el = { querySelectorAll: () => [first, disabled, second] };
+  // DOM ownership (CAC-001): the triggers sit in this list, inside this tabs root.
+  const list = { getAttribute: (name) => (name === 'aria-orientation' ? 'horizontal' : null), closest: () => component.$el };
+  for (const trigger of [first, second, disabled]) trigger.closest = (selector) => (selector.includes('tablist') ? list : component.$el);
   component.$dispatch = (name, detail) => events.push({ name, detail });
   component.$nextTick = (callback) => callback();
   component.refreshTriggers();

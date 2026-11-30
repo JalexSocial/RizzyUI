@@ -1,5 +1,12 @@
 // packages/rizzyui/src/js/lib/components/rzCommand.js
 export default function rzCommand() {
+    // CAC-005: remote results belong to the latest request of a live instance. Each fetch takes a
+    // number; a response, error or loading change from an older request (or after destroy) is
+    // dropped, and the superseded fetch is aborted.
+    let requestSeq = 0;
+    let controller = null;
+    let disposed = false;
+
     return {
         // --- STATE ---
         search: '',
@@ -95,6 +102,19 @@ export default function rzCommand() {
         shouldShowEmptyOrError() { return (this.isEmpty && this.search && !this.isLoading) || this.error !== null; },
 
         // --- LIFECYCLE ---
+        /**
+         * Stops pending work when Alpine removes the command (htmx swap): the debounced search, the
+         * in-flight fetch, and any late response.
+         * @returns {void}
+         */
+        destroy() {
+            disposed = true;
+            clearTimeout(this._debounceTimer);
+            this._debounceTimer = null;
+            controller?.abort();
+            controller = null;
+        },
+
         /**
          * Initializes command state, registers watchers, and loads initial items.
          * @returns {void}
@@ -416,6 +436,12 @@ export default function rzCommand() {
                 return;
             }
 
+            if (disposed) return;
+            const request = ++requestSeq;
+            controller?.abort();
+            controller = typeof AbortController === 'function' ? new AbortController() : null;
+            const isCurrent = () => !disposed && request === requestSeq;
+
             this.isLoading = true;
             this.error = null;
 
@@ -425,11 +451,13 @@ export default function rzCommand() {
                     url.searchParams.append('q', query);
                 }
 
-                const response = await fetch(url);
+                const response = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                if (!isCurrent()) return;
                 if (!response.ok) {
                     throw new Error(`Network response was not ok: ${response.statusText}`);
                 }
                 const data = await response.json();
+                if (!isCurrent()) return;
 
                 if (this.serverFiltering) {
                     this.items = this.items.filter(i => !i.isDataItem);
@@ -445,11 +473,15 @@ export default function rzCommand() {
                 this.registerItems(normalizedDataItems, { suppressFilter: true });
                 this._dataFetched = true;
             } catch (e) {
+                // A superseded or aborted request is not an error of the current view.
+                if (!isCurrent()) return;
                 this.error = e.message || 'Failed to fetch command items.';
                 console.error('RzCommand:', this.error);
             } finally {
-                this.isLoading = false;
-                this.filterAndSortItems();
+                if (isCurrent()) {
+                    this.isLoading = false;
+                    this.filterAndSortItems();
+                }
             }
         },
 

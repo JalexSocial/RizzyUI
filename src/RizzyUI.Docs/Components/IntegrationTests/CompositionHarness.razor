@@ -1,0 +1,95 @@
+@page "/_tests/composition"
+@layout HarnessLayout
+@* Component architecture consistency audit (docs/audits/2026-11-24-component-architecture-consistency):
+   real RizzyUI components composed the ways the audit found broken. CAC-001 nested tabs, CAC-004 a
+   carousel removed while its asset loads, CAC-005 remote command results arriving out of order,
+   CAC-006 nested independent calendar providers in one form, CAC-014 a vetoed dropdown dismissal.
+   Mapped only when Docs:EnableTestPages is true. *@
+
+<PageTitle>Composition harness</PageTitle>
+
+<div class="space-y-10 p-6">
+    <h1 class="text-2xl font-semibold">Composition harness</h1>
+
+    <section aria-labelledby="tabs-heading" class="space-y-3">
+        <h2 id="tabs-heading" class="text-lg font-medium">Nested tabs (CAC-001)</h2>
+        <RzTabs Id="outer-tabs" DefaultValue="outer-one">
+            <TabsList AriaLabel="Outer tabs">
+                <TabsTrigger Value="outer-one">Outer one</TabsTrigger>
+                <TabsTrigger Value="outer-two">Outer two</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="outer-one">
+                <RzTabs Id="inner-tabs" DefaultValue="inner-one">
+                    <TabsList AriaLabel="Inner tabs">
+                        <TabsTrigger Value="inner-one">Inner one</TabsTrigger>
+                        <TabsTrigger Value="inner-two">Inner two</TabsTrigger>
+                    </TabsList>
+                    <TabsContent Value="inner-one"><p>Inner panel one</p></TabsContent>
+                    <TabsContent Value="inner-two"><p>Inner panel two</p></TabsContent>
+                </RzTabs>
+            </TabsContent>
+            <TabsContent Value="outer-two"><p>Outer panel two</p></TabsContent>
+        </RzTabs>
+    </section>
+
+    <section aria-labelledby="menu-heading" class="space-y-3">
+        <h2 id="menu-heading" class="text-lg font-medium">Dropdown dismissal (CAC-014)</h2>
+        <RzDropdownMenu Id="veto-menu">
+            <DropdownMenuTrigger AsChild>
+                <RzButton Outline>Veto menu</RzButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent class="w-40">
+                <DropdownMenuItem>First action</DropdownMenuItem>
+                <DropdownMenuItem>Second action</DropdownMenuItem>
+            </DropdownMenuContent>
+        </RzDropdownMenu>
+    </section>
+
+    <section aria-labelledby="providers-heading" class="space-y-3">
+        <h2 id="providers-heading" class="text-lg font-medium">Nested calendar providers (CAC-006)</h2>
+        <form id="providers-form" method="post" action="/_tests/composition/echo" class="space-y-4">
+            <RzCalendarProvider Id="outer-provider" Name="Outer" Value="@_outerDate">
+                <p>Outer: <span id="outer-date" x-text="date"></span></p>
+                <div id="outer-calendar" class="rounded-md border p-1"><RzCalendar /></div>
+                <RzCalendarProvider Id="inner-provider" Name="Inner" Value="@_innerDate">
+                    <p>Inner: <span id="inner-date" x-text="date"></span></p>
+                    <div id="inner-calendar" class="rounded-md border p-1"><RzCalendar /></div>
+                </RzCalendarProvider>
+            </RzCalendarProvider>
+            <RzButton type="submit" id="providers-submit">Submit</RzButton>
+        </form>
+    </section>
+
+    <section aria-labelledby="carousel-heading" class="space-y-3">
+        <h2 id="carousel-heading" class="text-lg font-medium">Carousel lifetime (CAC-004)</h2>
+        <div id="carousel-wrapper">
+            <RzCarousel Id="late-carousel" class="w-full max-w-xs" AriaLabel="Late carousel">
+                <CarouselContent>
+                    <CarouselItem><div class="rounded-md border p-6">Slide 1</div></CarouselItem>
+                    <CarouselItem><div class="rounded-md border p-6">Slide 2</div></CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+            </RzCarousel>
+        </div>
+    </section>
+
+    <section aria-labelledby="command-heading" class="space-y-3">
+        <h2 id="command-heading" class="text-lg font-medium">Remote command ordering (CAC-005)</h2>
+        <RzCommand Id="command-ordered" class="rounded-lg border" ItemsUrl="/_tests/composition/command-items"
+                   ServerFiltering AriaLabel="Ordered remote commands">
+            <CommandInput Placeholder="Search ordered items" />
+            <CommandList>
+                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandItemTemplate>
+                    <span x-text="item.name"></span>
+                </CommandItemTemplate>
+            </CommandList>
+        </RzCommand>
+    </section>
+</div>
+
+@code {
+    private readonly DateOnly _outerDate = new(2026, 3, 10);
+    private readonly DateOnly _innerDate = new(2026, 3, 20);
+}

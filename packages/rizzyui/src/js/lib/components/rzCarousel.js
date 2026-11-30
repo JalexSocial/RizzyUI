@@ -18,6 +18,9 @@ export default function rzCarousel() {
         }
     }
 
+    // CAC-004: set by destroy(); an asset load that finishes later must not build a widget.
+    let destroyed = false;
+
     return ({
         emblaApi: null,
         canScrollPrev: false,
@@ -50,6 +53,7 @@ export default function rzCarousel() {
                          * @returns {any} Returns the result of `success` when applicable.
                          */
                         success() {
+                            if (destroyed) return;
                             if (window.EmblaCarousel) {
                                 self.initializeEmbla(options, pluginsConfig);
                             } else {
@@ -83,7 +87,10 @@ export default function rzCarousel() {
          * @returns {any} Returns the result of `initializeEmbla` when applicable.
          */
         initializeEmbla(options, pluginsConfig) {
-            const viewport = this.$el.querySelector('[x-ref="viewport"]');
+            if (destroyed || this.emblaApi) return;
+            // Own viewport first: $refs belongs to this carousel, a descendant query could find a
+            // nested carousel's viewport.
+            const viewport = this.$refs?.viewport ?? this.$el.querySelector('[x-ref="viewport"]');
             if (!viewport) {
                 console.error('[rzCarousel] Carousel viewport with x-ref="viewport" not found.');
                 return;
@@ -127,7 +134,9 @@ export default function rzCarousel() {
          * @returns {any} Returns the result of `destroy` when applicable.
          */
         destroy() {
+            destroyed = true;
             if (this.emblaApi) this.emblaApi.destroy();
+            this.emblaApi = null;
         },
 
         /**

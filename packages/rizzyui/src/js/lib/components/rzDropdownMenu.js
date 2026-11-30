@@ -276,10 +276,14 @@ export default function rzDropdownMenu() {
         },
 
         /**
-         * Executes the `handleWindowEscape` operation.
-         * @returns {any} Returns the result of `handleWindowEscape` when applicable.
+         * Window Escape fallback. While the menu's dismissable layer is registered, the layer is
+         * the single authority for Escape (CAC-014): it already closed the top layer, or a listener
+         * vetoed `rz:dismiss`, and this handler must not override that decision. It only closes a
+         * menu that opened without a registered layer.
+         * @param {KeyboardEvent} [event]
          */
-        handleWindowEscape() {
+        handleWindowEscape(event) {
+            if (this._unregisterLayer || event?.defaultPrevented) return;
             if (this.open) {
                 this.open = false;
                 let self = this;
