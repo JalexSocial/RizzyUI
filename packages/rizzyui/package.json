@@ -72,10 +72,10 @@
   },
   "homepage": "https://github.com/JalexSocial/RizzyUI#readme",
   "devDependencies": {
-    "@happy-dom/global-registrator": "^20.0.11",
+    "@happy-dom/global-registrator": "^21.0.4",
     "@tailwindcss/cli": "^4.2.1",
     "esbuild": "^0.28.2",
-    "happy-dom": "^20.0.11",
+    "happy-dom": "^21.0.4",
     "highlight.js": "11.10.0",
     "postcss": "^8.5.33",
     "postcss-selector-parser": "^7.2.1",
