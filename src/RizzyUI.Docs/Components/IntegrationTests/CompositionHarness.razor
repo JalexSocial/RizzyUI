@@ -116,6 +116,47 @@
         </RzDialog>
     </section>
 
+    <section aria-labelledby="accordion-heading" class="space-y-3">
+        <h2 id="accordion-heading" class="text-lg font-medium">Nested accordion (P4c, CAC-001 class)</h2>
+        <RzAccordion Id="outer-accordion" Type="AccordionType.Multiple">
+            <AccordionItem>
+                <AccordionTrigger>Outer first</AccordionTrigger>
+                <AccordionContent>
+                    <RzAccordion Id="inner-accordion" Type="AccordionType.Multiple">
+                        <AccordionItem>
+                            <AccordionTrigger>Inner first</AccordionTrigger>
+                            <AccordionContent><p>Inner one</p></AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem>
+                            <AccordionTrigger>Inner last</AccordionTrigger>
+                            <AccordionContent><p>Inner two</p></AccordionContent>
+                        </AccordionItem>
+                    </RzAccordion>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem>
+                <AccordionTrigger>Outer last</AccordionTrigger>
+                <AccordionContent><p>Outer two</p></AccordionContent>
+            </AccordionItem>
+        </RzAccordion>
+    </section>
+
+    <section aria-labelledby="menubars-heading" class="space-y-3">
+        <h2 id="menubars-heading" class="text-lg font-medium">Two menubars with the same menu value (P4c, multiple instances)</h2>
+        <RzMenubar Id="menubar-one">
+            <MenubarMenu Value="file">
+                <MenubarTrigger>File one</MenubarTrigger>
+                <MenubarContent><MenubarItem>New in one</MenubarItem></MenubarContent>
+            </MenubarMenu>
+        </RzMenubar>
+        <RzMenubar Id="menubar-two">
+            <MenubarMenu Value="file">
+                <MenubarTrigger>File two</MenubarTrigger>
+                <MenubarContent><MenubarItem>New in two</MenubarItem></MenubarContent>
+            </MenubarMenu>
+        </RzMenubar>
+    </section>
+
     <section aria-labelledby="carousel-heading" class="space-y-3">
         <h2 id="carousel-heading" class="text-lg font-medium">Carousel lifetime (CAC-004)</h2>
         <div id="carousel-wrapper">

@@ -6,6 +6,7 @@
          role="menu" data-slot="menubar-content" @attributes="@AdditionalAttributes"
          class="@SlotClasses.GetBase()"
          data-menu-content="@ParentMenu?.Value"
+         data-menubar="@ParentMenubar?.Id"
          tabindex="-1"
          x-show="isMenuOpen"
          x-cloak

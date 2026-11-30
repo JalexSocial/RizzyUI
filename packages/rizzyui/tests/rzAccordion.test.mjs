@@ -106,6 +106,8 @@ test('accordionItem ArrowDown, ArrowUp, Home, and End move focus without togglin
   const accordion = {
     querySelectorAll: (selector) => selector === '[data-slot="accordion-trigger"]' ? triggers : []
   };
+  // DOM ownership: each trigger belongs to this accordion.
+  for (const trigger of triggers) trigger.closest = () => accordion;
   const item = accordionItem();
   item.$el = {
     closest: (selector) => selector === '[data-slot="accordion"]' ? accordion : null
@@ -135,4 +137,19 @@ test('accordion runtime names remain in the core-common bundle manifest', async 
   assert.match(bundleSource, /export \{ default as rzAccordion \} from '\.\.\/lib\/components\/rzAccordion\.js';/);
   assert.match(manifestSource, /accordionItem:\s*'core-common'/);
   assert.match(manifestSource, /rzAccordion:\s*'core-common'/);
+});
+
+test('accordionItem keyboard navigation skips the triggers of a nested accordion (P4c)', async () => {
+  const accordionItem = await loadDefaultFactory('../src/js/lib/components/accordionItem.js', 'accordionItem');
+  const focused = [];
+  const outer = {};
+  const inner = {};
+  const trigger = (id, owner) => ({ id, disabled: false, getAttribute: () => null, focus: () => focused.push(id), closest: () => owner });
+  const all = [trigger('outer-1', outer), trigger('inner-1', inner), trigger('inner-2', inner), trigger('outer-2', outer)];
+  outer.querySelectorAll = () => all;
+  const item = accordionItem();
+  item.$el = { closest: () => outer };
+  item.handleKeydown({ key: 'ArrowDown', currentTarget: all[0], preventDefault() {} });
+  item.handleKeydown({ key: 'End', currentTarget: all[0], preventDefault() {} });
+  assert.deepEqual(focused, ['outer-2', 'outer-2']);
 });

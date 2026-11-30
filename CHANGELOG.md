@@ -81,6 +81,9 @@ Finding IDs (RZUI-0xx) refer to the
   - An open event with `detail.id`, sent before its sheet started, reaches that sheet although a started sheet shares the event name, and is never taken by a sibling. Untargeted early events keep their behavior (CAC-007).
   - Home, End and the arrow keys in an outer `RzTabs` list no longer select a trigger of a tab set nested in one of its panels (CAC-001).
   - `RzCarousel`, `RzCalendar` and `RzCombobox` no longer create their widget when they were removed while its script loaded (CAC-004, CAC-012).
+  - `RzChart`, `RzConfetti`, `RzHighlighter`, `RzColorPicker`, `RzColorPickerProvider` and `RzCodeViewer` also skip their setup when removed while their script loads (CAC-012 class); a removed `RzConfetti` used to add a window listener and `RzHighlighter` an annotation and observers that nothing released.
+  - Arrow keys, Home and End in an `RzAccordion` stay within its own triggers when another accordion is nested in an item (CAC-001 class).
+  - Two `RzMenubar`s that use the same `MenubarMenu Value` (for example `file`) each open and focus their own menu; the teleported content is now matched to its menubar (`data-menubar`).
   - `RzCommand` with `ItemsUrl` shows the results of the latest search when an older request answers last, aborts superseded requests, and stops a pending search when removed (CAC-005).
   - An `RzCalendarProvider` nested in another keeps its own dates and form field: the outer provider no longer adopts the inner calendar's selection (CAC-006). The `rz:calendar:*` events still bubble to application listeners.
   - `RzDropdownMenu` stays open when a listener cancels `rz:dismiss` for Escape (CAC-014).

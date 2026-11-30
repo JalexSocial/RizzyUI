@@ -113,6 +113,7 @@ test('accordion keyboard handling preserves trigger focus navigation without dup
     focus() { this.focusCalls += 1; },
   }));
   const accordion = { querySelectorAll: () => triggers };
+  for (const trigger of triggers) trigger.closest = () => accordion;
   const component = accordionItem();
   component.$el = { closest: () => accordion };
 

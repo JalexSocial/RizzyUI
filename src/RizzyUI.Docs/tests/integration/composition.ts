@@ -322,5 +322,42 @@ export function defineCompositionSpecs(runtime: string) {
       await expect(page.getByRole('dialog', { name: 'Menu dialog' })).toBeHidden();
       await expect.poll(() => page.evaluate(() => document.body.classList.contains('overflow-hidden'))).toBe(false);
     });
+
+    test('arrow keys in a nested accordion stay within their own accordion (P4c, CAC-001 class)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'outer-accordion')).toBe(true);
+      const outerFirst = page.getByRole('button', { name: 'Outer first' });
+      await outerFirst.click(); // expand so the inner accordion is visible
+      await expect(page.getByRole('button', { name: 'Inner first' })).toBeVisible();
+      await outerFirst.focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('button', { name: 'Outer last' })).toBeFocused();
+      await page.keyboard.press('Home');
+      await expect(outerFirst).toBeFocused();
+      await page.keyboard.press('End');
+      await expect(page.getByRole('button', { name: 'Outer last' })).toBeFocused();
+
+      await page.getByRole('button', { name: 'Inner first' }).focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('button', { name: 'Inner last' })).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('button', { name: 'Inner first' })).toBeFocused();
+      expect(errors).toEqual([]);
+    });
+
+    test('two menubars with the same menu value each open their own menu (P4c, multiple instances)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menubar-two')).toBe(true);
+      await page.getByRole('menuitem', { name: 'File two' }).focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('menuitem', { name: 'New in two' })).toBeFocused();
+      await page.keyboard.press('Escape');
+      await page.getByRole('menuitem', { name: 'File one' }).focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('menuitem', { name: 'New in one' })).toBeFocused();
+      expect(errors).toEqual([]);
+    });
   });
 }

@@ -31,6 +31,13 @@ public partial class MenubarContent : RzComponent<MenubarContent.Slots>
     [CascadingParameter]
     protected MenubarMenu? ParentMenu { get; set; }
 
+    /// <summary>
+    /// Gets the menubar the menu belongs to. Its id goes on the teleported content, so a menubar finds
+    /// its own content when another menubar uses the same menu values.
+    /// </summary>
+    [CascadingParameter]
+    protected RzMenubar? ParentMenubar { get; set; }
+
     /// <inheritdoc/>
     protected override void OnInitialized()
     {
