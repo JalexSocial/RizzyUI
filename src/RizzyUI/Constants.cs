@@ -47,20 +47,35 @@ public static class Constants
         /// </summary>
         public const string SheetClose = "rz:sheet-close";
 
-        /// <summary>Fired when dialog is initialized.</summary>
-        public const string DialogInitialized = "rz:dialog-initialized";
+        // CAC-015: these five values are the events RzDialog and RzAlertDialog actually raise
+        // (rzModal.js). Before 1.0 they read "rz:dialog-*", which no component raised, so a listener
+        // bound through them never ran. Constant values are compiled into the caller: rebuild code
+        // that uses them to pick up the corrected names.
 
-        /// <summary>Fired before dialog opens.</summary>
-        public const string DialogBeforeOpen = "rz:dialog-before-open";
+        /// <summary>
+        /// Raised on the dialog root when a dialog has started. Bubbles; not cancelable. Detail:
+        /// <c>{ modalId, bodyId, footerId }</c>.
+        /// </summary>
+        public const string DialogInitialized = "rz:modal-initialized";
 
-        /// <summary>Fired after dialog opens.</summary>
-        public const string DialogAfterOpen = "rz:dialog-after-open";
+        /// <summary>
+        /// Raised on the dialog root before a dialog opens. Bubbles; cancel it
+        /// (<c>preventDefault()</c>) to keep the dialog closed. Detail: <c>{ modalId, originalEvent }</c>
+        /// (<c>originalEvent</c> is a browser object, not serializable).
+        /// </summary>
+        public const string DialogBeforeOpen = "rz:modal-before-open";
 
-        /// <summary>Fired before dialog closes.</summary>
-        public const string DialogBeforeClose = "rz:dialog-before-close";
+        /// <summary>Raised on the dialog root after a dialog opened. Bubbles. Detail: <c>{ modalId }</c>.</summary>
+        public const string DialogAfterOpen = "rz:modal-after-open";
 
-        /// <summary>Fired after dialog closes.</summary>
-        public const string DialogAfterClose = "rz:dialog-after-close";
+        /// <summary>
+        /// Raised on the dialog root before a dialog closes. Bubbles; cancel it to keep the dialog
+        /// open. Detail: <c>{ modalId, reason }</c>.
+        /// </summary>
+        public const string DialogBeforeClose = "rz:modal-before-close";
+
+        /// <summary>Raised on the dialog root after a dialog closed. Bubbles. Detail: <c>{ modalId }</c>.</summary>
+        public const string DialogAfterClose = "rz:modal-after-close";
 
         /// <summary>Fired after color changes.</summary>
         public const string ColorPickerOnChange = "rz:colorpicker:onchange";
@@ -126,10 +141,12 @@ public static class Constants
         /// <summary>Fired when time is changed (maps to VCP onChangeTime).</summary>
         public const string ChangeTime = "rz:calendar:change-time";
 
-        /// <summary>Fired when the view changes (e.g. month switch).</summary>
+        /// <summary>Not raised by RzCalendar. Listen for <see cref="ClickArrow"/>, <see cref="ClickMonth"/> or <see cref="ClickYear"/> instead.</summary>
+        [Obsolete("RzCalendar never raises rz:calendar:change-view (CAC-015). Listen for ClickArrow, ClickMonth or ClickYear instead.")]
         public const string ChangeView = "rz:calendar:change-view";
 
-        /// <summary>Fired when dates are selected/deselected.</summary>
+        /// <summary>Not raised by RzCalendar. Listen for <see cref="ClickDay"/>, or for <c>change</c> on an RzCalendarProvider.</summary>
+        [Obsolete("RzCalendar never raises rz:calendar:select-date (CAC-015). Listen for ClickDay, or for change on an RzCalendarProvider.")]
         public const string SelectDate = "rz:calendar:select-date";
 
         /// <summary>
