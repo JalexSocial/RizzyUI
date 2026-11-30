@@ -18,6 +18,12 @@ function createTrigger(value, options = {}) {
     dataset: { value },
     disabled: options.nativeDisabled ?? false,
     focused: false,
+    // DOM ownership (CAC-001): the nearest tabs root and tab list around this trigger.
+    owner: null,
+    list: null,
+    closest(selector) {
+      return selector.includes('tablist') ? this.list : this.owner;
+    },
     getAttribute(name) {
       return attrs.has(name) ? attrs.get(name) : null;
     },
@@ -43,6 +49,14 @@ function createTabsInstance(rzTabs, triggers, defaultValue = '') {
   };
   tabs.$nextTick = (callback) => callback();
   tabs.dispatched = [];
+  for (const trigger of triggers) trigger.owner ??= tabs.$el;
+  // Keydown arrives from a trigger inside this set's list: model that DOM relationship.
+  const onListKeydown = tabs.onListKeydown;
+  tabs.onListKeydown = function (event) {
+    if (event.currentTarget && !event.currentTarget.closest) event.currentTarget.closest = () => tabs.$el;
+    if (event.target && event.target.list === null) event.target.list = event.currentTarget;
+    return onListKeydown.call(this, event);
+  };
   return tabs;
 }
 
@@ -174,4 +188,29 @@ test('rzTabs runtime name remains in the core-common bundle manifest', async () 
 
   assert.match(bundleSource, /export \{ default as rzTabs \} from '\.\.\/lib\/components\/rzTabs\.js';/);
   assert.match(manifestSource, /rzTabs:\s*'core-common'/);
+});
+
+test('rzTabs ignores the triggers and keys of a tab set nested in one of its panels (CAC-001)', async () => {
+  const rzTabs = await loadDefaultFactory('../src/js/lib/components/rzTabs.js', 'rzTabs');
+  const innerRoot = { nested: true };
+  const outerOne = createTrigger('outer-one');
+  const outerTwo = createTrigger('outer-two');
+  const innerOne = createTrigger('inner-one');
+  const innerTwo = createTrigger('inner-two');
+  innerOne.owner = innerRoot;
+  innerTwo.owner = innerRoot;
+
+  withMutationObserver(() => {
+    const tabs = createTabsInstance(rzTabs, [outerOne, outerTwo, innerOne, innerTwo], 'outer-one');
+    tabs.init();
+    const outerList = { getAttribute: () => 'horizontal', closest: () => tabs.$el };
+    tabs.onListKeydown({ key: 'End', target: outerOne, currentTarget: outerList, preventDefault() {} });
+    assert.equal(tabs.selectedTab, 'outer-two');
+
+    // A key from the inner list bubbling into an outer handler is not the outer set's.
+    const innerList = { getAttribute: () => 'horizontal', closest: () => innerRoot };
+    innerOne.list = innerList;
+    tabs.onListKeydown({ key: 'Home', target: innerOne, currentTarget: innerList, preventDefault() {} });
+    assert.equal(tabs.selectedTab, 'outer-two');
+  });
 });

@@ -1,11 +1,18 @@
 import { require } from '../../runtime/rizzyRequire.js';
 
 export default function rzColorPicker() {
+    // Set by destroy(): an asset load that finishes later must not set anything up (CAC-004 class).
+    let destroyed = false;
+
     return {
         colorValue: '',
         swatchStyle: { 'background-color': 'transparent' },
         config: {},
         inputId: '',
+
+        destroy() {
+            destroyed = true;
+        },
 
         init() {
             this.inputId = this.$el.dataset.inputId;
@@ -17,7 +24,7 @@ export default function rzColorPicker() {
             const nonce = this.$el.dataset.nonce;
 
             require(assets, nonce)
-                .then(() => this.initializeColoris())
+                .then(() => { if (!destroyed) this.initializeColoris(); })
                 .catch((e) => this.handleAssetError(e));
         },
 
@@ -35,6 +42,7 @@ export default function rzColorPicker() {
         },
 
         initializeColoris() {
+            if (destroyed) return;
             const input = this.$refs.input;
             if (!input || !window.Coloris) {
                 return;

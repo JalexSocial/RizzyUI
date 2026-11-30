@@ -29,6 +29,22 @@ export default function rzMenubar() {
         closeTimer: null,
         closeDelayMs: 220,
 
+        /**
+         * The content of this menubar's menu `value`. Menu content is teleported to <body>, and two
+         * menubars may use the same menu values ("file"), so the global lookup is limited to content
+         * that names this menubar (data-menubar, rendered by MenubarContent).
+         * @param {string} value
+         * @returns {HTMLElement|null}
+         */
+        menuContentFor(value) {
+            if (!value) return null;
+            const root = menubarElement ?? this.$root;
+            const escape = (v) => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(v) : String(v).replace(/["\\]/g, '\\$&'));
+            const selector = `[data-menu-content="${escape(value)}"]`;
+            return root?.querySelector?.(selector)
+                ?? (root?.id ? document.querySelector(`${selector}[data-menubar="${escape(root.id)}"]`) : null);
+        },
+
         init() {
             menubarElement = this.$el;
             this.onDocumentPointerDown = this.handleDocumentPointerDown.bind(this);
@@ -96,7 +112,7 @@ export default function rzMenubar() {
             this.setOpenPath([]);
 
             this.$nextTick(() => {
-                const menuContent = this.$el.querySelector(`[data-menu-content="${value}"]`) ?? document.querySelector(`[data-menu-content="${value}"]`);
+                const menuContent = this.menuContentFor(value);
                 if (!menuContent || !trigger) return;
 
                 computePosition(trigger, menuContent, {
@@ -109,7 +125,7 @@ export default function rzMenubar() {
         },
 
         focusFirstMenuItem(value) {
-            const menuContent = this.$root.querySelector(`[data-menu-content="${value}"]`) ?? document.querySelector(`[data-menu-content="${value}"]`);
+            const menuContent = this.menuContentFor(value);
             const firstItem = menuContent?.querySelector('[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])');
             firstItem?.focus();
         },
@@ -308,7 +324,7 @@ export default function rzMenubar() {
 
         syncSubmenus() {
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
 
             // Find all submenus within the currently open menu
@@ -364,7 +380,7 @@ export default function rzMenubar() {
             if (target instanceof Node && this.$el.contains(target)) return;
 
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
             if (target instanceof Node && openMenuContent?.contains(target)) return;
 
@@ -377,7 +393,7 @@ export default function rzMenubar() {
             if (this.$el.contains(target)) return;
 
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
             if (openMenuContent?.contains(target)) return;
 

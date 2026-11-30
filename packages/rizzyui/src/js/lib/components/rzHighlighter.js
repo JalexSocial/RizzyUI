@@ -1,6 +1,9 @@
 import { require } from '../../runtime/rizzyRequire.js';
 
 export default function rzHighlighter() {
+    // Set by destroy(): an asset load that finishes later must not set anything up (CAC-004 class).
+    let destroyed = false;
+
     return {
         annotation: null,
         resizeObserver: null,
@@ -17,7 +20,7 @@ export default function rzHighlighter() {
 
             require(assets, {
                 success: () => {
-                    this.start();
+                    if (!destroyed) this.start();
                 },
                 error: () => {
                     console.error('Failed to load assets for rzHighlighter.');
@@ -26,6 +29,7 @@ export default function rzHighlighter() {
         },
 
         destroy() {
+            destroyed = true;
             this.cleanup();
         },
 
@@ -59,6 +63,7 @@ export default function rzHighlighter() {
         },
 
         start() {
+            if (destroyed) return;
             if (this.config.startOnView) {
                 this.observeViewport();
                 return;

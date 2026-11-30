@@ -2,6 +2,9 @@ import { require } from '../../runtime/rizzyRequire.js';
 
 
 export default function rzCombobox() {
+    // CAC-012: set by destroy(); an asset load that finishes later must not build a widget.
+    let destroyed = false;
+
     return {
         tomSelect: null,
         _selectAriaHidden: null,
@@ -20,7 +23,7 @@ export default function rzCombobox() {
 
             if (assets.length > 0 && typeof require === 'function') {
                 require(assets, {
-                    success: () => this.initTomSelect(),
+                    success: () => { if (!destroyed) this.initTomSelect(); },
                     error: (err) => console.error('RzCombobox: Failed to load assets.', err)
                 }, nonce);
             } else if (window.TomSelect) {
@@ -33,6 +36,7 @@ export default function rzCombobox() {
          * @returns {any} Returns the result of `initTomSelect` when applicable.
          */
         initTomSelect() {
+            if (destroyed || this.tomSelect) return;
             const selectEl = this.$refs.selectInput;
             if (!selectEl) return;
 
@@ -209,6 +213,7 @@ export default function rzCombobox() {
          * @returns {any} Returns the result of `destroy` when applicable.
          */
         destroy() {
+            destroyed = true;
             if (this.tomSelect) {
                 this.tomSelect.destroy();
                 this.tomSelect = null;

@@ -55,6 +55,22 @@ public static class IntegrationTestEndpoints
                 .Where(name => string.IsNullOrEmpty(q) || name.Contains(q, StringComparison.OrdinalIgnoreCase))
                 .Select(name => new { value = name.ToLowerInvariant(), name })));
 
+        // Composition harness (/_tests/composition), CAC-005: a query containing "slow" answers late, so a
+        // test can make an older search finish after a newer one.
+        group.MapGet("/composition/command-items", async (string? q) =>
+        {
+            if (q?.Contains("slow", StringComparison.OrdinalIgnoreCase) == true) await Task.Delay(1500);
+            if (q?.Contains("fail", StringComparison.OrdinalIgnoreCase) == true) return Results.StatusCode(500);
+            return Results.Json(new[] { new { value = $"result-{q}", name = $"Result for {q}" } });
+        });
+
+        // CAC-006: echoes the posted form fields, so a test can check what native submission sends.
+        group.MapPost("/composition/echo", async (HttpContext context) =>
+        {
+            var form = await context.Request.ReadFormAsync();
+            return Results.Json(form.ToDictionary(field => field.Key, field => field.Value.ToArray()));
+        }).DisableAntiforgery();
+
         // Code-behind harness (/_tests/codebehind): code-behind components in an htmx swap.
         group.MapGet("/codebehind/fragment", (IRizzyService rizzy) =>
             rizzy.PartialView<CodeBehindFragment>(new { Round = Interlocked.Increment(ref _round) }));

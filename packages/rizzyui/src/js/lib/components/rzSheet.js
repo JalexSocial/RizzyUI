@@ -29,7 +29,10 @@ export default function rzSheet() {
             if (openEvent) {
                 window.addEventListener(openEvent, this._onOpenEvent);
                 // SF-039: an open event sent before this sheet started.
-                const buffered = takeBufferedEvent(openEvent);
+                // CAC-007: replay an open sent before this sheet started, if it was untargeted or
+                // targeted at this sheet; never one meant for a sibling.
+                this.$el.__rzFiltersEventsById = true;
+                const buffered = takeBufferedEvent(openEvent, { element: this.$el, ids: [this.$el.id], filtersById: true });
                 if (buffered) this.$nextTick(() => this._onOpenEvent({ detail: buffered.detail }));
             }
             window.addEventListener(closeEvent, this._onCloseEvent);

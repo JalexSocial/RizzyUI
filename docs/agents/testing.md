@@ -1,18 +1,88 @@
-## 11. Unit tests (bUnit) (IMPORTANT: ONLY ON REQUEST)
+## 11. Testing
 
-Behavior changes, defect fixes and accessibility behavior always need tests (AGENTS.md accessibility contract). For generated scaffolding of a new component, write the full suite below when it is requested. Tests use bUnit and adhere to the following guidelines. Tests ensure component correctness, accessibility, and integration with the RizzyUI theme system and Alpine.js patterns.
+Tests prove behavior where it happens. A defect fix or a behavior change is done only when a test that
+**failed before the change passes after it**, on the path users take. Pick tests by the capabilities
+your component has; not every category applies to every component.
+
+### 11.1 Which tool tests what
+
+| Responsibility | Tool | Location | Run |
+|---|---|---|---|
+| Server rendering: markup, attributes, ids, `data-slot`, classes, directive rules, form field names, localization, public C# contracts | bUnit + xUnit | `src/RizzyUI.Tests` | `dotnet test src/RizzyUI.Tests` |
+| Client algorithms and sequencing: factories, runtime helpers, lifecycle and ordering with stubs | `node --test` (+ happy-dom, Alpine) | `packages/rizzyui/tests`, `packages/rizzyui/src/js/**/__tests__` | `npm test` in `packages/rizzyui` |
+| Real components in a real browser: keyboard, focus, ARIA, directives, htmx swaps, teleports, native forms, teardown, timing | Playwright against the docs app (real Razor, packaged JS) | `src/RizzyUI.Docs/tests/integration`; harness pages in `src/RizzyUI.Docs/Components/IntegrationTests` (`/_tests/*`) | `dotnet build`, then `npm run test:integration` in `src/RizzyUI.Docs` |
+| Accessibility widget contracts on static fixtures, axe | Playwright | `src/RizzyUI.Docs/tests/accessibility` | `npm run test:a11y` in `src/RizzyUI.Docs` |
+| Every docs page: axe, console errors, dangling references, both runtimes | Playwright docs scan | `src/RizzyUI.Docs/tests/integration/docs-scan*.ts` | `npm run test:docs-scan` in `src/RizzyUI.Docs` |
+| The published package as a consumer uses it | consumer smoke | `eng/consumer-smoke-test.sh`, `src/RizzyUI.Docs/tests/consumer-smoke` | CI job (or the script locally) |
+| The `dotnet new` template | template tests | `eng/template-test.sh`, `src/RizzyUI.Docs/tests/template`, `templates/` | CI job (or the script locally) |
+| Whole application flows | Summit demo app | `eng/summit-test.sh` | CI job (or the script locally) |
+
+### 11.2 Mandatory rules
+
+* **Failing before, passing after.** Write the regression first and run it against the unfixed code
+  (for browser specs: build the docs app with the old assets). Record that it failed. Then fix.
+* **Both runtimes.** Every browser spec for client behavior runs in the `chromium` (standard) and
+  `chromium-csp` (CSP build, enforced policy) projects. Write the scenarios once in a shared
+  `feature.ts` exporting `defineFeatureSpecs(runtime)`, plus two thin entry files `feature.spec.ts` and
+  `feature.csp.spec.ts`.
+* **Real components first.** Exercise the actual Razor component through a harness page under `/_tests/`
+  (mapped only with `Docs:EnableTestPages=true`). Use simulated markup only for what the real component
+  cannot reach.
+* **Observable behavior.** Assert what a user, a form or an application listener observes: focus, ARIA,
+  visible state, `FormData`, posted fields, event counts, widget constructions. Private counters alone
+  are not evidence.
+* **No retries.** The integration config fails on the first error; flaky timing is a bug in the test or
+  the component. Wait for conditions (`expect.poll`, `toBeFocused`) rather than fixed sleeps, except to
+  prove that something does *not* happen.
+* **Do not claim what you did not run.** Report skipped suites and environmental blockers separately
+  from failures.
+
+### 11.3 Capability matrix
+
+Apply every row that matches what the component does.
+
+| Capability | Required coverage |
+|---|---|
+| Renders markup (every component) | bUnit: default render, caller `id`, class merge, pass-through attributes, `data-slot`, localized defaults |
+| Has an Alpine factory | Browser: starts in both runtimes; two instances on one page; inserted by an htmx swap twice |
+| Owns parts (triggers, items, panels) | Browser: a nested instance of the same family does not affect it (keys, selection, state) |
+| Loads assets or starts async work | JS (`lateAssetConformance.test.mjs` style): no setup after destroy; browser: removal while pending creates nothing |
+| Makes requests | Browser: out-of-order responses (stale success and stale error), removal while pending |
+| Listens on window/document, or uses observers/timers | JS or browser: released after destroy; repeated swaps do not accumulate listeners |
+| Overlay / layered | Browser: Escape and outside click close only the top layer; canceled `rz:dismiss` keeps it; focus returns; inside a modal dialog it is reachable by keyboard and assistive technology |
+| Uses a document resource (scroll lock) | Browser: two instances, reverse order, removal of an idle instance, pre-existing page state restored |
+| Public events | Browser: payload, target, bubbling, cancel effect, delivery count at `document`; C# constants match (`PublicEventConstantsTests`) |
+| Receives commands | Browser: targeted vs broadcast, early command before start, wrong id ignored |
+| Form participation | bUnit: names and ids; browser: `FormData` and a real POST; disabled excluded; native `change` |
+| AsChild | bUnit: element, markup and component child; reserved directives; computed binding in both spellings; trigger `type` |
+| Keyboard / APG pattern | Browser: every documented key, orientation, disabled items, focus restoration |
+| Teleported content | Browser: the logical owner receives its events; ownership with two instances |
+| Code-behind | JS (`mountCodeBehind`) and browser: `ready()` after children, never after removal |
+
+### 11.4 Harness pages
+
+Harness pages live in `src/RizzyUI.Docs/Components/IntegrationTests` with `@page "/_tests/<name>"` and
+`@layout HarnessLayout`. Fragment endpoints for htmx scenarios go in `IntegrationTestEndpoints.cs`
+(delay-controlled endpoints make response order deterministic). `CompositionHarness.razor`
+(`/_tests/composition`) holds the composition scenarios; add a section there for a new composition when
+it fits. To control a third-party asset in a test, hold its CDN request with `page.route` and count
+constructions with a property setter installed by `page.addInitScript` (see the Carousel and
+Calendar/Combobox specs in `composition.ts`).
+
+### 11.5 bUnit scaffold for a new component (on request)
+
+When a full scaffolded suite for a new component is requested, follow this structure. RizzyUI is SSR
+only: bUnit verifies rendered markup and server-side behavior, never client interactivity.
 
 **SSR-only reminder (CRITICAL):**
 
-* Do not write tests that depend on Blazor interactivity or client-side event dispatch into .NET (e.g., asserting an `EventCallback` was invoked by a simulated click). RizzyUI is SSR-only, so tests should primarily verify **rendered markup**, **attributes**, **classes**, **data-slot correctness**, and **Alpine integration elements**.
+* Do not write tests that depend on Blazor interactivity or client-side event dispatch into .NET (for example asserting that an `EventCallback` was invoked by a simulated click).
 
 **Existing accessibility behavior refactors (CRITICAL):**
 
-* Before refactoring existing accessibility behavior, inspect current bUnit tests, Playwright accessibility tests, JavaScript tests, and component docs.
-* Add characterization tests before changing behavior that is not already covered. Characterization tests should capture the currently compliant contract: keyboard handling, focus management, ARIA roles/states/properties, ID relationships, live-region behavior, `rz:` events, generated IDs, public data attributes, slot names, and docs examples that represent supported usage.
-* Do not duplicate key handling in tests or implementation. If a component already handles a key correctly, preserve that path or migrate it deliberately with tests.
+* Before refactoring existing accessibility behavior, inspect current bUnit tests, Playwright tests, JavaScript tests and component docs.
+* Add characterization tests before changing behavior that is not already covered: keyboard handling, focus management, ARIA roles/states/properties, ID relationships, live-region behavior, `rz:` events, generated IDs, public data attributes, slot names, and docs examples that represent supported usage.
 * When migrating behavior into a shared primitive from `packages/rizzyui/src/js/runtime/a11y/`, keep tests at the component boundary to prove the component still exposes the same public behavior.
-* Accessibility hardening tests should target existing components and paths such as `RzNativeSelect`, `RzCombobox`, `RzNavigationMenu`, `RzAlert`, `RzTooltip`, and `RzDataTable`; do not add tests for replacement components unless new component creation was explicitly requested.
 
 * **File Location and Naming:**
 
@@ -61,7 +131,7 @@ Behavior changes, defect fixes and accessibility behavior always need tests (AGE
      * Assert default ARIA attributes (e.g., `role`, default `aria-label` if applicable from localization).
      * If the component uses Alpine.js:
 
-       * Assert the presence of the Alpine child-container (`div[data-alpine-root='@Id']`).
+       * Assert the state root (`[data-alpine-root='@Id']`) carries `x-data` (alpine.md §10.2).
        * Assert `x-data` attribute matches the component's Alpine module name.
        * Assert `data-assets` attribute is present and contains the JSON serialized URLs resolved from the default `ComponentAssetKeys`.
        * Assert `data-nonce` attribute is present.
@@ -116,5 +186,4 @@ Behavior changes, defect fixes and accessibility behavior always need tests (AGE
 
 * **Output Format:**
 
-  * When tests are requested, the generated `.cs` test file(s) should be included within the `<files>` block of the `output ... ` section, just like component files.
-
+  * In copy/paste delivery, include requested test files in the output block (`docs/agents/output.md`); with direct repository access, add them in place.

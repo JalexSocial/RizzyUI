@@ -118,10 +118,19 @@ public abstract partial class RzAsChildComponent : RzComponent
             }
 
             // Use the new utility to merge attributes into the markup string.
+            // CAC-008: the same binding in the other Alpine spelling (":attr" for "x-bind:attr") is
+            // removed from the child (a null value removes it), so only the component's binding stays.
+            var markupAttributes = new Dictionary<string, object?>(attributes, StringComparer.OrdinalIgnoreCase);
+            foreach (var key in attributes.Keys)
+            {
+                if (RzDirectiveRules.BindingAlias(key) is { } alias && !markupAttributes.ContainsKey(alias))
+                    markupAttributes[alias] = null;
+            }
+
             var mergedMarkup = HtmlUtils.MergeRootElementAttributes(
                 TwMerge,
                 root.MarkupContent,
-                attributes,
+                markupAttributes,
                 new HtmlUtils.MergeOptions
                 {
                     // The element's own attributes win, as on the element path below (class is merged
@@ -256,6 +265,14 @@ public abstract partial class RzAsChildComponent : RzComponent
                 RzDirectiveRules.WarnAsChild(DirectiveServices, GetType(), name);
                 val = computed;
                 baseAttrs.Remove(name);
+            }
+            else if (RzDirectiveRules.BindingAlias(name) is { } alias && baseAttrs.ContainsKey(alias))
+            {
+                // CAC-008: the same binding in the other spelling (":aria-selected" for the component's
+                // "x-bind:aria-selected"): drop the child's; the component's is appended below.
+                RzDirectiveRules.WarnAsChild(DirectiveServices, GetType(), name);
+                i++;
+                continue;
             }
             else
             {
@@ -427,6 +444,53 @@ public abstract partial class RzAsChildComponent : RzComponent
         }
         return null;
     }
+
+    private static readonly HashSet<string> InteractiveElements = new(StringComparer.OrdinalIgnoreCase)
+        { "button", "a", "input", "select", "textarea" };
+
+    /// <summary>
+    /// The interactive root of <paramref name="content"/> (an element such as <c>button</c> or <c>a</c>, or a
+    /// RizzyUI component that renders one, such as <see cref="RzButton"/>), or null. Leading whitespace is
+    /// skipped; text or non-interactive roots return null.
+    /// </summary>
+    internal static string? InteractiveChildRoot(RenderFragment? content)
+    {
+        if (content is null) return null;
+        var probe = new RenderTreeBuilder();
+        content(probe);
+        var range = probe.GetFrames();
+        var frames = range.Array;
+        var i = 0;
+        while (i < range.Count)
+        {
+            var frame = frames[i];
+            switch (frame.FrameType)
+            {
+                case RenderTreeFrameType.Markup:
+                case RenderTreeFrameType.Text:
+                    var text = frame.FrameType == RenderTreeFrameType.Markup ? frame.MarkupContent : frame.TextContent;
+                    if (string.IsNullOrWhiteSpace(text)) { i++; continue; }
+                    var tag = MarkupRootTag().Match(text);
+                    return tag.Success && InteractiveElements.Contains(tag.Groups[1].Value) ? $"<{tag.Groups[1].Value.ToLowerInvariant()}>" : null;
+                case RenderTreeFrameType.Element:
+                    return InteractiveElements.Contains(frame.ElementName) ? $"<{frame.ElementName.ToLowerInvariant()}>" : null;
+                case RenderTreeFrameType.Component:
+                    return frame.ComponentType == typeof(RzButton) || frame.ComponentType == typeof(RzLink)
+                        ? frame.ComponentType.Name
+                        : null;
+                case RenderTreeFrameType.Region:
+                    i++; // look inside the region
+                    continue;
+                default:
+                    return null;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>The tag name of a markup child's root element.</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\s*<([A-Za-z][\w-]*)")]
+    private static partial System.Text.RegularExpressions.Regex MarkupRootTag();
 
     /// <summary>Whether the single root of <paramref name="content"/> is an element or markup (not a component).</summary>
     protected static bool ChildRootIsElement(RenderFragment? content)

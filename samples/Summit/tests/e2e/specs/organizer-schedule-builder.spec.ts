@@ -96,6 +96,8 @@ test('menubar: new session, drafts only, density, publish all', async ({ page })
   await page.getByRole('menuitem', { name: 'File' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitem', { name: 'New session' })).toBeVisible();
+  // Focus reaches the first item a frame after the menu shows; Enter before that goes to the trigger.
+  await expect(page.getByRole('menuitem', { name: 'New session' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(editor(page)).toContainText('New session');
   await waitForRuntime(page);

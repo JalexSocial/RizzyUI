@@ -1,6 +1,16 @@
-## 1. Output-file syntax (mandatory for new or replacement files)
+## 0. Which mode you are in
 
-When the user requests code, wrap each file in a single **`output` block** so automation scripts know where to save it.
+* **Direct repository access (the usual mode).** Edit files in place. Do **not** produce an `output`
+  block. Report: the files you changed or added, the cross-file edits (theme, configuration,
+  localization, navigation) as reviewable snippets, the commands you ran with their results, anything you
+  could not run, and any exception you recorded.
+* **Copy/paste delivery.** Only when the request asks for source to paste into the repository: use the
+  `output` block below and the cross-file edit preface in §14–§15.
+
+## 1. Output-file syntax (copy/paste delivery only)
+
+When the request asks for source to paste, wrap each file in a single **`output` block** so automation
+scripts know where to save it.
 
 ````markdown
 ```output
@@ -60,7 +70,7 @@ When asked to generate `RzGenericThing<TItem>`:
 
 ## 14. What **not** to place in the `output` block
 
-Changes to **global theme scaffolding** (`RzTheme.cs`, `RzTheme.StyleProviders.cs`), **configuration** (`RizzyUIConfig.cs`, `ServiceCollectionExtensions.cs`), **localization resource files** (`RizzyLocalization.resx`), and **navigation menus** (`ComponentList.razor`) go in a **separate, preface section** that appears *before* the `output` block.
+Changes to **global theme scaffolding** (`RzTheme.cs`, `RzTheme.StyleProviders.cs`), **configuration** (`RizzyUIConfig.cs`, `ServiceCollectionExtensions.cs`), **localization resource files** (`RizzyLocalization.<culture>.resx`), and **navigation menus** (`ComponentList.razor`) go in a **separate, preface section** that appears *before* the `output` block.
 That section must identify each existing file and show the lines/entries to insert, either as a diff or as verbatim code snippets/tables.
 Never embed these edits in `<file>` tags because CI merges them manually.
 
@@ -100,7 +110,7 @@ Whenever a new component is introduced, instruct the user accordingly:
 
 **Localization:**
 
-Please add the following English (default culture) entries to `src/RizzyUI/Resources/RizzyLocalization.resx`:
+Please add the following English (default culture) entries to `src/RizzyUI/Resources/RizzyLocalization.en.resx (and the other cultures)`:
 
 | Name                            | Value                       | Comment (Optional)                    |
 | ------------------------------- | --------------------------- | ------------------------------------- |

@@ -39,6 +39,9 @@ public partial class CarouselPrevious : RzAsChildComponent<CarouselPrevious.Slot
     /// <inheritdoc/>
     protected override string DefaultElement => "button";
 
+    /// <inheritdoc />
+    protected override bool ChildButtonIsTypeButton => true;
+
     /// <inheritdoc/>
     protected override RenderFragment? GetAsChildContent() => ChildContent;
 

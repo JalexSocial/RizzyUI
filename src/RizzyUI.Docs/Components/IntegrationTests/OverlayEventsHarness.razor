@@ -30,4 +30,29 @@
     </RzSheet>
 
     <p>Sheet events: <span id="sheet-events" x-text="sheetEvents.join(',')"></span></p>
+
+    @* CAC-002: a closed dialog in a plain wrapper the test removes while another dialog is open. *@
+    <div id="dialog-c-wrapper">
+        <RzDialog Id="dialog-c" EventTriggerName="harness:open-c">
+            <DialogContent AriaLabel="Dialog C"><p>Dialog C</p></DialogContent>
+        </RzDialog>
+    </div>
+
+    @* CAC-007: two sheets share one open event; B starts only when harness:start-b is raised. *@
+    <RzSheet Id="replay-a" EventTriggerName="harness:sheet-request">
+        <SheetContent AriaLabel="Replay A"><RzButton id="replay-a-button">A</RzButton></SheetContent>
+    </RzSheet>
+    <div id="replay-b-wrapper">
+        <RzSheet Id="replay-b" EventTriggerName="harness:sheet-request" LoadStrategy="event(harness:start-b)">
+            <SheetContent AriaLabel="Replay B"><RzButton id="replay-b-button">B</RzButton></SheetContent>
+        </RzSheet>
+    </div>
+
+    @* CAC-015: the public C# Dialog lifecycle constants, so a test can subscribe through them. *@
+    <div id="dialog-event-constants" hidden
+         data-initialized="@Constants.Events.DialogInitialized"
+         data-before-open="@Constants.Events.DialogBeforeOpen"
+         data-after-open="@Constants.Events.DialogAfterOpen"
+         data-before-close="@Constants.Events.DialogBeforeClose"
+         data-after-close="@Constants.Events.DialogAfterClose"></div>
 </div>

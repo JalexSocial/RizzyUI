@@ -144,10 +144,21 @@ Every H2 section should follow this mini-template:
     *   Break down by component type (e.g., `RzDialog`, `DialogContent`).
     *   Tables must include: **Property, Description, Type, Default**.
     *   Clearly mark required values (“Required” pill).
-*   **Alpine API Section:**
-    *   If the component exposes/relies on an Alpine API, include a table with: **Method, Parameters, Description**.
-*   **Event Names & Interoperability:**
-    *   Document event names, default values, and how HTMX/server code triggers them.
+*   **Alpine API Section (interactive components):**
+    *   Document only the **supported** state and methods (reachable through `Rizzy.$data(id)`), in a
+        table with **Member, Parameters / type, Description**. Runtime handles, observers and private
+        fields are internal even when the JavaScript object exposes them; do not list them.
+*   **Events (interactive components):**
+    *   One row per public event with the fields required by composability §3.3: name, producer element,
+        dispatch target, detail (mark browser-local fields), bubbles, cancelable and what canceling does,
+        when it fires, delivery count, and for commands the targeting (`detail.id`) and early-command
+        behavior.
+    *   Show how server code triggers commands (`HX-Trigger`, `HX-Trigger-After-Swap`).
+*   **Directives and refs:** list the protected directives and reserved `x-ref` names (D-27).
+*   **Form participation:** posted field names, value format, when `change` fires, disabled behavior
+    (forms.md).
+*   **Composition:** nesting, AsChild, use inside a dialog, and any documented limit (composability §9).
+*   **Keyboard:** every supported key and its effect.
 
 ### 12.5.1 Existing Component Accessibility Documentation Updates
 

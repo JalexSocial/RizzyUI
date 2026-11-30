@@ -2,9 +2,12 @@
 //
 // Alpine directive: x-syncprop="parent.path -> child.path[, parent.other -> child.other]"
 //
-// Two-way synchronization between a DIRECT parent component property and any
-// property in the current (child) component. Designed to cover the common need
-// of binding nested components without wiring a bunch of x-model / $parent glue.
+// Two-way synchronization between a property of the parent (application) scope and
+// any property in the current (child) component. By default the parent is the
+// nearest enclosing Alpine scope that is not a RizzyUI component's own state (RizzyUI
+// scopes and empty scopes are skipped); `.direct` uses the immediately enclosing
+// scope and `data-syncprop-parent="selector"` an explicit element. Designed to cover
+// the common need of binding nested components without x-model / $parent glue.
 //
 // ──────────────────────────────────────────────────────────────────────────────
 // WHY

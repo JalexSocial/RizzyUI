@@ -1,368 +1,263 @@
-### **The Definitive Guide to Authoring a RizzyUI Component (Version 3.5 - Documentation Standards)**
+# Authoring RizzyUI Components: The Definitive Guide
 
-**Fully expanded specification for code-generation models — Feb 2026, rev 3.5**
+**Version 4.0 · 2026-11-30 · supersedes version 3.5 (February 2026)**
 
----
+This file is the **authoritative entry point** for anyone, human or AI coding agent, who changes RizzyUI
+components, their client runtime, their tests or their documentation. Read it first. It states the
+architecture, the rules that are not negotiable, where the detailed rules live, the canonical examples
+to copy, and the single sign-off checklist. A developer should be able to author a new RizzyUI component
+by following this guide and its delegated specifications, without reconstructing undocumented decisions
+from existing components.
 
----
-
-## Up-Front Non-Negotiables (READ FIRST)
-
-1. **RizzyUI is SSR (server-side rendered) ONLY.**
-
-   * **Do not** write components that require Blazor interactivity.
-   * **Do not** introduce Blazor event-based behaviors (`@onclick`, `@onchange`, `@onsubmit`, `@bind`, `EventCallback`, interactive input components that require a Blazor circuit, etc.).
-   * All client-side interactivity must be implemented via **Alpine.js** and/or **HTMX** patterns already used in RizzyUI (see `docs/agents/alpine.md`).
-
-2. **AGENTS ONLY — Node install rule**
-
-   * Run `npm install` in **any directory that contains a `packages.json`**.
-     *(If the repository uses `package.json` in practice, treat it as the same intent; do not skip installs.)*
-
-3. **Documentation is Mandatory**
-
-   * **Every** new component must have a corresponding documentation page in `src/RizzyUI.Docs/Components/Pages/Components/`.
-   * **Every** modified component must have its documentation page updated to reflect API, parameter, or behavior changes.
-   * **Every** new component must be added to the navigation menu in `src/RizzyUI.Docs/Components/ComponentList.razor`.
-
-4. **SSR interaction event policy (mandatory)**
-
-   * For browser-observable interactions in SSR components, prefer Alpine `$dispatch(...)` or `CustomEvent` helpers that emit `rz:` namespaced events.
-   * Do **not** use `EventCallback` for browser-only post-render interaction flows.
-   * Event payloads must use serializable primitives and stable identifiers.
-   * Never emit full `TItem` instances or server object graphs in browser event payloads.
-   * For table-like stateful primitives, emit granular events and a table-level aggregate state event when useful (for example `rz:table:on-state-change`).
-
-5. **Accessibility contract for root-level interactive components (mandatory)**
-
-   * Must treat accessibility behavior as a public API contract for every root-level interactive component.
-   * During accessibility hardening or refactors, preserve existing compliant behavior before adding or replacing behavior. Inspect the component's Razor, C#, JavaScript/Alpine, tests, and docs before changing it.
-   * Must document keyboard behavior in component documentation, including supported keys and the exact effect of each key.
-   * Must define explicit ARIA semantics in SSR-safe HTML, including required roles, states, properties, and ID-based relationships (`aria-controls`, `aria-labelledby`, `aria-activedescendant`, etc.) when applicable.
-   * Must implement predictable focus management for initial focus, roving focus patterns, focus traps (when applicable), and focus restoration after dismiss/close flows.
-   * Must document and implement a screen-reader announcement strategy, including when announcements occur, when they are `polite` versus `assertive`, and when announcements should be suppressed to avoid noise.
-   * Must include component tests that prove keyboard behavior, ARIA semantics, focus management, and announcement behavior for every interactive component.
-   * Must document known accessibility limitations and assistive technology quirks when discovered, including temporary mitigations where available.
-   * For APG-derived widgets, must name the adopted WAI-ARIA Authoring Practices Guide (APG) pattern and explain any intentional deviations.
-   * Must not implement accessibility logic with Blazor interactive runtime features such as `EventCallback`, `@onclick`, `@onchange`, `@onsubmit`, or `@bind`.
-   * Must implement client interactions using SSR-safe HTML plus shared Alpine/JavaScript primitives defined for RizzyUI Phase 1, while preserving CSP-safe constraints.
-   * Must always preserve SSR-only and CSP requirements for accessibility behavior and event handling.
-   * Must not create replacement components during accessibility hardening unless the prompt explicitly authorizes new component creation. Update the existing component in place, for example `RzNativeSelect`, `RzCombobox`, `RzNavigationMenu`, `RzAlert`, `RzTooltip`, or `RzDataTable`.
+Version 4.0 follows the [2026-11-24 component architecture consistency audit](docs/audits/2026-11-24-component-architecture-consistency/README.md)
+and its remediation ([implementation records](docs/engineering/component-architecture-consistency/README.md)).
+Every guarantee stated here is implemented and covered by tests; where a guarantee has a known limit,
+the limit is stated next to it.
 
 ---
 
-## Precedence (Mandatory)
+## 1. The architecture in one paragraph
 
-- `AGENTS.md` is the canonical entry point.
-- Delegated specification files extend this guide.
-- If a conflict exists, `AGENTS.md` takes precedence unless explicitly delegated.
+RizzyUI components render **server-side HTML**. Razor defines the semantic structure, styling slots,
+configuration and bindings; C# validates parameters and computes attributes. **Alpine.js factories own
+client state** and use Alpine's native `init()` and `destroy()`. **htmx may insert, replace or remove
+that HTML at any time**, so an interactive component must establish its own state when it is inserted,
+act only on the parts it owns, and release what it acquired when it is removed, including work that
+finishes after removal. Components preserve their public parameters, effective ids, native form
+behavior, keyboard behavior, styling slots and documented events. Everything runs under both the
+standard runtime (`rizzyui.js`) and the CSP runtime (`rizzyui-csp.js`, a Content Security Policy without
+`unsafe-eval`).
 
----
-
-## How to Use This File (Execution Flow) (Mandatory)
-
-1. Read all **Non-Negotiables**
-2. Identify the task type
-3. Load the **Minimum Required Read Set**
-4. Perform implementation using delegated specifications
-5. Apply the appropriate **Validation Checklists**
-6. Produce output following the **Output Contract**
-
----
-
-## Node Manifest Clarification (Mandatory)
-
-The original repository guidance refers to `packages.json`. In practice, agents should also check for `package.json` and treat it as the same intent.
+What RizzyUI is **not**: it is not a Blazor interactive library (no circuit, no `EventCallback` for
+browser interaction), it does not replace Alpine or htmx, and it does not have a component framework of
+its own on top of Alpine. Narrow shared runtime helpers exist where several components need the same
+guarantee (layers, focus, scroll lock, deferred commands); there is no mandatory wrapper or replacement
+lifecycle.
 
 ---
 
-## Delegated Specifications (Routing)
+## 2. How to read the rules
 
-The following files contain expanded rules. Each file focuses on a specific domain. Agents must consult these when working in that area.
+Rules in this guide and its delegates use these levels. They are deliberate; do not upgrade or
+downgrade them in your own work.
 
-- `docs/agents/repository-structure.md`  
-  → Repository layout, directory responsibilities, and file placement rules
-
-- `docs/agents/component-authoring.md`  
-  → Razor component structure, slots, inheritance, naming, and markup rules
-
-- `docs/agents/styling.md`  
-  → TailwindVariants usage, slot styling patterns, descriptor rules, and variant handling
-
-- `docs/agents/accessibility.md`  
-  → Accessibility requirements, ARIA usage, semantic HTML guidance, and localization rules
-
-- `docs/agents/alpine.md`  
-  → Alpine.js integration rules, CSP-safe patterns, asset loading, and client-side interaction constraints
-
-- `docs/agents/testing.md`  
-  → bUnit test structure, required test categories, and SSR testing constraints
-
-- `docs/agents/documentation.md`  
-  → Documentation page structure, required sections, demo patterns, and navigation integration
-
-- `docs/agents/output.md`  
-  → Output block syntax, cross-file edit rules, and agent reporting expectations
-
-- `docs/agents/checklists.md`  
-  → Validation checklists used to verify correctness of generated components, documentation, and integration
+| Level | Meaning | What you do |
+|---|---|---|
+| **MUST / MUST NOT** | Mandatory. Violations are defects. | Follow it, or record a justified exception (below) before merging. |
+| **SHOULD / SHOULD NOT** | Recommended practice. | Follow it unless you have a reason; state the reason in the pull request. |
+| **MAY** | A supported alternative. | Choose it when it fits; both options are correct. |
+| **Exception** | A documented, owner-visible deviation from a MUST. | Record it in the component's conformance entry (`docs/engineering/component-architecture-consistency/CONFORMANCE-STATUS.csv` or its successor) with the scenario, reason, owner and the test that pins the behavior. |
+| **Public contract** | Behavior consumers rely on: parameters, rendered ids and ARIA relationships, `data-slot` names, documented Alpine state and methods, documented events and their payloads, form field names, CSS hooks. | Change only with a decision, a CHANGELOG entry and, if breaking, a migration note. |
+| **Internal** | Everything else, even if a JavaScript object happens to expose it (runtime handles, observers, private Alpine fields, undocumented helper names). | Free to change; do not document it as API. |
+| **Deprecated** | Kept for compatibility, scheduled for removal. | Do not use in new code; marked `[Obsolete]` in C# or noted in the docs. |
 
 ---
 
-## Minimum Required Read Set (Task Matrix) (Routing)
+## 3. Non-negotiables
 
-### Component Creation or Modification
-- `AGENTS.md`
-- `docs/agents/component-authoring.md`
-- `docs/agents/styling.md`
-- `docs/agents/accessibility.md`
-- `docs/agents/alpine.md`
-- `docs/agents/documentation.md`
-- `docs/agents/testing.md`
-- `docs/agents/checklists.md`
+These apply to every change. Each links to the delegate that explains it.
 
-### Existing Component Accessibility Refactor
-- `AGENTS.md`
-- `docs/agents/component-authoring.md`
-- `docs/agents/accessibility.md`
-- `docs/agents/alpine.md`
-- `docs/agents/documentation.md`
-- `docs/agents/testing.md`
-- `docs/agents/checklists.md`
-
-### Component with Alpine Behavior
-- `AGENTS.md`
-- `docs/agents/component-authoring.md`
-- `docs/agents/styling.md`
-- `docs/agents/accessibility.md`
-- `docs/agents/alpine.md`
-- `docs/agents/documentation.md`
-- `docs/agents/testing.md`
-- `docs/agents/checklists.md`
-
-### Documentation Only
-- `AGENTS.md`
-- `docs/agents/documentation.md`
-- `docs/agents/checklists.md`
-
-### Testing Only
-- `AGENTS.md`
-- `docs/agents/testing.md`
-- `docs/agents/checklists.md`
-
-### JavaScript / Alpine Runtime Work
-- `AGENTS.md`
-- `docs/agents/alpine.md`
-- `docs/agents/repository-structure.md`
-- `docs/agents/checklists.md`
-
-### Styling / Theming Work
-- `AGENTS.md`
-- `docs/agents/styling.md`
-- `docs/agents/component-authoring.md`
-- `docs/agents/checklists.md`
-
-### Localization Work
-- `AGENTS.md`
-- `docs/agents/accessibility.md`
-- `docs/agents/output.md`
-- `docs/agents/checklists.md`
-
-### Cross-File Integration Work
-- `AGENTS.md`
-- `docs/agents/repository-structure.md`
-- `docs/agents/output.md`
-- `docs/agents/checklists.md`
+1. **SSR only.** Components MUST NOT require Blazor interactivity: no `@onclick`, `@onchange`,
+   `@onsubmit`, `@bind`, no `EventCallback` for browser interaction, no circuit-dependent state. Client
+   behavior is Alpine (and htmx for server round trips). → `docs/agents/alpine.md`
+2. **CSP-safe Alpine.** Component state and logic live in a factory in
+   `packages/rizzyui/src/js/lib/components/`; markup refers to them by name. Markup expressions MUST be
+   reads, calls, comparisons and literals, never assignments; `x-bind:style` binds an object. The same
+   component MUST work in both runtimes. → `docs/agents/alpine.md` §10.1
+3. **One owner per instance.** A component instance owns its state, its parts, its form fields and the
+   document resources it acquired. It MUST NOT discover, change or coordinate the internals of an
+   independent instance, including a nested instance of its own family. DOM containment alone does not
+   establish ownership. → `docs/agents/composability.md` §1
+4. **Lifetime safety.** Anything that outlives the element (observers, timers, window or document
+   listeners, third-party widgets, requests) MUST be released in `destroy()`. Work that completes
+   after `init()` (asset loads, fetches, timers) MUST check that its instance is still alive before it
+   creates anything, writes state or dispatches events; overlapping requests MUST be ordered so only the
+   latest result is applied. → `docs/agents/htmx-lifetime.md`
+5. **One decision-maker per interaction.** Each user interaction (a click, a key, a dismissal) has one
+   authoritative handler. Layered overlays decide Escape and outside interaction through the shared
+   dismissable layer; a component MUST NOT add a second path that overrides a canceled `rz:dismiss`.
+   → `docs/agents/composability.md` §5
+6. **Reserved directives and attribute precedence** (decisions D-20, D-24–D-27). A component owns its
+   `x-data`, `x-init` and `x-load`; supplying them through unmatched attributes throws. Caller
+   `x-on:*` runs alongside the component's handlers. Bindings the component computes win in both Alpine
+   spellings (`x-bind:attr` and `:attr`). Caller `role`, `data-slot` and `type` override; a caller `id`
+   is adopted and every internal reference derives from it. → `docs/agents/component-authoring.md` §3
+7. **Public events are contracts.** Established wire names and payloads do not change. New public
+   events use `rz:component:action` and `id` for addressable targets; every public event is documented
+   with producer, dispatch target, audience, payload, bubbling, cancelation and delivery semantics. C#
+   event constants MUST match a runtime producer (a test enforces it). → `docs/agents/composability.md` §3
+8. **Native forms.** Form-participating components post the full model path (D-28) unless `Name`
+   overrides it, post only through successful native controls, and keep native submission and model
+   binding working without script. Trigger buttons MUST NOT submit forms. → `docs/agents/forms.md`
+9. **Accessibility is public API.** Interactive components name their APG pattern, implement keyboard,
+   focus, ARIA and announcement behavior, preserve compliant behavior during refactors, and test it.
+   → `docs/agents/accessibility.md`
+10. **Tests by capability.** Every defect fix lands with a regression that fails before the fix and
+    passes after. Behavior is verified where it happens: SSR in bUnit, algorithms in the JS package tests,
+    browser behavior in real-Razor Playwright specs run in **both** the standard and CSP projects.
+    → `docs/agents/testing.md`
+11. **Documentation is part of the change.** Every new component has a docs page in
+    `src/RizzyUI.Docs/Components/Pages/Components/` and a navigation entry in
+    `src/RizzyUI.Docs/Components/ComponentList.razor`; every modified component's page is updated in the
+    same change. → `docs/agents/documentation.md`
+12. **Generated files are generated.** Do not edit `packages/rizzyui/dist`, `src/RizzyUI/wwwroot/js`,
+    `src/RizzyUI/wwwroot/css` or `src/RizzyUI/Utility/RzDirectiveRules.g.cs` by hand. Run
+    `npm run build` in `packages/rizzyui` and `python eng/generate-directive-rules.py`, and commit their
+    output; CI fails when it drifts. JavaScript sources under `packages/rizzyui/src` MUST use LF line
+    endings (the bundles' source maps embed them).
 
 ---
 
-## Repository Directory Structure
+## 4. Governing decisions
 
-The repository is organized as a .NET solution containing the core Razor Class Library, a documentation site, and a companion NPM package for client-side asset generation.
+The operative rules below come from owner decisions. Historical plans explain *why*; this guide and its
+delegates say *what to do*. When they disagree, the newer decision wins and the guide must be corrected.
 
-### `src/RizzyUI` (Core Library)
+| Decision | Rule in one line | Where it is applied |
+|---|---|---|
+| D-20 | Caller `role`, `data-slot`, `type` override; everything else a component computes wins. | component-authoring §3 |
+| D-21 | Deterministic ids are opt-in per `RzIdScope`. | component-authoring §3 |
+| D-22, D-23 | `RzDataTable` is headless; the application owns its data and markup. | composability §8, forms §5 |
+| D-24 | `x-data` is reserved; internal handlers attach programmatically where practical; semantic events; `x-syncprop` for parent sync. | alpine §10.2, composability §6 |
+| D-25 | `AsChild` follows D-24: provenance, child scope rejected, computed bindings win. | component-authoring §4 |
+| D-26 | Consumer ids are adopted and internal references derive from them. | component-authoring §3 |
+| D-27 | Protected-directive rules (`x-on`, `x-bind`, `x-show`/`x-cloak`/`x-transition`, `x-ref`, `x-model`). | component-authoring §3 |
+| D-28 | Inputs post the full model path; `Name` overrides. | forms §1 |
+| D-29 | One close event per overlay kind, optional `detail.id` target; untargeted closes all. | composability §4 |
+| D-30 | (Rizzy) htmx response setters are no-ops outside htmx requests. | htmx-lifetime §6 |
+| D-31 | `RzDataTable` state travels as one versioned JSON input plus a model binder. | forms §5 |
+| D-32 | `RzCalendarProvider` posts `Name` / `StartName` / `EndName` and raises `change` when complete. | forms §4 |
+| CAC-D1 | Composition, lifecycle, ownership, ordering, delivery and dismissal defects block 1.0. | this guide |
+| CAC-D2 | Independent nested `RzCalendarProvider`s are supported. | composability §1, forms §4 |
+| CAC-D3 | Targeted early commands replay to their target; untargeted broadcasts stay live-only. | composability §4 |
+| CAC-D4 | Keep established event names; new events use `rz:component:action` and `id`; constants match producers. | composability §3 |
+| CAC-D5 | This guide is authoritative; one checklist; capability-based conformance tests. | this guide |
+| CAC-D6 | Narrow shared infrastructure only where two components need the same guarantee. | §9 |
 
-The main Razor Class Library (RCL) containing all UI components and logic.
-
-* **`Components/`**: The UI components, organized by category (e.g., `Display`, `Form`, `Layout`, `Navigation`).
-
-  * *Structure*: Most components use a split-file pattern: `RzComponent.razor` (markup) and `RzComponent.razor.cs` (logic/styling). Generic components may also have a separate `Styling/` folder.
-* **`RzTheme.cs` & `RzTheme.StyleProviders.cs`**: The central registry for component styling definitions (`TvDescriptor`) and theme configuration.
-* **`Resources/`**: Contains `.resx` files for localization (e.g., `RizzyLocalization.en.resx`).
-* **`Extensions/`**: Service collection extensions and helper methods.
-* **`Attributes/`**: Custom attributes used for Alpine code-behind discovery.
-
-### `packages/rizzyui` (Client Assets)
-
-The NPM package responsible for building the CSS (Tailwind) and JavaScript bundles distributed with the library.
-
-* **`src/js/lib/components/`**: Individual Alpine component factories. Each file usually maps to a single `x-data` name.
-* **`src/js/bundles/`**: Bundle entry modules that re-export owned Alpine components as a feature cluster.
-* **`src/js/runtime/componentBundleManifest.js`**: Canonical Alpine component-to-bundle ownership map.
-* **`src/js/runtime/bundleLoaderRegistry.js`**: Dynamic import registry for bundle loading.
-* **`src/js/runtime/asyncBundleRegistrar.js`**: Async Alpine integration that resolves a component name to its owning bundle.
-* **`src/js/rizzyui.js`**: Standard shell runtime entrypoint.
-* **`src/js/rizzyui-csp.js`**: CSP-safe shell runtime entrypoint.
-* **`src/css/`**: Tailwind CSS source files.
-
-**Do not directly alter files in `packages/rizzyui/dist` or `src/RizzyUI/wwwroot`.** Those are build outputs produced from the `packages/rizzyui` source tree.
-
-### `src/RizzyUI.Docs` (Documentation)
-
-A Blazor Web App that acts as the documentation site and component playground.
-
-* **`Components/Pages/Components/`**: Contains the documentation pages for specific components (e.g., `ButtonInfo.razor`). These pages serve as the primary source of usage examples.
-* **`Components/ComponentList.razor`**: The side navigation menu listing all available components.
-
-### `src/RizzyUI.Tests` (Unit Tests)
-
-Contains bUnit tests to verify component rendering and logic.
-
-* **`Components/`**: Mirrors the folder structure of `src/RizzyUI/Components` for component-specific tests.
-
-### `src/RizzyUI.Tasks` (Build Tools)
-
-Contains MSBuild tasks used for build-time operations, such as computing source paths for co-located JavaScript modules.
+Sources: [D-20–D-32](docs/audits/2026-11-15-rizzyui-initial-audit/DECISIONS.md) ·
+[CAC-D1–D6](docs/engineering/component-architecture-consistency/DECISIONS.md) ·
+[Summit decision analysis](docs/engineering/summit-decisions.md).
 
 ---
 
-## 0. Why this file exists
+## 5. Delegated specifications
 
-This guide is a **contract for any large-language model**—ChatGPT, Claude, Gemini, Azure OpenAI, etc.—that emits source code destined for the **RizzyUI** repository.
+Each delegate covers one domain. They extend this guide; if a delegate contradicts this guide, this guide
+wins and the delegate is a defect to fix.
 
-If the model follows every rule, a maintainer (or an automated agent) can:
+| File | Covers |
+|---|---|
+| `docs/agents/repository-structure.md` | Where things live: library, runtime package, generated output, tests, harness pages, templates, CI. |
+| `docs/agents/component-authoring.md` | Razor/C# structure, root element and state owner, attribute precedence, `AsChild`, ids, naming, icons. |
+| `docs/agents/styling.md` | TailwindVariants descriptors, slots, semantic tokens, variants. |
+| `docs/agents/alpine.md` | CSP rules, factories, asset loading, bundle registration, code-behind modules, `Rizzy.$data`. |
+| `docs/agents/composability.md` **(new)** | Ownership, multiple and nested instances, teleports, events and commands, layers, shared document resources, synchronization, limits. |
+| `docs/agents/htmx-lifetime.md` **(new)** | Insertion, replacement and removal; disposal; late work; request ordering; server commands; readiness. |
+| `docs/agents/forms.md` **(new)** | Field names, native controls, `FormData`, trigger buttons, Calendar and DataTable transport, model binding. |
+| `docs/agents/accessibility.md` | APG patterns, keyboard, focus, ARIA, announcements, shared a11y primitives, layers in modals, localization. |
+| `docs/agents/testing.md` | Test responsibilities, the capability matrix, harness pages, standard/CSP pairs, failing-before rule. |
+| `docs/agents/documentation.md` | Docs page skeleton, API and event tables, examples, navigation. |
+| `docs/agents/output.md` | How to report work: direct edits vs copy/paste delivery. |
+| `docs/agents/checklists.md` | **The single sign-off checklist.** |
 
-### If working via copy/paste (chat-style generation)
+### Read set by task
 
-1. Paste the generated files into `src/RizzyUI/…` and `src/RizzyUI.Docs/…`.
-2. Apply the indicated cross-file edits (see `docs/agents/output.md` and `docs/agents/checklists.md`).
-3. Run `dotnet build`.
+Everyone reads this file and `docs/agents/checklists.md`. Then add:
 
-### If working as an agent with direct repository access (agent-based edits)
-
-1. Apply the file additions/edits directly in the working tree (including any cross-file edits described in `docs/agents/output.md`).
-2. Ensure any required Node dependencies are installed where applicable (**AGENTS ONLY — see “Up-Front Non-Negotiables”**).
-3. Run `dotnet build` (and any requested tests), and ensure repository conventions remain intact.
-
-In both modes, the solution should compile, pass unit tests (when applicable/requested), and conform to RizzyUI’s conventions **without manual tweaks**.
-
-SPECIAL NOTE: @* *@ comments in this document are used to provide LLM guidance only. They are **not** to be included in the generated code.
-
----
-
-## Output Contract (Summary — Mandatory)
-
-- Use a single `output` block when generating files
-- Use one `<files>` root element
-- Each file must use `<file path="...">`
-- Do not nest `<files>`
-- Always close tags
-- If no files are created, omit the output block
-
-Cross-file edits must be reported **outside** the output block.
-
-For the full syntax, examples, and cross-file edit rules, read `docs/agents/output.md`.
-
----
-
-## Validation Checklist Usage (Mandatory)
-
-- Apply **Part A: LLM Automated Verification Checklist** after any component change.
-- Apply **Part B: Documentation Verification Checklist** after any component or documentation update.
-- Apply **Part C: Human Developer Validation Checklist** when modifying theme, localization, asset management, JavaScript registration, or documentation navigation.
-- Apply the full checklist set at the end of any substantial repository change unless the task explicitly limits the scope.
+| Task | Also read |
+|---|---|
+| New component or change to rendering / parameters | component-authoring, styling, documentation, testing |
+| Component with client state (any `x-data`) | + alpine, composability, htmx-lifetime, accessibility |
+| Overlay, menu, popover or anything teleported | + composability §5 (layers), accessibility §8.2 (modals) |
+| Form-participating component | + forms |
+| Runtime work in `packages/rizzyui/src/js/runtime` | alpine, composability, htmx-lifetime, testing |
+| Accessibility refactor of an existing component | component-authoring §6, accessibility, testing, documentation |
+| Event or command added or changed | composability §3–§4, documentation §12.5 |
+| Tests only | testing |
+| Documentation only | documentation (validate the affected example or link) |
+| Styling / theming only | styling, component-authoring |
 
 ---
 
-## 16. Final checklist for the LLM
+## 6. Canonical examples
 
-* CRITICAL - Only generate or modify code directly related to the task requested. You are not permitted to modify code outside the scope of the request.
-* **Existing-component accessibility refactors:** Inspect existing Razor/C#, JavaScript/Alpine, tests, and docs before editing. Preserve compliant keyboard handling, focus handling, ARIA relationships, live-region behavior, id generation, `rz:` events, public parameters, data attributes, CSS hooks, slot names, localization keys, docs examples, and generated ids unless replacement is required and covered by characterization tests.
-* **No accidental replacement components:** Accessibility hardening must not create a parallel or successor component unless explicitly requested. Refactor existing components in place, using real component paths such as `src/RizzyUI/Components/Form/RzNativeSelect/`, `src/RizzyUI/Components/Form/RzCombobox/`, `src/RizzyUI/Components/Navigation/RzNavigationMenu/`, `src/RizzyUI/Components/Feedback/RzAlert/`, `src/RizzyUI/Components/Feedback/RzTooltip/`, and `src/RizzyUI/Components/DataTable/RzDataTable/`.
-* **Component Naming:** Ensure only root-level components are prefixed with `Rz`.
-* Prepend the cross-file edit instructions for theme, localization, asset management, and **documentation navigation** if needed (`docs/agents/output.md`).
-* Provide an `output` block for new or replaced component-specific files **and documentation pages** only (`docs/agents/output.md` and `docs/agents/documentation.md`).
-* Use the root element pattern (`docs/agents/component-authoring.md`) and Alpine child-container convention if Alpine is used (`docs/agents/alpine.md`).
-* `.razor` files: Use `@inherits RzComponent<...>` and `SlotClasses.Get...()` for all classes (`docs/agents/component-authoring.md`).
-* `.razor.cs` files:
+Copy the pattern from the example that matches your component. Each example satisfies the guarantees
+it demonstrates and is pinned by the listed tests.
 
-  * Start with `/// <summary>...</summary>` for the class and public members.
-  * Inherit from `RzComponent<TSlots>` or `RzAsChildComponent<TSlots>`.
-  * **For non-generic components:** Define `Slots` and `DefaultDescriptor` inside the class.
-  * **For generic components:** Implement the `IHas...StylingProperties` interface.
-  * Implement `protected override TvDescriptor<...> GetDescriptor() => Theme.ComponentName;`.
-  * **Ensure `RootClass()` method is NOT present.**
-  * Handle default localized strings for parameters like `AriaLabel` (`docs/agents/accessibility.md`).
-* Styling files (`Styling/ComponentNameStyles.cs` for generics):
-
-  * Define the non-generic `Slots` class.
-  * Define the `static class` containing the `DefaultDescriptor`.
-  * Variant expressions in the descriptor **MUST** cast to the `IHas...StylingProperties` interface.
-* Alpine.js: Follow the CSP-build restrictions in `docs/agents/alpine.md` (10.1): no property assignment in markup expressions, object style bindings, logic in the component factory.
-* Documentation: Ensure the generated documentation page (`Info.razor`) strictly follows the layout, structure, and content rules in `docs/agents/documentation.md`.
-* Behavior changes, defect fixes and accessibility behavior always need tests; a full scaffolded test suite for a new component is written when requested (`docs/agents/testing.md`).
-* Adhere to all specified conventions and avoid manual concatenation of class strings.
-* Do not include comments in Razor markup or using statements. Any comments in code blocks should be production-ready.
-* If Alpine is used, ensure the Alpine root element includes `x-data` and `x-load="@LoadStrategy"` on the same element.
-* Emit `x-load` only when `LoadStrategy` is non-empty.
-* Ensure the component’s Alpine name is added to `componentBundleManifest.js`.
-* Ensure the component is exported from exactly one bundle file in `packages/rizzyui/src/js/bundles/`.
-* Do not reintroduce eager global component registration.
-* Do not modify build artifacts in `packages/rizzyui/dist` or `src/RizzyUI/wwwroot`.
-* If the component has no meaningful client-side behavior, prefer no Alpine runtime at all and do not add it to the bundle graph.
-* Final responses for accessibility refactors must state what existing behavior was preserved, what behavior was replaced, and why.
-
-**SSR-only enforcement (CRITICAL):**
-
-* Do not implement Blazor interactive patterns in components. All interactivity is Alpine/HTMX (see `docs/agents/alpine.md`).
-
-**Agent-only enforcement (CRITICAL):**
-
-* AGENTS ONLY — run `npm install` in any directory containing `packages.json` (and do not skip equivalent Node manifest directories) except if it has a path prefixed with `src/RizzyUI/wwwroot/vendor/`.
+| Category | Source | What it shows | Verified by |
+|---|---|---|---|
+| Static styled element | `src/RizzyUI/Components/Display/RzBadge/` | Root element, slot descriptor, caller attributes and class merge. No client factory. | bUnit `RzBadge` tests; `StaticFamilyConformanceTests` pattern |
+| Native control with a semantic event | `src/RizzyUI/Components/Form/RzToggle/`, `packages/rizzyui/src/js/lib/components/rzToggle.js` | Factory state, `rz:toggle:change`, a hidden field that posts only while pressed, caller `x-on:click` alongside. | bUnit; `directives.ts`; JS unit |
+| Third-party widget with assets | `src/RizzyUI/Components/Form/RzDateEdit/`, `rzDateEdit.js` (also `rzCarousel.js`) | Asset keys → `data-assets`, `require()`, raw widget handle in the closure, `destroyed` flag checked when the asset arrives, idempotent `destroy()`. | `tests/lateAssetConformance.test.mjs`; `composition.ts` carousel spec |
+| Compound component with owned parts | `src/RizzyUI/Components/Navigation/RzTabs/`, `rzTabs.js` | Inner state root, parts filtered by nearest owner, AsChild trigger ids (D-26), computed bindings in C#. | `composition.ts` nested tabs; `ComputedBindingAliasTests`; `rzTabs.test.mjs` |
+| Overlay | `src/RizzyUI/Components/Feedback/RzDialog/`, `rzModal.js` | Teleported panel and `<rz-proxy>`, cancelable before-events, D-29 targeted close, shared scroll lock, focus scope and dismissable layer, early-command replay. | `overlay-events.ts`; `real-components.a11y.ts` |
+| Chart-style adapter | `src/RizzyUI/Components/Display/RzChart/`, `rzChart.js` | JSON config script, canvas ref, raw instance outside Alpine's proxy, theme listener released in `destroy()`. | `chart.ts`; `lateAssetConformance.test.mjs` |
+| AsChild composition | `src/RizzyUI/RzAsChildComponent.cs`, `RzAsChildComponent.CloneFragment.cs`, e.g. `<RzClipboard AsChild><RzButton>` | One child, provenance of forwarded directives, child scope rejected, computed bindings win, trigger child gets `type="button"`. | `AsChildRulesTests`; `AsChildTriggerTypeTests`; `ComputedBindingAliasTests` |
+| Application code-behind | `src/RizzyUI/Components/Interactivity/RzAlpineComponent*`, `docs/engineering/alpine-code-behind.md`, `packages/rizzyui/src/js/lib/codeBehindLifecycle.js` | Module next to the component, typed props, `ready()` after eager and teleported children, never after removal. | `codebehind.ts`; `codeBehindLifecycle.test.mjs` |
 
 ---
 
-### **Final Sign-Off Checklist (Version 3.5)**
+## 7. Choose the smallest communication mechanism
 
-#### **Part A: LLM Automated Verification Checklist**
+| You need to… | Use |
+|---|---|
+| Pass initial configuration or SSR state | Razor parameters → `data-*` attributes, typed props, or a JSON config script |
+| Coordinate the component's own parts | Methods on its factory and `$refs` / owned-part queries |
+| Tell the application something happened | A documented semantic event (`rz:component:action`) dispatched on the component root |
+| Put a value in a form | A named native control (or documented hidden-field transport) |
+| Keep application state and component state in step | `x-syncprop` (application scope by default; `.direct`, `.init-child`, `data-syncprop-parent`) |
+| Let application code drive the component | A documented method through `Rizzy.$data(id)` once the component has started |
+| Wait for child components in application code | A code-behind module's `ready()` (eager children); a lazy child needs its own activation |
+| Let the server drive the component | `HX-Trigger` with a serializable `detail` and the documented targeting rule (D-29, CAC-D3) |
+| Share state between unrelated parts of the page | Application-owned Alpine scope or store — never the component's internal scope |
 
-* **[ ] 1. `Slots` Class Definition:**
+---
 
-  * For **non-generic** components: The `.razor.cs` file contains a `public sealed partial class Slots : ISlots`.
-  * For **generic** components: The `Styling/{ComponentName}Styles.cs` file contains a `public sealed partial class {ComponentName}Slots : ISlots`.
-* **[ ] 2. `Slots` Properties:** The `Slots` class has a `string?` property for *every* slot consumed by a `SlotClasses.Get...()` call in the `.razor` file.
-* **[ ] 3. `[Slot]` Attribute:** Every property in every `Slots` class is decorated with `[Slot("kebab-case-name")]`.
-* **[ ] 4. `DefaultDescriptor` Location:**
+## 8. Working modes
 
-  * For **non-generic** components: The `.razor.cs` file contains a `public static readonly TvDescriptor`.
-  * For **generic** components: The `Styling/{ComponentName}Styles.cs` file contains a `public static class {ComponentName}Styles` holding the `public static readonly TvDescriptor`.
-* **[ ] 5. Descriptor Completeness:** The `DefaultDescriptor` provides a default class string for *every* slot defined in the `Slots` class.
-* **[ ] 6. Interface Implementation (Generic Components Only):** For generic components, the component's `.razor.cs` file **implements** the `IHas...StylingProperties` interface.
-* **[ ] 7. Styling File Structure (Generic Components Only):** The `Styling/{ComponentName}Styles.cs` file exists and contains the styling interface, the slots class, and the static styles class.
-* **[ ] 8. Correct Variant Syntax:** All `variants` and `compoundVariants` that target a slot other than `Base` **MUST** use the `new() { [s => s.SlotName] = "..." }` syntax. For generic components, variant expressions **MUST** cast the component instance to the styling interface (e.g., `c => ((IHas...StylingProperties)c).PropertyName`).
-* **[ ] 9. Nullable Enum Variant Type:** For nullable enum `[Parameter]`s used in variants, the `Variant<T, TSlots>` definition uses the **non-nullable** enum type for `T`.
-* **[ ] 10. Inheritance:** The component's `.razor.cs` file inherits from `RzComponent<TSlots>` or `RzAsChildComponent<TSlots>`, where `TSlots` is the correct (and possibly non-generic) slots type.
-* **[ ] 11. Correct `GetDescriptor` Implementation:** The component's `.razor.cs` file **MUST** contain the method `protected override TvDescriptor<...> GetDescriptor() => Theme.ComponentName;`.
-* **[ ] 12. `RootClass()` Method Removed:** The `RootClass()` method has been completely removed from the component's `.razor.cs` file.
-* **[ ] 13. Markup Inheritance:** The component's `.razor` file has the correct `@inherits` directive.
-* **[ ] 14. Markup Class Attributes:** All `class` attributes in the `.razor` file have been updated to use the `SlotClasses.Get...()` accessors.
-* **[ ] 15. `data-slot` on Root Element:** The root `HtmlElement` has a `data-slot="component-name"` attribute with a hardcoded, kebab-case name.
-* **[ ] 16. `data-slot` on Internal Elements:** Every internal element with a `class="@SlotClasses.Get...()"` attribute also has a corresponding `data-slot="@...SlotNames.NameOf(...)"` attribute.
-* **[ ] 17. Alpine Directives Preserved:** All non-class Alpine directives are present in the `.razor` file on their original elements.
+**Agent with repository access (the usual mode).** Edit files in place; run `npm install` in a project
+before using its tools (package directories: `packages/rizzyui`, `src/RizzyUI.Docs`; never
+`src/RizzyUI/wwwroot/vendor/`). Build and test what you changed (see `docs/agents/testing.md` for the
+commands). Report changed paths, commands run and their results; say plainly what you could not run.
 
-#### **Part B: Documentation Verification Checklist**
+**Copy/paste delivery (chat).** Only when the request asks for source to paste: deliver files in the
+output block described in `docs/agents/output.md`, plus the cross-file edits listed there.
 
-* **[ ] 18. Documentation Page Exists:** A file in `src/RizzyUI.Docs/Components/Pages/Components/` exists and matches the component name.
-* **[ ] 19. Structure Compliance:** The documentation page uses `RzQuickReferenceContainer`, `RzBreadcrumb`, and `RzCodeViewer` correctly.
-* **[ ] 20. Content Compliance:** The documentation includes a Parameters table and (if applicable) Alpine API/Event details.
-* **[ ] 21. Navigation Updated:** The new component is listed in `src/RizzyUI.Docs/Components/ComponentList.razor`.
+In both modes: change only what the task needs; do not modify unrelated code.
 
-#### **Part C: Human Developer Validation Checklist**
+---
 
-* **[ ] 22. Theme Integration:** Have the manual edits to `RzTheme.StyleProviders.cs` and `RzTheme.cs` been applied correctly?
-* **[ ] 23. Obsolete Files Deleted:** Have the old `Default...Styles.cs` and `RzStylesBase...cs` files for the component been deleted?
-* **[ ] 24. Build Success:** Does the entire `RizzyUI` solution build without errors?
-* **[ ] 25. Unit Tests:** Do all existing unit tests for the component pass?
-* **[ ] 26. Demo Application:** Visually confirm that the component renders and behaves exactly as it did before the refactor in the `RizzyUI.Docs` application.
+## 9. Shared infrastructure policy (CAC-D6)
 
-```
+Use native Alpine factories and lifecycle. Shared runtime helpers exist for guarantees several
+components need, and new ones are added only when at least two concrete implementations need the same
+behavior and the helper makes authoring simpler:
+
+| Helper (internal) | Guarantee |
+|---|---|
+| `runtime/a11y/dismissableLayer.js` | One stack of open layers; Escape and outside interaction go to the top layer; cancelable `rz:dismiss`; an open layer is exposed to assistive technology. |
+| `runtime/a11y/focusScope.js`, `focusable.js`, `rovingFocusGroup.js`, `triggerReference.js`, `liveAnnouncer.js` | Focus containment and restoration, roving focus, trigger/panel references, shared announcements. |
+| `runtime/documentScrollLock.js` | Page scroll lock counted per owner; restores the page's own state when the last owner releases. |
+| `runtime/lazyEvents.js` | Early-command buffer and replay for deferred components (CAC-D3). |
+| `lib/codeBehindLifecycle.js` | Code-behind `ready()` after children, never after removal. |
+
+New public APIs or significant changes to a supported contract need owner review.
+
+---
+
+## 10. Sign-off
+
+Use the single checklist in `docs/agents/checklists.md` before declaring any change done. It is
+capability-based: you check the items that apply to what you built and record an exception for any MUST
+you could not meet.
+
+---
+
+## 11. Changing this guide
+
+- A factual correction to describe implemented behavior MAY be made with the change that implements it.
+- A new mandatory rule, a changed public contract or a new shared abstraction needs an owner decision,
+  recorded in the decision register, before the guide states it.
+- Do not document a guarantee before the implementation and its tests exist.
+- Keep each rule in one place. Delegates link to each other instead of repeating rules; this file states
+  the non-negotiables and routes to the detail.

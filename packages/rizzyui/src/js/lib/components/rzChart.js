@@ -7,6 +7,8 @@ export default function rzChart() {
     let chart = null;
     let configSource = null;
     let onThemeChange = null;
+    // Set by destroy(): an asset load that finishes later must not build a chart (CAC-012).
+    let destroyed = false;
 
     return {
 
@@ -17,7 +19,7 @@ export default function rzChart() {
 
             if (assetsToLoad.length > 0 && typeof require === 'function') {
                 require(assetsToLoad, {
-                    success: () => this.tryInitializeChart(configScriptId),
+                    success: () => { if (!destroyed) this.tryInitializeChart(configScriptId); },
                     error: (error) => console.error('[rzChart] Failed to load Chart.js assets.', error)
                 }, nonce);
                 return;
@@ -27,6 +29,7 @@ export default function rzChart() {
         },
 
         tryInitializeChart(configScriptId) {
+            if (destroyed) return;
             if (!window.Chart) {
                 console.error('[rzChart] Chart.js was not found on window.');
                 return;
@@ -226,6 +229,7 @@ export default function rzChart() {
         },
 
         destroy() {
+            destroyed = true;
             if (onThemeChange) {
                 window.removeEventListener('rz:theme-change', onThemeChange);
                 onThemeChange = null;

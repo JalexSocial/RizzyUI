@@ -7,6 +7,9 @@ import { require } from '../../runtime/rizzyRequire.js';
 // and expand/collapse functionality.
 // --------------------------------------------------------------------------------
 export default function rzCodeViewer() {
+    // Set by destroy(): an asset load that finishes later must not set anything up (CAC-004 class).
+    let destroyed = false;
+
     return {
             expand: false,
             border: true,
@@ -17,6 +20,10 @@ export default function rzCodeViewer() {
              * Executes the `init` operation.
              * @returns {any} Returns the result of `init` when applicable.
              */
+            destroy() {
+                destroyed = true;
+            },
+
             init() {
                 const assets = JSON.parse(this.$el.dataset.assets);
                 const codeId = this.$el.dataset.codeid;
@@ -27,6 +34,7 @@ export default function rzCodeViewer() {
 
                 require(assets, {
                     success: function () {
+                        if (destroyed) return;
                         const codeBlock = document.getElementById(codeId);
                         if (window.hljs && codeBlock) {
                             window.hljs.highlightElement(codeBlock);

@@ -1,6 +1,8 @@
 # Regenerates src/RizzyUI/Utility/RzDirectiveRules.g.cs (decision D-27): per component, whether its root
 # manages its own visibility (x-show/x-transition), which attributes it computes with x-bind, and its
-# x-ref names. Run: python eng/generate-directive-rules.py
+# x-ref names. Computed bindings come from the root tags in the .razor file and, for components that
+# build their attributes in C# (GetComponentAttributes), from ["x-bind:attr"] / [":attr"] dictionary
+# entries in the companion .razor.cs file (CAC-008). Run: python eng/generate-directive-rules.py
 import os, re
 import sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'RizzyUI'))
@@ -18,6 +20,10 @@ for dp,_,fs in sorted(os.walk(root)):
         computed=set()
         for t in root_tags:
             for m in re.finditer(r'\s(?:x-bind:|:)([a-zA-Z][\w-]*)=', t):
+                if m.group(1) not in OVERRIDABLE: computed.add(m.group(1))
+        code=os.path.join(dp,f+'.cs')
+        if os.path.exists(code):
+            for m in re.finditer(r'\["(?:x-bind:|:)([a-zA-Z][\w-]*)"\]\s*=', open(code,encoding='utf-8').read()):
                 if m.group(1) not in OVERRIDABLE: computed.add(m.group(1))
         refs=set(re.findall(r'\sx-ref="([A-Za-z_][\w]*)"', s))
         if vis or computed or refs:
