@@ -71,12 +71,15 @@ export default function rzDropdownMenu() {
         // --- METHODS ---
         updatePosition() {
             if (!this.triggerEl || !this.contentEl) return;
-            this.contentEl.style.setProperty('--rizzy-dropdown-trigger-width', `${this.triggerEl.offsetWidth}px`);
-            computePosition(this.triggerEl, this.contentEl, {
+            const contentEl = this.contentEl;
+            contentEl.style.setProperty('--rizzy-dropdown-trigger-width', `${this.triggerEl.offsetWidth}px`);
+            computePosition(this.triggerEl, contentEl, {
                 placement: this.anchor,
                 middleware: [offset(this.pixelOffset), flip(), shift({ padding: 8 })],
             }).then(({ x, y }) => {
-                Object.assign(this.contentEl.style, { left: `${x}px`, top: `${y}px` });
+                // The menu may have closed (contentEl cleared) or been replaced while this resolved.
+                if (this.contentEl !== contentEl) return;
+                Object.assign(contentEl.style, { left: `${x}px`, top: `${y}px` });
             });
         },
 

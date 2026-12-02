@@ -22,6 +22,11 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
 
+### Fixed
+
+- **A dropdown menu closed or replaced while it was being positioned no longer throws** ("Cannot read properties of null (reading 'style')"): the position is applied only if the menu is still open with the same content.
+- **Code-behind components work after a build that reuses another location's `obj` folder** (#72). RizzyUI's build targets added the code-behind assembly attribute (which holds the project folder) after the SDK had decided whether `AssemblyInfo.cs` was up to date, so the attribute was not part of that check. A project copied with its `obj` folder (a Docker `COPY` without a `.dockerignore`, a moved or renamed folder) kept the old folder in the attribute, and every code-behind component failed with "does not start with prefix". The attribute is now part of the up-to-date check; the csproj workaround from the issue is no longer needed.
+
 ## [1.0.0-preview.4] - 2026-11-30
 
 ### Breaking

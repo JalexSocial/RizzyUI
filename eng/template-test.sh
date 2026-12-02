@@ -258,6 +258,21 @@ EOF
 
   kill "$server_pid" 2>/dev/null || true
   wait "$server_pid" 2>/dev/null || true
+
+  # Issue #72: the app copied elsewhere with its obj folder and timestamps (a Docker COPY without a
+  # .dockerignore, a moved folder) and built again. The code-behind attribute must name the new
+  # project folder; a stale one made every code-behind component fail with "does not start with
+  # prefix".
+  echo "==> Build a copy of the app that keeps the original obj folder"
+  moved="$work/$framework/Moved.Copy"
+  cp -rp "$app" "$moved"
+  (cd "$moved" && dotnet build -c Release --nologo)
+  info=$(ls "$moved"/obj/Release/"$framework"/*.AssemblyInfo.cs | grep -v MvcApplicationParts | head -1)
+  if ! tr -d '\n\r "+' < "$info" | grep -Eq 'AssemblyRzAlpineCodeBehindAttribute\(+[^)]*Moved\.Copy'; then
+    echo "error: the copy's assembly attribute still names the original project folder:" >&2
+    grep -A1 AssemblyRzAlpineCodeBehind "$info" >&2
+    exit 1
+  fi
   server_pid=""
   echo "==> $framework passed"
 done

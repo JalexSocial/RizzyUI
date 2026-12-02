@@ -151,9 +151,16 @@
         </ItemGroup>
     </Target>
 
-    <!-- Emit attribute with (prefix, basePath) -->
+    <!--
+      Emit attribute with (prefix, basePath). It must be added before the SDK hashes the assembly
+      attributes (CreateGeneratedAssemblyInfoInputsCacheFile), not only before CoreGenerateAssemblyInfo:
+      that hash decides whether AssemblyInfo.cs is regenerated, so an attribute added after it is not
+      part of the up-to-date check. A build that reused an obj folder from another location (a Docker
+      COPY of the project with its obj, a moved or renamed folder) then kept the old project path, and
+      every code-behind component failed with "does not start with prefix" (issue #72).
+    -->
     <Target Name="_RizzyUI_EmbedAssemblyStaticAssetInfo"
-            BeforeTargets="CoreGenerateAssemblyInfo"
+            BeforeTargets="CreateGeneratedAssemblyInfoInputsCacheFile;CoreGenerateAssemblyInfo"
             DependsOnTargets="_RizzyUI_ComputeCallerFileNamePrefix;_RizzyUI_SetFallbackPrefix;ResolveStaticWebAssetsConfiguration"
             Condition="'$(DesignTimeBuild)' != 'true'">
         <PropertyGroup>
