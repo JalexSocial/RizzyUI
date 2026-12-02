@@ -18,6 +18,10 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+### Added
+
+- **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
+
 ## [1.0.0-preview.4] - 2026-11-30
 
 ### Breaking

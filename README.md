@@ -248,6 +248,18 @@ RizzyUI is intentionally “boring tech,” but there are still costs:
 
 ---
 
+## Contributors
+
+Special thanks to the people who have contributed to RizzyUI, and to how they contributed:
+
+| Contributor | Contribution |
+|---|---|
+| [GuidoNeele](https://github.com/GuidoNeele) | Dutch translation of RizzyUI's localized strings ([#103](https://github.com/JalexSocial/RizzyUI/pull/103)) |
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
 ## License
 
 RizzyUI is licensed under the [MIT License](LICENSE.md).
