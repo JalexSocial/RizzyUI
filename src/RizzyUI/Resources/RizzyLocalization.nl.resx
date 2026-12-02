@@ -156,12 +156,6 @@
   <data name="RzDarkModeToggle.AriaLabel" xml:space="preserve">
     <value>Donkere modus in-/uitschakelen</value>
   </data>
-  <data name="RzDateEdit.AriaLabel" xml:space="preserve">
-    <value>Datumkiezer</value>
-  </data>
-  <data name="RzDateEdit.InputAriaLabel" xml:space="preserve">
-    <value>Selecteer datum</value>
-  </data>
   <data name="RzNavbar.ToggleButtonScreenReaderTextDefault" xml:space="preserve">
     <value>Zijbalk navigatie tonen/verbergen</value>
   </data>
@@ -173,10 +167,6 @@
   </data>
   <data name="RzSearchButton.DefaultLabel" xml:space="preserve">
     <value>Zoeken</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="RzSidebar.FloatingToggleButtonSrText" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
   </data>
   <data name="RzSteps.DefaultAriaLabel" xml:space="preserve">
     <value>stappen voortgang</value>
@@ -215,10 +205,10 @@
     <value>Sorteren per {0}, momenteel {1}</value>
   </data>
   <data name="RzTable.SortDirectionAscendingLong" xml:space="preserve">
-    <value>alfabetisch oplopende gesorteerd</value>
+    <value>oplopend gesorteerd</value>
   </data>
   <data name="RzTable.SortDirectionDescendingLong" xml:space="preserve">
-    <value>alfabetisch aflopend gesorteerd</value>
+    <value>aflopend gesorteerd</value>
   </data>
   <data name="RzTable.SortDirectionNone" xml:space="preserve">
     <value>niet gesorteerd</value>
@@ -474,5 +464,14 @@
   </data>
   <data name="RzBackToTop.DefaultAriaLabel" xml:space="preserve">
     <value>Terug naar top</value>
+  </data>
+  <data name="RzToastProvider.ServerErrorTitle" xml:space="preserve">
+    <value>Er is iets misgegaan</value>
+  </data>
+  <data name="RzToastProvider.ServerErrorText" xml:space="preserve">
+    <value>De server kon dit verzoek niet voltooien. Probeer het opnieuw.</value>
+  </data>
+  <data name="RzToastProvider.NetworkErrorText" xml:space="preserve">
+    <value>Kan de server niet bereiken. Controleer de verbinding.</value>
   </data>
 </root>
