@@ -1,6 +1,27 @@
 import { computePosition, offset, flip, shift } from '@floating-ui/dom';
 
 export default function rzMenubar() {
+    // The menubar's own element: menu content is teleported to <body>, so change events are also
+    // dispatched here, where listeners around the menubar can hear them (SF-067).
+    let menubarElement = null;
+
+    /**
+     * Dispatches `rz:menubar:checked-change` ({ type, value, checked, group }) on the item and on the
+     * menubar element.
+     */
+    const dispatchCheckedChange = (item, type, checked) => {
+        const detail = {
+            type,
+            value: item.dataset.value ?? item.dataset.radioValue ?? item.textContent.trim(),
+            checked,
+            group: item.dataset.radioGroup ?? null,
+        };
+        item.dispatchEvent(new CustomEvent('rz:menubar:checked-change', { bubbles: true, detail }));
+        if (menubarElement && menubarElement.isConnected && !menubarElement.contains(item)) {
+            menubarElement.dispatchEvent(new CustomEvent('rz:menubar:checked-change', { bubbles: true, detail }));
+        }
+    };
+
     return {
         currentMenuValue: '',
         currentTrigger: null,
@@ -8,7 +29,24 @@ export default function rzMenubar() {
         closeTimer: null,
         closeDelayMs: 220,
 
+        /**
+         * The content of this menubar's menu `value`. Menu content is teleported to <body>, and two
+         * menubars may use the same menu values ("file"), so the global lookup is limited to content
+         * that names this menubar (data-menubar, rendered by MenubarContent).
+         * @param {string} value
+         * @returns {HTMLElement|null}
+         */
+        menuContentFor(value) {
+            if (!value) return null;
+            const root = menubarElement ?? this.$root;
+            const escape = (v) => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(v) : String(v).replace(/["\\]/g, '\\$&'));
+            const selector = `[data-menu-content="${escape(value)}"]`;
+            return root?.querySelector?.(selector)
+                ?? (root?.id ? document.querySelector(`${selector}[data-menubar="${escape(root.id)}"]`) : null);
+        },
+
         init() {
+            menubarElement = this.$el;
             this.onDocumentPointerDown = this.handleDocumentPointerDown.bind(this);
             this.onWindowBlur = this.handleWindowBlur.bind(this);
             this.onDocumentFocusIn = this.handleDocumentFocusIn.bind(this);
@@ -74,7 +112,7 @@ export default function rzMenubar() {
             this.setOpenPath([]);
 
             this.$nextTick(() => {
-                const menuContent = this.$el.querySelector(`[data-menu-content="${value}"]`) ?? document.querySelector(`[data-menu-content="${value}"]`);
+                const menuContent = this.menuContentFor(value);
                 if (!menuContent || !trigger) return;
 
                 computePosition(trigger, menuContent, {
@@ -87,7 +125,7 @@ export default function rzMenubar() {
         },
 
         focusFirstMenuItem(value) {
-            const menuContent = this.$root.querySelector(`[data-menu-content="${value}"]`) ?? document.querySelector(`[data-menu-content="${value}"]`);
+            const menuContent = this.menuContentFor(value);
             const firstItem = menuContent?.querySelector('[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])');
             firstItem?.focus();
         },
@@ -200,12 +238,14 @@ export default function rzMenubar() {
             const checked = item.getAttribute('data-state') === 'checked';
             item.setAttribute('data-state', checked ? 'unchecked' : 'checked');
             item.setAttribute('aria-checked', checked ? 'false' : 'true');
+            dispatchCheckedChange(item, 'checkbox', !checked);
         },
 
         selectRadioItem(event) {
             const item = event.currentTarget;
             const group = item.getAttribute('data-radio-group');
             if (!group) return;
+            const wasChecked = item.getAttribute('aria-checked') === 'true';
             const groupEl = this.$el.closest(`[role="group"][data-radio-group="${group}"]`);
             const allItems = groupEl?.querySelectorAll(`[role="menuitemradio"][data-radio-group="${group}"]`) ?? [];
 
@@ -215,6 +255,7 @@ export default function rzMenubar() {
             });
             item.setAttribute('data-state', 'checked');
             item.setAttribute('aria-checked', 'true');
+            if (!wasChecked) dispatchCheckedChange(item, 'radio', true);
         },
 
         buildPathToSubTrigger(element) {
@@ -283,7 +324,7 @@ export default function rzMenubar() {
 
         syncSubmenus() {
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
 
             // Find all submenus within the currently open menu
@@ -339,7 +380,7 @@ export default function rzMenubar() {
             if (target instanceof Node && this.$el.contains(target)) return;
 
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
             if (target instanceof Node && openMenuContent?.contains(target)) return;
 
@@ -352,7 +393,7 @@ export default function rzMenubar() {
             if (this.$el.contains(target)) return;
 
             const openMenuContent = this.currentMenuValue
-                ? this.$el.querySelector(`[data-menu-content="${this.currentMenuValue}"]`) ?? document.querySelector(`[data-menu-content="${this.currentMenuValue}"]`)
+                ? this.menuContentFor(this.currentMenuValue)
                 : null;
             if (openMenuContent?.contains(target)) return;
 

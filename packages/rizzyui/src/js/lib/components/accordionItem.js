@@ -51,7 +51,9 @@ export default function accordionItem() {
             }
 
             const accordion = this.$el.closest('[data-slot="accordion"]');
+            // Only this accordion's triggers: an accordion nested in an item's content has its own.
             const triggers = Array.from(accordion?.querySelectorAll('[data-slot="accordion-trigger"]') ?? [])
+                .filter((trigger) => trigger.closest('[data-slot="accordion"]') === accordion)
                 .filter((trigger) => !trigger.disabled && trigger.getAttribute('aria-disabled') !== 'true');
 
             if (triggers.length === 0) {

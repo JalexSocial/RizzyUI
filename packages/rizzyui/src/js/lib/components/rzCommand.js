@@ -1,5 +1,12 @@
 // packages/rizzyui/src/js/lib/components/rzCommand.js
 export default function rzCommand() {
+    // CAC-005: remote results belong to the latest request of a live instance. Each fetch takes a
+    // number; a response, error or loading change from an older request (or after destroy) is
+    // dropped, and the superseded fetch is aborted.
+    let requestSeq = 0;
+    let controller = null;
+    let disposed = false;
+
     return {
         // --- STATE ---
         search: '',
@@ -96,6 +103,19 @@ export default function rzCommand() {
 
         // --- LIFECYCLE ---
         /**
+         * Stops pending work when Alpine removes the command (htmx swap): the debounced search, the
+         * in-flight fetch, and any late response.
+         * @returns {void}
+         */
+        destroy() {
+            disposed = true;
+            clearTimeout(this._debounceTimer);
+            this._debounceTimer = null;
+            controller?.abort();
+            controller = null;
+        },
+
+        /**
          * Initializes command state, registers watchers, and loads initial items.
          * @returns {void}
          */
@@ -106,7 +126,10 @@ export default function rzCommand() {
             this.itemsUrl = this.$el.dataset.itemsUrl || null;
             this.fetchTrigger = this.$el.dataset.fetchTrigger || 'immediate';
             this.serverFiltering = this.$el.dataset.serverFiltering === 'true';
-            this.dataItemTemplateId = this.$el.dataset.templateId || null;
+            // RzCommand always renders the id its CommandItemTemplate uses; a command without a
+            // template has no such element (SF-040).
+            const templateId = this.$el.dataset.templateId || null;
+            this.dataItemTemplateId = templateId && document.getElementById(templateId) ? templateId : null;
             this.maxRender = Number.parseInt(this.$el.dataset.maxRender || '100', 10);
 
             const itemsScriptId = this.$el.dataset.itemsId;
@@ -413,6 +436,12 @@ export default function rzCommand() {
                 return;
             }
 
+            if (disposed) return;
+            const request = ++requestSeq;
+            controller?.abort();
+            controller = typeof AbortController === 'function' ? new AbortController() : null;
+            const isCurrent = () => !disposed && request === requestSeq;
+
             this.isLoading = true;
             this.error = null;
 
@@ -422,11 +451,13 @@ export default function rzCommand() {
                     url.searchParams.append('q', query);
                 }
 
-                const response = await fetch(url);
+                const response = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                if (!isCurrent()) return;
                 if (!response.ok) {
                     throw new Error(`Network response was not ok: ${response.statusText}`);
                 }
                 const data = await response.json();
+                if (!isCurrent()) return;
 
                 if (this.serverFiltering) {
                     this.items = this.items.filter(i => !i.isDataItem);
@@ -442,11 +473,15 @@ export default function rzCommand() {
                 this.registerItems(normalizedDataItems, { suppressFilter: true });
                 this._dataFetched = true;
             } catch (e) {
+                // A superseded or aborted request is not an error of the current view.
+                if (!isCurrent()) return;
                 this.error = e.message || 'Failed to fetch command items.';
                 console.error('RzCommand:', this.error);
             } finally {
-                this.isLoading = false;
-                this.filterAndSortItems();
+                if (isCurrent()) {
+                    this.isLoading = false;
+                    this.filterAndSortItems();
+                }
             }
         },
 
@@ -477,7 +512,7 @@ export default function rzCommand() {
                 const item = this.filteredItems[index];
                 if (item && !item.disabled) {
                     this.selectedIndex = index;
-                    this.$dispatch('rz:command:execute', { value: item.value });
+                    this.executeItem(item);
                 }
             }
         },
@@ -499,6 +534,26 @@ export default function rzCommand() {
                 if (item && !item.disabled && this.selectedIndex !== index) {
                     this.selectedIndex = index;
                 }
+            }
+        },
+
+        /**
+         * Dispatches `rz:command:execute` and, for an item with an `href`, navigates to it: through
+         * htmx (boosted, the URL pushed) when the page has htmx, otherwise as a normal navigation
+         * (Summit SF-016).
+         * @param {object} item The item to execute.
+         * @returns {void}
+         */
+        executeItem(item) {
+            this.$dispatch('rz:command:execute', { value: item.value, href: item.href ?? null });
+            if (!item.href) return;
+            // Leaving the page: close open dialogs (a command dialog among them) first, so their
+            // scroll lock and focus trap end before the body is replaced.
+            window.dispatchEvent(new CustomEvent('rz:dialog-close'));
+            if (window.htmx && typeof window.htmx.ajax === 'function') {
+                window.htmx.ajax('GET', item.href, { target: 'body', swap: 'innerHTML', push: 'true' });
+            } else {
+                window.location.assign(item.href);
             }
         },
 
@@ -528,9 +583,15 @@ export default function rzCommand() {
                     break;
                 case 'Enter': {
                     e.preventDefault();
+                    // SF-025: the input's x-model is debounced; apply what was typed before choosing.
+                    const typed = e.target?.matches?.('input') ? e.target.value : null;
+                    if (typed !== null && typed !== this.search && !this.serverFiltering) {
+                        this.search = typed;
+                        this.filterAndSortItems();
+                    }
                     const item = this.filteredItems[this.selectedIndex];
                     if (item && !item.disabled) {
-                        this.$dispatch('rz:command:execute', { value: item.value });
+                        this.executeItem(item);
                     }
                     break;
                 }

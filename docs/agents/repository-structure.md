@@ -23,7 +23,15 @@ The NPM package responsible for building the CSS (Tailwind) and JavaScript (Alpi
 * **`src/js/rizzyui.js`**: The main entry point that bootstraps Alpine.js and registers components.
 * **`src/css/`**: Tailwind CSS source files.
 
-** DO NOT ** directly alter files in `packages/rizzyui/dist` and `src/RizzyUI/wwwroot` as files from those directory are build assets from running `npm run build` in `packages/rizzyui`
+* **`src/js/runtime/`**: Runtime services shared by components: the bundle loader, early-command buffer
+  (`lazyEvents.js`), document scroll lock (`documentScrollLock.js`), orphan cleanup, htmx teleport
+  bridge, code-behind loader.
+* **`tests/`** and **`src/js/**/__tests__/`**: JS unit tests (`npm test`), including the late-asset
+  conformance test.
+
+**Do not edit** `packages/rizzyui/dist` or `src/RizzyUI/wwwroot/js|css`: they are produced by
+`npm run build` in `packages/rizzyui` and committed; CI compares them with a fresh Linux build.
+JavaScript sources under `packages/rizzyui/src` are checked out with LF (`.gitattributes`); keep them LF.
 
 ### `src/RizzyUI.Docs` (Documentation)
 
@@ -42,3 +50,26 @@ Contains bUnit tests to verify component rendering and logic.
 
 Contains MSBuild tasks used for build-time operations, such as computing source paths for co-located JavaScript modules.
 
+### `src/RizzyUI.Docs` test infrastructure
+
+* **`Components/IntegrationTests/`**: harness pages (`/_tests/*`, only with `Docs:EnableTestPages=true`),
+  for example `CompositionHarness.razor`, `OverlayEventsHarness.razor`, `CodeBehindHarness.razor`.
+* **`IntegrationTestEndpoints.cs`**: fragment and delay-controlled endpoints for the harness.
+* **`tests/integration/`**: Playwright specs against the real app; `*.spec.ts` (standard) and
+  `*.csp.spec.ts` (CSP build) entry files share a `feature.ts`.
+* **`tests/accessibility/`**: static-fixture widget contracts and axe; **`tests/consumer-smoke/`**,
+  **`tests/template/`**: package and template checks.
+
+### `eng/`
+
+* `generate-directive-rules.py`: regenerates `src/RizzyUI/Utility/RzDirectiveRules.g.cs`.
+* `consumer-smoke-test.sh`, `template-test.sh`, `summit-test.sh`: package, template and Summit checks
+  (CI runs them).
+* `check-package-contents.py`, `pack-tasks.sh`, `changelog-section.sh`: release tooling.
+
+### Records
+
+* `docs/audits/`: audits, preserved as historical evidence.
+* `docs/engineering/`: engineering references and implementation records (for example
+  `component-architecture-consistency/`).
+* `docs/agents/`: the delegated authoring specifications (this folder).

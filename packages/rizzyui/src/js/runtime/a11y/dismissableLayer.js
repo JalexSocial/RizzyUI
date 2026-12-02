@@ -192,6 +192,14 @@ export function registerDismissableLayer(options) {
   layerStack.push(layer);
   attachListeners();
 
+  // An open layer must be reachable by assistive technology. A layer teleported to <body> from inside
+  // a modal dialog is hidden by the dialog's inert trap (x-trap.inert sets aria-hidden on <body>'s
+  // other children, including this layer when it existed before the dialog opened). Expose it while
+  // it is open; the trap's own cleanup or the layer's x-show takes over afterwards.
+  if (layer.root.getAttribute?.('aria-hidden') === 'true') {
+    layer.root.removeAttribute('aria-hidden');
+  }
+
   let unregistered = false;
 
   return function unregisterDismissableLayer() {

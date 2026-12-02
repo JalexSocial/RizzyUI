@@ -1,11 +1,17 @@
 import { createFocusScope } from '../../runtime/a11y/focusScope.js';
 import { createDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
+import { takeBufferedEvent } from '../../runtime/lazyEvents.js';
+import { acquireScrollLock, releaseScrollLock } from '../../runtime/documentScrollLock.js';
 
 export default function rzModal() {
+    // CAC-002: identifies this instance's share of the page scroll lock. A closure value, not
+    // reactive state, so the owner reference is stable.
+    const scrollLockOwner = {};
+
     return {
         modalOpen: false,
         eventTriggerName: '',
-        closeEventName: 'rz:modal-close',
+        closeEventName: 'rz:dialog-close',
         closeOnEscape: true,
         closeOnClickOutside: true,
         modalId: '',
@@ -33,9 +39,21 @@ export default function rzModal() {
             if (this.eventTriggerName) {
                 this._openListener = (e) => this.openModal(e);
                 window.addEventListener(this.eventTriggerName, this._openListener);
+                // SF-039: an open event sent before this dialog started.
+                // CAC-007: a dialog opens on every event of its name (it does not filter by detail.id),
+                // so it replays any pending one, but consumes only untargeted ones and those for its id.
+                const buffered = takeBufferedEvent(this.eventTriggerName, {
+                    element: this.$el,
+                    ids: [this.modalId, this.$el.id],
+                    filtersById: false,
+                });
+                if (buffered) this.$nextTick(() => this.openModal(new CustomEvent(this.eventTriggerName, { detail: buffered.detail })));
             }
 
-            this._closeEventListener = () => {
+            // D-29: one close event; with detail.id it closes only the dialog with that id.
+            this._closeEventListener = (event) => {
+                const target = event?.detail?.id;
+                if (target && target !== this.modalId && target !== this.$el.id) return;
                 if (this.modalOpen) this.closeModalInternally('event');
             };
             window.addEventListener(this.closeEventName, this._closeEventListener);
@@ -49,10 +67,10 @@ export default function rzModal() {
             });
 
             this.$watch('modalOpen', (value) => {
-                const currentWidth = document.body.offsetWidth;
-                document.body.classList.toggle('overflow-hidden', value);
-                const scrollBarWidth = document.body.offsetWidth - currentWidth;
-                document.body.style.setProperty('--page-scrollbar-width', `${scrollBarWidth}px`);
+                // CAC-002: the page lock is shared by every open dialog; it lifts when the last
+                // one releases it and restores the body's own class and scrollbar property.
+                if (value) acquireScrollLock(scrollLockOwner);
+                else releaseScrollLock(scrollLockOwner);
 
                 if (value) {
                     this.$nextTick(() => {
@@ -72,8 +90,8 @@ export default function rzModal() {
             if (this._openListener && this.eventTriggerName) window.removeEventListener(this.eventTriggerName, this._openListener);
             if (this._closeEventListener) window.removeEventListener(this.closeEventName, this._closeEventListener);
             this._deactivateAccessibility();
-            document.body.classList.remove('overflow-hidden');
-            document.body.style.setProperty('--page-scrollbar-width', `0px`);
+            // Releases only the lock this dialog acquired: destroying a closed dialog is harmless.
+            releaseScrollLock(scrollLockOwner);
         },
 
         _resolveDialogElement() {
@@ -99,6 +117,8 @@ export default function rzModal() {
             this._focusScope?.deactivate();
             this._focusScope = createFocusScope(dialogElement, {
                 fallbackFocus: dialogElement,
+                // SF-032: a selector for the element that takes focus when the dialog opens.
+                initialFocus: this.$el.dataset.initialFocus || null,
             });
             this._focusScope.activate();
 
@@ -167,8 +187,7 @@ export default function rzModal() {
             this.$el.dispatchEvent(beforeCloseEvent);
             if (!beforeCloseEvent.defaultPrevented) {
                 this.modalOpen = false;
-                document.body.classList.remove('overflow-hidden');
-                document.body.style.setProperty('--page-scrollbar-width', `0px`);
+                releaseScrollLock(scrollLockOwner);
             }
         },
 

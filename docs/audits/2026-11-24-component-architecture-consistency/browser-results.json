@@ -1,0 +1,134 @@
+{
+  "revision": "9e19d087a26c6b9e08f2bad693da747f808ef36c",
+  "fixture": "browser-probe.cjs",
+  "runs": [
+    {
+      "mode": "standard",
+      "nested": {
+        "outerTriggers": [
+          "outer-one",
+          "outer-two",
+          "inner-one",
+          "inner-two"
+        ],
+        "initial": "outer-one",
+        "afterEnd": {
+          "outer": "inner-two",
+          "focus": "inner-two"
+        }
+      },
+      "modal": {
+        "openEvents": [
+          "rz:modal-after-open"
+        ],
+        "stillOpen": true,
+        "locked": false
+      },
+      "lifecycle": {
+        "chartCalls": [
+          [
+            "new",
+            true
+          ]
+        ],
+        "emblaConnectionsAtConstruction": [
+          false
+        ],
+        "readyAfterRemoval": true
+      },
+      "earlyTarget": false,
+      "liveTarget": {
+        "a": false,
+        "b": true
+      },
+      "latestSearch": [
+        "old"
+      ],
+      "calendar": [
+        {
+          "id": "parent",
+          "dates": [
+            "2026-11-15"
+          ],
+          "posted": "2026-11-15"
+        },
+        {
+          "id": "child",
+          "dates": [
+            "2026-11-15"
+          ],
+          "posted": "2026-11-15"
+        }
+      ],
+      "menuAfterVeto": {
+        "open": false,
+        "vetoCount": 1
+      },
+      "issues": []
+    },
+    {
+      "mode": "csp",
+      "nested": {
+        "outerTriggers": [
+          "outer-one",
+          "outer-two",
+          "inner-one",
+          "inner-two"
+        ],
+        "initial": "outer-one",
+        "afterEnd": {
+          "outer": "inner-two",
+          "focus": "inner-two"
+        }
+      },
+      "modal": {
+        "openEvents": [
+          "rz:modal-after-open"
+        ],
+        "stillOpen": true,
+        "locked": false
+      },
+      "lifecycle": {
+        "chartCalls": [
+          [
+            "new",
+            true
+          ]
+        ],
+        "emblaConnectionsAtConstruction": [
+          false
+        ],
+        "readyAfterRemoval": true
+      },
+      "earlyTarget": false,
+      "liveTarget": {
+        "a": false,
+        "b": true
+      },
+      "latestSearch": [
+        "old"
+      ],
+      "calendar": [
+        {
+          "id": "parent",
+          "dates": [
+            "2026-11-15"
+          ],
+          "posted": "2026-11-15"
+        },
+        {
+          "id": "child",
+          "dates": [
+            "2026-11-15"
+          ],
+          "posted": "2026-11-15"
+        }
+      ],
+      "menuAfterVeto": {
+        "open": false,
+        "vetoCount": 1
+      },
+      "issues": []
+    }
+  ]
+}

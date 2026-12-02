@@ -1,0 +1,399 @@
+path,line,statement,following context
+packages/rizzyui/src/js/a11y/index.js,2,"createFocusScope,","createDismissableLayer, createRovingFocusGroup, createTypeahead,"
+packages/rizzyui/src/js/lib/alpineData.js,258,"return new Promise((r) => setTimeout(r, ms));",}  // Default ES Module export
+packages/rizzyui/src/js/lib/bootstrap.js,44,"document.addEventListener('alpine:init', () => {","registerStores(Alpine); }, { once: true }); }"
+packages/rizzyui/src/js/lib/codeBehindLifecycle.js,79,"await new Promise(resolve => setTimeout(resolve, POLL_MS));",} await nextTick(); }
+packages/rizzyui/src/js/lib/components/accordionItem.js,22,"this.$watch('selected', (value) => {",if (value !== self.sectionId && !self.allowMultiple) { self.open = false; }
+packages/rizzyui/src/js/lib/components/accordionItem.js,35,destroy() {,"// Cleanup if needed }, toggle() {"
+packages/rizzyui/src/js/lib/components/rzAccordion.js,22,destroy() {,// Cleanup if needed } };
+packages/rizzyui/src/js/lib/components/rzAlert.js,26,setTimeout(() => {,"self.parentElement.style.display = 'none'; }, 205); "
+packages/rizzyui/src/js/lib/components/rzBackToTop.js,16,window.requestAnimationFrame(() => {,this.visible = window.scrollY > this.threshold; this._rafPending = false; });
+packages/rizzyui/src/js/lib/components/rzBackToTop.js,22,"window.addEventListener('scroll', this._onScroll, { passive: true });","this._onScroll(); }, "
+packages/rizzyui/src/js/lib/components/rzBackToTop.js,32,destroy() {,"if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); }"
+packages/rizzyui/src/js/lib/components/rzBackToTop.js,34,"window.removeEventListener('scroll', this._onScroll);",} } };
+packages/rizzyui/src/js/lib/components/rzCalendar.js,23,"require(assets, {","success: () => { this.initCalendar(configId); },"
+packages/rizzyui/src/js/lib/components/rzCalendar.js,151,destroy() {,"if (this.calendar) { this.calendar.destroy(); this.dispatchCalendarEvent('destroy', {});"
+packages/rizzyui/src/js/lib/components/rzCalendar.js,153,this.calendar.destroy();,"this.dispatchCalendarEvent('destroy', {}); } }"
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,86,"this.$el.addEventListener('rz:calendar:init', initHandler);","this._handlers.push({ type: 'rz:calendar:init', fn: initHandler });  const destroyHandler = () => {"
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,93,"this.$el.addEventListener('rz:calendar:destroy', destroyHandler);","this._handlers.push({ type: 'rz:calendar:destroy', fn: destroyHandler });  const clickHandler = (e) => {"
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,130,"this.$el.addEventListener('rz:calendar:click-day', clickHandler);","this._handlers.push({ type: 'rz:calendar:click-day', fn: clickHandler });  // Watch for External Changes (Inputs/Buttons/Presets)"
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,134,"this.$watch('dates', () => {",if (this._isUpdatingFromCalendar) return;  // Guard against null/undefined/garbage assignment by consumer
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,159,destroy() {,"providerElement = null; this._handlers.forEach(h => this.$el.removeEventListener(h.type, h.fn)); this._handlers = [];"
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,161,"this._handlers.forEach(h => this.$el.removeEventListener(h.type, h.fn));","this._handlers = []; }, "
+packages/rizzyui/src/js/lib/components/rzCalendarProvider.js,175,this.$el.querySelectorAll(':scope > input[data-calendar-input]').forEach((input) => input.remove());,"const add = (fieldName, value) => { const input = document.createElement('input'); input.type = 'hidden';"
+packages/rizzyui/src/js/lib/components/rzCarousel.js,45,require(,"assetsToLoad, { /**"
+packages/rizzyui/src/js/lib/components/rzCarousel.js,129,destroy() {,"if (this.emblaApi) this.emblaApi.destroy(); }, "
+packages/rizzyui/src/js/lib/components/rzCarousel.js,130,if (this.emblaApi) this.emblaApi.destroy();,"},  /**"
+packages/rizzyui/src/js/lib/components/rzChart.js,19,"require(assetsToLoad, {","success: () => this.tryInitializeChart(configScriptId), error: (error) => console.error('[rzChart] Failed to load Chart.js assets.', error) }, nonce);"
+packages/rizzyui/src/js/lib/components/rzChart.js,53,"chart = new window.Chart(canvas, config);"," // SF-005: CSS variable colors are resolved when the configuration is built, so a theme // change resolves them again from the unresolved source."
+packages/rizzyui/src/js/lib/components/rzChart.js,58,"window.addEventListener('rz:theme-change', onThemeChange);","},  /** The Chart.js instance (not proxied), or null before the chart is created. */"
+packages/rizzyui/src/js/lib/components/rzChart.js,228,destroy() {,"if (onThemeChange) { window.removeEventListener('rz:theme-change', onThemeChange); onThemeChange = null;"
+packages/rizzyui/src/js/lib/components/rzChart.js,230,"window.removeEventListener('rz:theme-change', onThemeChange);",onThemeChange = null; } 
+packages/rizzyui/src/js/lib/components/rzChart.js,235,chart.destroy();,chart = null; } }
+packages/rizzyui/src/js/lib/components/rzClipboard.js,71,if (this.timeoutHandle) clearTimeout(this.timeoutHandle);,"this.timeoutHandle = setTimeout(() => { this.copied = false; }, this.feedbackDuration);"
+packages/rizzyui/src/js/lib/components/rzClipboard.js,72,this.timeoutHandle = setTimeout(() => {,"this.copied = false; }, this.feedbackDuration); },"
+packages/rizzyui/src/js/lib/components/rzClipboard.js,83,document.body.appendChild(textArea);,textArea.focus(); textArea.select(); try {
+packages/rizzyui/src/js/lib/components/rzClipboard.js,88,textArea.remove();,return true; } catch (err) { textArea.remove();
+packages/rizzyui/src/js/lib/components/rzClipboard.js,91,textArea.remove();,"return false; } },"
+packages/rizzyui/src/js/lib/components/rzCodeViewer.js,28,"require(assets, {",success: function () { const codeBlock = document.getElementById(codeId); if (window.hljs && codeBlock) {
+packages/rizzyui/src/js/lib/components/rzColorPicker.js,19,"require(assets, nonce)",".then(() => this.initializeColoris()) .catch((e) => this.handleAssetError(e)); },"
+packages/rizzyui/src/js/lib/components/rzColorPicker.js,66,"input.addEventListener('input', () => this.handleInput());","},  openPicker() {"
+packages/rizzyui/src/js/lib/components/rzColorPickerProvider.js,26,"this.$watch('colorPicker.value', (next) => {",const normalized = this.readValue(next);  if (normalized !== next) {
+packages/rizzyui/src/js/lib/components/rzColorPickerProvider.js,40,"require(assets, nonce)",".then(() => this.initializeColoris()) .catch((e) => this.handleAssetError(e)); },"
+packages/rizzyui/src/js/lib/components/rzColorPickerProvider.js,96,"input.addEventListener('input', () => {",this.syncStateFromInput(input); }); 
+packages/rizzyui/src/js/lib/components/rzColorSwatch.js,74,"this.$watch('value', (next) => {",const normalized = this.readValue(next);  if (normalized !== next) {
+packages/rizzyui/src/js/lib/components/rzColorSwatch.js,86,"this.$watch('withoutTransparency', () => {",this.refreshSwatch(); }); 
+packages/rizzyui/src/js/lib/components/rzCombobox.js,22,"require(assets, {","success: () => this.initTomSelect(), error: (err) => console.error('RzCombobox: Failed to load assets.', err) }, nonce);"
+packages/rizzyui/src/js/lib/components/rzCombobox.js,89,"this.tomSelect = new TomSelect(selectEl, {","...config, render: render, onInitialize: function() {"
+packages/rizzyui/src/js/lib/components/rzCombobox.js,211,destroy() {,if (this.tomSelect) { this.tomSelect.destroy(); this.tomSelect = null;
+packages/rizzyui/src/js/lib/components/rzCombobox.js,213,this.tomSelect.destroy();,this.tomSelect = null; const selectEl = this.$refs.selectInput; if (selectEl) {
+packages/rizzyui/src/js/lib/components/rzCommand.js,145,"this.$watch('search', (newValue) => {",if (this.serverFiltering) { clearTimeout(this._debounceTimer); this._debounceTimer = setTimeout(() => {
+packages/rizzyui/src/js/lib/components/rzCommand.js,147,clearTimeout(this._debounceTimer);,"this._debounceTimer = setTimeout(() => { this.fetchItems(newValue); }, 300);"
+packages/rizzyui/src/js/lib/components/rzCommand.js,148,this._debounceTimer = setTimeout(() => {,"this.fetchItems(newValue); }, 300); return;"
+packages/rizzyui/src/js/lib/components/rzCommand.js,156,"this.$watch('selectedIndex', (newIndex, oldIndex) => {",if (oldIndex > -1) { const oldItem = this.filteredItems[oldIndex]; if (oldItem) {
+packages/rizzyui/src/js/lib/components/rzCommand.js,190,"this.$watch('selectedValue', (newValue) => {",const index = this.filteredItems.findIndex(item => item.value === newValue); if (this.selectedIndex !== index) { this.selectedIndex = index;
+packages/rizzyui/src/js/lib/components/rzCommand.js,197,"this.$watch('filteredItems', (items) => {",this.isOpen = items.length > 0 || this.isLoading; this.isEmpty = items.length === 0; 
+packages/rizzyui/src/js/lib/components/rzCommand.js,428,const response = await fetch(url);,if (!response.ok) { throw new Error(`Network response was not ok: ${response.statusText}`); }
+packages/rizzyui/src/js/lib/components/rzCommandItem.js,76,destroy() {,if (this.parent) { this.parent.unregisterItem(this.itemData.id); }
+packages/rizzyui/src/js/lib/components/rzCommandList.js,44,element.remove();,});  this.showLoading = this.parent?.isLoading === true;
+packages/rizzyui/src/js/lib/components/rzCommandList.js,48,"this.$watch('parent.isLoading', (value) => {",this.showLoading = value === true; }); 
+packages/rizzyui/src/js/lib/components/rzCommandList.js,163,fragment.appendChild(separatorClone);,}  const groupContainer = document.createElement('div');
+packages/rizzyui/src/js/lib/components/rzCommandList.js,178,groupContainer.appendChild(headingClone);,} } 
+packages/rizzyui/src/js/lib/components/rzCommandList.js,190,groupContainer.appendChild(itemEl);,});  fragment.appendChild(groupContainer);
+packages/rizzyui/src/js/lib/components/rzCommandList.js,193,fragment.appendChild(groupContainer);, if (isNamedGroup) { renderedNamedGroups += 1;
+packages/rizzyui/src/js/lib/components/rzCommandList.js,200,container.querySelectorAll('[data-dynamic-item]').forEach(el => el.remove());,container.appendChild(fragment);  if (window.htmx) {
+packages/rizzyui/src/js/lib/components/rzCommandList.js,201,container.appendChild(fragment);, if (window.htmx) { window.htmx.process(container);
+packages/rizzyui/src/js/lib/components/rzConfetti.js,24,"return new Promise((resolve) => window.setTimeout(resolve, ms));",}  export default function rzConfetti() {
+packages/rizzyui/src/js/lib/components/rzConfetti.js,56,"require(assets, {","success: () => this.setup(), error: (error) => { console.error('[rzConfetti] Failed to load confetti assets.', error);"
+packages/rizzyui/src/js/lib/components/rzConfetti.js,104,"window.addEventListener(this.eventName, this.customEventHandler);",}  if (this.trigger === 'visible') {
+packages/rizzyui/src/js/lib/components/rzConfetti.js,108,"this.intersectionObserver = new IntersectionObserver((entries) => this.handleVisibility(entries), {","threshold: 0.25, }); this.intersectionObserver.observe(this.$el);"
+packages/rizzyui/src/js/lib/components/rzConfetti.js,111,this.intersectionObserver.observe(this.$el);,"} }, "
+packages/rizzyui/src/js/lib/components/rzConfetti.js,158,this.intersectionObserver.disconnect();,"this.intersectionObserver = null; } },"
+packages/rizzyui/src/js/lib/components/rzConfetti.js,297,destroy() {,"if (this.customEventHandler) { window.removeEventListener(this.eventName, this.customEventHandler); this.customEventHandler = null;"
+packages/rizzyui/src/js/lib/components/rzConfetti.js,299,"window.removeEventListener(this.eventName, this.customEventHandler);",this.customEventHandler = null; } 
+packages/rizzyui/src/js/lib/components/rzConfetti.js,304,this.intersectionObserver.disconnect();,this.intersectionObserver = null; } 
+packages/rizzyui/src/js/lib/components/rzDataTable.js,839,this._rowObserver = new MutationObserver((mutations) => {,for (const mutation of mutations) { for (const node of mutation.addedNodes) { if (node.nodeType === 1) {
+packages/rizzyui/src/js/lib/components/rzDataTable.js,864,"this._rowObserver.observe(this.$el, { childList: true, subtree: true });",// Rows Alpine rendered before the observer started. for (const template of this.$el.querySelectorAll('template')) { let sibling = template.nextElementSibling;
+packages/rizzyui/src/js/lib/components/rzDataTable.js,876,destroy() {,this._rowObserver?.disconnect(); this._rowObserver = null; if (this._boundSelectionChange) {
+packages/rizzyui/src/js/lib/components/rzDataTable.js,877,this._rowObserver?.disconnect();,"this._rowObserver = null; if (this._boundSelectionChange) { this.$el?.removeEventListener?.('change', this._boundSelectionChange);"
+packages/rizzyui/src/js/lib/components/rzDataTable.js,880,"this.$el?.removeEventListener?.('change', this._boundSelectionChange);","this._boundSelectionChange = null; } },"
+packages/rizzyui/src/js/lib/components/rzDataTable.js,886,if (!this.$el?.addEventListener || this._boundSelectionChange) {,return; } 
+packages/rizzyui/src/js/lib/components/rzDataTable.js,905,"this.$el.addEventListener('change', this._boundSelectionChange);","},  toggleColumnVisibility(id) {"
+packages/rizzyui/src/js/lib/components/rzDateEdit.js,108,"require(assets, {","success: createPicker, error: () => console.error('Failed to load Flatpickr assets.'), }, nonce).catch(() => {"
+packages/rizzyui/src/js/lib/components/rzDateEdit.js,119,destroy() {,destroyed = true; if (picker) { picker.destroy();
+packages/rizzyui/src/js/lib/components/rzDateEdit.js,122,picker.destroy();,"picker = null; } },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,5,import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';,import { createRovingFocusGroup } from '../../runtime/a11y/rovingFocusGroup.js';  export default function rzDropdownMenu() {
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,40,"this.$watch('open', (value) => {",if (value) { this.$nextTick(() => { this.contentEl = document.getElementById(`${this.selfId}-content`);
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,49,this.registerDismissableLayer();,this.setupRovingFocus(); }); this.ariaExpanded = 'true';
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,62,this.unregisterDismissableLayer();,this.contentEl = null; } });
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,129,destroy() {,// Alpine calls destroy() when the menu is removed (for example by an htmx swap) while // it may still be open; release the dismissable layer and roving focus listeners. this.unregisterDismissableLayer();
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,132,this.unregisterDismissableLayer();,"this.destroyRovingFocus(); }, "
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,136,registerDismissableLayer() {,this.unregisterDismissableLayer(); if (!this.contentEl) return; this._unregisterLayer = registerDismissableLayer({
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,137,this.unregisterDismissableLayer();,"if (!this.contentEl) return; this._unregisterLayer = registerDismissableLayer({ id: this.selfId,"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,139,this._unregisterLayer = registerDismissableLayer({,"id: this.selfId, root: this.contentEl, onDismiss: () => {"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,149,unregisterDismissableLayer() {,if (this._unregisterLayer) { this._unregisterLayer(); this._unregisterLayer = null;
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,151,this._unregisterLayer();,"this._unregisterLayer = null; } },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,170,this._rovingFocus.destroy();,"this._rovingFocus = null; } },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,372,"this.$watch('open', (value) => {",if (value) { this._lastNavAt = 0; this.parentDropdown.isSubmenuActive = true;
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,399,this.unregisterDismissableLayer();,this.contentEl = null; } });
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,421,clearTimeout(this.closeTimeout);,"this.triggerEl.focus(); this.openSubmenu(); },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,431,"this.closeTimeout = setTimeout(() => this.closeSubmenu(), this.closeDelay);","},  /**"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,439,clearTimeout(this.closeTimeout);,"},  /**"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,454,"this.closeTimeout = setTimeout(() => this.closeSubmenu(), this.closeDelay);","},  /**"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,467,this.$nextTick(() => requestAnimationFrame(() => this.focusFirstItem()));,"} }, "
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,532,destroy() {,// Alpine calls destroy() when the menu is removed (for example by an htmx swap) while // it may still be open; release the dismissable layer and roving focus listeners. this.unregisterDismissableLayer();
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,535,this.unregisterDismissableLayer();,"this.destroyRovingFocus(); }, "
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,539,registerDismissableLayer() {,this.unregisterDismissableLayer(); if (!this.contentEl) return; this._unregisterLayer = registerDismissableLayer({
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,540,this.unregisterDismissableLayer();,"if (!this.contentEl) return; this._unregisterLayer = registerDismissableLayer({ id: this.selfId,"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,542,this._unregisterLayer = registerDismissableLayer({,"id: this.selfId, root: this.contentEl, onDismiss: () => {"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,552,unregisterDismissableLayer() {,if (this._unregisterLayer) { this._unregisterLayer(); this._unregisterLayer = null;
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,554,this._unregisterLayer();,"this._unregisterLayer = null; } },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,573,this._rovingFocus.destroy();,"this._rovingFocus = null; } },"
+packages/rizzyui/src/js/lib/components/rzDropdownMenu.js,642,clearTimeout(this.closeTimeout);,this.closeSubmenu();              // close self + descendants immediately this.parentDropdown.open = false; // closes root (and triggers root closeAllSubmenus too) this.$nextTick(() => this.parentDropdown.triggerEl?.focus());
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,25,this.resizeObserver = new ResizeObserver(() => resize());,this.resizeObserver.observe(this.iframe);  const iframe = this.iframe;
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,26,this.resizeObserver.observe(this.iframe);, const iframe = this.iframe; this.onDarkModeToggle = (event) => {
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,32,"window.addEventListener('darkModeToggle', this.onDarkModeToggle);",} catch (error) { console.error('Cannot access iframe content'); }
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,48,this.retryTimer = setTimeout(() => {,"this.retryTimer = null; this.resizeIframe(iframe); }, 150);"
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,67,clearTimeout(timer);,"timer = setTimeout(() => { func.apply(this, args); }, timeout);"
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,68,timer = setTimeout(() => {,"func.apply(this, args); }, timeout); };"
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,77,destroy() {,"window.removeEventListener('darkModeToggle', this.onDarkModeToggle); this.resizeObserver?.disconnect(); this.resizeObserver = null;"
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,78,"window.removeEventListener('darkModeToggle', this.onDarkModeToggle);",this.resizeObserver?.disconnect(); this.resizeObserver = null; clearTimeout(this.retryTimer);
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,79,this.resizeObserver?.disconnect();,this.resizeObserver = null; clearTimeout(this.retryTimer); this.retryTimer = null;
+packages/rizzyui/src/js/lib/components/rzEmbeddedPreview.js,81,clearTimeout(this.retryTimer);,this.retryTimer = null; } };
+packages/rizzyui/src/js/lib/components/rzEventViewer.js,86,"this.targetEl.addEventListener(eventName, handler);",this._boundEvents.add(eventName); } 
+packages/rizzyui/src/js/lib/components/rzEventViewer.js,93,destroy() {,"if (this.targetEl) { for (const [eventName, handler] of this._handlers.entries()) { this.targetEl.removeEventListener(eventName, handler);"
+packages/rizzyui/src/js/lib/components/rzEventViewer.js,96,"this.targetEl.removeEventListener(eventName, handler);",} } 
+packages/rizzyui/src/js/lib/components/rzFileInput.js,198,destroy() {,"this.revokePreviews(); }, };"
+packages/rizzyui/src/js/lib/components/rzHeading.js,28,"this.observer = new IntersectionObserver(callback, options);",// Begin observing the heading element this.observer.observe(this.$el); }
+packages/rizzyui/src/js/lib/components/rzHeading.js,30,this.observer.observe(this.$el);,"} }, /**"
+packages/rizzyui/src/js/lib/components/rzHeading.js,37,destroy() {,if (this.observer != null) this.observer.disconnect(); }
+packages/rizzyui/src/js/lib/components/rzHeading.js,39,this.observer.disconnect();,} }; }
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,18,"require(assets, {","success: () => { this.start(); },"
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,28,destroy() {,"this.cleanup(); }, "
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,77,this.intersectionObserver = new IntersectionObserver((entries) => {,const isVisible = entries.some(entry => entry.isIntersecting); if (!isVisible || this.hasShown) { return;
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,84,this.intersectionObserver?.disconnect();,"this.intersectionObserver = null; }, { rootMargin: this.config.viewMargin }); "
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,88,this.intersectionObserver.observe(target);,"},  showAnnotation() {"
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,122,this.resizeObserver = new ResizeObserver(() => {,this.scheduleRefresh(); }); 
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,126,this.resizeObserver.observe(target);,"this.resizeObserver.observe(document.body); }, "
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,127,this.resizeObserver.observe(document.body);,"},  scheduleRefresh() {"
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,132,cancelAnimationFrame(this.rafId);,}  this.rafId = requestAnimationFrame(() => {
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,135,this.rafId = requestAnimationFrame(() => {,"this.refreshAnnotation(); }); },"
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,154,this.annotation.remove();,"this.annotation = null; }, "
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,160,cancelAnimationFrame(this.rafId);,this.rafId = 0; } 
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,164,this.resizeObserver?.disconnect();,this.intersectionObserver?.disconnect(); this.resizeObserver = null; this.intersectionObserver = null;
+packages/rizzyui/src/js/lib/components/rzHighlighter.js,165,this.intersectionObserver?.disconnect();,this.resizeObserver = null; this.intersectionObserver = null; this.removeAnnotation();
+packages/rizzyui/src/js/lib/components/rzInputOTP.js,510,caretWrapper.classList.remove('hidden');,} else { caretWrapper.classList.add('hidden'); }
+packages/rizzyui/src/js/lib/components/rzMarkdown.js,19,"require(assets, {","success: function () { window.hljs.highlightAll(); },"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,38,"document.addEventListener('pointerdown', this.onDocumentPointerDown, true);","document.addEventListener('focusin', this.onDocumentFocusIn, true); window.addEventListener('blur', this.onWindowBlur); "
+packages/rizzyui/src/js/lib/components/rzMenubar.js,39,"document.addEventListener('focusin', this.onDocumentFocusIn, true);","window.addEventListener('blur', this.onWindowBlur);  this.$watch('currentMenuValue', () => {"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,40,"window.addEventListener('blur', this.onWindowBlur);"," this.$watch('currentMenuValue', () => { this.$nextTick(() => this.syncSubmenus());"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,42,"this.$watch('currentMenuValue', () => {","this.$nextTick(() => this.syncSubmenus()); }); },"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,47,destroy() {,"document.removeEventListener('pointerdown', this.onDocumentPointerDown, true); document.removeEventListener('focusin', this.onDocumentFocusIn, true); window.removeEventListener('blur', this.onWindowBlur);"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,48,"document.removeEventListener('pointerdown', this.onDocumentPointerDown, true);","document.removeEventListener('focusin', this.onDocumentFocusIn, true); window.removeEventListener('blur', this.onWindowBlur); },"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,49,"document.removeEventListener('focusin', this.onDocumentFocusIn, true);","window.removeEventListener('blur', this.onWindowBlur); }, "
+packages/rizzyui/src/js/lib/components/rzMenubar.js,50,"window.removeEventListener('blur', this.onWindowBlur);","},  isMenuOpen() {"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,157,this.$nextTick(() => requestAnimationFrame(() => this.focusFirstMenuItem(value)));,return; } 
+packages/rizzyui/src/js/lib/components/rzMenubar.js,350,this.closeTimer = setTimeout(() => {,"this.closeMenus(); }, this.closeDelayMs); },"
+packages/rizzyui/src/js/lib/components/rzMenubar.js,357,clearTimeout(this.closeTimer);,"this.closeTimer = null; } },"
+packages/rizzyui/src/js/lib/components/rzModal.js,1,import { createFocusScope } from '../../runtime/a11y/focusScope.js';,import { createDismissableLayer } from '../../runtime/a11y/dismissableLayer.js'; import { takeBufferedEvent } from '../../runtime/lazyEvents.js'; 
+packages/rizzyui/src/js/lib/components/rzModal.js,36,"window.addEventListener(this.eventTriggerName, this._openListener);","// SF-039: an open event sent before this dialog started. const buffered = takeBufferedEvent(this.eventTriggerName); if (buffered) this.$nextTick(() => this.openModal(new CustomEvent(this.eventTriggerName, { detail: buffered.detail })));"
+packages/rizzyui/src/js/lib/components/rzModal.js,48,"window.addEventListener(this.closeEventName, this._closeEventListener);"," // The closed panel is in the DOM as well (teleported to <body>), so fix its ARIA // references once it exists instead of only on open (RZUI-048). $refs of teleported"
+packages/rizzyui/src/js/lib/components/rzModal.js,58,"this.$watch('modalOpen', (value) => {","const currentWidth = document.body.offsetWidth; document.body.classList.toggle('overflow-hidden', value); const scrollBarWidth = document.body.offsetWidth - currentWidth;"
+packages/rizzyui/src/js/lib/components/rzModal.js,78,destroy() {,"if (this._openListener && this.eventTriggerName) window.removeEventListener(this.eventTriggerName, this._openListener); if (this._closeEventListener) window.removeEventListener(this.closeEventName, this._closeEventListener); this._deactivateAccessibility();"
+packages/rizzyui/src/js/lib/components/rzModal.js,79,"if (this._openListener && this.eventTriggerName) window.removeEventListener(this.eventTriggerName, this._openListener);","if (this._closeEventListener) window.removeEventListener(this.closeEventName, this._closeEventListener); this._deactivateAccessibility(); document.body.classList.remove('overflow-hidden');"
+packages/rizzyui/src/js/lib/components/rzModal.js,80,"if (this._closeEventListener) window.removeEventListener(this.closeEventName, this._closeEventListener);","this._deactivateAccessibility(); document.body.classList.remove('overflow-hidden'); document.body.style.setProperty('--page-scrollbar-width', `0px`);"
+packages/rizzyui/src/js/lib/components/rzModal.js,82,document.body.classList.remove('overflow-hidden');,"document.body.style.setProperty('--page-scrollbar-width', `0px`); }, "
+packages/rizzyui/src/js/lib/components/rzModal.js,106,this._focusScope?.deactivate();,"this._focusScope = createFocusScope(dialogElement, { fallbackFocus: dialogElement, // SF-032: a selector for the element that takes focus when the dialog opens."
+packages/rizzyui/src/js/lib/components/rzModal.js,107,"this._focusScope = createFocusScope(dialogElement, {","fallbackFocus: dialogElement, // SF-032: a selector for the element that takes focus when the dialog opens. initialFocus: this.$el.dataset.initialFocus || null,"
+packages/rizzyui/src/js/lib/components/rzModal.js,112,this._focusScope.activate();, this._unregisterLayer?.(); const dismissable = createDismissableLayer();
+packages/rizzyui/src/js/lib/components/rzModal.js,116,this._unregisterLayer = dismissable.registerLayer({,"id: this.modalId || undefined, root: dialogElement, onEscape: (event) => {"
+packages/rizzyui/src/js/lib/components/rzModal.js,131,this._unregisterLayer();,this._unregisterLayer = null; } if (this._focusScope) {
+packages/rizzyui/src/js/lib/components/rzModal.js,136,const restored = this._focusScope.deactivate();,"this._focusScope = null; // The scope activates after x-trap has already moved focus into the panel, so its // remembered element can be inside the panel that is closing. Return focus to the"
+packages/rizzyui/src/js/lib/components/rzModal.js,179,document.body.classList.remove('overflow-hidden');,"document.body.style.setProperty('--page-scrollbar-width', `0px`); } },"
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,133,requestAnimationFrame(() => this._focusContent(context.content));,"}); }, "
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,146,requestAnimationFrame(() => this.openMenu(id));,"} }, "
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,165,requestAnimationFrame(() => this.openMenu(id));,} } else { if (this.open && !this.isClosing) {
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,188,"this.closeTimeout = setTimeout(() => this.closeMenu(), 150);","},  /**"
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,197,clearTimeout(this.closeTimeout);,this.closeTimeout = null; } this.isClosing = false;
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,224,setTimeout(() => {,"oldEl.style.display = 'none'; }, 150); // Match animation duration }"
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,293,setTimeout(() => {,"contentEl.style.display = 'none'; }, 150); // Match animation duration }"
+packages/rizzyui/src/js/lib/components/rzNavigationMenu.js,307,setTimeout(() => {,"this.isClosing = false; }, 150); },"
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,32,this.observe();,return; } 
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,65,this.observer = new IntersectionObserver((entries) => {,"this.handleIntersect(entries); }, { threshold: 0.1 }); "
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,69,this.observer.observe(this.$el);,"},  handleIntersect(entries) {"
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,85,this.observer.disconnect();,this.observer = null; } 
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,101,this.delayTimer = window.setTimeout(() => {,"this.delayTimer = null; this.rafId = window.requestAnimationFrame((timestamp) => this.tick(timestamp)); }, this.delayMs);"
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,103,this.rafId = window.requestAnimationFrame((timestamp) => this.tick(timestamp));,"}, this.delayMs); }, "
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,125,this.rafId = window.requestAnimationFrame((nextTimestamp) => this.tick(nextTimestamp));,"},  formatNumber(value) {"
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,169,window.clearTimeout(this.delayTimer);,this.delayTimer = null; } 
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,174,window.cancelAnimationFrame(this.rafId);,"this.rafId = null; } },"
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,181,destroy() {,"this.cleanup(); }, "
+packages/rizzyui/src/js/lib/components/rzNumberTicker.js,189,this.observer.disconnect();,"this.observer = null; } },"
+packages/rizzyui/src/js/lib/components/rzPopover.js,1,import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';,"import { linkToTrigger } from '../../runtime/a11y/triggerReference.js'; import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'; "
+packages/rizzyui/src/js/lib/components/rzPopover.js,20,"this.$watch('open', (value) => {",this.ariaExpanded = value.toString(); this.dataState = value ? 'open' : 'closed'; 
+packages/rizzyui/src/js/lib/components/rzPopover.js,33,destroy() {,"this.teardownAutoUpdate(); this.unregisterLayer(); },"
+packages/rizzyui/src/js/lib/components/rzPopover.js,35,this.unregisterLayer();,"},  toggle() {"
+packages/rizzyui/src/js/lib/components/rzPopover.js,56,this.registerLayer();,await this.updatePosition(); this.startAutoUpdate(); 
+packages/rizzyui/src/js/lib/components/rzPopover.js,67,this.unregisterLayer();,"this.contentEl = null; }, "
+packages/rizzyui/src/js/lib/components/rzPopover.js,71,registerLayer() {,this.unregisterLayer(); if (!this.contentEl) { return;
+packages/rizzyui/src/js/lib/components/rzPopover.js,72,this.unregisterLayer();,if (!this.contentEl) { return; }
+packages/rizzyui/src/js/lib/components/rzPopover.js,77,this._unregisterLayer = registerDismissableLayer({,"id: this.$el.id || undefined, root: this.contentEl, onDismiss: () => {"
+packages/rizzyui/src/js/lib/components/rzPopover.js,87,unregisterLayer() {,if (this._unregisterLayer) { this._unregisterLayer(); this._unregisterLayer = null;
+packages/rizzyui/src/js/lib/components/rzPopover.js,89,this._unregisterLayer();,"this._unregisterLayer = null; } },"
+packages/rizzyui/src/js/lib/components/rzPopover.js,140,"this._cleanupAutoUpdate = autoUpdate(this.triggerEl, this.contentEl, () => {","void this.updatePosition(); }); },"
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,19,setTimeout(() => {,"self.updatePadding(); }, 50); // Update padding on window resize"
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,23,"window.addEventListener('resize', this.updatePadding);","}, /** * Executes the `destroy` operation."
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,29,destroy() {,"window.removeEventListener('resize', this.updatePadding); }, /**"
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,30,"window.removeEventListener('resize', this.updatePadding);","}, /** * Executes the `updatePadding` operation."
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,42,inputElem.classList.remove('text-transparent');,} return; }
+packages/rizzyui/src/js/lib/components/rzPrependInput.js,49,inputElem.classList.remove('text-transparent');,} }; }
+packages/rizzyui/src/js/lib/components/rzQuickReferenceContainer.js,21,window.requestAnimationFrame(() => {,"this.currentHeadingId = id; }); },"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,30,"viewport.addEventListener('scroll', this.onScroll, { passive: true });", const update = () => this.update(); this._roViewport = new ResizeObserver(update);
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,33,this._roViewport = new ResizeObserver(update);,this._roContent = new ResizeObserver(update); this._roViewport.observe(viewport); if (this.$refs.content) this._roContent.observe(this.$refs.content);
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,34,this._roContent = new ResizeObserver(update);,this._roViewport.observe(viewport); if (this.$refs.content) this._roContent.observe(this.$refs.content); 
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,35,this._roViewport.observe(viewport);,if (this.$refs.content) this._roContent.observe(this.$refs.content);  this.setState(this.type === 'always' ? 'visible' : 'hidden');
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,36,if (this.$refs.content) this._roContent.observe(this.$refs.content);, this.setState(this.type === 'always' ? 'visible' : 'hidden'); this.update();
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,47,destroy() {,"if (this._viewport) this._viewport.removeEventListener('scroll', this.onScroll); window.removeEventListener('pointermove', this.onPointerMove); window.removeEventListener('pointerup', this.onPointerUp);"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,48,"if (this._viewport) this._viewport.removeEventListener('scroll', this.onScroll);","window.removeEventListener('pointermove', this.onPointerMove); window.removeEventListener('pointerup', this.onPointerUp); this._roViewport?.disconnect();"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,49,"window.removeEventListener('pointermove', this.onPointerMove);","window.removeEventListener('pointerup', this.onPointerUp); this._roViewport?.disconnect(); this._roContent?.disconnect();"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,50,"window.removeEventListener('pointerup', this.onPointerUp);",this._roViewport?.disconnect(); this._roContent?.disconnect(); if (this.hideTimer) window.clearTimeout(this.hideTimer);
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,51,this._roViewport?.disconnect();,"this._roContent?.disconnect(); if (this.hideTimer) window.clearTimeout(this.hideTimer); },"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,52,this._roContent?.disconnect();,"if (this.hideTimer) window.clearTimeout(this.hideTimer); }, "
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,53,if (this.hideTimer) window.clearTimeout(this.hideTimer);,"},  /**"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,171,if (this.hideTimer) window.clearTimeout(this.hideTimer);,"this.hideTimer = window.setTimeout(() => this.setState('hidden'), this.scrollHideDelay); } },"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,172,"this.hideTimer = window.setTimeout(() => this.setState('hidden'), this.scrollHideDelay);","} }, "
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,182,if (this.hideTimer) window.clearTimeout(this.hideTimer);,"this.setState('visible'); } },"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,193,if (this.hideTimer) window.clearTimeout(this.hideTimer);,"this.hideTimer = window.setTimeout(() => this.setState('hidden'), this.scrollHideDelay); } },"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,194,"this.hideTimer = window.setTimeout(() => this.setState('hidden'), this.scrollHideDelay);","} }, "
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,241,"window.addEventListener('pointermove', this.onPointerMove);","window.addEventListener('pointerup', this.onPointerUp, { once: true }); }, "
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,242,"window.addEventListener('pointerup', this.onPointerUp, { once: true });","},  /**"
+packages/rizzyui/src/js/lib/components/rzScrollArea.js,277,"window.removeEventListener('pointermove', this.onPointerMove);","}, }; }"
+packages/rizzyui/src/js/lib/components/rzSheet.js,1,import { createFocusScope } from '../../runtime/a11y/focusScope.js';,import { takeBufferedEvent } from '../../runtime/lazyEvents.js'; import { removeMissingReferences } from '../../runtime/a11y/triggerReference.js'; import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
+packages/rizzyui/src/js/lib/components/rzSheet.js,4,import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';, export default function rzSheet() { return {
+packages/rizzyui/src/js/lib/components/rzSheet.js,30,"window.addEventListener(openEvent, this._onOpenEvent);",// SF-039: an open event sent before this sheet started. const buffered = takeBufferedEvent(openEvent); if (buffered) this.$nextTick(() => this._onOpenEvent({ detail: buffered.detail }));
+packages/rizzyui/src/js/lib/components/rzSheet.js,35,"window.addEventListener(closeEvent, this._onCloseEvent);","this._eventNames = { openEvent, closeEvent };  // D-24: rz:sheet:open and rz:sheet:close notify state changes. Close fires after focus has"
+packages/rizzyui/src/js/lib/components/rzSheet.js,41,"this.$watch('open', (isOpen) => {",if (isOpen) { this.registerInteractions(); this.applyClosedState(false);
+packages/rizzyui/src/js/lib/components/rzSheet.js,78,this.unregisterLayer = registerDismissableLayer({,"root: panel, onDismiss: ({ reason }) => { if (!this.open) return;"
+packages/rizzyui/src/js/lib/components/rzSheet.js,96,requestAnimationFrame(() => activate(attempt + 1));,"return; } this.focusScope = createFocusScope(panel, {"
+packages/rizzyui/src/js/lib/components/rzSheet.js,99,"this.focusScope = createFocusScope(panel, {","fallbackFocus: panel, // SF-032: a selector for the element that takes focus when the sheet opens. initialFocus: this.$el.dataset.initialFocus || null,"
+packages/rizzyui/src/js/lib/components/rzSheet.js,104,this.focusScope.activate();,}; this.$nextTick(() => activate(0)); }
+packages/rizzyui/src/js/lib/components/rzSheet.js,110,destroy() {,"// Alpine calls destroy() when the sheet is removed (for example replaced by an htmx // swap). Without this, an open sheet would leave its dismissable layer, and that // layer's document listeners, registered after the DOM is gone."
+packages/rizzyui/src/js/lib/components/rzSheet.js,115,"if (this._eventNames?.openEvent) window.removeEventListener(this._eventNames.openEvent, this._onOpenEvent);","if (this._eventNames) window.removeEventListener(this._eventNames.closeEvent, this._onCloseEvent); }, "
+packages/rizzyui/src/js/lib/components/rzSheet.js,116,"if (this._eventNames) window.removeEventListener(this._eventNames.closeEvent, this._onCloseEvent);","},  teardownInteractions() {"
+packages/rizzyui/src/js/lib/components/rzSheet.js,121,this.focusScope.deactivate();,this.focusScope = null; } 
+packages/rizzyui/src/js/lib/components/rzSheet.js,126,this.unregisterLayer();,"this.unregisterLayer = null; } },"
+packages/rizzyui/src/js/lib/components/rzSidebar.js,54,"this.$watch('open', (value) => {",if (this.cookieName) { document.cookie = `${this.cookieName}=${value}; path=/; max-age=604800`; }
+packages/rizzyui/src/js/lib/components/rzSidebar.js,62,"this.$watch('openMobile', (value) => {",if (this._lastOpenMobile === value) { return; }
+packages/rizzyui/src/js/lib/components/rzSidebar.js,72,"this.$watch('isMobile', () => {","this.openMobile = false; emitSidebarEvent(this.$el, 'rz:sidebar:breakpoint-change', this.stateDetail()); });"
+packages/rizzyui/src/js/lib/components/rzSidebar.js,81,destroy() {,"if (this._keydownHandler) { window.removeEventListener('keydown', this._keydownHandler); this._keydownHandler = null;"
+packages/rizzyui/src/js/lib/components/rzSidebar.js,83,"window.removeEventListener('keydown', this._keydownHandler);",this._keydownHandler = null; } 
+packages/rizzyui/src/js/lib/components/rzSidebar.js,88,"window.removeEventListener('resize', this._resizeHandler);",this._resizeHandler = null; } 
+packages/rizzyui/src/js/lib/components/rzSidebar.js,101,this.destroy();,"sidebarInstances.set(this.$el, this);  this._keydownHandler = (event) => {"
+packages/rizzyui/src/js/lib/components/rzSidebar.js,119,"window.addEventListener('keydown', this._keydownHandler);","window.addEventListener('resize', this._resizeHandler); }, "
+packages/rizzyui/src/js/lib/components/rzSidebar.js,120,"window.addEventListener('resize', this._resizeHandler);","},  /**"
+packages/rizzyui/src/js/lib/components/rzSlider.js,42,"require(assets, nonce);","} }, "
+packages/rizzyui/src/js/lib/components/rzTabs.js,14,this._observer = new MutationObserver(() => {,this.refreshTriggers(); this._ensureSelectedTab(); });
+packages/rizzyui/src/js/lib/components/rzTabs.js,18,"this._observer.observe(this.$el, { childList: true, subtree: true });", this.refreshTriggers(); 
+packages/rizzyui/src/js/lib/components/rzTabs.js,33,destroy() {,if (this._observer) { this._observer.disconnect(); this._observer = null;
+packages/rizzyui/src/js/lib/components/rzTabs.js,35,this._observer.disconnect();,"this._observer = null; } },"
+packages/rizzyui/src/js/lib/components/rzToggle.js,30,"this.$watch('pressed', (pressed) => {","const input = this.$el.querySelector(':scope > input[data-toggle-input]'); if (input) input.disabled = !pressed; this.$el.dispatchEvent(new CustomEvent('rz:toggle:change', {"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,52,"this.$watch('open', (value) => {","const controlledOpen = this.getBooleanDataset('open', value); const nextOpen = this.isControlledOpenState ? controlledOpen : value; "
+packages/rizzyui/src/js/lib/components/rzTooltip.js,166,"this.triggerEl.addEventListener('pointerenter', this.interactionHandlers.triggerPointerEnter);","this.triggerEl.addEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave); this.triggerEl.addEventListener('focus', this.interactionHandlers.triggerFocus); this.triggerEl.addEventListener('blur', this.interactionHandlers.triggerBlur);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,167,"this.triggerEl.addEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave);","this.triggerEl.addEventListener('focus', this.interactionHandlers.triggerFocus); this.triggerEl.addEventListener('blur', this.interactionHandlers.triggerBlur); this.triggerEl.addEventListener('keydown', this.interactionHandlers.triggerKeydown);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,168,"this.triggerEl.addEventListener('focus', this.interactionHandlers.triggerFocus);","this.triggerEl.addEventListener('blur', this.interactionHandlers.triggerBlur); this.triggerEl.addEventListener('keydown', this.interactionHandlers.triggerKeydown); "
+packages/rizzyui/src/js/lib/components/rzTooltip.js,169,"this.triggerEl.addEventListener('blur', this.interactionHandlers.triggerBlur);","this.triggerEl.addEventListener('keydown', this.interactionHandlers.triggerKeydown);  if (this.contentEl) {"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,170,"this.triggerEl.addEventListener('keydown', this.interactionHandlers.triggerKeydown);"," if (this.contentEl) { this.contentEl.addEventListener('pointerenter', this.interactionHandlers.contentPointerEnter);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,173,"this.contentEl.addEventListener('pointerenter', this.interactionHandlers.contentPointerEnter);","this.contentEl.addEventListener('pointerleave', this.interactionHandlers.contentPointerLeave); this.contentEl.addEventListener('keydown', this.interactionHandlers.contentKeydown); }"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,174,"this.contentEl.addEventListener('pointerleave', this.interactionHandlers.contentPointerLeave);","this.contentEl.addEventListener('keydown', this.interactionHandlers.contentKeydown); } },"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,175,"this.contentEl.addEventListener('keydown', this.interactionHandlers.contentKeydown);","} }, "
+packages/rizzyui/src/js/lib/components/rzTooltip.js,189,"this.triggerEl.removeEventListener('pointerenter', this.interactionHandlers.triggerPointerEnter);","this.triggerEl.removeEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave); this.triggerEl.removeEventListener('focus', this.interactionHandlers.triggerFocus); this.triggerEl.removeEventListener('blur', this.interactionHandlers.triggerBlur);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,190,"this.triggerEl.removeEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave);","this.triggerEl.removeEventListener('focus', this.interactionHandlers.triggerFocus); this.triggerEl.removeEventListener('blur', this.interactionHandlers.triggerBlur); this.triggerEl.removeEventListener('keydown', this.interactionHandlers.triggerKeydown);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,191,"this.triggerEl.removeEventListener('focus', this.interactionHandlers.triggerFocus);","this.triggerEl.removeEventListener('blur', this.interactionHandlers.triggerBlur); this.triggerEl.removeEventListener('keydown', this.interactionHandlers.triggerKeydown); }"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,192,"this.triggerEl.removeEventListener('blur', this.interactionHandlers.triggerBlur);","this.triggerEl.removeEventListener('keydown', this.interactionHandlers.triggerKeydown); } "
+packages/rizzyui/src/js/lib/components/rzTooltip.js,193,"this.triggerEl.removeEventListener('keydown', this.interactionHandlers.triggerKeydown);",}  if (this.contentEl) {
+packages/rizzyui/src/js/lib/components/rzTooltip.js,197,"this.contentEl.removeEventListener('pointerenter', this.interactionHandlers.contentPointerEnter);","this.contentEl.removeEventListener('pointerleave', this.interactionHandlers.contentPointerLeave); this.contentEl.removeEventListener('keydown', this.interactionHandlers.contentKeydown); }"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,198,"this.contentEl.removeEventListener('pointerleave', this.interactionHandlers.contentPointerLeave);","this.contentEl.removeEventListener('keydown', this.interactionHandlers.contentKeydown); } "
+packages/rizzyui/src/js/lib/components/rzTooltip.js,199,"this.contentEl.removeEventListener('keydown', this.interactionHandlers.contentKeydown);",}  this.interactionHandlers = null;
+packages/rizzyui/src/js/lib/components/rzTooltip.js,212,"this.cleanupAutoUpdate = autoUpdate(this.triggerEl, this.contentEl, () => {","this.updatePosition(); }); },"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,232,destroy() {,this.clearTimers(); this.stopAutoUpdate(); this.unbindInteractionEvents();
+packages/rizzyui/src/js/lib/components/rzTooltip.js,240,window.clearTimeout(this.openDelayTimer);,this.openDelayTimer = null; } 
+packages/rizzyui/src/js/lib/components/rzTooltip.js,245,window.clearTimeout(this.closeDelayTimer);,this.closeDelayTimer = null; } 
+packages/rizzyui/src/js/lib/components/rzTooltip.js,250,window.clearTimeout(this.skipDelayTimer);,"this.skipDelayTimer = null; } },"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,266,window.clearTimeout(this.skipDelayTimer);,}  this.skipDelayActive = true;
+packages/rizzyui/src/js/lib/components/rzTooltip.js,270,this.skipDelayTimer = window.setTimeout(() => {,"this.skipDelayActive = false; this.skipDelayTimer = null; }, this.skipDelayDuration);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,284,window.clearTimeout(this.closeDelayTimer);,this.closeDelayTimer = null; } 
+packages/rizzyui/src/js/lib/components/rzTooltip.js,295,window.clearTimeout(this.openDelayTimer);,}  this.openDelayTimer = window.setTimeout(() => {
+packages/rizzyui/src/js/lib/components/rzTooltip.js,298,this.openDelayTimer = window.setTimeout(() => {,"this.open = true; this.openDelayTimer = null; }, delay);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,312,window.clearTimeout(this.openDelayTimer);,this.openDelayTimer = null; } 
+packages/rizzyui/src/js/lib/components/rzTooltip.js,322,window.clearTimeout(this.closeDelayTimer);,}  this.closeDelayTimer = window.setTimeout(() => {
+packages/rizzyui/src/js/lib/components/rzTooltip.js,325,this.closeDelayTimer = window.setTimeout(() => {,"this.open = false; this.closeDelayTimer = null; }, this.closeDelayDuration);"
+packages/rizzyui/src/js/lib/components/rzTooltip.js,370,window.clearTimeout(this.closeDelayTimer);,"this.closeDelayTimer = null; } },"
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,95,this.observer = new IntersectionObserver((entries) => {,const entry = entries[0]; if (!entry || !entry.isIntersecting) { return;
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,104,this.observer.disconnect();,"this.observer = null; } }, { threshold: 0.3 });"
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,109,this.observer.observe(this.$el);,"},  start() {"
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,124,this.timerId = window.setTimeout(() => {,"this.tick(); }, delay); },"
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,244,window.clearTimeout(this.timerId);,"this.timerId = null; } },"
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,249,destroy() {,this.clearTimer();  if (this.observer) {
+packages/rizzyui/src/js/lib/components/rzTypingAnimation.js,253,this.observer.disconnect();,this.observer = null; } }
+packages/rizzyui/src/js/lib/directives/flexrender.js,68,el.appendChild(finalNode);,"}  function applyRenderable(el, renderable, payload, mode, options) {"
+packages/rizzyui/src/js/lib/directives/mobile.js,129,"mql.addEventListener('change', onChange);","window.addEventListener('resize', onResize, { passive: true });  // Cleanup on component destroy"
+packages/rizzyui/src/js/lib/directives/mobile.js,130,"window.addEventListener('resize', onResize, { passive: true });", // Cleanup on component destroy cleanup(() => {
+packages/rizzyui/src/js/lib/directives/mobile.js,134,"mql.removeEventListener('change', onChange);","window.removeEventListener('resize', onResize); }); });"
+packages/rizzyui/src/js/lib/directives/mobile.js,135,"window.removeEventListener('resize', onResize);",}); }); }
+packages/rizzyui/src/js/lib/notify/rzToastIcons.js,19,svg.appendChild(path);,"}  function appendCircle(svg, cx, cy, r) {"
+packages/rizzyui/src/js/lib/notify/rzToastIcons.js,27,svg.appendChild(circle);,}  export function createCloseIcon() {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,26,if (typeof requestAnimationFrame === 'function') {,requestAnimationFrame(callback); return; }
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,27,requestAnimationFrame(callback);,return; } 
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,31,"window.setTimeout(callback, 0);",}  function forceLayout(element) {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,122,"window.removeEventListener('blur', this.boundWindowBlur);","window.removeEventListener('focus', this.boundWindowFocus); window.addEventListener('blur', this.boundWindowBlur); window.addEventListener('focus', this.boundWindowFocus);"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,123,"window.removeEventListener('focus', this.boundWindowFocus);","window.addEventListener('blur', this.boundWindowBlur); window.addEventListener('focus', this.boundWindowFocus); this.initialized = true;"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,124,"window.addEventListener('blur', this.boundWindowBlur);","window.addEventListener('focus', this.boundWindowFocus); this.initialized = true; return this;"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,125,"window.addEventListener('focus', this.boundWindowFocus);",this.initialized = true; return this; }
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,232,"window.setTimeout(() => this.removeToast(toast, reason), toast.options.speed);",return true; } 
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,359,stack.appendChild(element);,}  captureStackPositions(stack) {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,390,window.setTimeout(() => {,"if (item.style.transition?.includes('cubic-bezier(0.22, 1, 0.36, 1)')) { item.style.transition = ''; }"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,437,"closeButton.addEventListener('click', () => this.dismiss(toast.id, 'close-button'));","}  const actionButton = element.querySelector('[data-slot=""toast-action-button""]');"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,442,"actionButton.addEventListener('click', () => this.invokeAction(toast));",}  if (toast.options.pauseOnHover) {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,446,"element.addEventListener('mouseenter', () => this.pauseTimer(toast));","element.addEventListener('mouseleave', () => this.resumeTimer(toast)); } "
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,447,"element.addEventListener('mouseleave', () => this.resumeTimer(toast));",}  if (toast.options.pauseOnFocus) {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,451,"element.addEventListener('focusin', () => this.pauseTimer(toast));","element.addEventListener('focusout', () => this.resumeTimer(toast)); } "
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,452,"element.addEventListener('focusout', () => this.resumeTimer(toast));","}  element.addEventListener('keydown', event => {"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,455,"element.addEventListener('keydown', event => {","if (event.key === 'Escape' && toast.options.closeOnEscape && element.contains(document.activeElement)) { event.stopPropagation(); this.dismiss(toast.id, 'escape');"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,494,"toast.timerId = window.setTimeout(() => this.dismiss(toast.id, 'timeout'), toast.remaining);",}  clearTimer(toast) {
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,499,window.clearTimeout(toast.timerId);,toast.timerId = null; } }
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,673,"window.addEventListener(name, listener);","document.addEventListener(name, listener); }); }"
+packages/rizzyui/src/js/lib/notify/rzToastManager.js,674,"document.addEventListener(name, listener);",}); } }
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,90,parent.appendChild(element);,return element; } 
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,106,iconContainer.appendChild(loading);,return iconContainer; } 
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,117,iconContainer.appendChild(pulse);,iconContainer.appendChild(icon);  return iconContainer;
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,118,iconContainer.appendChild(icon);, return iconContainer; }
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,135,actionContainer.appendChild(actionButton);,return actionContainer; } 
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,156,button.appendChild(icon);,return button; } 
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,171,track.appendChild(indicator);,return track; } 
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,187,root.appendChild(inner);," const iconContainer = createIconContainer(toast, classMap); if (iconContainer) {"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,191,inner.appendChild(iconContainer);,"}  const content = createSlotElement('div', 'contentContainer');"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,196,inner.appendChild(content);," renderTextSlot(content, 'div', 'title', toast.options.title, toast, classMap); renderTextSlot(content, 'div', 'description', toast.options.text, toast, classMap);"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,201,content.appendChild(toast.options.html.cloneNode(true));,"}  const action = createAction(toast, classMap);"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,206,content.appendChild(action);,"}  const closeButton = createCloseButton(toast, classMap);"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,211,inner.appendChild(closeButton);,"}  const progress = createProgress(toast, classMap);"
+packages/rizzyui/src/js/lib/notify/rzToastRenderer.js,216,root.appendChild(progress);,}  toast.elements = { root };
+packages/rizzyui/src/js/lib/notify/toast.js,56,const method = add ? 'addEventListener' : 'removeEventListener';,"[window, document].forEach(target => { if (typeof target[method] === 'function') { target[method](name, onInputEvent);"
+packages/rizzyui/src/js/lib/notify/toast.js,135,": window.setTimeout(check, 200));"," if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', schedule, { once: true });"
+packages/rizzyui/src/js/lib/notify/toast.js,138,"document.addEventListener('DOMContentLoaded', schedule, { once: true });",} else { schedule(); }
+packages/rizzyui/src/js/lib/stores.js,31,"window.addEventListener(themeController.eventName, this._onThemeChange);","}  // Always resync state on init, even if we were already listening,"
+packages/rizzyui/src/js/lib/theme.js,54,if (typeof this._mq.addEventListener === 'function') {,"this._mq.addEventListener('change', this._onMqChange); } else if (typeof this._mq.addListener === 'function') { this._mq.addListener(this._onMqChange);"
+packages/rizzyui/src/js/lib/theme.js,55,"this._mq.addEventListener('change', this._onMqChange);",} else if (typeof this._mq.addListener === 'function') { this._mq.addListener(this._onMqChange); }
+packages/rizzyui/src/js/lib/theme.js,70,"window.addEventListener('storage', this._onStorage);",}  destroy() {
+packages/rizzyui/src/js/lib/theme.js,73,destroy() {,if (!this._initialized) return; this._initialized = false; 
+packages/rizzyui/src/js/lib/theme.js,78,if (typeof this._mq.removeEventListener === 'function') {,"this._mq.removeEventListener('change', this._onMqChange); } else if (typeof this._mq.removeListener === 'function') { this._mq.removeListener(this._onMqChange);"
+packages/rizzyui/src/js/lib/theme.js,79,"this._mq.removeEventListener('change', this._onMqChange);",} else if (typeof this._mq.removeListener === 'function') { this._mq.removeListener(this._onMqChange); }
+packages/rizzyui/src/js/lib/theme.js,86,"window.removeEventListener('storage', this._onStorage);",}  this._onMqChange = null;
+packages/rizzyui/src/js/runtime/a11y/activeDescendant.js,211,if (container?.addEventListener) {,"container.addEventListener('keydown', onKeydown); } "
+packages/rizzyui/src/js/runtime/a11y/activeDescendant.js,212,"container.addEventListener('keydown', onKeydown);",}  return {
+packages/rizzyui/src/js/runtime/a11y/activeDescendant.js,216,destroy() {,"container?.removeEventListener?.('keydown', onKeydown); }, clear,"
+packages/rizzyui/src/js/runtime/a11y/activeDescendant.js,217,"container?.removeEventListener?.('keydown', onKeydown);","}, clear, reset: clear,"
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,140,"document.addEventListener('keydown', onDocumentKeyDown, true);","document.addEventListener('pointerdown', onDocumentPointerDown, true); document.addEventListener('focusin', onDocumentFocusIn, true); "
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,141,"document.addEventListener('pointerdown', onDocumentPointerDown, true);","document.addEventListener('focusin', onDocumentFocusIn, true);  listenersAttached = true;"
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,142,"document.addEventListener('focusin', onDocumentFocusIn, true);", listenersAttached = true; }
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,152,"document.removeEventListener('keydown', onDocumentKeyDown, true);","document.removeEventListener('pointerdown', onDocumentPointerDown, true); document.removeEventListener('focusin', onDocumentFocusIn, true); "
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,153,"document.removeEventListener('pointerdown', onDocumentPointerDown, true);","document.removeEventListener('focusin', onDocumentFocusIn, true);  listenersAttached = false;"
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,154,"document.removeEventListener('focusin', onDocumentFocusIn, true);", listenersAttached = false; }
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,173,export function registerDismissableLayer(options) {,if (!options || !isNode(options.root)) { throw new Error('registerDismissableLayer requires a valid root element.'); }
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,175,throw new Error('registerDismissableLayer requires a valid root element.');,}  if (typeof options.onDismiss !== 'function') {
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,179,throw new Error('registerDismissableLayer requires an onDismiss callback.');,}  const layer = {
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,197,return function unregisterDismissableLayer() {,if (unregistered) { return; }
+packages/rizzyui/src/js/runtime/a11y/dismissableLayer.js,222,registerLayer: registerDismissableLayer,}; }
+packages/rizzyui/src/js/runtime/a11y/focusScope.js,33,"export function createFocusScope(container, options = {}) {",if (!container || container.nodeType !== 1) { throw new Error('[RizzyUI] createFocusScope requires a valid container element.'); }
+packages/rizzyui/src/js/runtime/a11y/focusScope.js,35,throw new Error('[RizzyUI] createFocusScope requires a valid container element.');,}  const config = {
+packages/rizzyui/src/js/runtime/a11y/focusScope.js,108,"container.addEventListener('keydown', onKeyDown, true);","return focusInitialTarget(); }, "
+packages/rizzyui/src/js/runtime/a11y/focusScope.js,116,"container.removeEventListener('keydown', onKeyDown, true);",removeFromStack(api);  if (previouslyFocused && previouslyFocused.isConnected && isFocusable(previouslyFocused)) {
+packages/rizzyui/src/js/runtime/a11y/index.js,1,export { createFocusScope } from './focusScope.js';,"export { linkToTrigger, removeMissingReferences } from './triggerReference.js'; export { createDismissableLayer } from './dismissableLayer.js'; export { createRovingFocusGroup } from './rovingFocusGroup.js';"
+packages/rizzyui/src/js/runtime/a11y/liveAnnouncer.js,80,setTimeout(() => {,if (region) { region.textContent = ''; }
+packages/rizzyui/src/js/runtime/a11y/liveAnnouncer.js,95,setTimeout(() => {,"region.textContent = message; clearRegion(region, options.clearDelayMs); }, 16);"
+packages/rizzyui/src/js/runtime/a11y/liveAnnouncer.js,120,politeTimer = setTimeout(() => {,"flushPoliteQueue(options); }, options.politeIntervalMs); }"
+packages/rizzyui/src/js/runtime/a11y/liveAnnouncer.js,191,clearTimeout(politeTimer);,politeTimer = null; } 
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,63,if (!container || typeof container.addEventListener !== 'function') {,throw new Error('createRovingFocusGroup requires a valid container element.'); } 
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,219,"container.addEventListener('keydown', handleKeyboard);","container.addEventListener('pointerdown', handlePointer); container.addEventListener('click', handlePointer); "
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,220,"container.addEventListener('pointerdown', handlePointer);","container.addEventListener('click', handlePointer);  updateItems();"
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,221,"container.addEventListener('click', handlePointer);", updateItems(); 
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,226,destroy() {,"container.removeEventListener('keydown', handleKeyboard); container.removeEventListener('pointerdown', handlePointer); container.removeEventListener('click', handlePointer);"
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,227,"container.removeEventListener('keydown', handleKeyboard);","container.removeEventListener('pointerdown', handlePointer); container.removeEventListener('click', handlePointer); },"
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,228,"container.removeEventListener('pointerdown', handlePointer);","container.removeEventListener('click', handlePointer); }, updateItems,"
+packages/rizzyui/src/js/runtime/a11y/rovingFocusGroup.js,229,"container.removeEventListener('click', handlePointer);","}, updateItems, setActiveIndex,"
+packages/rizzyui/src/js/runtime/a11y/typeahead.js,43,"const setTimer = options.setTimer ?? ((fn, delay) => globalThis.setTimeout(fn, delay));",const clearTimer = options.clearTimer ?? ((timer) => globalThis.clearTimeout(timer));  let buffer = '';
+packages/rizzyui/src/js/runtime/a11y/typeahead.js,44,const clearTimer = options.clearTimer ?? ((timer) => globalThis.clearTimeout(timer));, let buffer = ''; let timer = null;
+packages/rizzyui/src/js/runtime/alpineOrphanCleanup.js,31,"observer.observe(doc.documentElement, { childList: true, subtree: true });", const disconnect = () => { observer.disconnect();
+packages/rizzyui/src/js/runtime/alpineOrphanCleanup.js,34,observer.disconnect();,delete doc.documentElement.__rizzyUIOrphanCleanup; }; doc.documentElement.__rizzyUIOrphanCleanup = disconnect;
+packages/rizzyui/src/js/runtime/asyncComponentRegistrar.js,43,"document.addEventListener('alpine:init', flushPending, { once: true });",} }
+packages/rizzyui/src/js/runtime/htmxTeleportBridge.js,29,"observer.observe(doc.body, { childList: true });", const disconnect = () => { observer.disconnect();
+packages/rizzyui/src/js/runtime/htmxTeleportBridge.js,32,observer.disconnect();,delete doc.body.__rizzyUIHtmxBridge; }; doc.body.__rizzyUIHtmxBridge = disconnect;
+packages/rizzyui/src/js/runtime/lazyEvents.js,43,"win.addEventListener(name, listener);",};  const scan = (root) => {
+packages/rizzyui/src/js/runtime/lazyEvents.js,62,"observer.observe(doc.body, { childList: true, subtree: true });",}  installed = () => {
+packages/rizzyui/src/js/runtime/lazyEvents.js,66,observer?.disconnect();,"for (const [name, listener] of listeners) win.removeEventListener(name, listener); listeners.clear(); pending.clear();"
+packages/rizzyui/src/js/runtime/lazyEvents.js,67,"for (const [name, listener] of listeners) win.removeEventListener(name, listener);",listeners.clear(); pending.clear(); installed = null;
+packages/rizzyui/src/js/runtime/lazyEvents.js,102,"const frame = typeof win.requestAnimationFrame === 'function' ? win.requestAnimationFrame.bind(win) : (fn) => setTimeout(fn, 16);",return new Promise((resolve) => { const check = () => { if (pendingComponents(doc).length === 0) return resolve(true);
+packages/rizzyui/src/js/runtime/serverErrorToasts.js,16,if (!doc || typeof doc.addEventListener !== 'function' || typeof toast?.error !== 'function') {,return () => {}; } 
+packages/rizzyui/src/js/runtime/serverErrorToasts.js,26,"doc.addEventListener('rz:server-error', onServerError);","doc.addEventListener('htmx:error', onNetworkError);  const uninstall = () => {"
+packages/rizzyui/src/js/runtime/serverErrorToasts.js,27,"doc.addEventListener('htmx:error', onNetworkError);"," const uninstall = () => { doc.removeEventListener('rz:server-error', onServerError);"
+packages/rizzyui/src/js/runtime/serverErrorToasts.js,30,"doc.removeEventListener('rz:server-error', onServerError);","doc.removeEventListener('htmx:error', onNetworkError); delete doc.__rizzyUIServerErrorToasts; };"
+packages/rizzyui/src/js/runtime/serverErrorToasts.js,31,"doc.removeEventListener('htmx:error', onNetworkError);",delete doc.__rizzyUIServerErrorToasts; }; doc.__rizzyUIServerErrorToasts = uninstall;

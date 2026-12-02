@@ -25,4 +25,10 @@
         <RzButton id="load-fragment" hx-get="/_tests/codebehind/fragment" hx-target="#swap-host" hx-swap="innerHTML">Load fragment</RzButton>
         <div id="swap-host"></div>
     </section>
+
+    <section aria-labelledby="lifetime-heading" class="space-y-3">
+        <h2 id="lifetime-heading" class="text-lg font-medium">Lifetime (CAC-003)</h2>
+        <div id="slow-removed"><HarnessSlowReady Label="removed" /></div>
+        <div id="slow-kept"><HarnessSlowReady Label="kept" /></div>
+    </section>
 </div>

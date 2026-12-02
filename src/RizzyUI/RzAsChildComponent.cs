@@ -55,6 +55,41 @@ public abstract partial class RzAsChildComponent : RzComponent
     [Parameter] public bool AsChild { get; set; }
 
     /// <summary>
+    /// Whether an <c>AsChild</c> button child gets <c>type="button"</c> when it declares no type, so that
+    /// it does not submit a surrounding form. True for triggers (components whose name ends in
+    /// <c>Trigger</c> and that render a <c>&lt;button&gt;</c>): they open or toggle something and never
+    /// submit. Close and action components (<c>DialogClose</c>, <c>AlertDialogAction</c>) keep the native
+    /// default, because a form in a dialog may use them as its submit button.
+    /// </summary>
+    protected virtual bool ChildButtonIsTypeButton =>
+        string.Equals(DefaultElement, "button", StringComparison.OrdinalIgnoreCase)
+        && GetType().Name.EndsWith("Trigger", StringComparison.Ordinal);
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (!AsChild) WarnInteractiveChild();
+    }
+
+    /// <summary>
+    /// A component that renders its own <c>&lt;button&gt;</c> or <c>&lt;a&gt;</c> around a child that is itself
+    /// interactive (<c>&lt;DialogTrigger&gt;&lt;RzButton&gt;</c> without <c>AsChild</c>) produces invalid HTML. The
+    /// browser closes the outer button when the inner one starts, so the trigger renders empty and the
+    /// visible child does nothing. Reported as a Development warning naming the fix.
+    /// </summary>
+    private void WarnInteractiveChild()
+    {
+        var element = EffectiveElement;
+        if (!string.Equals(element, "button", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(element, "a", StringComparison.OrdinalIgnoreCase))
+            return;
+        if (InteractiveChildRoot(GetAsChildContent()) is not { } child)
+            return;
+        RzDirectiveRules.WarnNestedInteractive(DirectiveServices, GetType(), element.ToLowerInvariant(), child);
+    }
+
+    /// <summary>
     /// Renders the component in asChild mode by cloning the specified child content and merging component attributes onto it.
     /// Throws an <see cref="InvalidOperationException"/> if <see cref="AsChild"/> is &lt;c&gt;false&lt;/c&gt; or if the required content is missing.
     /// </summary>
@@ -70,6 +105,13 @@ public abstract partial class RzAsChildComponent : RzComponent
         if (asChildContent != null)
         {
             var attributes = GetComponentAttributes();
+            // A trigger's own <button> is type="button"; its AsChild button child must not submit a
+            // surrounding form either. An explicit type on the child still wins (D-20).
+            if (ChildButtonIsTypeButton && !attributes.ContainsKey("type")
+                && InteractiveChildRoot(asChildContent) is "<button>" or nameof(RzButton))
+            {
+                attributes = new Dictionary<string, object?>(attributes, StringComparer.OrdinalIgnoreCase) { ["type"] = "button" };
+            }
             var cloned = CloneFragment(asChildContent, attributes);
             builder.AddContent(0, cloned);
         }

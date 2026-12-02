@@ -2,6 +2,9 @@ import { require } from '../../runtime/rizzyRequire.js';
 
 
 export default function rzCombobox() {
+    // CAC-012: set by destroy(); an asset load that finishes later must not build a widget.
+    let destroyed = false;
+
     return {
         tomSelect: null,
         _selectAriaHidden: null,
@@ -20,7 +23,7 @@ export default function rzCombobox() {
 
             if (assets.length > 0 && typeof require === 'function') {
                 require(assets, {
-                    success: () => this.initTomSelect(),
+                    success: () => { if (!destroyed) this.initTomSelect(); },
                     error: (err) => console.error('RzCombobox: Failed to load assets.', err)
                 }, nonce);
             } else if (window.TomSelect) {
@@ -33,6 +36,7 @@ export default function rzCombobox() {
          * @returns {any} Returns the result of `initTomSelect` when applicable.
          */
         initTomSelect() {
+            if (destroyed || this.tomSelect) return;
             const selectEl = this.$refs.selectInput;
             if (!selectEl) return;
 
@@ -82,10 +86,22 @@ export default function rzCombobox() {
 
             const alpine = this;
 
+            // SF-046: Tom Select throttles refreshing the option list (300 ms), so a fast Enter picked
+            // the option highlighted for the previous query. Local options need no throttle.
+            if (!('refreshThrottle' in config) && !config.load) config.refreshThrottle = 0;
+
             this.tomSelect = new TomSelect(selectEl, {
                 ...config,
                 render: render,
                 onInitialize: function() {
+                    // SF-055: checkbox_options renders a checkbox per option; out of the tab order
+                    // (the listbox is operated with aria-activedescendant) so Tab leaves the control.
+                    this.hook('after', 'refreshOptions', () => {
+                        this.dropdown?.querySelectorAll('input.tomselect-checkbox').forEach((box) => {
+                            box.tabIndex = -1;
+                            box.setAttribute('aria-hidden', 'true');
+                        });
+                    });
                     this.sync();
                     alpine.syncSelectedState(false);
                     const controlInput = this.control_input;
@@ -197,6 +213,7 @@ export default function rzCombobox() {
          * @returns {any} Returns the result of `destroy` when applicable.
          */
         destroy() {
+            destroyed = true;
             if (this.tomSelect) {
                 this.tomSelect.destroy();
                 this.tomSelect = null;

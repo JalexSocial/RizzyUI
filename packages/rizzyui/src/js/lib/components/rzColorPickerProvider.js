@@ -1,6 +1,9 @@
 import { require } from '../../runtime/rizzyRequire.js';
 
 export default function rzColorPickerProvider() {
+    // Set by destroy(): an asset load that finishes later must not set anything up (CAC-004 class).
+    let destroyed = false;
+
     return {
         colorPicker: {
             value: '',
@@ -13,6 +16,10 @@ export default function rzColorPickerProvider() {
         _isSyncingFromInput: false,
         _isSyncingToInput: false,
         _inputListenerAttached: false,
+
+        destroy() {
+            destroyed = true;
+        },
 
         init() {
             this.colorPicker.open = this.openPicker.bind(this);
@@ -38,7 +45,7 @@ export default function rzColorPickerProvider() {
             const nonce = this.$el.dataset.nonce;
 
             require(assets, nonce)
-                .then(() => this.initializeColoris())
+                .then(() => { if (!destroyed) this.initializeColoris(); })
                 .catch((e) => this.handleAssetError(e));
         },
 
@@ -60,6 +67,7 @@ export default function rzColorPickerProvider() {
         },
 
         initializeColoris() {
+            if (destroyed) return;
             const input = this.$refs.input;
             if (!input || !window.Coloris) {
                 return;

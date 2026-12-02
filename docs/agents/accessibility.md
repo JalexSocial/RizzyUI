@@ -16,7 +16,7 @@ Mature third-party integrations are also part of the component architecture. Do 
 
 * **Semantic HTML:**
 
-  * Use the most appropriate HTML element for the component's role. The `Element` property in `RzComponent` (defaulting to "div") should be overridden in `OnInitialized()` if a more semantic tag like `<nav>`, `<button>`, `<aside>`, etc., is suitable.
+  * Use the most appropriate HTML element for the component's role. Override `DefaultElement` (`protected override string DefaultElement => "nav";`) when a more semantic tag like `<nav>`, `<button>` or `<aside>` fits; never assign the `Element` parameter.
   * Example: A navigation component should use `<nav>`, a button should use `<button>` or `<a>` with `role="button"`.
 
 * **ARIA Attributes:**
@@ -72,6 +72,39 @@ Mature third-party integrations are also part of the component architecture. Do 
   * Use `fieldset` and `legend` for groups of related controls (e.g., radio button groups).
   * Provide clear validation messages, associated with inputs using `aria-describedby`. `RzValidationMessage` typically handles this.
 
+### 8.1 Shared primitives by capability
+
+Use the shipped primitives in `packages/rizzyui/src/js/runtime/a11y/` for the capability they provide.
+Adopt one only when it gives the component a behavior it needs; do not migrate working behavior for
+uniformity, and keep tests at the component boundary.
+
+| Capability | Primitive | Current users | Check |
+|---|---|---|---|
+| Escape and outside interaction for stacked overlays | `dismissableLayer.js` | Dialog, Sheet, DropdownMenu and submenus, Popover | top layer only; cancelable `rz:dismiss`; no second Escape path |
+| Modal focus entry, containment, restoration | `focusScope.js` | Dialog, modal Sheet | entry, Tab wrap, restore to a live trigger |
+| Focusable discovery | `focusable.js` | NavigationMenu and others | hidden/disabled/inert excluded |
+| Arrow-key movement in a group | `rovingFocusGroup.js` | DropdownMenu | the caller passes only its own, non-nested items |
+| Trigger/panel references | `triggerReference.js` | Sheet, Popover, Dropdown | references pruned when a target id is missing |
+| Announcements | `liveAnnouncer.js` / `ariaAnnouncer.js` | DataTable (local), toasts | one announcement per action; never destroy the shared regions |
+| Active descendant, typeahead | `activeDescendant.js`, `typeahead*.js` | available | adopt only with a demonstrated behavior gain (Tom Select owns Combobox) |
+| Page scroll lock | `runtime/documentScrollLock.js` | Dialog / AlertDialog | owner-counted; restores the page's own state |
+
+### 8.2 Layers inside a modal dialog
+
+A modal dialog traps focus (`x-trap.inert`) and hides the rest of the page from assistive technology.
+Floating content that is teleported to `<body>` (dropdown menus, popovers) is "the rest of the page".
+Components with such content MUST stay usable inside a modal:
+
+* An open dismissable layer clears `aria-hidden="true"` on its own root (done by `registerDismissableLayer`).
+* While open inside an `[aria-modal="true"]` ancestor, the component activates its own nested focus trap
+  (`x-trap="trapActive"`); the dialog's trap pauses and resumes on close. Move focus into the content once
+  the trap is active; on close focus returns to the trigger.
+* Escape closes one layer at a time: submenu, menu, then the dialog.
+* Test it with the keyboard only, in both runtimes (`composition.ts` has the pattern).
+
+Known limits are listed in composability §5 (Tooltip Escape inside a dialog; Menubar or Sheet opened from
+inside a modal Dialog).
+
 ---
 
 ## 9. Localization
@@ -92,41 +125,31 @@ All user-facing strings within components (default labels, ARIA labels, titles, 
 
   * Component parameters that accept user-facing strings (e.g., `AriaLabel`, `Title`, `Placeholder`) should allow users to provide their own values.
   * If the user does *not* provide a value for such a parameter (i.e., it remains `null` or its default), the component should attempt to load a localized default string.
-  * This is typically done in `OnInitialized()` and/or `OnParametersSet()`:
+  * Expose the effective value through a read-only property that the markup reads. **Never assign a
+    default to the parameter itself**: Blazor may set parameters again, and an assigned default hides
+    whether the caller supplied a value.
 
     ```csharp
     // In RzFancyThing.razor.cs
     [Parameter] public string? AriaLabel { get; set; }
     [Parameter] public string? PlaceholderText { get; set; }
 
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        AriaLabel ??= Localizer["RzFancyThing.DefaultAriaLabel"];
-        PlaceholderText ??= Localizer["RzFancyThing.DefaultPlaceholder"];
-    }
-
-    protected override void OnParametersSet()
-    {
-        base.OnParametersSet();
-        // If parameters can be changed after init and might become null
-        AriaLabel ??= Localizer["RzFancyThing.DefaultAriaLabel"];
-        PlaceholderText ??= Localizer["RzFancyThing.DefaultPlaceholder"];
-    }
+    protected string EffectiveAriaLabel => AriaLabel ?? Localizer["RzFancyThing.DefaultAriaLabel"];
+    protected string EffectivePlaceholder => PlaceholderText ?? Localizer["RzFancyThing.DefaultPlaceholder"];
     ```
 
 * **Providing New Resource Strings (LLM Output):**
 
   * When generating a new component that introduces new localizable strings, the LLM MUST provide the English (default culture) versions of these strings.
-  * These should be presented in a clear key-value format, suitable for a developer to copy into the `src/RizzyUI/Resources/RizzyLocalization.resx` file.
+  * These should be presented in a clear key-value format, suitable for a developer to copy into the `src/RizzyUI/Resources/RizzyLocalization.en.resx (and the other cultures)` file.
   * This information should be provided *outside* the main `output ... ` block, typically alongside the "Manual Edits Required for Theme Integration" section.
 
   **Example Presentation for New Resource Strings:**
 
   ````markdown
-  **New English Localization Strings for `RizzyLocalization.resx`:**
+  **New English Localization Strings for `RizzyLocalization.en.resx`:**
 
-  Please add the following entries to `src/RizzyUI/Resources/RizzyLocalization.resx`:
+  Please add the following entries to `src/RizzyUI/Resources/RizzyLocalization.en.resx (and the other cultures)`:
 
   | Name                               | Value                         | Comment (Optional)                  |
   |------------------------------------|-------------------------------|-------------------------------------|
