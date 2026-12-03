@@ -344,6 +344,37 @@ export function defineCompositionSpecs(runtime: string) {
       expect(errors).toEqual([]);
     });
 
+    test('in a dialog Escape closes a showing tooltip first, then the dialog (WCAG 1.4.13)', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      const dialog = await openMenuDialog(page);
+      const trigger = dialog.getByRole('button', { name: 'Dialog tooltip' });
+      const tip = page.getByRole('tooltip', { name: 'Tooltip in dialog' });
+      await trigger.focus();
+      await expect(tip).toBeVisible();
+
+      await page.keyboard.press('Escape');
+      await expect(tip).toBeHidden();
+      // A closing dialog stays visible during its leave transition: check after it would have ended.
+      await page.waitForTimeout(400);
+      await expect(dialog).toBeVisible();
+      await expect(trigger).toBeFocused();
+
+      // Hovered while focus is elsewhere in the dialog: Escape still dismisses the tooltip first.
+      await dialog.getByRole('button', { name: 'Dialog sheet' }).focus();
+      await trigger.hover();
+      await expect(tip).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(tip).toBeHidden();
+      await page.waitForTimeout(400);
+      await expect(dialog).toBeVisible();
+
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      expect(errors).toEqual([]);
+    });
+
     test('in a dialog a sheet takes focus, keeps Tab inside, and Escape closes only the sheet', async ({ page }) => {
       const errors = collectPageErrors(page);
       await page.goto('/_tests/composition');

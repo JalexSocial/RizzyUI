@@ -232,9 +232,14 @@ A component that replays commands calls
 
 ### 5. Layers: Escape, outside interaction and focus
 
-Overlays that can stack (Dialog, Sheet, DropdownMenu and its submenus, Popover) register with the shared
-dismissable layer (`runtime/a11y/dismissableLayer.js`) **while open** and unregister on close and in
-`destroy()`.
+Overlays that can stack (Dialog, Sheet, DropdownMenu and its submenus, Popover, Menubar) register with
+the shared dismissable layer (`runtime/a11y/dismissableLayer.js`) **while open** and unregister on close
+and in `destroy()`.
+
+A Tooltip registers as a **transient** layer (`transient: true`). It takes Escape, so Escape closes a
+showing tooltip before anything below it, wherever focus is (WCAG 1.4.13). Outside pointer and focus pass
+through to the layer below, so a click on a dialog's backdrop still reaches the dialog. A transient layer
+does not expose hidden ancestors.
 
 - **One authority.** Escape and outside pointer/focus go to the **top** layer only. The layer dispatches
   a cancelable `rz:dismiss` on its root; if canceled, nothing closes. A component MUST NOT keep a second
@@ -260,8 +265,7 @@ dismissable layer (`runtime/a11y/dismissableLayer.js`) **while open** and unregi
     own focus scope (the scope handles Tab only where focus-trap did not already move focus).
   - Registering a layer clears `aria-hidden` on its root and the root's ancestors below `<body>`, since the
     dialog's inert trap hides the `<body>` child, which can be a wrapper (Sheet) or a portal (Menubar).
-- **Known limits** (documented exceptions): `RzTooltip` handles Escape itself, outside the stack, so
-  inside a dialog Escape closes the dialog while a tooltip shows. A non-modal Sheet (`Modal="false"`)
+- **Known limits** (documented exceptions): a non-modal Sheet (`Modal="false"`)
   inside a modal Dialog has no nested trap.
 
 ---
@@ -317,5 +321,5 @@ that flexibility for uniformity.
 | Dialog inside Dialog, Dialog from a Command | Supported | `overlay-events.ts`, `command.ts` |
 | Component inside an application Alpine scope with `x-syncprop` | Supported | `directives.ts` |
 | Any interactive component in an htmx swap, repeated | Supported | `harness.spec.ts`, `codebehind.ts`, `datatable.ts` |
-| Tooltip inside a Dialog: Escape closes the tooltip first | Not supported (Escape closes the dialog) | — (exception) |
+| Tooltip inside a Dialog: Escape closes the tooltip first | Supported | `composition.ts` |
 | Arbitrary chains of nested `AsChild` wrappers | Only where a family documents it | `AsChildRulesTests` |

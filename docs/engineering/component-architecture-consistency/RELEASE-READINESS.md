@@ -21,13 +21,14 @@ tagging needs separate owner authorization.
 | Dismissal veto honored (menu and submenu) | CAC-014, CAC-F4 | **Closed** | `composition.ts` |
 | Menus and popovers usable in a modal dialog | CAC-F3 | **Closed** | `composition.ts` keyboard specs |
 | Menubar and modal Sheet usable in a modal dialog | CAC-F8 | **Closed** | `composition.ts` menubar and sheet specs (both builds) |
+| Escape closes a showing tooltip before a dialog | CAC-F9 | **Closed** | `composition.ts` tooltip spec (both builds); unit tests |
 | Trigger in a form does not submit | CAC-F2 | **Closed** | `AsChildTriggerTypeTests`; `composition.ts` |
 | Public event constants match the runtime | CAC-015 | **Closed** | `overlay-events.ts`; `PublicEventConstantsTests` |
 | Computed bindings win in both spellings | CAC-008 | **Closed** | `ComputedBindingAliasTests` |
 | `Rizzy.$data` never returns another component's data | CAC-011 | **Closed** | `alpineData.test.mjs` |
 | Menubars with shared menu values | CAC-F5 | **Closed** | `composition.ts` |
 | Authoring guide v4.0 | CAC-009, CAC-010 | **Closed** | AGENTS.md and `docs/agents/*`; path check |
-| Every component family evaluated | P4c | **Closed** | [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv): 18 remediated, 82 conformant, 4 exceptions |
+| Every component family evaluated | P4c | **Closed** | [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv): 19 remediated, 82 conformant, 3 exceptions |
 
 ## 2. Validation runs (local, Windows 11, .NET SDK 10.0.115, Node 26, system Chrome)
 
@@ -81,7 +82,7 @@ These are in `CHANGELOG.md` under Unreleased.
 
 | Item | Disposition |
 |---|---|
-| Tooltip handles Escape outside the layer stack (in a dialog, Escape closes the dialog while a tooltip shows) | Justified exception (CONFORMANCE-STATUS) |
+| Tooltip handles Escape outside the layer stack (in a dialog, Escape closes the dialog while a tooltip shows) | Resolved (CAC-F9, 2026-12-02): the tooltip is a transient layer while open |
 | Menubar or Sheet opened from inside a modal Dialog | Resolved (CAC-F8, 2026-12-02): a Menubar teleports its menus into one portal that holds the nested trap; a modal Sheet holds the trap on its panel. A non-modal Sheet inside a modal Dialog has no nested trap (documented in composability §5) |
 | `x-syncprop` first-descendant fallback for non-component elements | Characterized, no defect on supported paths |
 | Example components in `src/RizzyUI.Docs/Components/Examples` not rendered by any page | Resolved 2026-12-02: of the 52, 17 are rendered (16 on the home page, `TableDemo` on the Table page) and kept; the other 35 (component demos duplicating each component's own docs page, plus `RootComponents`, an unused copy of the home page grid) were removed |
@@ -100,8 +101,8 @@ Owner review before tagging:
 
 1. **Breaking changes** in Unreleased: the Dialog constant values and the removed Calendar constants
    (this initiative), plus the Summit-remediation breaks already listed.
-2. **Exceptions** in §5: the Tooltip Escape exception (Menubar and Sheet inside a modal Dialog were
-   resolved in CAC-F8).
+2. **Exceptions** in §5: none left open. Menubar and Sheet inside a modal Dialog (CAC-F8) and the
+   Tooltip Escape exception (CAC-F9) were resolved.
 3. **Manual assistive-technology check** of the changed keyboard and focus patterns (nested Tabs,
    DropdownMenu and Popover inside a Dialog), which automated tests cannot replace.
 4. **Release-time docs:** the upgrade section and release note in `rizzy.docs`.

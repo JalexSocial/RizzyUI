@@ -234,3 +234,19 @@ test('an open layer inside a wrapper the modal trap hid (a Sheet wrapper, a Menu
   assert.equal(body.getAttribute('aria-hidden'), 'true');
   unregister();
 });
+
+test('a transient layer (a tooltip) takes Escape but lets outside pointer reach the layer below', () => {
+  const doc = globalThis.document;
+  const dialogRoot = new FakeElement('dialog', doc);
+  const tipRoot = new FakeElement('tooltip', doc);
+  const outside = new FakeElement('backdrop', doc);
+  const calls = [];
+  const unregisterDialog = registerDismissableLayer({ root: dialogRoot, onDismiss: ({ reason }) => calls.push(`dialog:${reason}`) });
+  const unregisterTip = registerDismissableLayer({ root: tipRoot, transient: true, onDismiss: ({ reason }) => calls.push(`tip:${reason}`) });
+
+  doc.listeners.get('pointerdown')(createPointerEvent(outside));
+  doc.listeners.get('keydown')(createKeyboardEvent('Escape'));
+  assert.deepEqual(calls, ['dialog:outside-pointer', 'tip:escape']);
+  unregisterTip();
+  unregisterDialog();
+});

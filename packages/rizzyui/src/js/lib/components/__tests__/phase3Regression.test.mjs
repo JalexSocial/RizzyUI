@@ -131,7 +131,9 @@ test('accordion keyboard handling preserves trigger focus navigation without dup
   assert.equal(triggers[0].focusCalls, 0);
 });
 
-test('tooltip enhanced-navigation rebind removes old hover, focus, and Escape listeners', () => {
+// Escape is no longer an element listener: an open tooltip is a transient dismissable layer
+// (rzTooltip.test.mjs), released by destroy().
+test('tooltip enhanced-navigation rebind removes old hover and focus listeners', () => {
   const trigger = new ListenerTarget();
   const content = new ListenerTarget();
   const component = rzTooltip();
@@ -145,10 +147,10 @@ test('tooltip enhanced-navigation rebind removes old hover, focus, and Escape li
   assert.equal(trigger.listenerCount('pointerleave'), 1);
   assert.equal(trigger.listenerCount('focus'), 1);
   assert.equal(trigger.listenerCount('blur'), 1);
-  assert.equal(trigger.listenerCount('keydown'), 1);
+  assert.equal(trigger.listenerCount('keydown'), 0);
   assert.equal(content.listenerCount('pointerenter'), 1);
   assert.equal(content.listenerCount('pointerleave'), 1);
-  assert.equal(content.listenerCount('keydown'), 1);
+  assert.equal(content.listenerCount('keydown'), 0);
 
   component.destroy();
 

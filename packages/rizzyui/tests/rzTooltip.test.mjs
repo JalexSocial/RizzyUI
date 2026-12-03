@@ -2,12 +2,19 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
+// Layers the tooltip registered with the dismissable stack (stubbed), most recent last.
+const layers = [];
+
 async function loadTooltipFactory() {
   const source = await readFile(new URL('../src/js/lib/components/rzTooltip.js', import.meta.url), 'utf8');
   // \r?\n: Windows checkouts (core.autocrlf) have CRLF line endings.
-  const withoutImports = source.replace(/import \{[^}]+\} from '@floating-ui\/dom';\r?\n/, '');
+  const withoutImports = source.replace(/^import \{[^}]+\} from '[^']+';\r?\n/gm, '');
   const executableSource = `${withoutImports.replace('export default function rzTooltip()', 'function rzTooltip()')}\nreturn rzTooltip;`;
-  return new Function('autoUpdate', 'computePosition', 'offset', 'flip', 'shift', 'arrow', executableSource)(
+  return new Function('registerDismissableLayer', 'autoUpdate', 'computePosition', 'offset', 'flip', 'shift', 'arrow', executableSource)(
+    (options) => {
+      layers.push(options);
+      return () => { const i = layers.indexOf(options); if (i >= 0) layers.splice(i, 1); };
+    },
     () => () => {},
     () => Promise.resolve({ x: 0, y: 0, placement: 'top', middlewareData: {} }),
     (options) => ({ name: 'offset', options }),
@@ -27,6 +34,9 @@ function createElement(dataset = {}) {
       const callbacks = listeners.get(type) ?? [];
       callbacks.push(callback);
       listeners.set(type, callbacks);
+    },
+    removeEventListener(type, callback) {
+      listeners.set(type, (listeners.get(type) ?? []).filter((c) => c !== callback));
     },
     dispatch(type, event = {}) {
       for (const callback of listeners.get(type) ?? []) {
@@ -106,27 +116,31 @@ test('rzTooltip hides on blur and pointer leave without trapping focus', async (
   assert.equal(trigger.focused, false);
 });
 
-test('rzTooltip Escape closes from trigger and content and restores trigger focus', async () => {
+test('rzTooltip is a transient dismissable layer while open, so Escape closes it before a dialog below it', async () => {
   const rzTooltip = await loadTooltipFactory();
   const { tooltip, trigger, content } = createTooltipInstance(rzTooltip, { delayDuration: '0', skipDelayDuration: '0' });
-  let prevented = 0;
+  layers.length = 0;
 
   tooltip.init();
   trigger.dispatch('focus');
   tooltip.watcher(true);
   assert.equal(tooltip.open, true);
+  assert.equal(layers.length, 1);
+  assert.equal(layers[0].root, content);
+  assert.equal(layers[0].transient, true);
 
-  trigger.dispatch('keydown', { key: 'Escape', preventDefault: () => prevented += 1 });
+  // The stack calls onDismiss for Escape; focus was not inside the content, so it is not moved.
+  layers[0].onDismiss({ reason: 'escape' });
   assert.equal(tooltip.open, false);
-  assert.equal(trigger.focused, true);
+  assert.equal(trigger.focused, false);
+  tooltip.watcher(false);
+  assert.equal(layers.length, 0);
 
-  trigger.focused = false;
   tooltip.open = true;
   tooltip.watcher(true);
-  content.dispatch('keydown', { key: 'Escape', preventDefault: () => prevented += 1 });
-  assert.equal(tooltip.open, false);
-  assert.equal(trigger.focused, true);
-  assert.equal(prevented, 2);
+  assert.equal(layers.length, 1);
+  tooltip.destroy();
+  assert.equal(layers.length, 0);
 });
 
 test('rzTooltip preserves hoverable content unless disabled', async () => {

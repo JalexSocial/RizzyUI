@@ -22,6 +22,10 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
 
+### Changed
+
+- **Tooltip Escape goes through the shared dismissable layer stack.** An open tooltip is a transient layer: Escape closes it first, wherever focus is (WCAG 1.4.13), and a cancelable `rz:dismiss` is dispatched on its content. Inside a dialog, Escape now closes the showing tooltip, and only the next Escape closes the dialog. Outside clicks still go to the layer below. The tooltip no longer binds element `keydown` listeners.
+
 ### Removed
 
 - **Docs app:** 35 example components under `src/RizzyUI.Docs/Components/Examples` that no page rendered. Each component's docs page has its own examples; the 17 examples the home page and Table page render are kept. Not part of any package.
