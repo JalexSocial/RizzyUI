@@ -103,7 +103,9 @@ Verified in Chromium: `<button data-slot="dropdown-menu-trigger"><button>Open</b
 as an empty trigger button followed by an inert "Open" button, so the demo would not open its menu and
 would add an empty tab stop. `DropdownMenuDemo`, `PopoverDemo`, `DialogDemo` (`DialogClose`) and
 `DrawerDemo` (`SheetClose`) had the pattern; none of the 52 components under
-`src/RizzyUI.Docs/Components/Examples` is rendered by any docs page (they compile only), so no live
+`src/RizzyUI.Docs/Components/Examples` is rendered by any docs page (they compile only; correction
+2026-12-02: 17 of them are rendered, by the home page and the Table page, and the four were not among them;
+the 35 unrendered ones, including these four, were removed), so no live
 page was broken. A crawl of all 128 docs routes in Development produced no warning, and the Hugo user
 docs and templates contain no instance. Fixes: `AsChild` on the four examples, and a Development
 warning in `RzAsChildComponent` (category `RizzyUI.Composition`) for a component whose element is

@@ -22,6 +22,10 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
 
+### Removed
+
+- **Docs app:** 35 example components under `src/RizzyUI.Docs/Components/Examples` that no page rendered. Each component's docs page has its own examples; the 17 examples the home page and Table page render are kept. Not part of any package.
+
 ### Fixed
 
 - **Menubar and Sheet work inside a modal Dialog.** Their teleported content is no longer hidden from assistive technology. Focus moves into a menu or sheet and stays there: a nested focus trap pauses the dialog's. Escape closes one layer at a time, so a menubar menu no longer closes the dialog. Menubar menus now teleport into one per-menubar element in `<body>` (`data-slot="menubar-portal"`) rather than directly into `<body>`.
