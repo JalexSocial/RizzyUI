@@ -265,9 +265,8 @@ Development warning in `RzAsChildComponent`; four unrendered docs examples fixed
   stack pauses the dialog's trap and resumes it on close; focus returns to the trigger.
 - **Tests:** `dismissableLayer.test.mjs` (aria-hidden); `composition.ts` "in a dialog the menu works from
   the keyboard ..." and "in a dialog a popover takes keyboard focus and gives it back on Escape".
-- **Scope and residual:** Menubar content and a Sheet opened from inside a Dialog are also teleported but
-  are not covered; both are uncommon compositions. Recorded in CONFORMANCE-STATUS as deferred. Manual
-  screen-reader verification not performed.
+- **Scope and residual:** Menubar content and a Sheet opened from inside a Dialog were not covered at
+  first; resolved by CAC-F8. Manual screen-reader verification not performed.
 
 ### CAC-F4 · Submenu not a dismissable layer
 
@@ -306,12 +305,44 @@ Development warning in `RzAsChildComponent`; four unrendered docs examples fixed
   CodeViewer likewise.
 - **Tests:** `packages/rizzyui/tests/lateAssetConformance.test.mjs` (8 adapters x destroyed/live).
 
+### CAC-F8 · Menubar and Sheet inside a modal dialog (CAC-F3 residual)
+
+- **Observed (both builds):** a Menubar or a modal Sheet in a `DialogContent`:
+  - the teleported menus and sheet panel were hidden from assistive technology. The dialog's inert trap
+    sets `aria-hidden` on `<body>`'s other children, and the Sheet's wrapper was one of them;
+  - the dialog's focus trap pulled focus straight back out of them;
+  - Escape in a menu closed the dialog, because the Menubar was not a dismissable layer.
+
+  Outside a dialog, the Menubar also lacked most of the APG menu keyboard model. ArrowDown/Up, Home/End
+  and ArrowLeft/Right did nothing in an open top-level menu. Escape in a submenu closed every menu.
+- **Change:**
+  - **Menubar:** `RzMenubar` renders one portal element in `<body>` (`data-slot="menubar-portal"`) holding
+    `x-trap.noreturn.noautofocus="menuTrapActive"`, and every `MenubarContent` teleports into it. One
+    trap therefore covers moving between menus. A per-menu trap would hand focus back to the dialog
+    between menus, and the menubar's focus-out handler would then close them.
+  - **Menubar layer and keyboard:** `rzMenubar` registers the portal as a dismissable layer while a menu
+    is open, so Escape closes one level (a submenu, then the menu). It handles ArrowDown/Up, Home/End and
+    ArrowLeft/Right (the adjacent menu) in a menu, and Tab returns to the trigger.
+  - **Sheet:** `SheetContent` holds `x-trap.noreturn.noautofocus="nestedTrapActive"`, which `rzSheet` turns
+    on for a modal sheet inside an `[aria-modal="true"]` ancestor, next to its focus scope.
+  - **Shared runtime:** `focusInsideNestedTrap` (`runtime/a11y/nestedTrapFocus.js`) replaces Popover's
+    inline retry and is used by all three. `registerDismissableLayer` now clears `aria-hidden` on the
+    layer root's ancestors below `<body>`.
+- **Tests:**
+  - `composition.ts`: "in a dialog a menubar works from the keyboard and Escape closes one layer at a
+    time" and "in a dialog a sheet takes focus, keeps Tab inside, and Escape closes only the sheet". Both
+    failed before (content hidden from assistive technology, focus not kept).
+  - `dismissableLayer.test.mjs` (wrapper `aria-hidden`; failed before) and `nestedTrapFocus.test.mjs`.
+  - `RzMenubarTests` (portal and teleport target) and `RzSheetTests` (panel trap).
+- **Residual:** a non-modal Sheet inside a modal Dialog has no nested trap. Manual screen-reader check
+  not performed.
+
 ### Sweep results without a code change
 
 - **Timers:** NavigationMenu, Alert, QuickReference and Clipboard timers are bounded and touch only the
   component's own elements; no global acquisition after removal.
 - **Escape outside the layer stack:** Tooltip (justified exception, see CONFORMANCE-STATUS) and
   NavigationMenu (closes its own menu only).
-- **Teleported content in a modal (CAC-F3 class):** Menubar and Sheet opened from inside a Dialog are not
-  covered; deferred as uncommon compositions.
+- **Teleported content in a modal (CAC-F3 class):** Menubar and a modal Sheet opened from inside a
+  Dialog are covered by CAC-F8; a non-modal Sheet there has no nested trap.
 - **x-syncprop first-descendant fallback:** see CAC-011.

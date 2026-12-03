@@ -22,8 +22,14 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
 
+### Removed
+
+- **Docs app:** 35 example components under `src/RizzyUI.Docs/Components/Examples` that no page rendered. Each component's docs page has its own examples; the 17 examples the home page and Table page render are kept. Not part of any package.
+
 ### Fixed
 
+- **Menubar and Sheet work inside a modal Dialog.** Their teleported content is no longer hidden from assistive technology. Focus moves into a menu or sheet and stays there: a nested focus trap pauses the dialog's. Escape closes one layer at a time, so a menubar menu no longer closes the dialog. Menubar menus now teleport into one per-menubar element in `<body>` (`data-slot="menubar-portal"`) rather than directly into `<body>`.
+- **Menubar keyboard support follows the APG menubar pattern.** In an open menu, ArrowDown/Up and Home/End move between items, and ArrowLeft/Right open the adjacent menu. Tab returns to the menubar. Escape closes one level: a submenu, then the menu. The Menubar is now a dismissable layer, so `rz:dismiss` can veto its Escape and outside-click dismissal like other overlays.
 - **A dropdown menu closed or replaced while it was being positioned no longer throws** ("Cannot read properties of null (reading 'style')"): the position is applied only if the menu is still open with the same content.
 - **Code-behind components work after a build that reuses another location's `obj` folder** (#72). RizzyUI's build targets added the code-behind assembly attribute (which holds the project folder) after the SDK had decided whether `AssemblyInfo.cs` was up to date, so the attribute was not part of that check. A project copied with its `obj` folder (a Docker `COPY` without a `.dockerignore`, a moved or renamed folder) kept the old folder in the attribute, and every code-behind component failed with "does not start with prefix". The attribute is now part of the up-to-date check; the csproj workaround from the issue is no longer needed.
 

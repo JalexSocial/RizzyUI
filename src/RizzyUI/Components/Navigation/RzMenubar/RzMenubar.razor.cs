@@ -21,6 +21,11 @@ public partial class RzMenubar : RzComponent<RzMenubar.Slots>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; } = default!;
 
+    /// <summary>
+    /// The selector of the element in &lt;body&gt; that this menubar's menus are teleported into.
+    /// </summary>
+    internal string PortalSelector => $"[data-menubar-portal=\"{Id.Replace("\\", "\\\\").Replace("\"", "\\\"")}\"]";
+
     /// <inheritdoc/>
     protected override TvDescriptor<RzComponent<Slots>, Slots> GetDescriptor() => Theme.RzMenubar;
 

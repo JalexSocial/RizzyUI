@@ -1,5 +1,6 @@
 import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
 import { linkToTrigger } from '../../runtime/a11y/triggerReference.js';
+import { focusInsideNestedTrap } from '../../runtime/a11y/nestedTrapFocus.js';
 import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
 
 export default function rzPopover() {
@@ -67,16 +68,12 @@ export default function rzPopover() {
                 this.focusFirstInteractiveElement();
             } else if (this.trapActive) {
                 // Inside a modal the content's own focus trap starts a little later (Alpine defers it),
-                // possibly while the content is still being positioned, so it may not move focus itself;
-                // until it is active the dialog's trap pulls focus back out. Enter the content and retry
-                // until focus stays inside (the nested trap is active), for at most half a second.
-                const deadline = Date.now() + 500;
-                const enter = () => {
-                    if (!this.open || !this.contentEl || this.contentEl.contains(document.activeElement)) return;
-                    this.focusFirstInteractiveElement();
-                    if (!this.contentEl.contains(document.activeElement) && Date.now() < deadline) setTimeout(enter, 16);
-                };
-                enter();
+                // possibly while the content is still being positioned, so it may not move focus itself.
+                focusInsideNestedTrap({
+                    container: () => this.contentEl,
+                    focus: () => this.focusFirstInteractiveElement(),
+                    isOpen: () => this.open,
+                });
             }
         },
 

@@ -28,7 +28,7 @@ function removeFromStack(scope) {
  *
  * @param {Element} container Root modal container.
  * @param {{ initialFocus?: string|Element, fallbackFocus?: string|Element, throwOnNoFocusable?: boolean }} [options]
- * @returns {{ activate: () => Element | null, deactivate: () => Element | null, isActive: () => boolean }} Scope API.
+ * @returns {{ activate: () => Element | null, deactivate: () => Element | null, isActive: () => boolean, focusInitial: () => Element | null }} Scope API.
  */
 export function createFocusScope(container, options = {}) {
   if (!container || container.nodeType !== 1) {
@@ -130,6 +130,16 @@ export function createFocusScope(container, options = {}) {
 
     isActive() {
       return active;
+    },
+
+    /**
+     * Moves focus to the initial target again (the configured initialFocus, the first focusable
+     * element, or the fallback). Used when something outside the scope pulled focus back out right
+     * after activation, such as a modal dialog's trap before a nested trap takes over.
+     * @returns {Element|null}
+     */
+    focusInitial() {
+      return active ? focusInitialTarget() : null;
     },
   };
 

@@ -1,7 +1,7 @@
 @namespace RizzyUI
 @inherits RzComponent<MenubarContent.Slots>
 
-<template x-teleport="body">
+<template x-teleport="@(ParentMenubar?.PortalSelector ?? "body")">
     <div id="@Id"
          role="menu" data-slot="menubar-content" @attributes="@AdditionalAttributes"
          class="@SlotClasses.GetBase()"

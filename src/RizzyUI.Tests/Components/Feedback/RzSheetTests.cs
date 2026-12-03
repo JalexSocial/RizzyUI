@@ -44,6 +44,18 @@ public class RzSheetTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     }
 
     [Fact]
+    public void SheetContent_PanelHoldsTheNestedFocusTrapUsedInsideAModalDialog()
+    {
+        var cut = Render<RzSheet>(parameters => parameters
+            .AddChildContent<SheetTrigger>(t => t.AddChildContent("Open"))
+            .AddChildContent<SheetContent>(c => c.AddChildContent("Content"))
+        );
+
+        var templateHtml = cut.Find("template").ToHtml() ?? string.Empty;
+        Assert.Contains("x-trap.noreturn.noautofocus=\"nestedTrapActive\"", templateHtml);
+    }
+
+    [Fact]
     public void DefaultOpenParameter_SetsDataAttribute()
     {
         // Act

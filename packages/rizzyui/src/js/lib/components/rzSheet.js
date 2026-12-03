@@ -2,6 +2,7 @@ import { createFocusScope } from '../../runtime/a11y/focusScope.js';
 import { takeBufferedEvent } from '../../runtime/lazyEvents.js';
 import { removeMissingReferences } from '../../runtime/a11y/triggerReference.js';
 import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
+import { focusInsideNestedTrap } from '../../runtime/a11y/nestedTrapFocus.js';
 
 export default function rzSheet() {
     return {
@@ -10,6 +11,10 @@ export default function rzSheet() {
         dismissOnOutsideClick: true,
         focusScope: null,
         unregisterLayer: null,
+        // The panel's focus trap (SheetContent), active only while a modal sheet is open inside a modal
+        // dialog: the panel is teleported to <body>, outside the dialog's trap.
+        nestedTrapActive: false,
+        _returnFocus: null,
 
         init() {
             this.open = this.$el.dataset.defaultOpen === 'true';
@@ -43,14 +48,23 @@ export default function rzSheet() {
             const notify = (isOpen) => this.$el.dispatchEvent(new CustomEvent(isOpen ? 'rz:sheet:open' : 'rz:sheet:close', { bubbles: true, detail: { id: this.$el.id } }));
             this.$watch('open', (isOpen) => {
                 if (isOpen) {
+                    this.nestedTrapActive = this.modal && !!this.$el.closest?.('[aria-modal="true"]');
+                    this._returnFocus = this.nestedTrapActive ? document.activeElement : null;
                     this.registerInteractions();
                     this.applyClosedState(false);
                     notify(true);
                     return;
                 }
 
+                const nested = this.nestedTrapActive;
+                const returnTo = this._returnFocus;
+                this.nestedTrapActive = false;
+                this._returnFocus = null;
                 this.teardownInteractions();
                 this.applyClosedState(true);
+                // Inside a dialog the panel's trap is released when Alpine next applies state; until
+                // then it pulls focus back into the panel, so return focus after that.
+                if (nested && returnTo?.isConnected) this.$nextTick(() => returnTo.focus());
                 notify(false);
             });
 
@@ -105,6 +119,14 @@ export default function rzSheet() {
                         initialFocus: this.$el.dataset.initialFocus || null,
                     });
                     this.focusScope.activate();
+                    if (this.nestedTrapActive) {
+                        // The dialog's trap pulls focus back out until the panel's own trap is active.
+                        focusInsideNestedTrap({
+                            container: panel,
+                            focus: () => this.focusScope?.focusInitial(),
+                            isOpen: () => this.open,
+                        });
+                    }
                 };
                 this.$nextTick(() => activate(0));
             }
