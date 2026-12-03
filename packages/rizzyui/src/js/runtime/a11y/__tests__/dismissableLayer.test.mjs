@@ -212,3 +212,25 @@ test('an open layer hidden by a modal trap (aria-hidden on a body child) is expo
   assert.equal(root.getAttribute('aria-hidden'), null);
   unregister();
 });
+
+test('an open layer inside a wrapper the modal trap hid (a Sheet wrapper, a Menubar portal) is exposed too', () => {
+  const doc = globalThis.document;
+  const withAttributes = (el, initial) => {
+    const attributes = new Map(initial);
+    el.getAttribute = (name) => attributes.get(name) ?? null;
+    el.removeAttribute = (name) => attributes.delete(name);
+    return el;
+  };
+  const body = withAttributes(new FakeElement('body', doc), [['aria-hidden', 'true']]);
+  body.tagName = 'BODY';
+  const wrapper = withAttributes(new FakeElement('wrapper', doc), [['aria-hidden', 'true']]);
+  const root = withAttributes(new FakeElement('panel', doc), []);
+  body.append(wrapper);
+  wrapper.append(root);
+
+  const unregister = registerDismissableLayer({ root, onDismiss() {} });
+  assert.equal(wrapper.getAttribute('aria-hidden'), null);
+  // <body> itself is never touched.
+  assert.equal(body.getAttribute('aria-hidden'), 'true');
+  unregister();
+});

@@ -102,8 +102,8 @@ Components with such content MUST stay usable inside a modal:
 * Escape closes one layer at a time: submenu, menu, then the dialog.
 * Test it with the keyboard only, in both runtimes (`composition.ts` has the pattern).
 
-Known limits are listed in composability §5 (Tooltip Escape inside a dialog; Menubar or Sheet opened from
-inside a modal Dialog).
+Known limits are listed in composability §5 (Tooltip Escape inside a dialog; a non-modal Sheet inside a
+modal Dialog).
 
 ---
 

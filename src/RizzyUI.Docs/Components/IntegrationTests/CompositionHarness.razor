@@ -112,6 +112,31 @@
                         <RzButton id="popover-action">Popover action</RzButton>
                     </PopoverContent>
                 </RzPopover>
+                <RzMenubar Id="dialog-menubar">
+                    <MenubarMenu Value="file">
+                        <MenubarTrigger>Dialog file</MenubarTrigger>
+                        <MenubarContent>
+                            <MenubarItem>New file</MenubarItem>
+                            <MenubarItem>Open file</MenubarItem>
+                        </MenubarContent>
+                    </MenubarMenu>
+                    <MenubarMenu Value="edit">
+                        <MenubarTrigger>Dialog edit</MenubarTrigger>
+                        <MenubarContent>
+                            <MenubarItem>Undo edit</MenubarItem>
+                            <MenubarItem>Redo edit</MenubarItem>
+                        </MenubarContent>
+                    </MenubarMenu>
+                </RzMenubar>
+                <RzSheet Id="dialog-sheet">
+                    <SheetTrigger AsChild><RzButton Outline>Dialog sheet</RzButton></SheetTrigger>
+                    <SheetContent AriaLabel="Sheet in dialog">
+                        <div class="space-y-2 p-4">
+                            <RzButton id="sheet-first">Sheet first</RzButton>
+                            <RzButton id="sheet-second">Sheet second</RzButton>
+                        </div>
+                    </SheetContent>
+                </RzSheet>
             </DialogContent>
         </RzDialog>
     </section>

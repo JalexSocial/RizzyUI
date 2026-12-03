@@ -20,6 +20,7 @@ tagging needs separate owner authorization.
 | Independent nested CalendarProviders, native POST | CAC-006 | **Closed** | `composition.ts` inline and popover, `FormData` and echo POST |
 | Dismissal veto honored (menu and submenu) | CAC-014, CAC-F4 | **Closed** | `composition.ts` |
 | Menus and popovers usable in a modal dialog | CAC-F3 | **Closed** | `composition.ts` keyboard specs |
+| Menubar and modal Sheet usable in a modal dialog | CAC-F8 | **Closed** | `composition.ts` menubar and sheet specs (both builds) |
 | Trigger in a form does not submit | CAC-F2 | **Closed** | `AsChildTriggerTypeTests`; `composition.ts` |
 | Public event constants match the runtime | CAC-015 | **Closed** | `overlay-events.ts`; `PublicEventConstantsTests` |
 | Computed bindings win in both spellings | CAC-008 | **Closed** | `ComputedBindingAliasTests` |
@@ -81,7 +82,7 @@ These are in `CHANGELOG.md` under Unreleased.
 | Item | Disposition |
 |---|---|
 | Tooltip handles Escape outside the layer stack (in a dialog, Escape closes the dialog while a tooltip shows) | Justified exception (CONFORMANCE-STATUS) |
-| Menubar or Sheet opened from inside a modal Dialog: not covered by the nested-trap rule | Deferred. A trap on Menubar content would stop ArrowLeft/Right from moving focus to the next trigger, and Sheet would need a second trap next to its focus scope; both need design, not a narrow fix. Uncommon compositions; documented in composability §5 and §9 |
+| Menubar or Sheet opened from inside a modal Dialog | Resolved (CAC-F8, 2026-12-02): a Menubar teleports its menus into one portal that holds the nested trap; a modal Sheet holds the trap on its panel. A non-modal Sheet inside a modal Dialog has no nested trap (documented in composability §5) |
 | `x-syncprop` first-descendant fallback for non-component elements | Characterized, no defect on supported paths |
 | 52 example components in `src/RizzyUI.Docs/Components/Examples` are not rendered by any page | Docs debt; four fixed for the nested-trigger pattern; decide to wire or remove |
 | Dependabot alerts (5): all `happy-dom`, a test-only dev dependency | Resolved: upgraded to 21.0.4 |
@@ -99,8 +100,8 @@ Owner review before tagging:
 
 1. **Breaking changes** in Unreleased: the Dialog constant values and the removed Calendar constants
    (this initiative), plus the Summit-remediation breaks already listed.
-2. **Exceptions and deferrals** in §5: the Tooltip Escape exception, and Menubar or Sheet opened from inside
-   a modal Dialog.
+2. **Exceptions** in §5: the Tooltip Escape exception (Menubar and Sheet inside a modal Dialog were
+   resolved in CAC-F8).
 3. **Manual assistive-technology check** of the changed keyboard and focus patterns (nested Tabs,
    DropdownMenu and Popover inside a Dialog), which automated tests cannot replace.
 4. **Release-time docs:** the upgrade section and release note in `rizzy.docs`.

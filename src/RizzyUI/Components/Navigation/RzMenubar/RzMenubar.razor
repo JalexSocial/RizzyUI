@@ -8,6 +8,11 @@
                  class="@SlotClasses.GetBase()"
                  x-data="rzMenubar" x-load="@LoadStrategyOrNull"
                  data-alpine-root="@Id">
+        @* The menus are teleported here: one element in <body> that holds every menu of this menubar, so
+           inside a modal dialog one nested focus trap covers moving between menus with ArrowLeft/Right. *@
+        <template x-teleport="body">
+            <div data-slot="menubar-portal" data-menubar-portal="@Id" x-trap.noreturn.noautofocus="menuTrapActive"></div>
+        </template>
         @ChildContent
     </HtmlElement>
 </CascadingValue>

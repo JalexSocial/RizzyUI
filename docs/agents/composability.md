@@ -250,9 +250,19 @@ dismissable layer (`runtime/a11y/dismissableLayer.js`) **while open** and unregi
   - a floating component that opens inside an `[aria-modal="true"]` ancestor activates its own nested
     focus trap while open (`x-trap="trapActive"`), which pauses the dialog's trap and resumes it on
     close; it moves focus into its content once the trap is active and returns it to the trigger.
+  - Alpine activates the nested trap about 15 ms after it is switched on, and until then the dialog's
+    trap pulls focus back. Enter the content with `focusInsideNestedTrap` (`runtime/a11y/nestedTrapFocus.js`),
+    which retries until focus stays inside; return focus to the trigger after `$nextTick`, once the
+    nested trap is released.
+  - The trap must contain everything keyboard focus moves between while open. A Menubar teleports all
+    its menus into one portal element (`data-slot="menubar-portal"`) that holds the trap, so
+    ArrowLeft/Right between menus stays inside it. A modal Sheet holds the trap on its panel, next to its
+    own focus scope (the scope handles Tab only where focus-trap did not already move focus).
+  - Registering a layer clears `aria-hidden` on its root and the root's ancestors below `<body>`, since the
+    dialog's inert trap hides the `<body>` child, which can be a wrapper (Sheet) or a portal (Menubar).
 - **Known limits** (documented exceptions): `RzTooltip` handles Escape itself, outside the stack, so
-  inside a dialog Escape closes the dialog while a tooltip shows. A Menubar or a Sheet opened from inside a
-  modal Dialog is not covered by the nested-trap rule.
+  inside a dialog Escape closes the dialog while a tooltip shows. A non-modal Sheet (`Modal="false"`)
+  inside a modal Dialog has no nested trap.
 
 ---
 
@@ -303,10 +313,9 @@ that flexibility for uniformity.
 | Two or more instances of any family on one page | Supported | family suites; `composition.ts` (menubars) |
 | Nested Tabs, nested Accordion | Supported | `composition.ts` |
 | Nested `RzCalendarProvider`s (inline or popover calendar), each posting its own field | Supported | `composition.ts` |
-| DropdownMenu (with submenus) or Popover inside a modal Dialog | Supported (keyboard, AT, layered Escape) | `composition.ts` |
+| DropdownMenu (with submenus), Popover, Menubar or a modal Sheet inside a modal Dialog | Supported (keyboard, AT, layered Escape) | `composition.ts` |
 | Dialog inside Dialog, Dialog from a Command | Supported | `overlay-events.ts`, `command.ts` |
 | Component inside an application Alpine scope with `x-syncprop` | Supported | `directives.ts` |
 | Any interactive component in an htmx swap, repeated | Supported | `harness.spec.ts`, `codebehind.ts`, `datatable.ts` |
-| Menubar or Sheet opened from inside a modal Dialog | Not covered by the modal nested-trap rule | — (exception) |
 | Tooltip inside a Dialog: Escape closes the tooltip first | Not supported (Escape closes the dialog) | — (exception) |
 | Arbitrary chains of nested `AsChild` wrappers | Only where a family documents it | `AsChildRulesTests` |

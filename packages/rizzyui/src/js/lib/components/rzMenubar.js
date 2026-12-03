@@ -1,4 +1,6 @@
 import { computePosition, offset, flip, shift } from '@floating-ui/dom';
+import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
+import { focusInsideNestedTrap } from '../../runtime/a11y/nestedTrapFocus.js';
 
 export default function rzMenubar() {
     // The menubar's own element: menu content is teleported to <body>, so change events are also
@@ -28,6 +30,10 @@ export default function rzMenubar() {
         openPath: [],
         closeTimer: null,
         closeDelayMs: 220,
+        // The menu portal's focus trap (RzMenubar.razor), active while a menu is open inside a modal
+        // dialog: the menus are teleported to <body>, outside the dialog's trap.
+        menuTrapActive: false,
+        _unregisterLayer: null,
 
         /**
          * The content of this menubar's menu `value`. Menu content is teleported to <body>, and two
@@ -55,12 +61,82 @@ export default function rzMenubar() {
             document.addEventListener('focusin', this.onDocumentFocusIn, true);
             window.addEventListener('blur', this.onWindowBlur);
 
-            this.$watch('currentMenuValue', () => {
+            this.$watch('currentMenuValue', (value) => {
+                this.menuTrapActive = !!value && this.inModal();
+                this.syncLayer(!!value);
                 this.$nextTick(() => this.syncSubmenus());
             });
         },
 
+        /** Whether the menubar is inside a modal dialog (an `aria-modal="true"` ancestor). */
+        inModal() {
+            return !!menubarElement?.closest?.('[aria-modal="true"]');
+        },
+
+        /** The element in <body> that holds this menubar's teleported menus. */
+        portalElement() {
+            const content = this.currentMenuValue ? this.menuContentFor(this.currentMenuValue) : null;
+            return content?.closest?.('[data-slot="menubar-portal"]') ?? content;
+        },
+
+        /**
+         * While a menu is open the menubar is a layer of the shared dismissable stack, so Escape closes
+         * one level at a time (a submenu, then the menu) and never the dialog behind it.
+         */
+        syncLayer(isOpen) {
+            if (!isOpen) {
+                this._unregisterLayer?.();
+                this._unregisterLayer = null;
+                return;
+            }
+            if (this._unregisterLayer) return;
+            this.$nextTick(() => {
+                const root = this.portalElement();
+                if (!root || !this.currentMenuValue || this._unregisterLayer) return;
+                this._unregisterLayer = registerDismissableLayer({
+                    id: menubarElement?.id || undefined,
+                    root,
+                    onDismiss: ({ reason, originalEvent }) => {
+                        if (reason === 'escape') {
+                            this.dismissOneLevel();
+                            return;
+                        }
+                        // A pointer on the menubar itself is handled by its triggers (toggle or switch).
+                        if (originalEvent?.target instanceof Node && menubarElement?.contains(originalEvent.target)) return;
+                        this.closeMenus();
+                    },
+                });
+            });
+        },
+
+        /** Escape: close the deepest open submenu and focus its trigger, or close the menu. */
+        dismissOneLevel() {
+            if (this.openPath.length) {
+                const subTrigger = document.getElementById(this.openPath[this.openPath.length - 1]);
+                this.setOpenPath(this.openPath.slice(0, -1));
+                subTrigger?.focus();
+                return;
+            }
+            this.closeAndFocusTrigger();
+        },
+
+        /**
+         * Closes the menus and returns focus to the trigger. Inside a modal dialog the menu's focus trap
+         * is released when Alpine next applies state, and until then it would pull focus back into the
+         * menu, so focus the trigger after that.
+         */
+        closeAndFocusTrigger() {
+            const trigger = this.currentTrigger;
+            const nested = this.menuTrapActive;
+            this.closeMenus();
+            if (!trigger) return;
+            if (nested) this.$nextTick(() => trigger.focus());
+            else trigger.focus();
+        },
+
         destroy() {
+            this._unregisterLayer?.();
+            this._unregisterLayer = null;
             document.removeEventListener('pointerdown', this.onDocumentPointerDown, true);
             document.removeEventListener('focusin', this.onDocumentFocusIn, true);
             window.removeEventListener('blur', this.onWindowBlur);
@@ -130,6 +206,42 @@ export default function rzMenubar() {
             firstItem?.focus();
         },
 
+        /**
+         * Focuses the first item of menu `value`. Inside a modal dialog the portal's nested trap starts
+         * a little after the menu opens; retry until focus stays in the menu.
+         */
+        enterMenu(value) {
+            if (!this.menuTrapActive) {
+                this.focusFirstMenuItem(value);
+                return;
+            }
+            focusInsideNestedTrap({
+                container: () => this.menuContentFor(value),
+                focus: () => this.focusFirstMenuItem(value),
+                isOpen: () => this.currentMenuValue === value,
+            });
+        },
+
+        /** The enabled items of one menu, without the items of its submenus. */
+        menuItemsOf(menu) {
+            if (!menu) return [];
+            return Array.from(menu.querySelectorAll('[role^="menuitem"]'))
+                .filter((item) => item.closest('[role="menu"]') === menu
+                    && !item.hasAttribute('disabled') && item.getAttribute('aria-disabled') !== 'true');
+        },
+
+        /** Opens the menubar menu before or after the open one and focuses its first item. */
+        moveToAdjacentMenu(direction) {
+            const triggers = Array.from(menubarElement?.querySelectorAll('[data-slot="menubar-trigger"]') ?? []);
+            const currentIndex = triggers.indexOf(this.currentTrigger);
+            if (currentIndex < 0 || triggers.length < 2) return;
+            const next = triggers[(currentIndex + direction + triggers.length) % triggers.length];
+            const value = this.getMenuValueFromTrigger(next);
+            if (!value) return;
+            this.openMenu(value, next);
+            this.$nextTick(() => this.enterMenu(value));
+        },
+
         closeMenus() {
             this.cancelCloseAll();
             this.currentMenuValue = '';
@@ -170,7 +282,7 @@ export default function rzMenubar() {
                 this.openMenu(value, trigger);
                 event.preventDefault();
                 // APG menubar: opening a menu from the keyboard moves focus to its first item.
-                this.$nextTick(() => requestAnimationFrame(() => this.focusFirstMenuItem(value)));
+                this.$nextTick(() => requestAnimationFrame(() => this.enterMenu(value)));
                 return;
             }
 
@@ -193,16 +305,50 @@ export default function rzMenubar() {
             }
         },
 
+        /**
+         * Keyboard in an open menu (APG menubar). Escape is handled by the dismissable layer (syncLayer).
+         * Keys a submenu already handled (prevented) are left alone.
+         */
         handleContentKeydown(event) {
-            if (event.key === 'Escape') {
-                // closeMenus() clears currentTrigger, so keep it to return focus there.
-                const trigger = this.currentTrigger;
-                this.closeMenus();
-                trigger?.focus();
+            if (event.defaultPrevented) return;
+            const menu = event.currentTarget;
+            const items = this.menuItemsOf(menu);
+            const index = items.indexOf(document.activeElement);
+
+            switch (event.key) {
+                case 'ArrowDown':
+                    items[index < 0 || index >= items.length - 1 ? 0 : index + 1]?.focus();
+                    break;
+                case 'ArrowUp':
+                    items[index <= 0 ? items.length - 1 : index - 1]?.focus();
+                    break;
+                case 'Home':
+                    items[0]?.focus();
+                    break;
+                case 'End':
+                    items[items.length - 1]?.focus();
+                    break;
+                case 'ArrowRight':
+                    this.moveToAdjacentMenu(1);
+                    break;
+                case 'ArrowLeft':
+                    this.moveToAdjacentMenu(-1);
+                    break;
+                case 'Tab':
+                    if (this.menuTrapActive) {
+                        // Inside a dialog: back to the trigger; the dialog's trap handles Tab from there.
+                        this.closeAndFocusTrigger();
+                        break;
+                    }
+                    // Focus the trigger without preventing the default, so Tab moves on from the menubar
+                    // instead of from the menu at the end of <body>.
+                    this.currentTrigger?.focus();
+                    this.closeMenus();
+                    return;
+                default:
+                    return;
             }
-            if (event.key === 'Tab') {
-                this.closeMenus();
-            }
+            event.preventDefault();
         },
 
         handleItemMouseEnter(event) {
@@ -228,9 +374,7 @@ export default function rzMenubar() {
             const item = event.currentTarget;
             if (item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return;
             if (item.getAttribute('aria-haspopup') === 'menu') return;
-            const trigger = this.currentTrigger;
-            this.closeMenus();
-            trigger?.focus();
+            this.closeAndFocusTrigger();
         },
 
         toggleCheckboxItem(event) {

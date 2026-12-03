@@ -33,7 +33,8 @@ Work packages keep the audit's identifiers ([IMPLEMENTATION-PLAN](../../audits/2
 ## Next steps
 
 1. Owner review of the four items in [RELEASE-READINESS.md](RELEASE-READINESS.md) §6.
-2. Deferred items listed there (Menubar/Sheet inside a modal Dialog; Tooltip Escape exception).
+2. The Tooltip Escape exception listed there. Menubar and Sheet inside a modal Dialog were resolved on
+   2026-12-02 (CAC-F8).
 
 ## Branch state
 

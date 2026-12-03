@@ -312,6 +312,65 @@ export function defineCompositionSpecs(runtime: string) {
       expect(errors).toEqual([]);
     });
 
+    test('in a dialog a menubar works from the keyboard and Escape closes one layer at a time', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      const dialog = await openMenuDialog(page);
+      const file = dialog.getByRole('menuitem', { name: 'Dialog file' });
+      const edit = dialog.getByRole('menuitem', { name: 'Dialog edit' });
+      await file.focus();
+      await page.keyboard.press('Enter');
+      // The menu is teleported to <body>, outside the dialog's focus trap and inert region.
+      const newFile = page.getByRole('menuitem', { name: 'New file' });
+      await expect(newFile).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('menuitem', { name: 'Open file' })).toBeFocused();
+      // APG menubar: ArrowRight in a menu opens the next menubar menu and focuses its first item.
+      await page.keyboard.press('ArrowRight');
+      await expect(page.getByRole('menuitem', { name: 'Undo edit' })).toBeFocused();
+      await expect(newFile).toBeHidden();
+      await page.keyboard.press('ArrowLeft');
+      await expect(newFile).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect(page.getByRole('menuitem', { name: 'Undo edit' })).toBeFocused();
+
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('menuitem', { name: 'Undo edit' })).toBeHidden();
+      await expect(edit).toBeFocused();
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      expect(errors).toEqual([]);
+    });
+
+    test('in a dialog a sheet takes focus, keeps Tab inside, and Escape closes only the sheet', async ({ page }) => {
+      const errors = collectPageErrors(page);
+      await page.goto('/_tests/composition');
+      await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
+      const dialog = await openMenuDialog(page);
+      const trigger = dialog.getByRole('button', { name: 'Dialog sheet' });
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      const sheet = page.getByRole('dialog', { name: 'Sheet in dialog' });
+      await expect(sheet).toBeVisible();
+      await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('#dialog-sheet-content, [data-rz-sheet-panel]')))).toBe(true);
+      await page.locator('#sheet-first').focus();
+      await expect(page.locator('#sheet-first')).toBeFocused();
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press('Tab');
+        expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-rz-sheet-panel]')))).toBe(true);
+      }
+
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      expect(errors).toEqual([]);
+    });
+
     test('a command item without href leaves open dialogs alone; one with href closes them before navigating, even if navigation fails (CAC-013 characterization)', async ({ page }) => {
       await page.goto('/_tests/composition');
       await expect.poll(() => started(page, 'menu-dialog')).toBe(true);
