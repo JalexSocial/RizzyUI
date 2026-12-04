@@ -337,12 +337,29 @@ Development warning in `RzAsChildComponent`; four unrendered docs examples fixed
 - **Residual:** a non-modal Sheet inside a modal Dialog has no nested trap. Manual screen-reader check
   not performed.
 
+### CAC-F9 · Tooltip Escape inside a dialog (former exception)
+
+- **Observed (both builds):** a tooltip in a `DialogContent`, showing from focus or hover. Escape closed
+  the dialog: the dialog's layer handles Escape at the document in the capture phase, before the tooltip's
+  trigger and content handlers. With focus elsewhere (a hovered tooltip), Escape never reached the tooltip,
+  which WCAG 1.4.13 requires to be dismissable.
+- **Why it was an exception:** as an ordinary layer, a showing tooltip would take the first outside click,
+  so a click on a dialog's backdrop after a hover would close only the tooltip.
+- **Change:** `registerDismissableLayer` accepts `transient: true`. A transient layer takes Escape, but
+  outside pointer and focus go to the top non-transient layer, and its hidden ancestors are not exposed.
+  `rzTooltip` registers its content as a transient layer while open, and drops its element-level Escape
+  handlers (one Escape authority). Escape returns focus to the trigger only if focus was in the content.
+- **Tests:** `composition.ts` "in a dialog Escape closes a showing tooltip first, then the dialog"
+  (focused and hovered; failed before, both runtimes). `dismissableLayer.test.mjs` transient layer and
+  `rzTooltip.test.mjs` layer registration (both failed before). `phase3Regression.test.mjs` updated: the
+  tooltip no longer binds keydown listeners.
+
 ### Sweep results without a code change
 
 - **Timers:** NavigationMenu, Alert, QuickReference and Clipboard timers are bounded and touch only the
   component's own elements; no global acquisition after removal.
-- **Escape outside the layer stack:** Tooltip (justified exception, see CONFORMANCE-STATUS) and
-  NavigationMenu (closes its own menu only).
+- **Escape outside the layer stack:** NavigationMenu (closes its own menu only). Tooltip was a
+  justified exception until CAC-F9.
 - **Teleported content in a modal (CAC-F3 class):** Menubar and a modal Sheet opened from inside a
   Dialog are covered by CAC-F8; a non-modal Sheet there has no nested trap.
 - **x-syncprop first-descendant fallback:** see CAC-011.

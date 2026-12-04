@@ -1,4 +1,5 @@
 import { autoUpdate, computePosition, offset, flip, shift, arrow } from '@floating-ui/dom';
+import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
 
 export default function rzTooltip() {
     return {
@@ -30,6 +31,7 @@ export default function rzTooltip() {
         isControlledOpenState: false,
         cleanupAutoUpdate: null,
         interactionHandlers: null,
+        _unregisterLayer: null,
 
         /**
          * Executes the `init` operation.
@@ -67,6 +69,7 @@ export default function rzTooltip() {
                 }
 
                 if (nextOpen) {
+                    this.registerLayer();
                     this.$nextTick(() => {
                         this.updatePosition();
                         this.startAutoUpdate();
@@ -74,11 +77,13 @@ export default function rzTooltip() {
                     return;
                 }
 
+                this.unregisterLayer();
                 this.stopAutoUpdate();
                 this.startSkipDelayWindow();
             });
 
             if (this.open) {
+                this.registerLayer();
                 this.$nextTick(() => {
                     this.updatePosition();
                     this.startAutoUpdate();
@@ -157,22 +162,18 @@ export default function rzTooltip() {
                 triggerPointerLeave: this.handleTriggerPointerLeave.bind(this),
                 triggerFocus: this.handleTriggerFocus.bind(this),
                 triggerBlur: this.handleTriggerBlur.bind(this),
-                triggerKeydown: this.handleTriggerKeydown.bind(this),
                 contentPointerEnter: this.handleContentPointerEnter.bind(this),
                 contentPointerLeave: this.handleContentPointerLeave.bind(this),
-                contentKeydown: this.handleContentKeydown.bind(this),
             };
 
             this.triggerEl.addEventListener('pointerenter', this.interactionHandlers.triggerPointerEnter);
             this.triggerEl.addEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave);
             this.triggerEl.addEventListener('focus', this.interactionHandlers.triggerFocus);
             this.triggerEl.addEventListener('blur', this.interactionHandlers.triggerBlur);
-            this.triggerEl.addEventListener('keydown', this.interactionHandlers.triggerKeydown);
 
             if (this.contentEl) {
                 this.contentEl.addEventListener('pointerenter', this.interactionHandlers.contentPointerEnter);
                 this.contentEl.addEventListener('pointerleave', this.interactionHandlers.contentPointerLeave);
-                this.contentEl.addEventListener('keydown', this.interactionHandlers.contentKeydown);
             }
         },
 
@@ -190,13 +191,11 @@ export default function rzTooltip() {
                 this.triggerEl.removeEventListener('pointerleave', this.interactionHandlers.triggerPointerLeave);
                 this.triggerEl.removeEventListener('focus', this.interactionHandlers.triggerFocus);
                 this.triggerEl.removeEventListener('blur', this.interactionHandlers.triggerBlur);
-                this.triggerEl.removeEventListener('keydown', this.interactionHandlers.triggerKeydown);
             }
 
             if (this.contentEl) {
                 this.contentEl.removeEventListener('pointerenter', this.interactionHandlers.contentPointerEnter);
                 this.contentEl.removeEventListener('pointerleave', this.interactionHandlers.contentPointerLeave);
-                this.contentEl.removeEventListener('keydown', this.interactionHandlers.contentKeydown);
             }
 
             this.interactionHandlers = null;
@@ -230,6 +229,7 @@ export default function rzTooltip() {
          * @returns {any} Returns the result of `clearTimers` when applicable.
          */
         destroy() {
+            this.unregisterLayer();
             this.clearTimers();
             this.stopAutoUpdate();
             this.unbindInteractionEvents();
@@ -382,37 +382,39 @@ export default function rzTooltip() {
         },
 
         /**
-         * Executes the `handleTriggerKeydown` operation.
-         * @param {any} event Input value for this method.
-         * @returns {any} Returns the result of `handleTriggerKeydown` when applicable.
+         * While open the tooltip is a transient layer of the shared dismissable stack: Escape closes it
+         * before anything below it (a dialog, a menu), wherever focus is (WCAG 1.4.13). Outside pointer
+         * and focus events pass through to the layer below; the tooltip closes on blur and pointer
+         * leave itself.
          */
-        handleTriggerKeydown(event) {
-            if (event.key === 'Escape') {
-                event.preventDefault?.();
-                this.handleWindowEscape();
+        registerLayer() {
+            if (this._unregisterLayer || !this.contentEl) return;
+            this._unregisterLayer = registerDismissableLayer({
+                id: this.$el.id || undefined,
+                root: this.contentEl,
+                transient: true,
+                onDismiss: ({ reason }) => {
+                    if (reason === 'escape') this.handleWindowEscape();
+                },
+            });
+        },
+
+        unregisterLayer() {
+            if (this._unregisterLayer) {
+                this._unregisterLayer();
+                this._unregisterLayer = null;
             }
         },
 
         /**
-         * Executes the `handleContentKeydown` operation.
-         * @param {any} event Input value for this method.
-         * @returns {any} Returns the result of `handleContentKeydown` when applicable.
-         */
-        handleContentKeydown(event) {
-            if (event.key === 'Escape') {
-                event.preventDefault?.();
-                this.handleWindowEscape();
-            }
-        },
-
-        /**
-         * Executes the `handleWindowEscape` operation.
-         * @returns {any} Returns the result of `handleWindowEscape` when applicable.
+         * Escape: closes the tooltip. Focus returns to the trigger only if it was inside the content.
          */
         handleWindowEscape() {
+            const active = typeof document !== 'undefined' ? document.activeElement : null;
+            const focusWasInContent = !!active && !!this.contentEl?.contains?.(active);
             this.clearTimers();
             this.open = false;
-            this.$nextTick(() => this.triggerEl?.focus());
+            if (focusWasInContent) this.$nextTick(() => this.triggerEl?.focus());
         },
 
         /**

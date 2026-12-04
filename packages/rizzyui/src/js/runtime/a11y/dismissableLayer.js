@@ -6,6 +6,15 @@ function getTopLayer() {
   return layerStack[layerStack.length - 1] ?? null;
 }
 
+// Outside pointer and focus go to the top layer that is not transient: a transient layer (a tooltip)
+// takes Escape only, so clicking a dialog's backdrop while a tooltip shows still reaches the dialog.
+function getTopInteractiveLayer() {
+  for (let i = layerStack.length - 1; i >= 0; i--) {
+    if (!layerStack[i].transient) return layerStack[i];
+  }
+  return null;
+}
+
 function isNode(value) {
   return !!value && typeof value === 'object' && value.nodeType === 1;
 }
@@ -91,7 +100,7 @@ function onDocumentKeyDown(event) {
 }
 
 function onDocumentPointerDown(event) {
-  const layer = getTopLayer();
+  const layer = getTopInteractiveLayer();
   if (!layer || event.defaultPrevented) {
     return;
   }
@@ -112,7 +121,7 @@ function onDocumentPointerDown(event) {
 }
 
 function onDocumentFocusIn(event) {
-  const layer = getTopLayer();
+  const layer = getTopInteractiveLayer();
   if (!layer || !layer.dismissOnOutsideFocus || event.defaultPrevented) {
     return;
   }
@@ -168,6 +177,8 @@ function detachListeners() {
  * @param {(event: FocusEvent) => void} [options.onOutsideFocus] Optional hook before outside focus dismissal.
  * @param {boolean} [options.dismissOnOutsideFocus=false] Whether outside focus should dismiss the top layer.
  * @param {string} [options.id] Stable optional layer identifier emitted in rz:dismiss details.
+ * @param {boolean} [options.transient=false] A transient layer (a tooltip) takes Escape only: outside
+ *   pointer and focus events go to the layer below it, and its root's hidden ancestors are not exposed.
  * @returns {() => void} Unregister function.
  */
 export function registerDismissableLayer(options) {
@@ -186,7 +197,8 @@ export function registerDismissableLayer(options) {
     onEscape: options.onEscape,
     onOutsidePointer: options.onOutsidePointer,
     onOutsideFocus: options.onOutsideFocus,
-    dismissOnOutsideFocus: options.dismissOnOutsideFocus === true
+    dismissOnOutsideFocus: options.dismissOnOutsideFocus === true,
+    transient: options.transient === true
   };
 
   layerStack.push(layer);
@@ -198,7 +210,7 @@ export function registerDismissableLayer(options) {
   // it is open; the trap's own cleanup or the layer's x-show takes over afterwards. The trap hides the
   // child of <body> that holds the layer, which can be a wrapper (a Sheet's overlay wrapper, a Menubar's
   // menu portal), so clear the root and its ancestors up to that child.
-  for (let el = layer.root; isNode(el) && el.tagName !== 'BODY' && el.tagName !== 'HTML'; el = el.parentElement) {
+  for (let el = layer.transient ? null : layer.root; isNode(el) && el.tagName !== 'BODY' && el.tagName !== 'HTML'; el = el.parentElement) {
     if (el.getAttribute?.('aria-hidden') === 'true') {
       el.removeAttribute('aria-hidden');
     }

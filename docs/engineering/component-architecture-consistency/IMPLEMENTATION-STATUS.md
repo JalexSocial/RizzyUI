@@ -17,7 +17,7 @@ Work packages keep the audit's identifiers ([IMPLEMENTATION-PLAN](../../audits/2
 | P4d · Event constants | CAC-015 | **Done** | values corrected; Calendar ChangeView/SelectDate removed (owner, 2026-11-30); pack passes with CP0002 suppressions. | — |
 | P4a · Directive metadata | CAC-008 | **Done** | generator reads C#-built bindings; aliases handled on all paths. | — |
 | P4b · Discovery | CAC-011 | **Done** | `$data` wrapper and unstarted-owner fixes; sync-prop characterized. | — |
-| P4c · Families | CAC-009/010/012 | **Done** | All 104 families evaluated in [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv); follow-up findings CAC-F1 to F7 fixed. | Exceptions recorded (Tooltip Escape; internal building blocks). |
+| P4c · Families | CAC-009/010/012 | **Done** | All 104 families evaluated in [CONFORMANCE-STATUS.csv](CONFORMANCE-STATUS.csv); follow-up findings CAC-F1 to F9 fixed. | Exceptions recorded (internal building blocks); Tooltip Escape resolved in CAC-F9. |
 | P5 · Automation | all | **Done** | Every fix has its regression in the existing CI suites; conformance tests added (late assets, static families, event constants, directive table with C# bindings). | — |
 | P6 · Guide v4.0 | CAC-009/010 | **Done** | AGENTS.md v4.0 and all delegates; three new delegates; one checklist. | — |
 | P7 · Release decision | all | **Done** (assessment) | [RELEASE-READINESS.md](RELEASE-READINESS.md): all gates closed; local and CI validation green; recommendation with four owner-review items. | Owner review; release not authorized. |
@@ -33,8 +33,8 @@ Work packages keep the audit's identifiers ([IMPLEMENTATION-PLAN](../../audits/2
 ## Next steps
 
 1. Owner review of the four items in [RELEASE-READINESS.md](RELEASE-READINESS.md) §6.
-2. The Tooltip Escape exception listed there. Menubar and Sheet inside a modal Dialog were resolved on
-   2026-12-02 (CAC-F8).
+2. No deferred items remain. Menubar and Sheet inside a modal Dialog (CAC-F8) and the Tooltip Escape
+   exception (CAC-F9) were resolved on 2026-12-02.
 
 ## Branch state
 
