@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<MessageScrollerContent.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="log" aria-relevant="additions" data-slot="message-scroller-content" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-message-scroller-content>
+    @ChildContent
+    <div class="@SlotClasses.GetSpacer()" data-slot="@MessageScrollerContent.SlotNames.NameOf(SlotTypes.Spacer)" data-message-scroller-spacer aria-hidden="true" hidden></div>
+</HtmlElement>

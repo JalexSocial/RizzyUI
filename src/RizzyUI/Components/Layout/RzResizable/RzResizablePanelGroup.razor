@@ -1,0 +1,16 @@
+@namespace RizzyUI
+@inherits RzComponent<RzResizablePanelGroup.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 id="@Id"
+                 data-slot="resizable-panel-group" @attributes="@AdditionalAttributes"
+                 class="@SlotClasses.GetBase()"
+                 data-alpine-root="@Id"
+                 x-data="rzResizablePanelGroup" x-load="@LoadStrategyOrNull"
+                 data-orientation="@OrientationName"
+                 data-auto-save-id="@AutoSaveId"
+                 data-keyboard-step="@KeyboardStep.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

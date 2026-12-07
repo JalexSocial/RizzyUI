@@ -1,0 +1,33 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<QuestionnaireChoice.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="questionnaire-choice" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-questionnaire-choice
+             data-type="@InputType"
+             data-checked="@(Checked ? "" : null)"
+             data-unchecked="@(Checked ? null : "")"
+             data-disabled="@(Disabled ? "" : null)"
+             data-invalid="@(Item!.Invalid ? "" : null)"
+             data-shortcut="@Shortcut">
+    <input type="@InputType"
+           class="@SlotClasses.GetInput()"
+           data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.Input)"
+           data-questionnaire-answer
+           name="@Item.Name"
+           data-name="@Item.Name"
+           value="@Value"
+           checked="@Checked"
+           disabled="@Disabled"
+           aria-invalid="@(Item.Invalid ? "true" : null)"
+           aria-keyshortcuts="@Shortcut" />
+    <span class="@SlotClasses.GetIndicator()" data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.Indicator)" aria-hidden="true">
+        <span class="@SlotClasses.GetIndicatorDot()" data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.IndicatorDot)"></span>
+        <Blazicon Svg="Lucide.Check" class="@SlotClasses.GetIndicatorCheck()" data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.IndicatorCheck)" />
+    </span>
+    <span class="@SlotClasses.GetLabel()" data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.Label)">@ChildContent</span>
+    <span class="@SlotClasses.GetShortcut()" data-slot="@QuestionnaireChoice.SlotNames.NameOf(SlotTypes.Shortcut)" aria-hidden="true">@Shortcut</span>
+</HtmlElement>

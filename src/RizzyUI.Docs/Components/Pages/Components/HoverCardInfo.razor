@@ -1,0 +1,306 @@
+@page "/components/hover-card"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Hover Card</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Hover Card</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Hover Card" class="scroll-mt-20">Hover Card</RzHeading>
+
+            <RzParagraph class="lead">
+                For sighted users to preview content available behind a link. A hover card opens when the pointer rests on a <code>HoverCardTrigger</code> (or the trigger gets keyboard focus) and shows a <code>HoverCardContent</code> next to it, all inside an <code>RzHoverCard</code>. It's the friendly little profile preview you see on social sites, and like shadcn/ui's version it is meant as a bonus: the link still works on its own.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The root is an Alpine <code>x-data="rzHoverCard"</code> component. The content is teleported to <code>&lt;body&gt;</code> (<code>x-teleport="body"</code>), so it is never clipped by an <code>overflow</code> container, and Floating UI keeps it next to the trigger, flipping it to the other side when it runs out of room. Opening waits for <code>OpenDelay</code> and closing for <code>CloseDelay</code>, so a pointer passing over the link doesn't make the card flicker.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Here's the shadcn/ui demo, RizzyUI style. Rest your pointer on the link for a moment. You can move the pointer onto the card itself, and it stays open while you read it.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-72 w-full items-start justify-center p-8">
+                        <RzHoverCard>
+                            <HoverCardTrigger href="https://github.com/jalexsocial/RizzyUI" class="text-sm font-medium underline-offset-4 hover:underline">@@rizzyui</HoverCardTrigger>
+                            <HoverCardContent class="w-80">
+                                <div class="flex justify-between gap-4">
+                                    <RzAvatar>
+                                        <AvatarFallback>RU</AvatarFallback>
+                                    </RzAvatar>
+                                    <div class="space-y-1">
+                                        <h4 class="text-sm font-semibold">@@rizzyui</h4>
+                                        <p class="text-sm">Server-rendered Blazor components, made interactive with Alpine.js and htmx.</p>
+                                        <div class="flex items-center pt-2 text-xs text-muted-foreground">
+                                            <Blazicon Svg="Lucide.CalendarDays" class="mr-2 size-4 opacity-70" />
+                                            Joined December 2023
+                                        </div>
+                                    </div>
+                                </div>
+                            </HoverCardContent>
+                        </RzHoverCard>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzHoverCard&gt;
+                    &lt;HoverCardTrigger href=&quot;https://github.com/jalexsocial/RizzyUI&quot; class=&quot;text-sm font-medium underline-offset-4 hover:underline&quot;&gt;@@rizzyui&lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent class=&quot;w-80&quot;&gt;
+                        &lt;div class=&quot;flex justify-between gap-4&quot;&gt;
+                            &lt;RzAvatar&gt;
+                                &lt;AvatarFallback&gt;RU&lt;/AvatarFallback&gt;
+                            &lt;/RzAvatar&gt;
+                            &lt;div class=&quot;space-y-1&quot;&gt;
+                                &lt;h4 class=&quot;text-sm font-semibold&quot;&gt;@@rizzyui&lt;/h4&gt;
+                                &lt;p class=&quot;text-sm&quot;&gt;Server-rendered Blazor components, made interactive with Alpine.js and htmx.&lt;/p&gt;
+                                &lt;div class=&quot;flex items-center pt-2 text-xs text-muted-foreground&quot;&gt;
+                                    &lt;Blazicon Svg=&quot;Lucide.CalendarDays&quot; class=&quot;mr-2 size-4 opacity-70&quot; /&gt;
+                                    Joined December 2023
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> the trigger renders an <code>&lt;a&gt;</code>, so it keeps its <code>href</code> and stays a normal link. On a touch screen a tap simply follows the link; the card is a pointer and keyboard nicety, not the only way to the content.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Placement" class="scroll-mt-20">Placement</RzHeading>
+
+                <RzParagraph>
+                    Use <code>Side</code> and <code>Align</code> on <code>HoverCardContent</code> to choose where the card opens, and <code>SideOffset</code> to set the gap. When there isn't enough room, the card flips to the opposite side (turn that off with <code>AvoidCollisions="false"</code>).
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-72 w-full items-start justify-center p-8">
+                        <RzHoverCard>
+                            <HoverCardTrigger href="#" class="text-sm font-medium underline-offset-4 hover:underline">Opens to the right</HoverCardTrigger>
+                            <HoverCardContent Side="FloatingSide.Right" Align="Align.Start" SideOffset="8">
+                                <p class="text-sm">This card opens on the right of its trigger, aligned to its top edge.</p>
+                            </HoverCardContent>
+                        </RzHoverCard>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzHoverCard&gt;
+                    &lt;HoverCardTrigger href=&quot;#&quot; class=&quot;text-sm font-medium underline-offset-4 hover:underline&quot;&gt;Opens to the right&lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent Side=&quot;FloatingSide.Right&quot; Align=&quot;Align.Start&quot; SideOffset=&quot;8&quot;&gt;
+                        &lt;p class=&quot;text-sm&quot;&gt;This card opens on the right of its trigger, aligned to its top edge.&lt;/p&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Delays" class="scroll-mt-20">Delays</RzHeading>
+
+                <RzParagraph>
+                    The defaults (700ms to open, 300ms to close) match Radix. Shorten them for dense UIs where people expect quick previews, or set <code>DefaultOpen</code> to show the card as soon as the page loads.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-72 w-full items-start justify-center p-8">
+                        <RzHoverCard OpenDelay="150" CloseDelay="100">
+                            <HoverCardTrigger href="#" class="text-sm font-medium underline-offset-4 hover:underline">Quick preview</HoverCardTrigger>
+                            <HoverCardContent>
+                                <p class="text-sm">This one opens after 150ms and closes 100ms after you leave.</p>
+                            </HoverCardContent>
+                        </RzHoverCard>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzHoverCard OpenDelay=&quot;150&quot; CloseDelay=&quot;100&quot;&gt;
+                    &lt;HoverCardTrigger href=&quot;#&quot; class=&quot;text-sm font-medium underline-offset-4 hover:underline&quot;&gt;Quick preview&lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent&gt;
+                        &lt;p class=&quot;text-sm&quot;&gt;This one opens after 150ms and closes 100ms after you leave.&lt;/p&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="AsChild" class="scroll-mt-20">Custom Trigger</RzHeading>
+
+                <RzParagraph>
+                    The trigger can be any element. With <code>AsChild</code>, <code>HoverCardTrigger</code> merges its behavior onto its only child instead of rendering its own <code>&lt;a&gt;</code>; if the child has an <code>id</code>, it keeps it.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-72 w-full items-start justify-center p-8">
+                        <RzHoverCard>
+                            <HoverCardTrigger AsChild>
+                                <RzButton Variant="ThemeVariant.Secondary" Size="Size.Small">Hover or focus me</RzButton>
+                            </HoverCardTrigger>
+                            <HoverCardContent>
+                                <p class="text-sm">Keyboard focus opens the card too.</p>
+                            </HoverCardContent>
+                        </RzHoverCard>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzHoverCard&gt;
+                    &lt;HoverCardTrigger AsChild&gt;
+                        &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.Small&quot;&gt;Hover or focus me&lt;/RzButton&gt;
+                    &lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent&gt;
+                        &lt;p class=&quot;text-sm&quot;&gt;Keyboard focus opens the card too.&lt;/p&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    A hover card is supplementary, so the content must also be reachable without it (Radix makes the same trade-off). The card opens when the trigger receives keyboard focus and closes when focus leaves, and the trigger gets <code>data-state="open"</code> or <code>"closed"</code> for styling. The card is not announced as a dialog and does not take focus; keep interactive controls inside it to a minimum. Touch taps do not open it.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Focusing the trigger opens the card after <code>OpenDelay</code>; moving focus away closes it after <code>CloseDelay</code>.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Escape</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the card at once.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzHoverCard Parameters" class="scroll-mt-20">RzHoverCard</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">OpenDelay</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Milliseconds the pointer must rest on the trigger (or focus stay on it) before the card opens.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">700</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CloseDelay</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Milliseconds the card stays open after the pointer leaves the trigger and the card.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">300</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultOpen</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the card is open when the page loads.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The trigger and the content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="HoverCardTrigger Parameters" class="scroll-mt-20">HoverCardTrigger</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AsChild</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges the trigger behavior onto the only child element instead of rendering an <code>&lt;a&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The trigger's content, or the child element with <code>AsChild</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="HoverCardContent Parameters" class="scroll-mt-20">HoverCardContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Side</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The side of the trigger the card opens on: <code>Top</code>, <code>Right</code>, <code>Bottom</code> or <code>Left</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">FloatingSide</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Bottom</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Align</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">How the card lines up with the trigger along that side: <code>Start</code>, <code>Center</code> or <code>End</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Align</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Center</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">SideOffset</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Gap in pixels between the trigger and the card.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">4</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AlignOffset</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shift in pixels along the alignment axis.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AvoidCollisions</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Flips and shifts the card to keep it inside the viewport.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CollisionPadding</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Space in pixels to keep between the card and the viewport edges.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The card's content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzHoverCard</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">open</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the card is open.</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">show</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the card now, without the delay.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">hide</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the card now, without the delay.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    All events bubble, so you can listen for them on the component or any ancestor, including with <code>hx-trigger</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:hover-card:open-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, open }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When the card opens or closes. Dispatched on the root.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

@@ -1,0 +1,370 @@
+@page "/components/message-scroller"
+@using RizzyUI
+
+<PageTitle>Message Scroller</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Message Scroller</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Message Scroller" class="scroll-mt-20">Message Scroller</RzHeading>
+
+            <RzParagraph class="lead">
+                The scrolling area of a chat. It opens at the newest message, follows new messages while the reader is at the bottom, stops following the moment they scroll up to read, and offers a button to jump back down. When someone sends a message, it lines that message up near the top so the reply can stream in below it. <code>RzMessageScroller</code> holds a <code>MessageScrollerViewport</code>, a <code>MessageScrollerContent</code> with your <code>MessageScrollerItem</code>s, and an optional <code>MessageScrollerButton</code>.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The root is an Alpine <code>x-data="rzMessageScroller"</code> component. It watches the content with a <code>MutationObserver</code> and a <code>ResizeObserver</code>, so it reacts to anything that adds or grows messages: an htmx swap, an SSE stream, a script. It doesn't care how the messages got there. It keeps <code>data-scrollable</code> on the root and viewport (<code>start</code>, <code>end</code> or both) so you can style edges and buttons with plain CSS.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Give the scroller a height (it fills its parent) and put your messages inside. Click <em>Send a message</em> a few times: the question is an anchor, so it slides up under the top edge with a bit of the previous message still showing, and the answer appears below it. Scroll up and the round button appears; click it to return to the end.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full items-center justify-center p-8">
+                        <div x-data="messageScrollerDemo" class="flex w-full max-w-lg flex-col gap-3">
+                            <div class="h-80 rounded-lg border">
+                                <RzMessageScroller AutoScroll>
+                                    <MessageScrollerViewport>
+                                        <MessageScrollerContent class="p-4">
+                                            @foreach (var i in Enumerable.Range(1, 6))
+                                            {
+                                                <MessageScrollerItem MessageId="@($"intro-{i}")">
+                                                    <RzMessage Align="@(i % 2 == 0 ? MessageAlign.End : MessageAlign.Start)">
+                                                        <MessageContent>
+                                                            <RzBubble Variant="@(i % 2 == 0 ? BubbleVariant.Default : BubbleVariant.Muted)">
+                                                                <BubbleContent>Earlier message @i. Scroll up and down to see the button come and go.</BubbleContent>
+                                                            </RzBubble>
+                                                        </MessageContent>
+                                                    </RzMessage>
+                                                </MessageScrollerItem>
+                                            }
+                                        </MessageScrollerContent>
+                                    </MessageScrollerViewport>
+                                    <MessageScrollerButton />
+                                </RzMessageScroller>
+                            </div>
+                            <RzButton x-on:click="send" class="self-end">Send a message</RzButton>
+                            <template data-demo-question>
+                                <MessageScrollerItem ScrollAnchor>
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble><BubbleContent>Question <span data-demo-count></span>: what changed?</BubbleContent></RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-demo-answer>
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent>
+                                            <RzBubble Variant="BubbleVariant.Ghost">
+                                                <BubbleContent>
+                                                    Here's a longer answer so you can see how the scroller behaves. Your question was lined up
+                                                    near the top, with a peek of the message before it, and this reply grows below it instead of
+                                                    pushing the question out of view. Scroll away and send another message: the scroller won't
+                                                    pull you back down while you're reading.
+                                                </BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div x-data=&quot;messageScrollerDemo&quot; class=&quot;flex w-full max-w-lg flex-col gap-3&quot;&gt;
+                    &lt;div class=&quot;h-80 rounded-lg border&quot;&gt;
+                        &lt;RzMessageScroller AutoScroll&gt;
+                            &lt;MessageScrollerViewport&gt;
+                                &lt;MessageScrollerContent class=&quot;p-4&quot;&gt;
+                                    @@foreach (var i in Enumerable.Range(1, 6))
+                                    {
+                                        &lt;MessageScrollerItem MessageId=&quot;@@($&quot;intro-{i}&quot;)&quot;&gt;
+                                            &lt;RzMessage Align=&quot;@@(i % 2 == 0 ? MessageAlign.End : MessageAlign.Start)&quot;&gt;
+                                                &lt;MessageContent&gt;
+                                                    &lt;RzBubble Variant=&quot;@@(i % 2 == 0 ? BubbleVariant.Default : BubbleVariant.Muted)&quot;&gt;
+                                                        &lt;BubbleContent&gt;Earlier message @@i. Scroll up and down to see the button come and go.&lt;/BubbleContent&gt;
+                                                    &lt;/RzBubble&gt;
+                                                &lt;/MessageContent&gt;
+                                            &lt;/RzMessage&gt;
+                                        &lt;/MessageScrollerItem&gt;
+                                    }
+                                &lt;/MessageScrollerContent&gt;
+                            &lt;/MessageScrollerViewport&gt;
+                            &lt;MessageScrollerButton /&gt;
+                        &lt;/RzMessageScroller&gt;
+                    &lt;/div&gt;
+                    &lt;RzButton x-on:click=&quot;send&quot; class=&quot;self-end&quot;&gt;Send a message&lt;/RzButton&gt;
+                    &lt;template data-demo-question&gt;
+                        &lt;MessageScrollerItem ScrollAnchor&gt;
+                            &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                                &lt;MessageContent&gt;
+                                    &lt;RzBubble&gt;&lt;BubbleContent&gt;Question &lt;span data-demo-count&gt;&lt;/span&gt;: what changed?&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                                &lt;/MessageContent&gt;
+                            &lt;/RzMessage&gt;
+                        &lt;/MessageScrollerItem&gt;
+                    &lt;/template&gt;
+                    &lt;template data-demo-answer&gt;
+                        &lt;MessageScrollerItem&gt;
+                            &lt;RzMessage&gt;
+                                &lt;MessageContent&gt;
+                                    &lt;RzBubble Variant=&quot;BubbleVariant.Ghost&quot;&gt;
+                                        &lt;BubbleContent&gt;
+                                            Here's a longer answer so you can see how the scroller behaves. Your question was lined up
+                                            near the top, with a peek of the message before it, and this reply grows below it instead of
+                                            pushing the question out of view. Scroll away and send another message: the scroller won't
+                                            pull you back down while you're reading.
+                                        &lt;/BubbleContent&gt;
+                                    &lt;/RzBubble&gt;
+                                &lt;/MessageContent&gt;
+                            &lt;/RzMessage&gt;
+                        &lt;/MessageScrollerItem&gt;
+                    &lt;/template&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> the demo's script only clones a <code>&lt;template&gt;</code> into <code>MessageScrollerContent</code>. Everything else, from following to anchoring to the button, is the scroller reacting to the new element. In a real app htmx would append the same markup (for example with <code>hx-swap="beforeend"</code> targeting the content).
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="htmx" class="scroll-mt-20">Streaming with htmx</RzHeading>
+
+                <RzParagraph>
+                    A typical chat form posts the user's message and appends the server's response to the content. Mark the user's own message as a <code>ScrollAnchor</code> so it's lined up when it lands, and turn on <code>AutoScroll</code> so a reader who's already at the bottom keeps following the reply as it streams.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Chat.razor" class="mb-10">
+                &lt;RzMessageScroller AutoScroll class=&quot;h-[600px]&quot;&gt;
+                    &lt;MessageScrollerViewport&gt;
+                        &lt;MessageScrollerContent id=&quot;chat-log&quot;&gt;
+                            @@foreach (var message in Messages)
+                            {
+                                &lt;MessageScrollerItem MessageId=&quot;@@message.Id&quot; ScrollAnchor=&quot;@@message.FromUser&quot;&gt;
+                                    &lt;ChatMessage Message=&quot;message&quot; /&gt;
+                                &lt;/MessageScrollerItem&gt;
+                            }
+                        &lt;/MessageScrollerContent&gt;
+                    &lt;/MessageScrollerViewport&gt;
+                    &lt;MessageScrollerButton /&gt;
+                &lt;/RzMessageScroller&gt;
+
+                &lt;form hx-post=&quot;/chat&quot; hx-target=&quot;#chat-log&quot; hx-swap=&quot;beforeend&quot;&gt;
+                    &lt;RzInput Name=&quot;prompt&quot; /&gt;
+                &lt;/form&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    The scroller keeps a hidden spacer as the last child of <code>MessageScrollerContent</code> (it lets an anchor reach the top while the reply is still short). A <code>beforeend</code> swap lands after it, and the scroller moves the spacer back to the end, so you don't have to target anything special.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Prepend" class="scroll-mt-20">Loading Older Messages</RzHeading>
+
+                <RzParagraph>
+                    When a "load older" request prepends rows above what the reader is looking at, the scroller keeps them exactly where they were (<code>PreserveScrollOnPrepend</code>, on by default). So an <code>hx-swap="afterbegin"</code> on the content doesn't make the conversation jump.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Position" class="scroll-mt-20">Starting Position</RzHeading>
+
+                <RzParagraph>
+                    <code>DefaultScrollPosition</code> decides where the scroller opens: <code>End</code> (the newest message, the default), <code>Start</code>, or <code>LastAnchor</code>, which opens on the last anchored message so a returning reader sees their last question with its answer below. The viewport stays invisible for the one frame it takes to get there, so there's no flash of the wrong position.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Methods" class="scroll-mt-20">Scrolling from Code</RzHeading>
+
+                <RzParagraph>
+                    Reach the component with <code>Rizzy.$data(id)</code> and call <code>scrollToEnd</code>, <code>scrollToStart</code> or <code>scrollToMessage</code> with a <code>MessageId</code>, for example to jump to a search result. Each takes an optional <code>'smooth'</code> behavior.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.JavaScript" ViewerTitle="Jumping to a message" class="mb-10">
+                const scroller = Rizzy.$data('chat-scroller');
+                scroller.scrollToMessage('msg-1042', 'smooth');
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The viewport is a focusable <code>role="region"</code> with a localized label ("Messages") so keyboard users can scroll it, and the content is a <code>role="log"</code> with <code>aria-relevant="additions"</code>, which screen readers announce politely as messages are added, without re-reading what's already there. The scroll button is a real button with a localized name ("Scroll to end", or "Scroll to start"); while there's nothing to scroll to, it's hidden from the accessibility tree and removed from the tab order (<code>inert</code>). Any key that scrolls the viewport stops auto-following, just as wheel and touch scrolling do.
+                </RzParagraph>
+                <RzParagraph>
+                    Known limitation: a very fast stream can produce many announcements. If that gets noisy, render the streaming text outside the log and add the finished message when it's complete.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Focuses the viewport, then the scroll button when it's showing.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowUp / ArrowDown, PageUp / PageDown, Home / End, Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Scroll the focused viewport and stop following new content.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter / Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the scroll button, scrolls to the end (or start) and resumes following.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzMessageScroller Parameters" class="scroll-mt-20">RzMessageScroller</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AutoScroll</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Follows new content while the reader is at the end.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultScrollPosition</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Where the scroller opens: <code>End</code>, <code>Start</code> or <code>LastAnchor</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MessageScrollerPosition</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">End</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ScrollEdgeThreshold</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">How close, in pixels, to an edge still counts as being at it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">8</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ScrollPreviousItemPeek</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">How much of the previous message, in pixels, stays visible above a lined-up anchor.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">64</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ScrollMargin</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Extra space, in pixels, above a lined-up anchor, for example under a sticky header.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">PreserveScrollOnPrepend</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Keeps the reading position when rows are added above it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The viewport and the buttons.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MessageScrollerViewport Parameters" class="scroll-mt-20">MessageScrollerViewport</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The scroll region's accessible name.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized &quot;Messages&quot;</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MessageScrollerItem Parameters" class="scroll-mt-20">MessageScrollerItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">MessageId</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">An id for <code>scrollToMessage</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ScrollAnchor</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lines the item up near the top when it's added (use it for the user's own messages).</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">One message.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MessageScrollerButton Parameters" class="scroll-mt-20">MessageScrollerButton</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Direction</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>End</code> scrolls to the newest message; <code>Start</code> to the oldest.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MessageScrollerDirection</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">End</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Smooth</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Scrolls smoothly instead of jumping.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Label</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The accessible name.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Replaces the default arrow icon.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MessageScrollerContent Parameters" class="scroll-mt-20">MessageScrollerContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The <code>MessageScrollerItem</code>s.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzMessageScroller</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">canScrollStart</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether there's content above the visible area.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">canScrollEnd</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether there's content below the visible area (false while following).</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">scrollToEnd</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">behavior?</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Scrolls to the newest message and resumes following.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">scrollToStart</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">behavior?</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Scrolls to the oldest message.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">scrollToMessage</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">messageId, behavior?</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lines up the item with that <code>MessageId</code>.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    All events bubble, so you can listen for them on the component or any ancestor, including with <code>hx-trigger</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:message-scroller:scrollable-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, start, end }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When content above or below the visible area appears or disappears.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

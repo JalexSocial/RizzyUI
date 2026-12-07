@@ -1,0 +1,12 @@
+@namespace RizzyUI
+@inherits RzComponent<MessageScrollerItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="message-scroller-item" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-message-scroller-item
+             data-message-id="@MessageId"
+             data-scroll-anchor="@(ScrollAnchor ? "true" : "false")">
+    @ChildContent
+</HtmlElement>

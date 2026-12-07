@@ -1,0 +1,264 @@
+@page "/components/bubble"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Bubble</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Bubble</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Bubble" class="scroll-mt-20">Bubble</RzHeading>
+
+            <RzParagraph class="lead">
+                The rounded box around a chat message. <code>RzBubble</code> sets the color and alignment, <code>BubbleContent</code> is the box itself, and <code>BubbleReactions</code> pins a little pill of emoji or counts to its edge. Bubbles work on their own or inside a <a href="/components/message">Message</a>, which tells them which side they're on.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Bubble is markup and Tailwind only, no Alpine. The variant classes live on <code>RzBubble</code> and style its <code>bubble-content</code> child, so when <code>BubbleContent</code> renders a button or a link (with <code>AsChild</code>) it picks up matching hover and focus styles automatically.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    The default bubble uses your primary color, which is the usual choice for messages the current user sent.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzBubble>
+                            <BubbleContent>Can we move standup to 10 tomorrow?</BubbleContent>
+                        </RzBubble>
+                        <RzBubble Variant="BubbleVariant.Muted">
+                            <BubbleContent>Works for me. I'll update the invite.</BubbleContent>
+                        </RzBubble>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzBubble&gt;
+                    &lt;BubbleContent&gt;Can we move standup to 10 tomorrow?&lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                    &lt;BubbleContent&gt;Works for me. I'll update the invite.&lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Variants" class="scroll-mt-20">Variants</RzHeading>
+
+                <RzParagraph>
+                    Seven looks cover most chat designs. <code>Tinted</code> mixes a pale version of your primary color, <code>Outline</code> is just a border, <code>Ghost</code> drops the box entirely and <code>Destructive</code> is for failed sends and errors.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzBubble><BubbleContent>Default</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Secondary"><BubbleContent>Secondary</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Muted"><BubbleContent>Muted</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Tinted"><BubbleContent>Tinted</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Outline"><BubbleContent>Outline</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Ghost"><BubbleContent>Ghost</BubbleContent></RzBubble>
+                        <RzBubble Variant="BubbleVariant.Destructive"><BubbleContent>Message failed to send.</BubbleContent></RzBubble>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzBubble&gt;&lt;BubbleContent&gt;Default&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Secondary&quot;&gt;&lt;BubbleContent&gt;Secondary&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Muted&quot;&gt;&lt;BubbleContent&gt;Muted&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Tinted&quot;&gt;&lt;BubbleContent&gt;Tinted&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Outline&quot;&gt;&lt;BubbleContent&gt;Outline&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Ghost&quot;&gt;&lt;BubbleContent&gt;Ghost&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Destructive&quot;&gt;&lt;BubbleContent&gt;Message failed to send.&lt;/BubbleContent&gt;&lt;/RzBubble&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alignment" class="scroll-mt-20">Alignment</RzHeading>
+
+                <RzParagraph>
+                    Inside a <code>RzMessage</code> the bubble follows the message's alignment. On its own, set <code>Align="MessageAlign.End"</code> to push it to the right.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzBubble Variant="BubbleVariant.Muted">
+                            <BubbleContent>Did the build pass?</BubbleContent>
+                        </RzBubble>
+                        <RzBubble Align="MessageAlign.End">
+                            <BubbleContent>All green.</BubbleContent>
+                        </RzBubble>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzBubble Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                    &lt;BubbleContent&gt;Did the build pass?&lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                &lt;RzBubble Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;BubbleContent&gt;All green.&lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Reactions" class="scroll-mt-20">Reactions</RzHeading>
+
+                <RzParagraph>
+                    <code>BubbleReactions</code> overlaps the bubble's bottom edge (or the top, with <code>Side="BubbleReactionsSide.Top"</code>) and sits at its end by default. Leave a little room below the bubble so the pill doesn't collide with the next message. Put buttons in it and the pill tightens its padding to fit them.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzBubble Variant="BubbleVariant.Muted" class="mb-4">
+                            <BubbleContent>We hit 10k users this morning!</BubbleContent>
+                            <BubbleReactions>🎉 3</BubbleReactions>
+                        </RzBubble>
+                        <RzBubble Align="MessageAlign.End" class="mt-4">
+                            <BubbleContent>Shipping it now.</BubbleContent>
+                            <BubbleReactions Side="BubbleReactionsSide.Top" Align="MessageAlign.Start">👍 2</BubbleReactions>
+                        </RzBubble>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzBubble Variant=&quot;BubbleVariant.Muted&quot; class=&quot;mb-4&quot;&gt;
+                    &lt;BubbleContent&gt;We hit 10k users this morning!&lt;/BubbleContent&gt;
+                    &lt;BubbleReactions&gt;🎉 3&lt;/BubbleReactions&gt;
+                &lt;/RzBubble&gt;
+                &lt;RzBubble Align=&quot;MessageAlign.End&quot; class=&quot;mt-4&quot;&gt;
+                    &lt;BubbleContent&gt;Shipping it now.&lt;/BubbleContent&gt;
+                    &lt;BubbleReactions Side=&quot;BubbleReactionsSide.Top&quot; Align=&quot;MessageAlign.Start&quot;&gt;👍 2&lt;/BubbleReactions&gt;
+                &lt;/RzBubble&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="AsChild" class="scroll-mt-20">Interactive Bubbles</RzHeading>
+
+                <RzParagraph>
+                    Sometimes a bubble is something to click: a suggested reply, a link preview, a retry. Set <code>AsChild</code> on <code>BubbleContent</code> and give it a <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code>; the bubble keeps its look and gains hover and focus states.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzBubble Variant="BubbleVariant.Outline">
+                            <BubbleContent AsChild>
+                                <button type="button">Summarize this thread</button>
+                            </BubbleContent>
+                        </RzBubble>
+                        <RzBubble Variant="BubbleVariant.Destructive" Align="MessageAlign.End">
+                            <BubbleContent AsChild>
+                                <button type="button" class="flex items-center gap-2">
+                                    <Blazicon Svg="Lucide.RotateCw" class="size-3.5" /> Not delivered. Tap to retry.
+                                </button>
+                            </BubbleContent>
+                        </RzBubble>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzBubble Variant=&quot;BubbleVariant.Outline&quot;&gt;
+                    &lt;BubbleContent AsChild&gt;
+                        &lt;button type=&quot;button&quot;&gt;Summarize this thread&lt;/button&gt;
+                    &lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                &lt;RzBubble Variant=&quot;BubbleVariant.Destructive&quot; Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;BubbleContent AsChild&gt;
+                        &lt;button type=&quot;button&quot; class=&quot;flex items-center gap-2&quot;&gt;
+                            &lt;Blazicon Svg=&quot;Lucide.RotateCw&quot; class=&quot;size-3.5&quot; /&gt; Not delivered. Tap to retry.
+                        &lt;/button&gt;
+                    &lt;/BubbleContent&gt;
+                &lt;/RzBubble&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> with <code>AsChild</code>, <code>BubbleContent</code> renders no element of its own. It merges its classes and <code>data-slot</code> onto your button, so the button is the bubble and keyboard users can tab to it.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Bubbles add no roles; a plain bubble is just text. An interactive bubble is a real <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> with a visible focus ring. Reaction pills are decorative text by default; if a reaction count matters, include it in words (for example <code>aria-label="3 people reacted with party popper"</code>), and make reaction buttons real buttons with a label.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzBubble Parameters" class="scroll-mt-20">RzBubble</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code>, <code>Secondary</code>, <code>Muted</code>, <code>Tinted</code>, <code>Outline</code>, <code>Ghost</code> or <code>Destructive</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">BubbleVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Align</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Pushes the bubble to the end of its container. Inside an <code>RzMessage</code> it follows the message's alignment.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MessageAlign</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Start</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The bubble content and, optionally, reactions.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="BubbleContent Parameters" class="scroll-mt-20">BubbleContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AsChild</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges the bubble styling onto the only child (a button or link) instead of rendering a <code>&lt;div&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The message text, or the child element with <code>AsChild</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="BubbleReactions Parameters" class="scroll-mt-20">BubbleReactions</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Side</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The edge of the bubble the pill overlaps: <code>Top</code> or <code>Bottom</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">BubbleReactionsSide</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Bottom</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Align</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the pill sits near the bubble's start or end.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MessageAlign</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">End</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Emoji, counts or small buttons.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="BubbleGroup Parameters" class="scroll-mt-20">BubbleGroup</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Consecutive bubbles, stacked closely.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

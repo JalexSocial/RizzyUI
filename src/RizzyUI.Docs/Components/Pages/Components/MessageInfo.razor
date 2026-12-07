@@ -1,0 +1,232 @@
+@page "/components/message"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Message</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Message</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Message" class="scroll-mt-20">Message</RzHeading>
+
+            <RzParagraph class="lead">
+                The layout for one turn in a conversation: an avatar, a header, the content and a footer. <code>RzMessage</code> doesn't draw any chrome itself; it lines those parts up, mirrors them for the other side of the conversation with <code>Align</code>, and leaves the look of the content to whatever you put in it, usually a <a href="/components/bubble">Bubble</a>. A <code>MessageGroup</code> stacks several messages with consistent spacing.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Message is pure markup and Tailwind: there is no Alpine component and no script. Alignment is a <code>data-align</code> attribute that the child parts read through <code>group-data-[align=end]/message</code> variants, so you can override any part's layout with an ordinary <code>class</code>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Here's a short exchange. The assistant's message sits at the start; the user's sets <code>Align="MessageAlign.End"</code>, which flips the row so the avatar is on the right and the content hugs the right edge.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <MessageGroup>
+                            <RzMessage>
+                                <MessageAvatar>
+                                    <RzAvatar Size="Size.Small"><AvatarFallback>AI</AvatarFallback></RzAvatar>
+                                </MessageAvatar>
+                                <MessageContent>
+                                    <MessageHeader>Assistant</MessageHeader>
+                                    <RzBubble Variant="BubbleVariant.Muted">
+                                        <BubbleContent>Morning! Want me to summarize yesterday's deploy notes?</BubbleContent>
+                                    </RzBubble>
+                                </MessageContent>
+                            </RzMessage>
+                            <RzMessage Align="MessageAlign.End">
+                                <MessageAvatar>
+                                    <RzAvatar Size="Size.Small"><AvatarFallback>MT</AvatarFallback></RzAvatar>
+                                </MessageAvatar>
+                                <MessageContent>
+                                    <RzBubble>
+                                        <BubbleContent>Yes please, just the parts that touched the API.</BubbleContent>
+                                    </RzBubble>
+                                    <MessageFooter>Read 9:42 AM</MessageFooter>
+                                </MessageContent>
+                            </RzMessage>
+                        </MessageGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;MessageGroup&gt;
+                    &lt;RzMessage&gt;
+                        &lt;MessageAvatar&gt;
+                            &lt;RzAvatar Size=&quot;Size.Small&quot;&gt;&lt;AvatarFallback&gt;AI&lt;/AvatarFallback&gt;&lt;/RzAvatar&gt;
+                        &lt;/MessageAvatar&gt;
+                        &lt;MessageContent&gt;
+                            &lt;MessageHeader&gt;Assistant&lt;/MessageHeader&gt;
+                            &lt;RzBubble Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                                &lt;BubbleContent&gt;Morning! Want me to summarize yesterday's deploy notes?&lt;/BubbleContent&gt;
+                            &lt;/RzBubble&gt;
+                        &lt;/MessageContent&gt;
+                    &lt;/RzMessage&gt;
+                    &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                        &lt;MessageAvatar&gt;
+                            &lt;RzAvatar Size=&quot;Size.Small&quot;&gt;&lt;AvatarFallback&gt;MT&lt;/AvatarFallback&gt;&lt;/RzAvatar&gt;
+                        &lt;/MessageAvatar&gt;
+                        &lt;MessageContent&gt;
+                            &lt;RzBubble&gt;
+                                &lt;BubbleContent&gt;Yes please, just the parts that touched the API.&lt;/BubbleContent&gt;
+                            &lt;/RzBubble&gt;
+                            &lt;MessageFooter&gt;Read 9:42 AM&lt;/MessageFooter&gt;
+                        &lt;/MessageContent&gt;
+                    &lt;/RzMessage&gt;
+                &lt;/MessageGroup&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> <code>MessageContent</code> is a flex column, so a header, one or more bubbles and a footer stack naturally. The avatar sits at the bottom of the row and lifts itself above the footer when there is one, so it always lines up with the last bubble.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Several bubbles" class="scroll-mt-20">Several Bubbles</RzHeading>
+
+                <RzParagraph>
+                    A message can hold more than one bubble. Put them in a <code>BubbleGroup</code> to keep them tight together, the way chat apps group consecutive messages from the same person.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMessage>
+                            <MessageAvatar>
+                                <RzAvatar Size="Size.Small"><AvatarFallback>JS</AvatarFallback></RzAvatar>
+                            </MessageAvatar>
+                            <MessageContent>
+                                <MessageHeader>Jordan · 2:14 PM</MessageHeader>
+                                <BubbleGroup>
+                                    <RzBubble Variant="BubbleVariant.Secondary">
+                                        <BubbleContent>Pushed the fix.</BubbleContent>
+                                    </RzBubble>
+                                    <RzBubble Variant="BubbleVariant.Secondary">
+                                        <BubbleContent>CI is green, so it should go out with the 3 o'clock release.</BubbleContent>
+                                    </RzBubble>
+                                </BubbleGroup>
+                            </MessageContent>
+                        </RzMessage>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage&gt;
+                    &lt;MessageAvatar&gt;
+                        &lt;RzAvatar Size=&quot;Size.Small&quot;&gt;&lt;AvatarFallback&gt;JS&lt;/AvatarFallback&gt;&lt;/RzAvatar&gt;
+                    &lt;/MessageAvatar&gt;
+                    &lt;MessageContent&gt;
+                        &lt;MessageHeader&gt;Jordan · 2:14 PM&lt;/MessageHeader&gt;
+                        &lt;BubbleGroup&gt;
+                            &lt;RzBubble Variant=&quot;BubbleVariant.Secondary&quot;&gt;
+                                &lt;BubbleContent&gt;Pushed the fix.&lt;/BubbleContent&gt;
+                            &lt;/RzBubble&gt;
+                            &lt;RzBubble Variant=&quot;BubbleVariant.Secondary&quot;&gt;
+                                &lt;BubbleContent&gt;CI is green, so it should go out with the 3 o'clock release.&lt;/BubbleContent&gt;
+                            &lt;/RzBubble&gt;
+                        &lt;/BubbleGroup&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Plain content" class="scroll-mt-20">Without a Bubble</RzHeading>
+
+                <RzParagraph>
+                    Assistant replies often read better as plain text with no bubble at all. Use a <code>Ghost</code> bubble: the header and footer drop their padding to line up with the text.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMessage>
+                            <MessageContent>
+                                <MessageHeader>Assistant</MessageHeader>
+                                <RzBubble Variant="BubbleVariant.Ghost">
+                                    <BubbleContent>
+                                        Three files changed in the API: the rate limiter, the token refresh handler and the OpenAPI document.
+                                        Nothing else in yesterday's deploy touched it.
+                                    </BubbleContent>
+                                </RzBubble>
+                                <MessageFooter>Generated in 1.2s</MessageFooter>
+                            </MessageContent>
+                        </RzMessage>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage&gt;
+                    &lt;MessageContent&gt;
+                        &lt;MessageHeader&gt;Assistant&lt;/MessageHeader&gt;
+                        &lt;RzBubble Variant=&quot;BubbleVariant.Ghost&quot;&gt;
+                            &lt;BubbleContent&gt;
+                                Three files changed in the API: the rate limiter, the token refresh handler and the OpenAPI document.
+                                Nothing else in yesterday's deploy touched it.
+                            &lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                        &lt;MessageFooter&gt;Generated in 1.2s&lt;/MessageFooter&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Message renders plain <code>div</code>s and adds no roles, so the reading order is simply the document order. If the conversation updates live, put the messages in a <a href="/components/message-scroller">Message Scroller</a>, whose content is a <code>role="log"</code> region that screen readers announce politely as messages arrive. Give avatars real text (initials in <code>AvatarFallback</code>, or <code>AlternateText</code> on an image), or mark them <code>aria-hidden="true"</code> when the header already names the speaker.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzMessage Parameters" class="scroll-mt-20">RzMessage</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Align</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Which side of the conversation the message is on: <code>Start</code> or <code>End</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MessageAlign</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Start</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The avatar and the content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter Parameters" class="scroll-mt-20">MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. <code>MessageGroup</code> stacks messages; <code>MessageAvatar</code> holds an avatar; <code>MessageContent</code> stacks the header, bubbles and footer; <code>MessageHeader</code> and <code>MessageFooter</code> hold small muted text such as a name, a time or a status.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

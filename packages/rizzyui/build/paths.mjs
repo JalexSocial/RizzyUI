@@ -41,6 +41,7 @@ export const generatedCssFiles = [
     'rizzyui.min.css',
     'rizzyui-plugin.css',
     'rizzyui-theme.css',
+    'rizzyui-utilities.css',
 ];
 
 export const generatedTopLevelFiles = ['stats.html'];

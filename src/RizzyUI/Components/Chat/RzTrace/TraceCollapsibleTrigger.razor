@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<TraceCollapsibleTrigger.Slots>
+
+<CollapsibleTrigger AsChild>
+    <HtmlElement Element="@EffectiveElement" type="button" data-slot="trace-collapsible-trigger" @attributes="@AdditionalAttributes" class="@SlotClasses.GetBase()">
+        @ChildContent
+        <TraceIcon class="@SlotClasses.GetChevron()"><Blazicon Svg="Lucide.ChevronRight" /></TraceIcon>
+    </HtmlElement>
+</CollapsibleTrigger>

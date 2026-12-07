@@ -1,0 +1,24 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<MessageScrollerButton.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             type="button" data-slot="message-scroller-button" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-message-scroller-button
+             data-direction="@(Direction == MessageScrollerDirection.Start ? "start" : "end")"
+             data-behavior="@(Smooth ? "smooth" : "auto")"
+             data-active="false"
+             tabindex="-1"
+             inert>
+    @if (ChildContent is null)
+    {
+        <Blazicon Svg="Lucide.ArrowDown" aria-hidden="true" />
+        <span class="@SlotClasses.GetLabel()" data-slot="@MessageScrollerButton.SlotNames.NameOf(SlotTypes.Label)">@EffectiveLabel</span>
+    }
+    else
+    {
+        @ChildContent
+    }
+</HtmlElement>

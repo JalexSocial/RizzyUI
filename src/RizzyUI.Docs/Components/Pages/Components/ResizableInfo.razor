@@ -1,0 +1,357 @@
+@page "/components/resizable"
+@using RizzyUI
+
+<PageTitle>Resizable</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Resizable</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Resizable" class="scroll-mt-20">Resizable</RzHeading>
+
+            <RzParagraph class="lead">
+                Accessible resizable panel groups and layouts with keyboard support. Put <code>ResizablePanel</code>s in an <code>RzResizablePanelGroup</code> with a <code>ResizableHandle</code> between each pair, and people can drag (or arrow-key) the dividers to give each panel the room they want. It's the same model as shadcn/ui's Resizable, which is built on react-resizable-panels: sizes are percentages of the group, and panels can have minimums, maximums and a collapsed state.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The group is an Alpine <code>x-data="rzResizablePanelGroup"</code> component. It reads each panel's sizes from data attributes and writes the layout with <code>flex-grow</code> through the CSSOM, so nothing depends on inline <code>style</code> attributes and it works under a strict Content Security Policy. Until the script runs, the panels split the space equally. With <code>AutoSaveId</code> the layout is remembered in <code>localStorage</code>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Groups nest, so you can build a full editor layout out of them. Drag either divider, or click one and use the arrow keys.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzResizablePanelGroup class="max-w-md rounded-lg border md:min-w-[450px]">
+                            <ResizablePanel DefaultSize="50">
+                                <div class="flex h-[200px] items-center justify-center p-6">
+                                    <span class="font-semibold">One</span>
+                                </div>
+                            </ResizablePanel>
+                            <ResizableHandle />
+                            <ResizablePanel DefaultSize="50">
+                                <RzResizablePanelGroup Orientation="Orientation.Vertical">
+                                    <ResizablePanel DefaultSize="25">
+                                        <div class="flex h-full items-center justify-center p-6">
+                                            <span class="font-semibold">Two</span>
+                                        </div>
+                                    </ResizablePanel>
+                                    <ResizableHandle />
+                                    <ResizablePanel DefaultSize="75">
+                                        <div class="flex h-full items-center justify-center p-6">
+                                            <span class="font-semibold">Three</span>
+                                        </div>
+                                    </ResizablePanel>
+                                </RzResizablePanelGroup>
+                            </ResizablePanel>
+                        </RzResizablePanelGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzResizablePanelGroup class=&quot;max-w-md rounded-lg border md:min-w-[450px]&quot;&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;50&quot;&gt;
+                        &lt;div class=&quot;flex h-[200px] items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;One&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                    &lt;ResizableHandle /&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;50&quot;&gt;
+                        &lt;RzResizablePanelGroup Orientation=&quot;Orientation.Vertical&quot;&gt;
+                            &lt;ResizablePanel DefaultSize=&quot;25&quot;&gt;
+                                &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                                    &lt;span class=&quot;font-semibold&quot;&gt;Two&lt;/span&gt;
+                                &lt;/div&gt;
+                            &lt;/ResizablePanel&gt;
+                            &lt;ResizableHandle /&gt;
+                            &lt;ResizablePanel DefaultSize=&quot;75&quot;&gt;
+                                &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                                    &lt;span class=&quot;font-semibold&quot;&gt;Three&lt;/span&gt;
+                                &lt;/div&gt;
+                            &lt;/ResizablePanel&gt;
+                        &lt;/RzResizablePanelGroup&gt;
+                    &lt;/ResizablePanel&gt;
+                &lt;/RzResizablePanelGroup&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> dragging a handle grows the panel on one side and shrinks the panels on the other, nearest first, and never past a panel's <code>MinSize</code> or <code>MaxSize</code>. The sizes always add up to 100%.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Vertical" class="scroll-mt-20">Vertical</RzHeading>
+
+                <RzParagraph>
+                    Set <code>Orientation="Orientation.Vertical"</code> to stack panels top to bottom. Give the group a height, since it fills its parent.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzResizablePanelGroup Orientation="Orientation.Vertical" class="min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]">
+                            <ResizablePanel DefaultSize="25">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Header</span>
+                                </div>
+                            </ResizablePanel>
+                            <ResizableHandle />
+                            <ResizablePanel DefaultSize="75">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Content</span>
+                                </div>
+                            </ResizablePanel>
+                        </RzResizablePanelGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzResizablePanelGroup Orientation=&quot;Orientation.Vertical&quot; class=&quot;min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]&quot;&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;25&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Header&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                    &lt;ResizableHandle /&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;75&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Content&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                &lt;/RzResizablePanelGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Handle" class="scroll-mt-20">With Handle</RzHeading>
+
+                <RzParagraph>
+                    <code>WithHandle</code> draws a small grip on the divider, a helpful hint that it can be dragged.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzResizablePanelGroup class="min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]">
+                            <ResizablePanel DefaultSize="25">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Sidebar</span>
+                                </div>
+                            </ResizablePanel>
+                            <ResizableHandle WithHandle />
+                            <ResizablePanel DefaultSize="75">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Content</span>
+                                </div>
+                            </ResizablePanel>
+                        </RzResizablePanelGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzResizablePanelGroup class=&quot;min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]&quot;&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;25&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Sidebar&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                    &lt;ResizableHandle WithHandle /&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;75&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Content&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                &lt;/RzResizablePanelGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Collapsible" class="scroll-mt-20">Limits and Collapsing</RzHeading>
+
+                <RzParagraph>
+                    Panels can set a <code>MinSize</code> and a <code>MaxSize</code>. A <code>Collapsible</code> panel goes further: drag it past half of its minimum and it snaps shut to its <code>CollapsedSize</code>; drag it back out and it snaps open again. With the handle focused, Enter collapses or restores the panel before it. Panels get <code>data-state="collapsed"</code> or <code>"expanded"</code>, so you can restyle a collapsed sidebar.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzResizablePanelGroup AutoSaveId="docs-resizable-sidebar" class="min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]">
+                            <ResizablePanel DefaultSize="30" MinSize="20" MaxSize="50" Collapsible CollapsedSize="6">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Nav</span>
+                                </div>
+                            </ResizablePanel>
+                            <ResizableHandle WithHandle />
+                            <ResizablePanel DefaultSize="70" MinSize="40">
+                                <div class="flex h-full items-center justify-center p-6">
+                                    <span class="font-semibold">Content</span>
+                                </div>
+                            </ResizablePanel>
+                        </RzResizablePanelGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzResizablePanelGroup AutoSaveId=&quot;docs-resizable-sidebar&quot; class=&quot;min-h-[200px] max-w-md rounded-lg border md:min-w-[450px]&quot;&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;30&quot; MinSize=&quot;20&quot; MaxSize=&quot;50&quot; Collapsible CollapsedSize=&quot;6&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Nav&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                    &lt;ResizableHandle WithHandle /&gt;
+                    &lt;ResizablePanel DefaultSize=&quot;70&quot; MinSize=&quot;40&quot;&gt;
+                        &lt;div class=&quot;flex h-full items-center justify-center p-6&quot;&gt;
+                            &lt;span class=&quot;font-semibold&quot;&gt;Content&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/ResizablePanel&gt;
+                &lt;/RzResizablePanelGroup&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    This example also sets <code>AutoSaveId</code>, so the layout survives a page reload. Try it.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each handle is a focusable <code>role="separator"</code> following the WAI-ARIA APG Window Splitter pattern, like react-resizable-panels: it carries <code>aria-orientation</code>, <code>aria-controls</code> (the panel before it) and <code>aria-valuenow</code>, <code>aria-valuemin</code> and <code>aria-valuemax</code> with that panel's size in percent. Give a handle an <code>aria-label</code> such as "Resize sidebar" when the panels' purpose isn't obvious. Pointer dragging uses pointer capture, so it works with mouse, pen and touch.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowLeft / ArrowRight</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">In a horizontal group, moves the focused handle by <code>KeyboardStep</code> percent.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowUp / ArrowDown</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">In a vertical group, moves the focused handle by <code>KeyboardStep</code> percent.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Home / End</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shrinks or grows the panel before the handle as far as the limits allow.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Collapses the panel before the handle, or restores it, when that panel is <code>Collapsible</code>.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzResizablePanelGroup Parameters" class="scroll-mt-20">RzResizablePanelGroup</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Orientation</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lays the panels out side by side or stacked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Orientation</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Horizontal</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AutoSaveId</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Key for remembering the layout in <code>localStorage</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">KeyboardStep</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">How far, in percent, an arrow key moves a handle.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">10</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Panels and handles, as direct children.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ResizablePanel Parameters" class="scroll-mt-20">ResizablePanel</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultSize</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Starting size in percent. Panels without one share the remaining space.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">MinSize</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Smallest size in percent.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">MaxSize</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Largest size in percent.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">100</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Collapsible</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Snaps the panel to <code>CollapsedSize</code> when dragged past half of <code>MinSize</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CollapsedSize</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Size in percent when collapsed.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">double</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The panel's content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ResizableHandle Parameters" class="scroll-mt-20">ResizableHandle</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">WithHandle</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Draws a visible grip.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Fixes the handle in place and takes it out of the tab order.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzResizablePanelGroup</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">layout</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">number[]</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The panel sizes in percent, in document order.</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">resetLayout</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Restores every panel's <code>DefaultSize</code> (and saves it, with <code>AutoSaveId</code>).</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    All events bubble, so you can listen for them on the component or any ancestor, including with <code>hx-trigger</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:resizable:layout-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, layout }</code>: the sizes in percent.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whenever the layout changes from a drag, a key or <code>resetLayout</code>. While dragging it fires as the sizes change.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

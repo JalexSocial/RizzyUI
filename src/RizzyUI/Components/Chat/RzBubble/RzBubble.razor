@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<RzBubble.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="bubble" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-variant="@Variant.ToString().ToLowerInvariant()"
+             data-align="@(Align == MessageAlign.End ? "end" : "start")">
+    @ChildContent
+</HtmlElement>

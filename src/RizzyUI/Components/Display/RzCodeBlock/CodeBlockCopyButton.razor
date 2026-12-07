@@ -1,0 +1,18 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<CodeBlockCopyButton.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             type="button" data-slot="code-block-copy-button" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             aria-label="@EffectiveCopyLabel"
+             data-alpine-root="@Id"
+             x-data="rzCodeBlockCopyButton" x-load="@LoadStrategyOrNull"
+             data-copy-value="@Value"
+             data-copy-label="@EffectiveCopyLabel"
+             data-copied-label="@EffectiveCopiedLabel"
+             data-feedback-duration="@FeedbackDuration">
+    <Blazicon Svg="Lucide.Copy" class="@SlotClasses.GetCopyIcon()" aria-hidden="true" />
+    <Blazicon Svg="Lucide.Check" class="@SlotClasses.GetCopiedIcon()" aria-hidden="true" />
+</HtmlElement><span class="@SlotClasses.GetStatus()" data-slot="@CodeBlockCopyButton.SlotNames.NameOf(SlotTypes.Status)" data-code-block-copy-status aria-live="polite"></span>

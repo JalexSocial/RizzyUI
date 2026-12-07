@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuSub.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="context-menu-sub" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

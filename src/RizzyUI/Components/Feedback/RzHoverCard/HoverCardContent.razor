@@ -1,0 +1,22 @@
+@namespace RizzyUI
+@inherits RzComponent<HoverCardContent.Slots>
+
+<template x-teleport="body">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="hover-card-content" @attributes="@AdditionalAttributes"
+                 id="@ContentId"
+                 class="@SlotClasses.GetBase()"
+                 data-hover-card-content
+                 data-state="@(Parent!.DefaultOpen ? "open" : "closed")"
+                 data-side="@SideName"
+                 data-align="@AlignName"
+                 data-preferred-side="@SideName"
+                 data-preferred-align="@AlignName"
+                 data-side-offset="@SideOffset"
+                 data-align-offset="@AlignOffset"
+                 data-avoid-collisions="@AvoidCollisions.ToString().ToLowerInvariant()"
+                 data-collision-padding="@CollisionPadding"
+                 hidden="@(!Parent.DefaultOpen)">
+        @ChildContent
+    </HtmlElement>
+</template>

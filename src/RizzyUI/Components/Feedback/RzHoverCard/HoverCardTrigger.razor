@@ -1,0 +1,13 @@
+@namespace RizzyUI
+@inherits RzAsChildComponent<HoverCardTrigger.Slots>
+
+@if (AsChild)
+{
+    @RenderAsChild()
+}
+else
+{
+    <HtmlElement Element="@EffectiveElement" @attributes="@GetComponentAttributes()">
+        @ChildContent
+    </HtmlElement>
+}

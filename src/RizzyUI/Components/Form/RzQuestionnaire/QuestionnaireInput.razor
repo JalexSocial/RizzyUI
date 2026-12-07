@@ -1,0 +1,17 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireInput.Slots>
+
+<div class="@SlotClasses.GetWrapper()" data-slot="@QuestionnaireInput.SlotNames.NameOf(SlotTypes.Wrapper)">
+    <HtmlElement Element="@EffectiveElement"
+                 type="@Type" data-slot="questionnaire-input" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 name="@Item!.Name"
+                 data-name="@Item.Name"
+                 value="@Value"
+                 aria-invalid="@(Item.Invalid ? "true" : null)"
+                 data-questionnaire-input
+                 data-questionnaire-answer
+                 data-filled="@(string.IsNullOrEmpty(Value) ? null : "")"
+                 data-empty="@(string.IsNullOrEmpty(Value) ? "" : null)" />
+</div>

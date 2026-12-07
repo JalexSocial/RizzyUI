@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<MarkerIcon.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             aria-hidden="true" data-slot="marker-icon" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

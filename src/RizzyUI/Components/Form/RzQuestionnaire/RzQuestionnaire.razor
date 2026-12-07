@@ -1,0 +1,14 @@
+@namespace RizzyUI
+@inherits RzComponent<RzQuestionnaire.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="questionnaire" novalidate @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 data-alpine-root="@Id"
+                 x-data="rzQuestionnaire" x-load="@LoadStrategyOrNull"
+                 data-shortcuts="@ShortcutsName">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@inherits RzComponent<TraceLine.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="trace-line" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-status="@(Status == TraceStatus.Done ? null : Status.ToString().ToLowerInvariant())">
+    @ChildContent
+</HtmlElement>

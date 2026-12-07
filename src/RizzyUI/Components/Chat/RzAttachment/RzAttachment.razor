@@ -1,0 +1,13 @@
+@namespace RizzyUI
+@inherits RzComponent<RzAttachment.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="attachment" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-state="@State.ToString().ToLowerInvariant()"
+             data-size="@SizeName"
+             data-orientation="@(Orientation == Orientation.Vertical ? "vertical" : "horizontal")"
+             aria-busy="@(State is AttachmentState.Uploading or AttachmentState.Processing ? "true" : null)">
+    @ChildContent
+</HtmlElement>

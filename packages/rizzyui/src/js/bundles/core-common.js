@@ -14,3 +14,5 @@ export { default as rzPrependInput } from '../lib/components/rzPrependInput.js';
 export { default as rzProgress } from '../lib/components/rzProgress.js';
 export { default as rzTabs } from '../lib/components/rzTabs.js';
 export { default as rzToggle } from '../lib/components/rzToggle.js';
+export { default as rzToggleGroup } from '../lib/components/rzToggleGroup.js';
+export { default as rzResizablePanelGroup } from '../lib/components/rzResizablePanelGroup.js';

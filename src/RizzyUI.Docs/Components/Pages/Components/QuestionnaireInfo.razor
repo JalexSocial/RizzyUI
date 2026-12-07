@@ -1,0 +1,359 @@
+@page "/components/questionnaire"
+@using RizzyUI
+
+<PageTitle>Questionnaire</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Questionnaire</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Questionnaire" class="scroll-mt-20">Questionnaire</RzHeading>
+
+            <RzParagraph class="lead">
+                A form that asks one question at a time: onboarding surveys, setup wizards, a clarifying question from an assistant. Each <code>QuestionnaireItem</code> is a question with single-choice, multiple-choice or free-text answers, and <code>RzQuestionnaire</code> handles the rest: showing one question, Next, Previous and Skip, required-answer checks, keyboard shortcuts and a progress label. Underneath it's an ordinary <code>&lt;form&gt;</code>, so the answers post to your server by name.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The questionnaire is a native <code>&lt;form&gt;</code> with an Alpine <code>x-data="rzQuestionnaire"</code> component on it. Every question is a <code>&lt;fieldset&gt;</code> and every answer a real radio button, checkbox or input, so the server renders all the questions and the browser submits them as usual. The script only decides which question is visible and checks the answers before moving on. Submit with a full post, or add <code>hx-post</code> to the questionnaire to submit with htmx.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Three questions: a required single choice, a required multiple choice (<code>Multiple</code> turns the radios into checkboxes) and an optional free-text answer. Try pressing Next without answering, or use the letter keys to pick answers. In this demo, submitting shows the answers below instead of leaving the page.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-[30rem] w-full items-start justify-center p-8">
+                        <div x-data="questionnaireDemo" x-on:submit="onSubmit" x-on:reset="onReset" class="w-full max-w-md">
+                            <RzQuestionnaire Shortcuts="QuestionnaireShortcuts.Letters">
+                                <QuestionnaireProgress />
+                                <QuestionnaireItem Name="role" Required>
+                                    <QuestionnaireTitle>What best describes your role?</QuestionnaireTitle>
+                                    <QuestionnaireDescription>We'll tailor the examples to it.</QuestionnaireDescription>
+                                    <QuestionnaireChoices>
+                                        <QuestionnaireChoice Value="developer">Developer</QuestionnaireChoice>
+                                        <QuestionnaireChoice Value="designer">Designer</QuestionnaireChoice>
+                                        <QuestionnaireChoice Value="manager">
+                                            Engineering manager
+                                            <QuestionnaireChoiceDescription>You lead a team that ships web apps.</QuestionnaireChoiceDescription>
+                                        </QuestionnaireChoice>
+                                    </QuestionnaireChoices>
+                                    <QuestionnaireError />
+                                </QuestionnaireItem>
+                                <QuestionnaireItem Name="stack" Multiple Required>
+                                    <QuestionnaireTitle>Which tools do you use?</QuestionnaireTitle>
+                                    <QuestionnaireDescription>Pick as many as apply.</QuestionnaireDescription>
+                                    <QuestionnaireChoices>
+                                        <QuestionnaireChoice Value="blazor">Blazor</QuestionnaireChoice>
+                                        <QuestionnaireChoice Value="htmx">htmx</QuestionnaireChoice>
+                                        <QuestionnaireChoice Value="alpine">Alpine.js</QuestionnaireChoice>
+                                        <QuestionnaireChoice Value="tailwind">Tailwind CSS</QuestionnaireChoice>
+                                    </QuestionnaireChoices>
+                                    <QuestionnaireError />
+                                </QuestionnaireItem>
+                                <QuestionnaireItem Name="wish">
+                                    <QuestionnaireTitle>Anything you'd like to see next?</QuestionnaireTitle>
+                                    <QuestionnaireDescription>Optional. Skip it if nothing comes to mind.</QuestionnaireDescription>
+                                    <QuestionnaireInput placeholder="A component, a guide, an example…" />
+                                </QuestionnaireItem>
+                                <QuestionnaireActions>
+                                    <QuestionnairePrevious />
+                                    <QuestionnaireSkip />
+                                    <QuestionnaireNext />
+                                    <QuestionnaireSubmit />
+                                </QuestionnaireActions>
+                            </RzQuestionnaire>
+                            <p class="mt-4 text-sm text-muted-foreground" x-show="summary" x-text="summary"></p>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div x-data=&quot;questionnaireDemo&quot; x-on:submit=&quot;onSubmit&quot; x-on:reset=&quot;onReset&quot; class=&quot;w-full max-w-md&quot;&gt;
+                    &lt;RzQuestionnaire Shortcuts=&quot;QuestionnaireShortcuts.Letters&quot;&gt;
+                        &lt;QuestionnaireProgress /&gt;
+                        &lt;QuestionnaireItem Name=&quot;role&quot; Required&gt;
+                            &lt;QuestionnaireTitle&gt;What best describes your role?&lt;/QuestionnaireTitle&gt;
+                            &lt;QuestionnaireDescription&gt;We'll tailor the examples to it.&lt;/QuestionnaireDescription&gt;
+                            &lt;QuestionnaireChoices&gt;
+                                &lt;QuestionnaireChoice Value=&quot;developer&quot;&gt;Developer&lt;/QuestionnaireChoice&gt;
+                                &lt;QuestionnaireChoice Value=&quot;designer&quot;&gt;Designer&lt;/QuestionnaireChoice&gt;
+                                &lt;QuestionnaireChoice Value=&quot;manager&quot;&gt;
+                                    Engineering manager
+                                    &lt;QuestionnaireChoiceDescription&gt;You lead a team that ships web apps.&lt;/QuestionnaireChoiceDescription&gt;
+                                &lt;/QuestionnaireChoice&gt;
+                            &lt;/QuestionnaireChoices&gt;
+                            &lt;QuestionnaireError /&gt;
+                        &lt;/QuestionnaireItem&gt;
+                        &lt;QuestionnaireItem Name=&quot;stack&quot; Multiple Required&gt;
+                            &lt;QuestionnaireTitle&gt;Which tools do you use?&lt;/QuestionnaireTitle&gt;
+                            &lt;QuestionnaireDescription&gt;Pick as many as apply.&lt;/QuestionnaireDescription&gt;
+                            &lt;QuestionnaireChoices&gt;
+                                &lt;QuestionnaireChoice Value=&quot;blazor&quot;&gt;Blazor&lt;/QuestionnaireChoice&gt;
+                                &lt;QuestionnaireChoice Value=&quot;htmx&quot;&gt;htmx&lt;/QuestionnaireChoice&gt;
+                                &lt;QuestionnaireChoice Value=&quot;alpine&quot;&gt;Alpine.js&lt;/QuestionnaireChoice&gt;
+                                &lt;QuestionnaireChoice Value=&quot;tailwind&quot;&gt;Tailwind CSS&lt;/QuestionnaireChoice&gt;
+                            &lt;/QuestionnaireChoices&gt;
+                            &lt;QuestionnaireError /&gt;
+                        &lt;/QuestionnaireItem&gt;
+                        &lt;QuestionnaireItem Name=&quot;wish&quot;&gt;
+                            &lt;QuestionnaireTitle&gt;Anything you'd like to see next?&lt;/QuestionnaireTitle&gt;
+                            &lt;QuestionnaireDescription&gt;Optional. Skip it if nothing comes to mind.&lt;/QuestionnaireDescription&gt;
+                            &lt;QuestionnaireInput placeholder=&quot;A component, a guide, an example…&quot; /&gt;
+                        &lt;/QuestionnaireItem&gt;
+                        &lt;QuestionnaireActions&gt;
+                            &lt;QuestionnairePrevious /&gt;
+                            &lt;QuestionnaireSkip /&gt;
+                            &lt;QuestionnaireNext /&gt;
+                            &lt;QuestionnaireSubmit /&gt;
+                        &lt;/QuestionnaireActions&gt;
+                    &lt;/RzQuestionnaire&gt;
+                    &lt;p class=&quot;mt-4 text-sm text-muted-foreground&quot; x-show=&quot;summary&quot; x-text=&quot;summary&quot;&gt;&lt;/p&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> Next checks the current question. If a required question has no answer, it shows <code>QuestionnaireError</code> and moves focus back to the answers; otherwise it shows the next question. On the last question Next becomes Submit, and submitting checks every question and jumps back to the first unanswered one instead of sending the form. Skip leaves an optional question's answer out of the submission.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server" class="scroll-mt-20">Handling the Answers</RzHeading>
+
+                <RzParagraph>
+                    Each question posts under its <code>Name</code>, with one value per chosen answer. Bind them like any form:
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.CSharp" ViewerTitle="An endpoint for the questionnaire" class="mb-10">
+                app.MapPost(&quot;/onboarding&quot;, (
+                    [FromForm] string role,
+                    [FromForm] string[] stack,
+                    [FromForm] string? wish) =&gt;
+                {
+                    // Save the answers, then return the next view.
+                    return Results.Redirect(&quot;/welcome&quot;);
+                });
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    If the server rejects an answer, render that question with <code>Invalid</code> (and your own message in <code>QuestionnaireError</code>). The questionnaire opens on it with the error showing, and won't move past it until the answer changes. Use <code>DefaultItem</code> to open on a question by name.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Shortcuts" class="scroll-mt-20">Shortcuts</RzHeading>
+
+                <RzParagraph>
+                    <code>Shortcuts="QuestionnaireShortcuts.Letters"</code> labels each choice A, B, C… and <code>Numbers</code> labels them 1, 2, 3…. Pressing the key picks that answer, which makes long surveys quick to fill in from the keyboard. Shortcuts are ignored while typing in a text answer.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Progress" class="scroll-mt-20">Progress</RzHeading>
+
+                <RzParagraph>
+                    <code>QuestionnaireProgress</code> shows "Question 2 of 3" and updates as people move through. Change the wording with <code>Format</code>, which takes <code>{current}</code> and <code>{total}</code>. The questionnaire also sets <code>data-current</code>, <code>data-total</code>, <code>data-first</code> and <code>data-last</code> on itself, so you can build your own progress bar with Tailwind.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each question is a <code>&lt;fieldset&gt;</code> with its title as the <code>&lt;legend&gt;</code>, so screen readers announce the question when focus enters an answer. The description and, while it's showing, the error are linked with <code>aria-describedby</code>; the error appears with <code>role="alert"</code> and the question gets <code>aria-invalid</code>. Questions that aren't on screen are <code>hidden</code> and <code>inert</code>. When the question changes, focus moves to the new question. The progress is a <code>role="progressbar"</code> with <code>aria-valuenow</code> and <code>aria-valuetext</code>, announced politely. Each question lists its active shortcuts in <code>aria-keyshortcuts</code>.
+                </RzParagraph>
+                <RzParagraph>
+                    This follows the behavior of shadcn/ui's Questionnaire rather than a single APG pattern; radio answers keep their native arrow-key behavior.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Ctrl+Enter / ⌘+Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Continues to the next question, or submits on the last one.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On a chosen answer or a filled text answer, continues.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowDown / ArrowUp</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves between answers (radio buttons keep their native behavior).</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowRight</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Goes to the next question once this one has an answer (not while typing).</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowLeft</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Goes back to the previous question (not while typing).</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">A, B, C… / 1, 2, 3…</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Picks that answer when <code>Shortcuts</code> is on.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzQuestionnaire Parameters" class="scroll-mt-20">RzQuestionnaire</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultItem</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The <code>Name</code> of the question to open on. Defaults to the first.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Shortcuts</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>None</code>, <code>Letters</code> or <code>Numbers</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">QuestionnaireShortcuts</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">None</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The progress, the questions and the actions.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnaireItem Parameters" class="scroll-mt-20">QuestionnaireItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Name</code> <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">Required</span></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The form field name the answers post under.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">—</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Required</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Requires an answer before moving on; hides Skip.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Multiple</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lets people pick several choices (checkboxes instead of radio buttons).</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Leaves the question out of the flow.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Invalid</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Marks a server-side validation error; the question shows its error until the answer changes.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The title, description, answers and error.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnaireChoice Parameters" class="scroll-mt-20">QuestionnaireChoice</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code> <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">Required</span></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value posted when the choice is picked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">—</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Checked</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the choice starts picked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the choice.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The label and an optional <code>QuestionnaireChoiceDescription</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnaireInput Parameters" class="scroll-mt-20">QuestionnaireInput</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Type</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The input type.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">text</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The starting value.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnaireProgress Parameters" class="scroll-mt-20">QuestionnaireProgress</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Format</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The progress text, with <code>{current}</code> and <code>{total}</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The progress bar's accessible name.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Custom content; the questionnaire then leaves the text alone.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit Parameters" class="scroll-mt-20">QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The button text. Each button shows itself only when it applies.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized label</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoiceDescription, QuestionnaireError, QuestionnaireActions Parameters" class="scroll-mt-20">QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoiceDescription, QuestionnaireError, QuestionnaireActions</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. <code>QuestionnaireError</code> defaults to a localized message: "Choose an answer to continue." on a required question, "Choose an answer or skip this question." on an optional one.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzQuestionnaire</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">currentItem</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The <code>Name</code> of the question on screen.</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">next</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Checks the current question and moves on, or submits on the last one.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">previous</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Goes back one question without checking.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">skip</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Skips the current optional question.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">goTo</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">index</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shows the question at that zero-based index without checking.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    All events bubble, so you can listen for them on the component or any ancestor, including with <code>hx-trigger</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:questionnaire:item-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, item, index, total }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When a different question is shown.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:questionnaire:status-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, item, status }</code>: <code>answered</code>, <code>unanswered</code> or <code>skipped</code>.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When a question's status changes.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
