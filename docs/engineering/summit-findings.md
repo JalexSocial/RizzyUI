@@ -136,6 +136,7 @@ tracks how much application code exists only to compensate.
 | SF-090 | Summit | Typography | DX | Low | Summit's theme used the system font stack, so the site rendered in Segoe UI on Windows; RizzyUI's built-in themes name Inter and JetBrains Mono but nothing loads them, and the docs do not say an app must load its fonts | Fixed (self-hosted Geist, Geist Mono, Bricolage Grotesque) | Open (docs) | None |
 | SF-091 | RizzyUI | RzCarousel | Bug | Medium | `CarouselPrevious` and `CarouselNext` sit at `left-0`/`right-0` of the slide area, on top of the slides, where shadcn/ui puts them 48px outside (above and below in a vertical carousel); slides have no gap (shadcn: `-ml-4` on the content, `pl-4` on each item) | Works | Fixed in 1.0.0-preview.4 | bUnit: RzCarouselTests (button placement, orientation, gap) (defect) |
 | SF-092 | Summit | Featured speakers | Bug | Low | The speaker card's top padding left an empty strip above each portrait | Fixed (`pt-0` on the card) | n/a | None |
+| SF-093 | RizzyUI | RzCombobox | Bug | Medium | Browser autofill of the checkout attendee form (name and email) also filled Company and Country; both comboboxes opened their lists and took focus from each other in a loop, and a value autofilled into the hidden posted select was not shown | Works (no app change) | Fixed (Unreleased) | Playwright: combobox-autofill (both builds) |
 
 ## Integration code ledger
 
@@ -1459,3 +1460,18 @@ finding on its own.
 - **What:** each featured speaker is an `RzCard` whose first child is the portrait; the card's top padding
   (`py-6`) left an empty strip above it.
 - **Fix (Summit):** `pt-0` on the card, so the portrait reaches the card's top edge.
+
+### SF-093 Autofill makes two comboboxes fight over focus
+
+- **Tag:** Bug, Medium (owner: RizzyUI; found by the owner on `/tickets/checkout/attendees`, 2026-12-07)
+- **What:** choosing an autofill entry for Full name also filled Company and Country, which are
+  `RzCombobox`es. Autofill sets a field's text and fires `input` without focusing it. Tom Select answers
+  `input` by opening its list, and opening focuses the control, so the two comboboxes took focus from
+  each other: each blur closed one list and the other reopened it. With the browser window in the
+  background Tom Select skips its blur handling, so the loop stopped with both lists open. Autofill can
+  also set the hidden posted `<select>` directly, which Tom Select does not watch, so the form would post
+  a value the combobox did not show.
+- **Library fix:** text that reaches the control input while it is not focused is applied as a pick
+  (the option whose value or text matches, ignoring case; a new entry when `Create` is on) and the
+  list stays closed, so focus does not move. A change to the posted select made outside Tom Select is
+  shown in Tom Select with one `rz:combobox:change`. Typing in a focused combobox is unchanged.

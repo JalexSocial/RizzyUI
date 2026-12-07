@@ -1,0 +1,41 @@
+@page "/_tests/combobox-autofill"
+@layout HarnessLayout
+@* Browser autofill fills a form's fields in one task without focusing them: the comboboxes' text
+   inputs and, for some fields, the hidden posted selects. Mapped only when Docs:EnableTestPages is true. *@
+
+<PageTitle>Combobox autofill harness</PageTitle>
+
+<div class="space-y-6 p-6 max-w-xl" x-data="{ changes: 0 }" x-on:rz:combobox:change="changes++">
+    <h1 class="text-2xl font-semibold">Combobox autofill harness</h1>
+
+    <EditForm id="autofill-form" Model="_model" FormName="autofill" class="space-y-4">
+        <div class="space-y-2">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="FullName" autocomplete="name" class="border rounded px-2 py-1" />
+        </div>
+        <div class="space-y-2">
+            <Label>Company</Label>
+            <RzCombobox id="company" TItem="string" TValue="string" Items="_companies" For="@(() => _model.Company)" Name="Company"
+                        Placeholder="Search or type a company" Options="@(new ComboboxOptions { Create = true, MaxItems = 1 })" />
+        </div>
+        <div class="space-y-2">
+            <Label>Country</Label>
+            <RzCombobox id="country" TItem="string" TValue="string" Items="_countries" For="@(() => _model.Country)" Name="Country"
+                        Placeholder="Search for a country" />
+        </div>
+    </EditForm>
+
+    <p>Combobox changes: <span id="combo-changes" x-text="changes"></span></p>
+</div>
+
+@code {
+    private readonly string[] _companies = ["Contoso", "Fabrikam"];
+    private readonly string[] _countries = ["France", "Germany", "Japan"];
+    private readonly AutofillModel _model = new();
+
+    private sealed class AutofillModel
+    {
+        public string? Company { get; set; }
+        public string? Country { get; set; }
+    }
+}

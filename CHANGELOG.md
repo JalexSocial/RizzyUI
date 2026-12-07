@@ -18,6 +18,10 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+### Fixed
+
+- **Browser autofill no longer makes comboboxes fight over focus** (SF-093, [Summit findings](docs/engineering/summit-findings.md)). When autofill filled two `RzCombobox` fields at once (Summit's Company and Country), both opened their lists and took focus from each other in a loop. Text that arrives in a combobox while it is not focused is now applied as a pick (the matching option, ignoring case, or a new entry with `Create`) without opening the list or moving focus, and a value set on the hidden posted select (which autofill can also do) is shown in the combobox with one `rz:combobox:change`.
+
 ## [1.0.0-preview.5] - 2026-12-07
 
 ### Added
