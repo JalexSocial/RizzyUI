@@ -1,0 +1,19 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireError.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="questionnaire-error" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-questionnaire-error
+             hidden="@(!Item!.Invalid)"
+             role="@(Item.Invalid ? "alert" : null)">
+    @if (ChildContent is null)
+    {
+        @(Item!.Required ? Localizer["QuestionnaireError.Required"].Value : Localizer["QuestionnaireError.Optional"].Value)
+    }
+    else
+    {
+        @ChildContent
+    }
+</HtmlElement>

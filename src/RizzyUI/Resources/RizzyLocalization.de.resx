@@ -198,4 +198,43 @@
   <data name="RzToastProvider.NetworkErrorText" xml:space="preserve">
     <value>Der Server ist nicht erreichbar. Prüfe deine Verbindung.</value>
   </data>
+  <data name="CodeBlockCopyButton.CopyLabel" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="CodeBlockCopyButton.CopiedLabel" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="MessageScrollerViewport.AriaLabel" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToEnd" xml:space="preserve">
+    <value>Zum Ende scrollen</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToStart" xml:space="preserve">
+    <value>Zum Anfang scrollen</value>
+  </data>
+  <data name="QuestionnaireProgress.Format" xml:space="preserve">
+    <value>Frage {current} von {total}</value>
+  </data>
+  <data name="QuestionnaireProgress.AriaLabel" xml:space="preserve">
+    <value>Fortschritt des Fragebogens</value>
+  </data>
+  <data name="QuestionnaireError.Required" xml:space="preserve">
+    <value>Wählen Sie eine Antwort, um fortzufahren.</value>
+  </data>
+  <data name="QuestionnaireError.Optional" xml:space="preserve">
+    <value>Wählen Sie eine Antwort oder überspringen Sie diese Frage.</value>
+  </data>
+  <data name="QuestionnairePrevious.Label" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="QuestionnaireSkip.Label" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="QuestionnaireNext.Label" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="QuestionnaireSubmit.Label" xml:space="preserve">
+    <value>Absenden</value>
+  </data>
 </root>

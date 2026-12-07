@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<MessageScrollerViewport.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="region" aria-label="@EffectiveAriaLabel" tabindex="0" data-slot="message-scroller-viewport" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-message-scroller-viewport
+             data-pending-scroll="@(Scroller!.IsPendingScroll ? "" : null)">
+    @ChildContent
+</HtmlElement>

@@ -1,0 +1,26 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireItem.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="questionnaire-item" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 tabindex="-1"
+                 hidden="@(!IsActive)"
+                 inert="@(!IsActive)"
+                 disabled="@Disabled"
+                 aria-invalid="@(Invalid ? "true" : null)"
+                 data-questionnaire-item
+                 data-name="@Name"
+                 data-active="@(IsActive ? "" : null)"
+                 data-default-active="@(IsActive ? "true" : null)"
+                 data-status="unanswered"
+                 data-required="@(Required ? "" : null)"
+                 data-multiple="@(Multiple ? "" : null)"
+                 data-disabled="@(Disabled ? "" : null)"
+                 data-invalid="@(Invalid ? "" : null)"
+                 data-invalid-server="@(Invalid ? "" : null)">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<BubbleReactions.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="bubble-reactions" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-align="@(Align == MessageAlign.End ? "end" : "start")"
+             data-side="@(Side == BubbleReactionsSide.Top ? "top" : "bottom")">
+    @ChildContent
+</HtmlElement>

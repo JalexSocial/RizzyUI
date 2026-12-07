@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<TraceIcon.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             aria-hidden="true" data-slot="trace-icon" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

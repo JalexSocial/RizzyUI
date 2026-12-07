@@ -474,4 +474,43 @@
   <data name="RzToastProvider.NetworkErrorText" xml:space="preserve">
     <value>Kan de server niet bereiken. Controleer de verbinding.</value>
   </data>
+  <data name="CodeBlockCopyButton.CopyLabel" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="CodeBlockCopyButton.CopiedLabel" xml:space="preserve">
+    <value>Gekopieerd</value>
+  </data>
+  <data name="MessageScrollerViewport.AriaLabel" xml:space="preserve">
+    <value>Berichten</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToEnd" xml:space="preserve">
+    <value>Naar het einde scrollen</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToStart" xml:space="preserve">
+    <value>Naar het begin scrollen</value>
+  </data>
+  <data name="QuestionnaireProgress.Format" xml:space="preserve">
+    <value>Vraag {current} van {total}</value>
+  </data>
+  <data name="QuestionnaireProgress.AriaLabel" xml:space="preserve">
+    <value>Voortgang van de vragenlijst</value>
+  </data>
+  <data name="QuestionnaireError.Required" xml:space="preserve">
+    <value>Kies een antwoord om verder te gaan.</value>
+  </data>
+  <data name="QuestionnaireError.Optional" xml:space="preserve">
+    <value>Kies een antwoord of sla deze vraag over.</value>
+  </data>
+  <data name="QuestionnairePrevious.Label" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="QuestionnaireSkip.Label" xml:space="preserve">
+    <value>Overslaan</value>
+  </data>
+  <data name="QuestionnaireNext.Label" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="QuestionnaireSubmit.Label" xml:space="preserve">
+    <value>Verzenden</value>
+  </data>
 </root>

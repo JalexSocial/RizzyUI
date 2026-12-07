@@ -615,4 +615,164 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<CommandShortcut.Slots>, CommandShortcut.Slots> CommandShortcut { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CommandItemTemplate"/> component. </summary>
 	public virtual TvDescriptor<RzComponent<CommandItemTemplate.Slots>, CommandItemTemplate.Slots> CommandItemTemplate { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzToggleGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzToggleGroup.Slots>, RzToggleGroup.Slots> RzToggleGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ToggleGroupItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ToggleGroupItem.Slots>, ToggleGroupItem.Slots> ToggleGroupItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzHoverCard"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzHoverCard.Slots>, RzHoverCard.Slots> RzHoverCard { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.HoverCardTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<HoverCardTrigger.Slots>, HoverCardTrigger.Slots> HoverCardTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.HoverCardContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<HoverCardContent.Slots>, HoverCardContent.Slots> HoverCardContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzContextMenu"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzContextMenu.Slots>, RzContextMenu.Slots> RzContextMenu { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<ContextMenuTrigger.Slots>, ContextMenuTrigger.Slots> ContextMenuTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuContent.Slots>, ContextMenuContent.Slots> ContextMenuContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuItem.Slots>, ContextMenuItem.Slots> ContextMenuItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuCheckboxItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuCheckboxItem.Slots>, ContextMenuCheckboxItem.Slots> ContextMenuCheckboxItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuRadioGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuRadioGroup.Slots>, ContextMenuRadioGroup.Slots> ContextMenuRadioGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuRadioItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuRadioItem.Slots>, ContextMenuRadioItem.Slots> ContextMenuRadioItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuLabel"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuLabel.Slots>, ContextMenuLabel.Slots> ContextMenuLabel { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuSeparator"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuSeparator.Slots>, ContextMenuSeparator.Slots> ContextMenuSeparator { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuShortcut"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuShortcut.Slots>, ContextMenuShortcut.Slots> ContextMenuShortcut { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuGroup.Slots>, ContextMenuGroup.Slots> ContextMenuGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuSub"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuSub.Slots>, ContextMenuSub.Slots> ContextMenuSub { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuSubTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuSubTrigger.Slots>, ContextMenuSubTrigger.Slots> ContextMenuSubTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ContextMenuSubContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ContextMenuSubContent.Slots>, ContextMenuSubContent.Slots> ContextMenuSubContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzResizablePanelGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzResizablePanelGroup.Slots>, RzResizablePanelGroup.Slots> RzResizablePanelGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ResizablePanel"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ResizablePanel.Slots>, ResizablePanel.Slots> ResizablePanel { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.ResizableHandle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<ResizableHandle.Slots>, ResizableHandle.Slots> ResizableHandle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzMessage"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzMessage.Slots>, RzMessage.Slots> RzMessage { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageGroup.Slots>, MessageGroup.Slots> MessageGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageAvatar"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageAvatar.Slots>, MessageAvatar.Slots> MessageAvatar { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageContent.Slots>, MessageContent.Slots> MessageContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageHeader"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageHeader.Slots>, MessageHeader.Slots> MessageHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageFooter"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageFooter.Slots>, MessageFooter.Slots> MessageFooter { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzBubble"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzBubble.Slots>, RzBubble.Slots> RzBubble { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.BubbleGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<BubbleGroup.Slots>, BubbleGroup.Slots> BubbleGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.BubbleContent"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<BubbleContent.Slots>, BubbleContent.Slots> BubbleContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.BubbleReactions"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<BubbleReactions.Slots>, BubbleReactions.Slots> BubbleReactions { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzMarker"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<RzMarker.Slots>, RzMarker.Slots> RzMarker { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MarkerIcon"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MarkerIcon.Slots>, MarkerIcon.Slots> MarkerIcon { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MarkerContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MarkerContent.Slots>, MarkerContent.Slots> MarkerContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzAttachment"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzAttachment.Slots>, RzAttachment.Slots> RzAttachment { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentGroup.Slots>, AttachmentGroup.Slots> AttachmentGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentMedia"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentMedia.Slots>, AttachmentMedia.Slots> AttachmentMedia { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentContent.Slots>, AttachmentContent.Slots> AttachmentContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentTitle.Slots>, AttachmentTitle.Slots> AttachmentTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentDescription.Slots>, AttachmentDescription.Slots> AttachmentDescription { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentActions"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentActions.Slots>, AttachmentActions.Slots> AttachmentActions { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentAction"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AttachmentAction.Slots>, AttachmentAction.Slots> AttachmentAction { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AttachmentTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<AttachmentTrigger.Slots>, AttachmentTrigger.Slots> AttachmentTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzCodeBlock"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzCodeBlock.Slots>, RzCodeBlock.Slots> RzCodeBlock { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockHeader"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockHeader.Slots>, CodeBlockHeader.Slots> CodeBlockHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockTitle.Slots>, CodeBlockTitle.Slots> CodeBlockTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockActions"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockActions.Slots>, CodeBlockActions.Slots> CodeBlockActions { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockFooter"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockFooter.Slots>, CodeBlockFooter.Slots> CodeBlockFooter { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockContent.Slots>, CodeBlockContent.Slots> CodeBlockContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockLine"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockLine.Slots>, CodeBlockLine.Slots> CodeBlockLine { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CodeBlockCopyButton"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<CodeBlockCopyButton.Slots>, CodeBlockCopyButton.Slots> CodeBlockCopyButton { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzMessageScroller"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzMessageScroller.Slots>, RzMessageScroller.Slots> RzMessageScroller { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageScrollerViewport"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageScrollerViewport.Slots>, MessageScrollerViewport.Slots> MessageScrollerViewport { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageScrollerContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageScrollerContent.Slots>, MessageScrollerContent.Slots> MessageScrollerContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageScrollerItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageScrollerItem.Slots>, MessageScrollerItem.Slots> MessageScrollerItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.MessageScrollerButton"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<MessageScrollerButton.Slots>, MessageScrollerButton.Slots> MessageScrollerButton { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzTrace"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzTrace.Slots>, RzTrace.Slots> RzTrace { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceLine"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceLine.Slots>, TraceLine.Slots> TraceLine { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceIcon"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceIcon.Slots>, TraceIcon.Slots> TraceIcon { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceTitle.Slots>, TraceTitle.Slots> TraceTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceDescription.Slots>, TraceDescription.Slots> TraceDescription { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceCollapsible"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceCollapsible.Slots>, TraceCollapsible.Slots> TraceCollapsible { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceCollapsibleTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceCollapsibleTrigger.Slots>, TraceCollapsibleTrigger.Slots> TraceCollapsibleTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.TraceCollapsibleContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<TraceCollapsibleContent.Slots>, TraceCollapsibleContent.Slots> TraceCollapsibleContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzQuestionnaire"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzQuestionnaire.Slots>, RzQuestionnaire.Slots> RzQuestionnaire { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireProgress"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireProgress.Slots>, QuestionnaireProgress.Slots> QuestionnaireProgress { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireItem.Slots>, QuestionnaireItem.Slots> QuestionnaireItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireTitle.Slots>, QuestionnaireTitle.Slots> QuestionnaireTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireDescription.Slots>, QuestionnaireDescription.Slots> QuestionnaireDescription { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireChoices"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireChoices.Slots>, QuestionnaireChoices.Slots> QuestionnaireChoices { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireChoice"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireChoice.Slots>, QuestionnaireChoice.Slots> QuestionnaireChoice { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireChoiceDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireChoiceDescription.Slots>, QuestionnaireChoiceDescription.Slots> QuestionnaireChoiceDescription { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireInput"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireInput.Slots>, QuestionnaireInput.Slots> QuestionnaireInput { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireError"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireError.Slots>, QuestionnaireError.Slots> QuestionnaireError { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireActions"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireActions.Slots>, QuestionnaireActions.Slots> QuestionnaireActions { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnairePrevious"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnairePrevious.Slots>, QuestionnairePrevious.Slots> QuestionnairePrevious { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireSkip"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireSkip.Slots>, QuestionnaireSkip.Slots> QuestionnaireSkip { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireNext"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireNext.Slots>, QuestionnaireNext.Slots> QuestionnaireNext { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireSubmit"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<QuestionnaireSubmit.Slots>, QuestionnaireSubmit.Slots> QuestionnaireSubmit { get; set; }
 }

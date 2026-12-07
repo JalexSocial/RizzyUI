@@ -1,0 +1,181 @@
+@page "/components/marker"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Marker</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Marker</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Marker" class="scroll-mt-20">Marker</RzHeading>
+
+            <RzParagraph class="lead">
+                A quiet line of text in the flow of a conversation: a status like "Thinking", a date divider between days, or a small heading over a block of results. <code>RzMarker</code> holds an optional <code>MarkerIcon</code> and a <code>MarkerContent</code>, and <code>Variant</code> chooses between plain text, a centered divider and an underlined heading.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Marker is markup and Tailwind only. Pair it with the <code>shimmer</code> utility (shipped in RizzyUI's CSS, like shadcn/ui's) for a live "working on it" status; the shimmer turns itself off for people who prefer reduced motion.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    The default marker is a small, muted line with an icon. Here it reports what an assistant is doing.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMarker>
+                            <MarkerIcon><Blazicon Svg="Lucide.Search" /></MarkerIcon>
+                            <MarkerContent>Searched 14 files</MarkerContent>
+                        </RzMarker>
+                        <RzMarker>
+                            <MarkerIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></MarkerIcon>
+                            <MarkerContent class="shimmer">Thinking…</MarkerContent>
+                        </RzMarker>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMarker&gt;
+                    &lt;MarkerIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Search&quot; /&gt;&lt;/MarkerIcon&gt;
+                    &lt;MarkerContent&gt;Searched 14 files&lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                &lt;RzMarker&gt;
+                    &lt;MarkerIcon&gt;&lt;Blazicon Svg=&quot;Lucide.LoaderCircle&quot; class=&quot;animate-spin&quot; /&gt;&lt;/MarkerIcon&gt;
+                    &lt;MarkerContent class=&quot;shimmer&quot;&gt;Thinking…&lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Separator" class="scroll-mt-20">Separator</RzHeading>
+
+                <RzParagraph>
+                    <code>Variant="MarkerVariant.Separator"</code> draws a rule on both sides of the text, which is exactly what a date divider between days of messages needs.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMarker Variant="MarkerVariant.Separator">
+                            <MarkerContent>Yesterday</MarkerContent>
+                        </RzMarker>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMarker Variant=&quot;MarkerVariant.Separator&quot;&gt;
+                    &lt;MarkerContent&gt;Yesterday&lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Border" class="scroll-mt-20">Border</RzHeading>
+
+                <RzParagraph>
+                    <code>Variant="MarkerVariant.Border"</code> underlines the marker, making it a light section heading.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMarker Variant="MarkerVariant.Border">
+                            <MarkerIcon><Blazicon Svg="Lucide.Paperclip" /></MarkerIcon>
+                            <MarkerContent>Shared files</MarkerContent>
+                        </RzMarker>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMarker Variant=&quot;MarkerVariant.Border&quot;&gt;
+                    &lt;MarkerIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Paperclip&quot; /&gt;&lt;/MarkerIcon&gt;
+                    &lt;MarkerContent&gt;Shared files&lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="AsChild" class="scroll-mt-20">As a Link or Button</RzHeading>
+
+                <RzParagraph>
+                    Markers often lead somewhere, for example "Show 3 earlier messages". With <code>AsChild</code> the marker merges onto your link or button. Links inside a marker are underlined and darken on hover.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-lg flex-col gap-6 p-8">
+                        <RzMarker AsChild Variant="MarkerVariant.Separator">
+                            <a href="#earlier">
+                                <MarkerContent>Show 3 earlier messages</MarkerContent>
+                            </a>
+                        </RzMarker>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMarker AsChild Variant=&quot;MarkerVariant.Separator&quot;&gt;
+                    &lt;a href=&quot;#earlier&quot;&gt;
+                        &lt;MarkerContent&gt;Show 3 earlier messages&lt;/MarkerContent&gt;
+                    &lt;/a&gt;
+                &lt;/RzMarker&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    A marker is plain text and adds no roles. When it reports a live status ("Thinking…", "Searching"), place it inside an <code>aria-live="polite"</code> region or a <a href="/components/message-scroller">Message Scroller</a> log so the change is announced, and prefer announcing the result over every intermediate step. The separator lines are pseudo-elements, so screen readers read only the text.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzMarker Parameters" class="scroll-mt-20">RzMarker</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code>, <code>Separator</code> (rules on both sides) or <code>Border</code> (underlined).</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">MarkerVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AsChild</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges the marker onto the only child, such as a link or button, instead of rendering a <code>&lt;div&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The icon and the content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="MarkerIcon, MarkerContent Parameters" class="scroll-mt-20">MarkerIcon, MarkerContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">An icon (sized to 16px unless it sets its own <code>size-*</code>) and the marker's text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

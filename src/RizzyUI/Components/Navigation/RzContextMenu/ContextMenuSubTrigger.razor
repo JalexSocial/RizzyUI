@@ -1,0 +1,20 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<ContextMenuSubTrigger.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="menuitem" data-slot="context-menu-sub-trigger" @attributes="@AdditionalAttributes"
+             id="@Sub!.TriggerId"
+             class="@SlotClasses.GetBase()"
+             tabindex="-1"
+             aria-haspopup="menu"
+             aria-expanded="false"
+             aria-controls="@Sub.ContentId"
+             data-state="closed"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? "" : null)"
+             data-inset="@(Inset ? "" : null)"
+             data-text-value="@TextValue">
+    @ChildContent
+    <Blazicon Svg="Lucide.ChevronRight" class="@SlotClasses.GetChevron()" aria-hidden="true" />
+</HtmlElement>

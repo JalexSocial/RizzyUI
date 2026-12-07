@@ -1,0 +1,16 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="menuitem" data-slot="context-menu-item" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             tabindex="-1"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? "" : null)"
+             data-inset="@(Inset ? "" : null)"
+             data-variant="@(Variant == ContextMenuItemVariant.Destructive ? "destructive" : "default")"
+             data-value="@Value"
+             data-text-value="@TextValue">
+    @ChildContent
+</HtmlElement>

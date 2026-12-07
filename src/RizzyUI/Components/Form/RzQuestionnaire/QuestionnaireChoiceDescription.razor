@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireChoiceDescription.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="questionnaire-choice-description" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

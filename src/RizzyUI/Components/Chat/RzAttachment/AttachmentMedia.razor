@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@inherits RzComponent<AttachmentMedia.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="attachment-media" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-variant="@Variant.ToString().ToLowerInvariant()">
+    @ChildContent
+</HtmlElement>

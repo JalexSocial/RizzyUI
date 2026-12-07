@@ -1,0 +1,20 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuSubContent.Slots>
+
+<template x-teleport="body">
+    <HtmlElement Element="@EffectiveElement"
+                 role="menu" data-slot="context-menu-sub-content" @attributes="@AdditionalAttributes"
+                 id="@Sub!.ContentId"
+                 class="@SlotClasses.GetBase()"
+                 tabindex="-1"
+                 aria-orientation="vertical"
+                 aria-labelledby="@Sub.TriggerId"
+                 data-context-menu-sub-content
+                 data-owner="@Sub.Menu!.Id"
+                 data-state="closed"
+                 data-side="right"
+                 data-align="start"
+                 hidden>
+        @ChildContent
+    </HtmlElement>
+</template>

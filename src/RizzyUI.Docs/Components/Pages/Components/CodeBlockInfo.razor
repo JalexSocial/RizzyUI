@@ -1,0 +1,371 @@
+@page "/components/code-block"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Code Block</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Code Block</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Code Block" class="scroll-mt-20">Code Block</RzHeading>
+
+            <RzParagraph class="lead">
+                A panel for showing code: an optional header with a file name and a copy button, the code itself in a scrollable <code>&lt;pre&gt;</code>, line numbers if you want them, and diff-style markers for added, removed and highlighted lines. <code>RzCodeBlock</code> is the frame; <code>CodeBlockContent</code> holds the code; the header, title, actions, footer and <code>CodeBlockCopyButton</code> are optional parts around it.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The block is server-rendered markup. Line numbers are written by the server as <code>data-line</code> attributes and drawn with CSS, so they are never copied with a selection and never read aloud. The only script is the copy button, an Alpine <code>x-data="rzCodeBlockCopyButton"</code> component that writes to the clipboard and announces the result. Code Block does not highlight syntax; it renders the text you give it (HTML-encoded), so it's safe to pass user content.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Pass the code as a string in <code>Code</code>. Here the string lives in the page's <code>@@code</code> block, which keeps the markup readable. A header with a title and a copy button makes it feel like a file.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-xl items-center justify-center p-8">
+                        <RzCodeBlock>
+                            <CodeBlockHeader>
+                                <CodeBlockTitle>
+                                    <Blazicon Svg="Lucide.FileCode" />
+                                    Program.cs
+                                </CodeBlockTitle>
+                                <CodeBlockActions>
+                                    <CodeBlockCopyButton />
+                                </CodeBlockActions>
+                            </CodeBlockHeader>
+                            <CodeBlockContent Code="@_program" />
+                        </RzCodeBlock>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzCodeBlock&gt;
+                    &lt;CodeBlockHeader&gt;
+                        &lt;CodeBlockTitle&gt;
+                            &lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;
+                            Program.cs
+                        &lt;/CodeBlockTitle&gt;
+                        &lt;CodeBlockActions&gt;
+                            &lt;CodeBlockCopyButton /&gt;
+                        &lt;/CodeBlockActions&gt;
+                    &lt;/CodeBlockHeader&gt;
+                    &lt;CodeBlockContent Code=&quot;@@_program&quot; /&gt;
+                &lt;/RzCodeBlock&gt;
+                </RzCodeViewer>
+
+                <RzCodeViewer Language="@CodeLanguage.CSharp" ViewerTitle="The code block" class="mb-10">
+                @@code {
+                    private const string _program = &quot;&quot;&quot;
+                        var builder = WebApplication.CreateBuilder(args);
+                        builder.Services.AddRizzyUI();
+
+                        var app = builder.Build();
+                        app.MapRazorComponents&lt;App&gt;();
+                        app.Run();
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> the copy button finds the code in its own block and copies it as plain text. While the "Copied" feedback shows, the button swaps its icon and label, and a hidden live region tells screen reader users the copy worked.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Line numbers" class="scroll-mt-20">Line Numbers</RzHeading>
+
+                <RzParagraph>
+                    Set <code>LineNumbers</code> to add a gutter. <code>StartLine</code> changes the first number, which is handy when you're showing an excerpt from the middle of a file.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-xl items-center justify-center p-8">
+                        <RzCodeBlock>
+                            <CodeBlockContent LineNumbers StartLine="12" Code="@_excerpt" />
+                        </RzCodeBlock>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzCodeBlock&gt;
+                    &lt;CodeBlockContent LineNumbers StartLine=&quot;12&quot; Code=&quot;@@_excerpt&quot; /&gt;
+                &lt;/RzCodeBlock&gt;
+                </RzCodeViewer>
+
+                <RzCodeViewer Language="@CodeLanguage.CSharp" ViewerTitle="The code block" class="mb-10">
+                @@code {
+                    private const string _excerpt = &quot;&quot;&quot;
+                        app.UseStaticFiles();
+                        app.UseAntiforgery();
+                        app.MapRazorComponents&lt;App&gt;();
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Diffs" class="scroll-mt-20">Diffs and Highlights</RzHeading>
+
+                <RzParagraph>
+                    When you need to mark individual lines, write them as <code>CodeBlockLine</code>s instead of passing a string. <code>Added</code> lines get a green tint and a plus, <code>Removed</code> lines a red tint and a minus, and <code>Highlighted</code> lines a neutral tint to draw the eye. Give each line its <code>LineNumber</code> if you also turn on <code>LineNumbers</code>.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-xl items-center justify-center p-8">
+                        <RzCodeBlock>
+                            <CodeBlockHeader>
+                                <CodeBlockTitle>appsettings.json</CodeBlockTitle>
+                                <CodeBlockActions>
+                                    <CodeBlockCopyButton />
+                                </CodeBlockActions>
+                            </CodeBlockHeader>
+                            <CodeBlockContent LineNumbers>
+                                <CodeBlockLine LineNumber="1">{</CodeBlockLine>
+                                <CodeBlockLine LineNumber="2" Variant="CodeBlockLineVariant.Removed">  "Theme": "default",</CodeBlockLine>
+                                <CodeBlockLine LineNumber="3" Variant="CodeBlockLineVariant.Added">  "Theme": "arcadia",</CodeBlockLine>
+                                <CodeBlockLine LineNumber="4" Variant="CodeBlockLineVariant.Highlighted">  "Rizzy": { "Csp": true }</CodeBlockLine>
+                                <CodeBlockLine LineNumber="5">}</CodeBlockLine>
+                            </CodeBlockContent>
+                        </RzCodeBlock>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzCodeBlock&gt;
+                    &lt;CodeBlockHeader&gt;
+                        &lt;CodeBlockTitle&gt;appsettings.json&lt;/CodeBlockTitle&gt;
+                        &lt;CodeBlockActions&gt;
+                            &lt;CodeBlockCopyButton /&gt;
+                        &lt;/CodeBlockActions&gt;
+                    &lt;/CodeBlockHeader&gt;
+                    &lt;CodeBlockContent LineNumbers&gt;
+                        &lt;CodeBlockLine LineNumber=&quot;1&quot;&gt;{&lt;/CodeBlockLine&gt;
+                        &lt;CodeBlockLine LineNumber=&quot;2&quot; Variant=&quot;CodeBlockLineVariant.Removed&quot;&gt;  &quot;Theme&quot;: &quot;default&quot;,&lt;/CodeBlockLine&gt;
+                        &lt;CodeBlockLine LineNumber=&quot;3&quot; Variant=&quot;CodeBlockLineVariant.Added&quot;&gt;  &quot;Theme&quot;: &quot;arcadia&quot;,&lt;/CodeBlockLine&gt;
+                        &lt;CodeBlockLine LineNumber=&quot;4&quot; Variant=&quot;CodeBlockLineVariant.Highlighted&quot;&gt;  &quot;Rizzy&quot;: { &quot;Csp&quot;: true }&lt;/CodeBlockLine&gt;
+                        &lt;CodeBlockLine LineNumber=&quot;5&quot;&gt;}&lt;/CodeBlockLine&gt;
+                    &lt;/CodeBlockContent&gt;
+                &lt;/RzCodeBlock&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    The copy button copies the text of every line, removed ones included. To copy something else (just the new version, say), pass it in the button's <code>Value</code>.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Wrapping" class="scroll-mt-20">Wrapping</RzHeading>
+
+                <RzParagraph>
+                    Long lines scroll sideways by default, which keeps code faithful. For prose-like content such as log messages, <code>Wrap</code> breaks them instead.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-md items-center justify-center p-8">
+                        <RzCodeBlock>
+                            <CodeBlockContent Wrap Code="warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[0] The antiforgery token could not be validated because the cookie was missing from the request." />
+                        </RzCodeBlock>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzCodeBlock&gt;
+                    &lt;CodeBlockContent Wrap Code=&quot;warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[0] The antiforgery token could not be validated because the cookie was missing from the request.&quot; /&gt;
+                &lt;/RzCodeBlock&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Variants" class="scroll-mt-20">Variants and Sizes</RzHeading>
+
+                <RzParagraph>
+                    <code>Variant="CodeBlockVariant.Destructive"</code> tints the block for error output, and <code>Size="CodeBlockSize.Small"</code> tightens the padding and text for inline use in chat or tight sidebars. A <code>CodeBlockFooter</code> can hold a caption or a status line.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-xl flex-col items-stretch justify-center gap-4 p-8">
+                        <RzCodeBlock Variant="CodeBlockVariant.Destructive" Size="CodeBlockSize.Small">
+                            <CodeBlockHeader>
+                                <CodeBlockTitle>
+                                    <Blazicon Svg="Lucide.CircleAlert" />
+                                    Build failed
+                                </CodeBlockTitle>
+                            </CodeBlockHeader>
+                            <CodeBlockContent Code="error CS0246: The type or namespace name 'RzWidget' could not be found" />
+                            <CodeBlockFooter>Exited with code 1</CodeBlockFooter>
+                        </RzCodeBlock>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzCodeBlock Variant=&quot;CodeBlockVariant.Destructive&quot; Size=&quot;CodeBlockSize.Small&quot;&gt;
+                    &lt;CodeBlockHeader&gt;
+                        &lt;CodeBlockTitle&gt;
+                            &lt;Blazicon Svg=&quot;Lucide.CircleAlert&quot; /&gt;
+                            Build failed
+                        &lt;/CodeBlockTitle&gt;
+                    &lt;/CodeBlockHeader&gt;
+                    &lt;CodeBlockContent Code=&quot;error CS0246: The type or namespace name 'RzWidget' could not be found&quot; /&gt;
+                    &lt;CodeBlockFooter&gt;Exited with code 1&lt;/CodeBlockFooter&gt;
+                &lt;/RzCodeBlock&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    <code>CodeBlockContent</code> is a <code>&lt;pre&gt;</code> with <code>tabindex="0"</code>, so keyboard users can focus it and scroll long lines with the arrow keys; the whole block shows a focus ring when it does. Line numbers and the diff plus and minus markers are CSS-generated, so screen readers read only the code. The copy button has an accessible name ("Copy", localized) that changes to "Copied" during the feedback, and a sibling <code>aria-live="polite"</code> region announces the copy once; it says nothing at other times. The diff colors are not the only cue: the plus and minus markers carry the same meaning.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the code (and to the copy button).</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Arrow keys</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Scroll the focused code.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter / Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the copy button, copies the code.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzCodeBlock Parameters" class="scroll-mt-20">RzCodeBlock</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code> or <code>Destructive</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">CodeBlockVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code> or <code>Small</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">CodeBlockSize</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The header, content and footer.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="CodeBlockContent Parameters" class="scroll-mt-20">CodeBlockContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Code</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The code as plain text. When set, it's rendered instead of the child content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">LineNumbers</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shows line numbers in a gutter.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">StartLine</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The first line number when <code>Code</code> is used.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">1</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Wrap</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Wraps long lines instead of scrolling sideways.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CodeBlockLine</code>s, used when <code>Code</code> is null.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="CodeBlockLine Parameters" class="scroll-mt-20">CodeBlockLine</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code>, <code>Added</code>, <code>Removed</code> or <code>Highlighted</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">CodeBlockLineVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">LineNumber</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The number shown in the gutter.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The line's text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="CodeBlockCopyButton Parameters" class="scroll-mt-20">CodeBlockCopyButton</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text to copy. Defaults to the block's code.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CopyLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The button's accessible name.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized &quot;Copy&quot;</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CopiedLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The name and announcement after a successful copy.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Localized &quot;Copied&quot;</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">FeedbackDuration</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">How long, in milliseconds, the copied state lasts.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">2000</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockFooter Parameters" class="scroll-mt-20">CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockFooter</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. The title takes an optional icon; actions sit at the end of the header.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    The copy button is an Alpine <code>x-data="rzCodeBlockCopyButton"</code> component with no public properties or methods; a click does the work. Both events are dispatched on the button and bubble.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:code-block:copy</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, length }</code>: the number of characters copied.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">After a successful copy.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:code-block:copy-failed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, reason }</code>: the browser's error message.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When the browser refuses clipboard access.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _program = """
+        var builder = WebApplication.CreateBuilder(args);
+        builder.Services.AddRizzyUI();
+
+        var app = builder.Build();
+        app.MapRazorComponents<App>();
+        app.Run();
+        """;
+
+    private const string _excerpt = """
+        app.UseStaticFiles();
+        app.UseAntiforgery();
+        app.MapRazorComponents<App>();
+        """;
+}

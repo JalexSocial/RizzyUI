@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuSeparator.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="separator" aria-orientation="horizontal" data-slot="context-menu-separator" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

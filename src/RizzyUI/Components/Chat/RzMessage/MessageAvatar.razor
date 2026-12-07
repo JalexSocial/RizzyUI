@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<MessageAvatar.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="message-avatar" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

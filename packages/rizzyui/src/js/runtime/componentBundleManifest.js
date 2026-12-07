@@ -23,6 +23,8 @@ export const componentBundleManifest = Object.freeze({
     rzProgress: 'core-common',
     rzTabs: 'core-common',
     rzToggle: 'core-common',
+    rzToggleGroup: 'core-common',
+    rzResizablePanelGroup: 'core-common',
 
     rzCommand: 'command-runtime',
     rzCommandGroup: 'command-runtime',
@@ -34,6 +36,7 @@ export const componentBundleManifest = Object.freeze({
     rzInputOTP: 'advanced-input-runtime',
     rzScrollArea: 'advanced-input-runtime',
     rzSlider: 'advanced-input-runtime',
+    rzQuestionnaire: 'advanced-input-runtime',
 
     rzCalendar: 'calendar-runtime',
     rzCalendarProvider: 'calendar-runtime',
@@ -50,6 +53,8 @@ export const componentBundleManifest = Object.freeze({
     rzNumberTicker: 'content-visual-runtime',
     rzShineBorder: 'content-visual-runtime',
     rzTypingAnimation: 'content-visual-runtime',
+    rzCodeBlockCopyButton: 'content-visual-runtime',
+    rzMessageScroller: 'content-visual-runtime',
 
     rzModal: 'dialogs-panels-runtime',
     rzSheet: 'dialogs-panels-runtime',
@@ -59,9 +64,11 @@ export const componentBundleManifest = Object.freeze({
     rzDropdownSubmenu: 'menu-runtime',
     rzMenubar: 'menu-runtime',
     rzNavigationMenu: 'menu-runtime',
+    rzContextMenu: 'menu-runtime',
 
     rzPopover: 'popover-tooltip-runtime',
     rzTooltip: 'popover-tooltip-runtime',
+    rzHoverCard: 'popover-tooltip-runtime',
 
     rzBrowser: 'docs-runtime',
     rzCodeViewer: 'docs-runtime',

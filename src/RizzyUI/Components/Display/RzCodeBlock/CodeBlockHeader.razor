@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<CodeBlockHeader.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="code-block-header" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

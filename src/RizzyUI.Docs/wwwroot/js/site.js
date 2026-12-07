@@ -15,6 +15,50 @@ document.addEventListener('alpine:init', () => {
         save() { this.isSaved = true; setTimeout(() => (this.isSaved = false), 2000); },
     }));
 
+    // The Message Scroller example: appends a question (a scroll anchor) and, a moment later, an answer,
+    // cloned from <template> elements, so the page shows how the scroller follows new content.
+    Alpine.data('messageScrollerDemo', () => {
+        let root = null;
+        let timer = null;
+        return {
+            count: 0,
+            init() { root = this.$el; },
+            send() {
+                this.count++;
+                this.append('[data-demo-question]');
+                clearTimeout(timer);
+                timer = setTimeout(() => this.append('[data-demo-answer]'), 600);
+            },
+            append(selector) {
+                const template = root.querySelector(selector);
+                const content = root.querySelector('[data-message-scroller-content]');
+                if (!template || !content) return;
+                const fragment = template.content.cloneNode(true);
+                fragment.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+                fragment.querySelectorAll('[data-demo-count]').forEach((el) => { el.textContent = String(this.count); });
+                content.insertBefore(fragment, content.querySelector('[data-message-scroller-spacer]'));
+            },
+            destroy() { clearTimeout(timer); },
+        };
+    });
+
+    // The Questionnaire example: shows the submitted answers instead of leaving the page.
+    Alpine.data('questionnaireDemo', () => ({
+        summary: '',
+        onSubmit(event) {
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            const answers = new Map();
+            new FormData(event.target).forEach((value, name) => {
+                answers.set(name, [...(answers.get(name) ?? []), value]);
+            });
+            this.summary = answers.size
+                ? Array.from(answers, ([name, values]) => `${name}: ${values.join(', ')}`).join(' · ')
+                : 'Nothing answered.';
+        },
+        onReset() { this.summary = ''; },
+    }));
+
     Alpine.data('docSearch', () => ({
 
         init() {

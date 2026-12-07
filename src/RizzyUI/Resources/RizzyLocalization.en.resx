@@ -574,4 +574,43 @@
   <data name="RzToastProvider.NetworkErrorText" xml:space="preserve">
     <value>Could not reach the server. Check your connection.</value>
   </data>
+  <data name="CodeBlockCopyButton.CopyLabel" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CodeBlockCopyButton.CopiedLabel" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="MessageScrollerViewport.AriaLabel" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToEnd" xml:space="preserve">
+    <value>Scroll to end</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToStart" xml:space="preserve">
+    <value>Scroll to start</value>
+  </data>
+  <data name="QuestionnaireProgress.Format" xml:space="preserve">
+    <value>Question {current} of {total}</value>
+  </data>
+  <data name="QuestionnaireProgress.AriaLabel" xml:space="preserve">
+    <value>Questionnaire progress</value>
+  </data>
+  <data name="QuestionnaireError.Required" xml:space="preserve">
+    <value>Choose an answer to continue.</value>
+  </data>
+  <data name="QuestionnaireError.Optional" xml:space="preserve">
+    <value>Choose an answer or skip this question.</value>
+  </data>
+  <data name="QuestionnairePrevious.Label" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="QuestionnaireSkip.Label" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="QuestionnaireNext.Label" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="QuestionnaireSubmit.Label" xml:space="preserve">
+    <value>Submit</value>
+  </data>
 </root>

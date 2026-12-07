@@ -1,0 +1,22 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<ResizableHandle.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="separator" data-slot="resizable-handle" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             tabindex="@(Disabled ? null : "0")"
+             aria-orientation="@(Group!.IsVertical ? "horizontal" : "vertical")"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? "" : null)"
+             data-resizable-handle>
+    @if (WithHandle)
+    {
+        <div class="@SlotClasses.GetGrip()" data-slot="@ResizableHandle.SlotNames.NameOf(SlotTypes.Grip)">
+            <Blazicon Svg="Lucide.GripVertical" class="@SlotClasses.GetGripIcon()" aria-hidden="true" />
+        </div>
+    }
+</HtmlElement>

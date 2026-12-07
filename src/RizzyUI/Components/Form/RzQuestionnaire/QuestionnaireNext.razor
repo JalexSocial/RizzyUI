@@ -1,0 +1,23 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireNext.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             type="button" data-slot="questionnaire-next" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-questionnaire-action="next"
+             hidden="@(!IsVisible)"
+             inert="@(!IsVisible)"
+             aria-hidden="@(IsVisible ? null : "true")"
+             tabindex="@(IsVisible ? null : "-1")"
+             data-visible="@(IsVisible ? "" : null)"
+             data-hidden="@(IsVisible ? null : "")">
+    @if (ChildContent is null)
+    {
+        @(Localizer["QuestionnaireNext.Label"].Value)
+    }
+    else
+    {
+        @ChildContent
+    }
+</HtmlElement>

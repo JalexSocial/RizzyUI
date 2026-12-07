@@ -1,0 +1,14 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireProgress.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="progressbar" aria-live="polite" data-slot="questionnaire-progress" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             aria-label="@EffectiveAriaLabel"
+             aria-valuemin="1"
+             data-questionnaire-progress
+             data-format="@EffectiveFormat"
+             data-custom="@(ChildContent is null ? null : "")">
+    @ChildContent
+</HtmlElement>
