@@ -257,3 +257,32 @@ through documented methods and events.
 It returns `undefined` (and warns) when the component has not started: its code may still be loading.
 It never returns an ancestor's data for a component that has not started or for a component wrapper
 (CAC-011). Call only documented methods and read only documented state; everything else is internal.
+
+### 10.8 Public state: readable and writable (CSC-D1 to CSC-D4)
+
+What application code may read or assign on a component (through `x-syncprop` or `Rizzy.$data`) is
+exactly what the component's **Alpine API** docs list. Everything else is internal.
+
+* **List public state in one table with a Writable column**, and public methods in a separate table
+  (documentation §12.5). A member not listed is internal and may change without notice. Do not list
+  handlers, adapters or helpers (`onListKeydown`, `initTomSelect`, `syncSelectedState`).
+* **Writable means convergent (CSC-D2).** A property marked writable MUST, when assigned from outside,
+  update everything the component owns (rendered state, ARIA, posted form fields, a third-party
+  widget) through the same path a user's own interaction takes; normalize or reject invalid values
+  (rejecting restores the previous value); and dispatch the component's change event once. `x-syncprop`
+  assigns the property and never calls a method, so implement it with `$watch` on the property (it also
+  sees in-place array mutation), routed to the component's own update path. Guard against the
+  component's own writes with a comparison against the last applied value, not a flag: watchers run in
+  a microtask. Getters and setters are optional, not required.
+* **Read-only state.** A component MAY offer only methods for a change (RzProgress, RzDialog) and list the
+  property as read-only. Use read-only when assigning the property would skip a contract the methods
+  keep, such as a cancelable before-event.
+* **Change events (CSC-D3).** The component's existing change event fires once per effective change,
+  whatever caused it (user, method, `x-syncprop`, `Rizzy.$data`), and never for a no-op write or the
+  server-rendered initial value. Register the watcher after setting the initial state in `init()`. An
+  `x-syncprop` initial sync that changes the value is an effective change.
+* **Visibility stays method-first (CSC-D4).** Open and close go through each family's methods and
+  commands. Open flags are readable; a flag is writable only where assigning it keeps every contract
+  (RzSheet `open`, RzCollapsible `isOpen`).
+* **No canonical `value` alias** before 1.0 (CSC-D5), and no shared state or mutation abstraction
+  (CSC-D6).

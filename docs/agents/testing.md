@@ -54,6 +54,7 @@ Apply every row that matches what the component does.
 | Public events | Browser: payload, target, bubbling, cancel effect, delivery count at `document`; C# constants match (`PublicEventConstantsTests`) |
 | Receives commands | Browser: targeted vs broadcast, early command before start, wrong id ignored |
 | Form participation | bUnit: names and ids; browser: `FormData` and a real POST; disabled excluded; native `change` |
+| Writable Alpine state (alpine §10.8) | Browser, per writable property: an application write (`x-syncprop` and `Rizzy.$data`) updates rendered state, ARIA and the posted value; invalid values normalized or rejected; the change event once per effective change, none for a no-op or the initial render (`state-contract.ts`) |
 | AsChild | bUnit: element, markup and component child; reserved directives; computed binding in both spellings; trigger `type` |
 | Keyboard / APG pattern | Browser: every documented key, orientation, disabled items, focus restoration |
 | Teleported content | Browser: the logical owner receives its events; ownership with two instances |

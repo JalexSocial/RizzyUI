@@ -12,6 +12,9 @@ export default function rzCombobox() {
         values: [],
         text: '',
         texts: [],
+        // The selection last applied to the select and Tom Select; a write to `value` or `values`
+        // that matches it is a no-op (CSC-D2).
+        appliedValues: [],
 
         /**
          * Executes the `init` operation.
@@ -20,6 +23,12 @@ export default function rzCombobox() {
         init() {
             const assets = JSON.parse(this.$el.dataset.assets || '[]');
             const nonce = this.$el.dataset.nonce;
+
+            // The server-rendered selection is readable before Tom Select loads, and writes made
+            // before then go to the native select, which Tom Select reads when it initializes.
+            this.syncSelectedState(false);
+            this.$watch('value', (next) => this.onSelectionWritten(next));
+            this.$watch('values', (next) => this.onSelectionWritten(next));
 
             if (assets.length > 0 && typeof require === 'function') {
                 require(assets, {
@@ -159,6 +168,67 @@ export default function rzCombobox() {
         },
 
 
+        /**
+         * Selects the given value (single) or values (multiple) as if the user had picked them:
+         * Tom Select, the posted select, `value`/`values`/`text`/`texts` follow and
+         * `rz:combobox:change` is dispatched once if the selection changed. A value that is not an
+         * available, enabled option rejects the call and leaves the selection as it was.
+         * @param {string|string[]} value
+         */
+        setValue(value) {
+            const selectEl = this.$refs.selectInput;
+            if (!selectEl) return;
+
+            const available = new Set(this.tomSelect
+                ? Object.entries(this.tomSelect.options || {}).filter(([, option]) => !option?.disabled).map(([key]) => key)
+                : Array.from(selectEl.options || []).filter((option) => !option.disabled).map((option) => option.value));
+            let requested = this.toValueList(value);
+            if (!selectEl.multiple) requested = requested.slice(0, 1);
+
+            // A value that is not an available option rejects the write; the state is restored.
+            if (requested.some((candidate) => !available.has(candidate))
+                || this.sameValues(requested, this.appliedValues)) {
+                this.syncSelectedState(false);
+                return;
+            }
+
+            if (this.tomSelect) {
+                // Not silent: the same path as a pick in the list (onChange, the select's change event).
+                this.tomSelect.setValue(selectEl.multiple ? requested : (requested[0] ?? ''));
+                // Restores the state if Tom Select did not apply the selection.
+                this.syncSelectedState(false);
+                return;
+            }
+
+            Array.from(selectEl.options || []).forEach((option) => {
+                option.selected = requested.includes(option.value);
+            });
+            if (!selectEl.multiple && requested.length === 0) selectEl.value = '';
+            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+            this.syncSelectedState(true);
+        },
+
+        /**
+         * Applies a write to `value` or `values` from outside the component (x-syncprop,
+         * Rizzy.$data) through `setValue()` (CSC-D2, RZUI-065). The component's own updates assign
+         * the applied selection, so for them this is a no-op.
+         */
+        onSelectionWritten(next) {
+            if (this.sameValues(this.toValueList(next), this.appliedValues)) return;
+            this.setValue(next);
+        },
+
+        toValueList(value) {
+            const list = Array.isArray(value) ? value : [value];
+            return list
+                .filter((candidate) => candidate !== null && candidate !== undefined && candidate !== '')
+                .map((candidate) => String(candidate));
+        },
+
+        sameValues(left, right) {
+            return left.length === right.length && left.every((value, index) => value === right[index]);
+        },
+
         syncSelectedState(emit = true) {
             const selectEl = this.$refs.selectInput;
             if (!selectEl) return;
@@ -171,8 +241,9 @@ export default function rzCombobox() {
 
             const normalizedTexts = normalizedValues.map((value) => this.getOptionText(value));
 
+            this.appliedValues = [...normalizedValues];
             this.values = normalizedValues;
-            this.value = selectEl.multiple ? normalizedValues : (normalizedValues[0] || '');
+            this.value = selectEl.multiple ? [...normalizedValues] : (normalizedValues[0] || '');
             this.texts = normalizedTexts;
             this.text = selectEl.multiple ? normalizedTexts.join(', ') : (normalizedTexts[0] || '');
 

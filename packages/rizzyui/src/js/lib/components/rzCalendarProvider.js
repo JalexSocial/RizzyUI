@@ -32,6 +32,9 @@ export default function rzCalendarProvider() {
 
         // --- Internal ---
         _isUpdatingFromCalendar: false,
+        // The dates last announced with `change` (CSC-D3): a write that leaves them unchanged is not
+        // announced again.
+        _announcedDates: '[]',
         _lastAppliedState: null,
         _handlers: [],
 
@@ -78,6 +81,7 @@ export default function rzCalendarProvider() {
             } catch (e) { 
                 this.dates = []; 
             }
+            this._announcedDates = JSON.stringify(this.dates);
 
             // CAC-006: calendar events bubble through every provider around the calendar. Only the
             // calendar's own provider (named on the event, or else the nearest provider element
@@ -177,8 +181,9 @@ export default function rzCalendarProvider() {
 
         /**
          * Writes the dates into the provider's form fields (Name, or StartName/EndName for ranges) and,
-         * with `notify`, dispatches a bubbling `change` once the value is complete, so a form or
-         * `hx-trigger="change"` reacts without script (decision D-32, Summit SF-058).
+         * with `notify`, dispatches a bubbling `change` once the value is complete and differs from the
+         * last announced value, so a form or `hx-trigger="change"` reacts without script (decision
+         * D-32, Summit SF-058, CSC-D3).
          * @param {boolean} notify Whether to dispatch `change`.
          */
         syncInputs(notify) {
@@ -205,7 +210,9 @@ export default function rzCalendarProvider() {
                 values.forEach((value) => add(name, value));
             }
 
-            if (notify && complete) {
+            const key = JSON.stringify(this.dates);
+            if (notify && complete && key !== this._announcedDates) {
+                this._announcedDates = key;
                 this.$el.dispatchEvent(new Event('change', { bubbles: true }));
             }
         },

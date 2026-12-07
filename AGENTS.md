@@ -133,9 +133,12 @@ delegates say *what to do*. When they disagree, the newer decision wins and the 
 | CAC-D4 | Keep established event names; new events use `rz:component:action` and `id`; constants match producers. | composability §3 |
 | CAC-D5 | This guide is authoritative; one checklist; capability-based conformance tests. | this guide |
 | CAC-D6 | Narrow shared infrastructure only where two components need the same guarantee. | §9 |
+| CSC-D1–D4 | Docs list public Alpine state with a Writable column; writable state converges and sends its change event once; overlays stay method-first. | alpine §10.8, composability §6 |
+| CSC-D5–D7 | No `value` alias before 1.0; no renames or shared mutation layer; `rzColorPicker` removed. | alpine §10.8 |
 
 Sources: [D-20–D-32](docs/audits/2026-11-15-rizzyui-initial-audit/DECISIONS.md) ·
 [CAC-D1–D6](docs/engineering/component-architecture-consistency/DECISIONS.md) ·
+[CSC-D1–D7](docs/audits/2026-12-06-component-state-contract-review/DECISIONS.md) ·
 [Summit decision analysis](docs/engineering/summit-decisions.md).
 
 ---

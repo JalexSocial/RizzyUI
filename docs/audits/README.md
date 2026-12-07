@@ -15,6 +15,7 @@ site (`docs/_config.yml`).
 | Date | Audit | Reviewed commit | Summary |
 |------|-------|-----------------|---------|
 | 2026-11-15 | [RizzyUI initial audit](2026-11-15-rizzyui-initial-audit/00-executive-summary.md) ([owner decisions](2026-11-15-rizzyui-initial-audit/DECISIONS.md)) | `3fda79b2` (main) | First comprehensive baseline; Rizzy 6.0.0-preview.2 / htmx 4 migration and its verification |
+| 2026-12-06 | [Component state contract review](2026-12-06-component-state-contract-review/README.md) ([decisions](2026-12-06-component-state-contract-review/DECISIONS.md)) | `b679d75b` (main) | Focused review of component state exposed through `x-syncprop` and `Rizzy.$data`; four components ignore outside writes (RZUI-063–066); proposes a documented public state contract and defers a canonical `value` alias |
 
 ## Directory and naming conventions
 
@@ -61,7 +62,7 @@ Every report starts with:
   findings. Refer to an upstream finding by its `RIZZY-` ID when it matters.
 - IDs are **never reused**. A later audit that re-confirms a finding references the original ID,
   e.g. "RZUI-018 (from 2026-11-15) still open". New findings continue from the highest ID used in
-  any previous audit or errata file (currently **RZUI-062**).
+  any previous audit or errata file (currently **RZUI-074**).
 - Use the same ID everywhere: reports, roadmap tasks, CHANGELOG entries, commits, PRs and issues.
 - Roadmap tasks use their own IDs, `RM-<phase>.<n>` (e.g. `RM-1.3`), scoped to the audit that
   created them. Prefix them with the audit date when referenced from elsewhere.

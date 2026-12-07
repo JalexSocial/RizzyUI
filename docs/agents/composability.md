@@ -282,6 +282,9 @@ does not expose hidden ancestors.
   application scope (skipping RizzyUI component scopes); `.direct` binds to the immediately enclosing
   scope, `data-syncprop-parent="selector"` to an explicit element, `.init-child` seeds the parent from the
   component. On a component wrapper it is forwarded to the component's state root.
+- Only state the component's docs list as writable is a sync target in the application→component
+  direction; read-only state syncs one way. A writable property converges and announces the change once
+  (alpine §10.8, CSC-D1 to CSC-D4).
 - Do not publish private helpers (for example the module's `waitForRoot`) as global API.
 
 ---
@@ -319,7 +322,7 @@ that flexibility for uniformity.
 | Nested `RzCalendarProvider`s (inline or popover calendar), each posting its own field | Supported | `composition.ts` |
 | DropdownMenu (with submenus), Popover, Menubar or a modal Sheet inside a modal Dialog | Supported (keyboard, AT, layered Escape) | `composition.ts` |
 | Dialog inside Dialog, Dialog from a Command | Supported | `overlay-events.ts`, `command.ts` |
-| Component inside an application Alpine scope with `x-syncprop` | Supported | `directives.ts` |
+| Component inside an application Alpine scope with `x-syncprop`, both directions for writable state | Supported | `directives.ts`, `state-contract.ts` |
 | Any interactive component in an htmx swap, repeated | Supported | `harness.spec.ts`, `codebehind.ts`, `datatable.ts` |
 | Tooltip inside a Dialog: Escape closes the tooltip first | Supported | `composition.ts` |
 | Arbitrary chains of nested `AsChild` wrappers | Only where a family documents it | `AsChildRulesTests` |

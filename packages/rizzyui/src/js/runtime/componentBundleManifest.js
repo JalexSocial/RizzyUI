@@ -41,7 +41,6 @@ export const componentBundleManifest = Object.freeze({
 
     rzDataTable: 'table-runtime',
 
-    rzColorPicker: 'color-runtime',
     rzColorPickerProvider: 'color-runtime',
     rzColorSwatch: 'color-runtime',
 

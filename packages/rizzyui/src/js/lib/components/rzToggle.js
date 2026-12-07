@@ -10,16 +10,13 @@ export default function rzToggle() {
          */
         init() {
             this.disabled = this.$el.dataset.disabled === 'true';
-            this.initChangeEvent();
             const pressedValue = this.$el.dataset.pressed;
             this.controlled = pressedValue === 'true' || pressedValue === 'false';
-
-            if (this.controlled) {
-                this.pressed = pressedValue === 'true';
-                return;
-            }
-
-            this.pressed = this.$el.dataset.defaultPressed === 'true';
+            this.pressed = this.controlled
+                ? pressedValue === 'true'
+                : this.$el.dataset.defaultPressed === 'true';
+            // After the initial state: the server-rendered value is not a change (CSC-D3).
+            this.initChangeEvent();
         },
 
         /**

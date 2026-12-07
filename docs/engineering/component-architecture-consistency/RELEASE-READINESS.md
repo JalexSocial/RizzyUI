@@ -84,7 +84,7 @@ These are in `CHANGELOG.md` under Unreleased.
 |---|---|
 | Tooltip handles Escape outside the layer stack (in a dialog, Escape closes the dialog while a tooltip shows) | Resolved (CAC-F9, 2026-12-02): the tooltip is a transient layer while open |
 | Menubar or Sheet opened from inside a modal Dialog | Resolved (CAC-F8, 2026-12-02): a Menubar teleports its menus into one portal that holds the nested trap; a modal Sheet holds the trap on its panel. A non-modal Sheet inside a modal Dialog has no nested trap (documented in composability §5) |
-| `x-syncprop` first-descendant fallback for non-component elements | Characterized, no defect on supported paths |
+| `x-syncprop` first-descendant fallback for non-component elements | Characterized, no defect on supported paths. The application→component direction on components was not covered then; the 2026-12-06 state contract review found RzSlider, RzInputOTP, RzCombobox and RzTabs ignoring or mishandling it (RZUI-063 to RZUI-066), fixed under CSC-D2 and pinned by `state-contract.ts` |
 | Example components in `src/RizzyUI.Docs/Components/Examples` not rendered by any page | Resolved 2026-12-02: of the 52, 17 are rendered (16 on the home page, `TableDemo` on the Table page) and kept; the other 35 (component demos duplicating each component's own docs page, plus `RootComponents`, an unused copy of the home page grid) were removed |
 | Dependabot alerts (5): all `happy-dom`, a test-only dev dependency | Resolved: upgraded to 21.0.4 |
 | Manual screen-reader verification of the Tabs, Dropdown-in-dialog and Popover-in-dialog changes | Not performed; automated keyboard, focus and ARIA coverage only |

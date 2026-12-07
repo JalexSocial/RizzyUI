@@ -21,7 +21,6 @@ const adapters = [
     { file: 'rzChart', setup: 'tryInitializeChart' },
     { file: 'rzConfetti', setup: 'setup' },
     { file: 'rzHighlighter', setup: 'start' },
-    { file: 'rzColorPicker', setup: 'initializeColoris', promise: true },
     { file: 'rzColorPickerProvider', setup: 'initializeColoris', promise: true },
 ];
 

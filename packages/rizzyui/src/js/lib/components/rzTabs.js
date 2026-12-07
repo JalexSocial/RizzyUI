@@ -5,6 +5,8 @@ export default function rzTabs() {
 
     return {
         selectedTab: '',
+        // The selection last accepted and announced; a write to `selectedTab` equal to it is a no-op.
+        _committedTab: '',
         _triggers: [],
         _observer: null,
 
@@ -29,6 +31,36 @@ export default function rzTabs() {
             } else {
                 this.selectedTab = this._enabledTriggers()[0]?.dataset.value ?? '';
             }
+
+            this._committedTab = this.selectedTab;
+            this.$watch('selectedTab', (next) => this._onSelectedTabWritten(next));
+        },
+
+        /**
+         * Applies a write to `selectedTab` from outside the tab set (x-syncprop, Rizzy.$data): a value
+         * that is not an enabled tab of this set is rejected and the selection restored; otherwise
+         * `rz:tabs-change` is dispatched once, as for a click (CSC-D2, RZUI-066). Activation by click
+         * or key has already committed, so for it this is a no-op.
+         * @param {string} next The written tab value.
+         * @returns {void}
+         */
+        _onSelectedTabWritten(next) {
+            if (next === this._committedTab) {
+                return;
+            }
+
+            if (!this._enabledTriggers().some(t => t.dataset.value === next)) {
+                this.selectedTab = this._committedTab;
+                return;
+            }
+
+            this._committedTab = next;
+            (root ?? this.$el).dispatchEvent(new CustomEvent('rz:tabs-change', {
+                detail: { value: next },
+                bubbles: true,
+                composed: true,
+                cancelable: true,
+            }));
         },
 
         /**
@@ -81,6 +113,7 @@ export default function rzTabs() {
 
             if (this.selectedTab !== value) {
                 this.selectedTab = value;
+                this._committedTab = value;
                 this.$dispatch('rz:tabs-change', { value: this.selectedTab });
             }
 
@@ -262,6 +295,7 @@ export default function rzTabs() {
             }
 
             this.selectedTab = this._enabledTriggers()[0]?.dataset.value ?? '';
+            this._committedTab = this.selectedTab;
         }
     };
 }

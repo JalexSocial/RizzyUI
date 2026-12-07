@@ -158,7 +158,24 @@
 
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
-                <RzParagraph>RzSlider uses an internal Alpine API for pointer and keyboard behavior; no public client API is intended for direct consumption.</RzParagraph>
+                <RzParagraph>
+                    This page uses the <code>rzSlider</code> Alpine <code>x-data</code> component, which lives on an element inside the slider root; <code>Rizzy.$data</code> and <code>x-syncprop</code> on the root reach it. Properties marked <em>Yes</em> can be assigned from your code (<code>x-syncprop</code> or <code>Rizzy.$data</code>); the component then updates as if the user had made the change. Read-only properties change only through the methods. Anything not listed here is internal.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">values</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">number[]</code></td><td class="px-4 py-4 font-medium">Yes</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">One value per thumb. Assigning it, or one of its elements, snaps each value to <code>Step</code>, clamps it to <code>Min</code>–<code>Max</code>, keeps the thumbs ordered and <code>MinStepsBetweenThumbs</code> apart, then moves the thumbs and updates <code>aria-valuenow</code> and the posted inputs. An entry that is not a number keeps that thumb's current value. The normalized array is written back, so a synced application value follows.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    The slider dispatches a bubbling <code>change</code> event (no detail) from its state element once per committed change: a key press, a press on the track, the end of a drag, or an assignment to <code>values</code> that changes them. It is not sent while dragging, for the initial value, or when nothing changed. Read the new values from <code>Rizzy.$data(id).values</code> or the posted inputs; a form with <code>hx-trigger="change"</code> reacts without script.
+                </RzParagraph>
             </section>
         </MainContent>
     </RzArticle>

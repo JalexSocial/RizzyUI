@@ -114,6 +114,41 @@
                 </RzParagraph>
             </section>
 
+            <section>
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Which properties you can sync">
+                    Which properties you can sync
+                </RzHeading>
+                <RzParagraph>
+                    Each component page lists its Alpine state and marks each property <em>Writable</em> or <em>Read-only</em>.
+                    A writable property follows your value: when you change it, the component updates its display, ARIA
+                    attributes and posted form value as if the user had made the change, rejects or corrects values it cannot
+                    take (and writes the corrected value back to you), and sends its change event once. A read-only property
+                    syncs one way only, from the component to you. These are the writable properties:
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="px-4 py-3">Component</th><th scope="col" class="px-4 py-3">Writable properties</th><th scope="col" class="px-4 py-3">Type</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr><td class="px-4 py-3"><code>RzToggle</code></td><td class="px-4 py-3"><code>pressed</code></td><td class="px-4 py-3">boolean</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzSlider</code></td><td class="px-4 py-3"><code>values</code></td><td class="px-4 py-3">number[]</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzInputOTP</code></td><td class="px-4 py-3"><code>value</code></td><td class="px-4 py-3">string</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzCombobox</code></td><td class="px-4 py-3"><code>value</code>, <code>values</code></td><td class="px-4 py-3">string | string[], string[]</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzTabs</code></td><td class="px-4 py-3"><code>selectedTab</code></td><td class="px-4 py-3">string</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzCalendarProvider</code></td><td class="px-4 py-3"><code>dates</code>, <code>date</code></td><td class="px-4 py-3">string[] (ISO dates), string</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzColorPickerProvider</code></td><td class="px-4 py-3"><code>colorPicker.value</code></td><td class="px-4 py-3">string</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzSheet</code></td><td class="px-4 py-3"><code>open</code></td><td class="px-4 py-3">boolean</td></tr>
+                            <tr><td class="px-4 py-3"><code>RzCollapsible</code></td><td class="px-4 py-3"><code>isOpen</code></td><td class="px-4 py-3">boolean</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzParagraph>
+                    Dialogs, popovers, dropdown menus, tooltips and the sidebar open and close through their methods and
+                    events, which keep their cancelable events, dismissal and focus return; their open state is read-only.
+                </RzParagraph>
+            </section>
+
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Inside dialogs, sheets and popovers">
                     Inside dialogs, sheets and popovers

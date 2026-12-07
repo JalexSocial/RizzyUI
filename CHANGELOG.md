@@ -21,17 +21,23 @@ Finding IDs (RZUI-0xx) refer to the
 ### Added
 
 - **Dutch translation** (`RizzyLocalization.nl.resx`) of every localized string, contributed by [GuidoNeele](https://github.com/GuidoNeele) (#103). The docs app offers `nl` as a culture.
+- **`RzSlider` dispatches a bubbling `change`** from its state element once per committed change: a key press, a press on the track, the end of a drag, or an assignment to `values`. Nothing is sent during a drag, for the initial value, or when nothing changed, so a form with `hx-trigger="change"` reacts without script.
+- **`RzCombobox` `setValue(value)`** selects a value (or values) as a pick in the list does, so application code no longer reaches into Tom Select.
 
 ### Changed
 
+- **Alpine API docs say what you may assign** (decision CSC-D1). Each interactive component's page lists its Alpine state in one table with a *Writable* column, and its methods in another. Anything not listed is internal; handlers and helpers such as `initTomSelect`, `syncSelectedState`, `onListKeydown` and `handleWindowEscape` are no longer documented. The Parent Property Synchronization page lists the writable properties.
 - **Tooltip Escape goes through the shared dismissable layer stack.** An open tooltip is a transient layer: Escape closes it first, wherever focus is (WCAG 1.4.13), and a cancelable `rz:dismiss` is dispatched on its content. Inside a dialog, Escape now closes the showing tooltip, and only the next Escape closes the dialog. Outside clicks still go to the layer below. The tooltip no longer binds element `keydown` listeners.
 
 ### Removed
 
+- **The unused `rzColorPicker` Alpine component** (CSC-D7). No RizzyUI component used it and it was not documented; `RzColorPickerProvider` is the color picker.
 - **Docs app:** 35 example components under `src/RizzyUI.Docs/Components/Examples` that no page rendered. Each component's docs page has its own examples; the 17 examples the home page and Table page render are kept. Not part of any package.
 
 ### Fixed
 
+- **Writing a component's state from application code updates the component** (decision CSC-D2, [state contract review](docs/audits/2026-12-06-component-state-contract-review/README.md)). Assigning `values` on `RzSlider` (through `x-syncprop` or `Rizzy.$data`) moved nothing: the thumbs, `aria-valuenow` and the posted inputs kept the old value, so the form posted it (RZUI-063). It now snaps, clamps and orders the values and updates all of these. Likewise `value` on `RzInputOTP` now goes through `setValue()` (RZUI-064), `value`/`values` on `RzCombobox` select the options in Tom Select and the posted select (RZUI-065), and `selectedTab` on `RzTabs` sends `rz:tabs-change` and rejects a value that is not an enabled tab (RZUI-066).
+- **Change events fire once per real change** (decision CSC-D3). `RzToggle` no longer sends `rz:toggle:change` on page load when it starts pressed. `RzCalendarProvider` no longer repeats `change` when its dates are assigned the value they already have. `RzColorPickerProvider` now sends `rz:colorpicker:onchange` when `colorPicker.value` is assigned or `setValue` is called, not only when the user picks, and no longer repeats it for an unchanged color.
 - **Menubar and Sheet work inside a modal Dialog.** Their teleported content is no longer hidden from assistive technology. Focus moves into a menu or sheet and stays there: a nested focus trap pauses the dialog's. Escape closes one layer at a time, so a menubar menu no longer closes the dialog. Menubar menus now teleport into one per-menubar element in `<body>` (`data-slot="menubar-portal"`) rather than directly into `<body>`.
 - **Menubar keyboard support follows the APG menubar pattern.** In an open menu, ArrowDown/Up and Home/End move between items, and ArrowLeft/Right open the adjacent menu. Tab returns to the menubar. Escape closes one level: a submenu, then the menu. The Menubar is now a dismissable layer, so `rz:dismiss` can veto its Escape and outside-click dismissal like other overlays.
 - **A dropdown menu closed or replaced while it was being positioned no longer throws** ("Cannot read properties of null (reading 'style')"): the position is applied only if the menu is still open with the same content.

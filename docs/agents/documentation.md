@@ -145,9 +145,13 @@ Every H2 section should follow this mini-template:
     *   Tables must include: **Property, Description, Type, Default**.
     *   Clearly mark required values (“Required” pill).
 *   **Alpine API Section (interactive components):**
-    *   Document only the **supported** state and methods (reachable through `Rizzy.$data(id)`), in a
-        table with **Member, Parameters / type, Description**. Runtime handles, observers and private
-        fields are internal even when the JavaScript object exposes them; do not list them.
+    *   Document only the **supported** state and methods (reachable through `Rizzy.$data(id)`). State
+        goes in one table with **Property, Type, Writable, Description** (Writable is *Yes* or
+        *Read-only*); methods go in a second table with **Method, Parameters, Description**. Runtime
+        handles, observers, event handlers and private fields are internal even when the JavaScript
+        object exposes them; do not list them (alpine §10.8).
+    *   For a writable property, say what an outside write does: how invalid values are normalized or
+        rejected, and which event it sends.
 *   **Events (interactive components):**
     *   One row per public event with the fields required by composability §3.3: name, producer element,
         dispatch target, detail (mark browser-local fields), bubbles, cancelable and what canceling does,

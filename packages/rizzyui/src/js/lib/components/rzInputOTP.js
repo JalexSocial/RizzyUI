@@ -15,6 +15,8 @@ export default function rzInputOTP() {
          * Initializes OTP behavior and hydrates visual slots.
          */
         init() {
+            this.$watch('value', (next) => this.onValueWritten(next));
+
             if (this.$el.dataset.rzOtpInitialized === 'true') {
                 this.syncFromInput();
                 return;
@@ -43,8 +45,24 @@ export default function rzInputOTP() {
          * @param {string} newValue
          */
         setValue(newValue) {
-            const nextValue = this.sanitizeValue(newValue || '');
-            const previousValue = this.value;
+            this.applyValue(newValue, this.value);
+        },
+
+        /**
+         * Routes a write to `value` from outside the component (x-syncprop, Rizzy.$data) through the
+         * `setValue()` path, so the native input, slots and events follow (CSC-D2, RZUI-064). The
+         * component's own writes keep the native input equal to `value`, so for them this is a no-op.
+         * @param {string} next
+         */
+        onValueWritten(next) {
+            const input = this.$refs.input;
+            if (!input || next === input.value) return;
+
+            this.applyValue(next, input.value);
+        },
+
+        applyValue(newValue, previousValue) {
+            const nextValue = this.sanitizeValue(newValue == null ? '' : String(newValue));
 
             this.clearSelection();
             this.value = nextValue;

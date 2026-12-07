@@ -281,24 +281,10 @@
             </section>
 
             <section class="my-8 py-2">
-                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">
-                    Alpine API
-                </RzHeading>
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
                 <RzParagraph>
-                    The <code>rzDateEdit</code> Alpine component has no public methods for application code and raises no events. Its
-                    lifecycle hooks are listed for reference.
+                    The <code>rzDateEdit</code> Alpine component has no public state or methods for application code, raises no events and is not an <code>x-syncprop</code> target. Flatpickr owns the native input: read the value from the input or the posted form.
                 </RzParagraph>
-                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
-                    <table class="w-full text-sm">
-                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
-                            <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">init()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Reads <code>data-config</code>, loads the assets and creates the Flatpickr instance with a copy of the options.</td></tr>
-                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">destroy()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Called by Alpine when the element is removed. Destroys the Flatpickr instance, or prevents it from being created if the assets are still loading.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
             </section>
         </MainContent>
     </RzArticle>
