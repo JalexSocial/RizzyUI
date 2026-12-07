@@ -15,6 +15,7 @@ site (`docs/_config.yml`).
 | Date | Audit | Reviewed commit | Summary |
 |------|-------|-----------------|---------|
 | 2026-11-15 | [RizzyUI initial audit](2026-11-15-rizzyui-initial-audit/00-executive-summary.md) ([owner decisions](2026-11-15-rizzyui-initial-audit/DECISIONS.md)) | `3fda79b2` (main) | First comprehensive baseline; Rizzy 6.0.0-preview.2 / htmx 4 migration and its verification |
+| 2026-11-24 | [Component architecture, composability and consistency audit](2026-11-24-component-architecture-consistency/README.md) ([decisions](2026-11-24-component-architecture-consistency/DECISIONS.md)) | `9e19d087` (main) | Real-browser review of composition, lifecycle and event contracts in both runtimes; fifteen findings (CAC-001–015), nine of them demonstrated failures gated for 1.0; remediated in #104 |
 | 2026-12-06 | [Component state contract review](2026-12-06-component-state-contract-review/README.md) ([decisions](2026-12-06-component-state-contract-review/DECISIONS.md)) | `b679d75b` (main) | Focused review of component state exposed through `x-syncprop` and `Rizzy.$data`; four components ignore outside writes (RZUI-063–066); proposes a documented public state contract and defers a canonical `value` alias |
 
 ## Directory and naming conventions
