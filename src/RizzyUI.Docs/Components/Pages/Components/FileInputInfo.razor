@@ -133,6 +133,48 @@
                     </table>
                 </div>
             </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    This page uses the <code>rzFileInput</code> Alpine <code>x-data</code> component. Its state mirrors the native file input and is read-only: you can read it through <code>x-syncprop</code> or <code>Rizzy.$data</code>, but assigning it does not change the selected files. To change the selection from code, assign the native input's <code>files</code> (a <code>FileList</code> from a <code>DataTransfer</code>) and dispatch a <code>change</code> event on that input; the component then updates as if the user had picked the files. Anything not listed here is internal.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">files</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">object[]</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The selected files in the native input's order. Each entry has <code>name</code>, <code>size</code> (bytes), <code>formattedSize</code> (for example <code>1.5 MB</code>), <code>isImage</code> and <code>previewUrl</code>. <code>previewUrl</code> is a browser-local object URL for image files (<code>null</code> otherwise); it is revoked on the next selection change and when the component is destroyed, so don't store it.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">hasFiles</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether at least one file is selected.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">isDragging</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether files are being dragged over the component. Also reflected as <code>data-dragging</code> for styling.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">trigger</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the native file picker (ignored when disabled). Browsers open a picker only during a user action, so call it from a click or key handler.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Event</th><th scope="col" class="w-1/5 px-4 py-3">Detail</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:file-input:state-change</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">{ source, count, names }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sent from the component's inner container (the <code>x-data</code> element) once each time the selection is re-read: when the component initializes (<code>source</code> <code>init</code>), after a picker selection (<code>change</code>), a drop (<code>drop</code>) and a removal (<code>remove</code>). <code>count</code> is the number of selected files and <code>names</code> their file names. It bubbles and is composed; canceling it has no effect. Drops and removals replace the native input's files without a native <code>change</code> event, so listen for this event rather than <code>change</code> to see every selection.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </MainContent>
     </RzArticle>
 </RzQuickReferenceContainer>
