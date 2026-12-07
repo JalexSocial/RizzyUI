@@ -397,6 +397,13 @@ private ComboboxOptions _clearButtonOptions = new()
                     CSP note: the component initializes from inert JSON in a <code>script type="application/json"</code> block and loads assets
                     through RizzyUI's CSP-safe loader, so no inline executable script is required.
                 </RzParagraph>
+                <RzParagraph>
+                    Browser autofill: when autofill puts text in a combobox the user is not typing in, the combobox picks the option
+                    whose value or text matches it (case is ignored), or adds it as a new entry when <code>Create</code> is on, and
+                    otherwise keeps its selection. The list does not open and focus stays where it was, so several comboboxes in one
+                    autofilled form do not take focus from each other. A value autofill sets on the hidden posted
+                    <code>&lt;select&gt;</code> is shown in the combobox. Both send <code>rz:combobox:change</code> once.
+                </RzParagraph>
                 <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                     <table class="w-full text-sm">
                         <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">

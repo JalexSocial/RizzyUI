@@ -1,4 +1,4 @@
-import { t as bootstrapRizzyUI } from "./chunks/bootstrap-DAQf6GT3.js";
+import { t as bootstrapRizzyUI } from "./chunks/bootstrap-DZ2mvx1d.js";
 // node_modules/alpinejs/dist/module.esm.js
 var flushPending = false;
 var flushing = false;

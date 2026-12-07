@@ -4,6 +4,8 @@ import { require } from '../../runtime/rizzyRequire.js';
 export default function rzCombobox() {
     // CAC-012: set by destroy(); an asset load that finishes later must not build a widget.
     let destroyed = false;
+    // Listens on the posted <select>, which outlives Tom Select; removed by destroy().
+    let removeSelectListener = null;
 
     return {
         tomSelect: null,
@@ -159,6 +161,24 @@ export default function rzCombobox() {
                     // left a second, unnamed combobox in the accessibility tree; hide it from AT.
                     alpine._selectAriaHidden = selectEl.getAttribute('aria-hidden');
                     selectEl.setAttribute('aria-hidden', 'true');
+
+                    // Browser autofill types into the control input without focusing it, often in
+                    // several fields in the same task. Tom Select answers `input` by opening its list,
+                    // which focuses the control, so two autofilled comboboxes took focus from each other
+                    // and both lists opened. Text that arrives while the control input is not focused is
+                    // applied as a pick instead; the capture listener runs before Tom Select's own.
+                    if (controlInput && this.wrapper) {
+                        this.wrapper.addEventListener('input', (event) => {
+                            if (event.target !== controlInput || document.activeElement === controlInput) return;
+                            event.stopImmediatePropagation();
+                            alpine.applyFilledText(controlInput.value);
+                        }, true);
+                    }
+
+                    // Autofill can also set the posted <select> directly; Tom Select does not watch it.
+                    const onSelectChange = () => alpine.onSelectChanged();
+                    selectEl.addEventListener('change', onSelectChange);
+                    removeSelectListener = () => selectEl.removeEventListener('change', onSelectChange);
                 },
                 onChange: function() {
                     this.sync();
@@ -229,6 +249,46 @@ export default function rzCombobox() {
             return left.length === right.length && left.every((value, index) => value === right[index]);
         },
 
+        /**
+         * Applies text that was put in the control input without the user typing there (browser
+         * autofill): the option whose value or text matches it, ignoring case, is picked; with
+         * `Create`, text that matches no option becomes a new entry. Otherwise the selection is kept.
+         * The text box is cleared and the list stays closed, so focus does not move.
+         */
+        applyFilledText(text) {
+            const tomSelect = this.tomSelect;
+            const selectEl = this.$refs.selectInput;
+            if (!tomSelect || !selectEl) return;
+
+            tomSelect.setTextboxValue('');
+            const query = String(text ?? '').trim();
+            if (!query) return;
+
+            const wanted = query.toLocaleLowerCase();
+            const labelField = tomSelect.settings.labelField;
+            const match = Object.entries(tomSelect.options || {}).find(([key, option]) => !option?.disabled
+                && (key.toLocaleLowerCase() === wanted || String(option?.[labelField] ?? '').trim().toLocaleLowerCase() === wanted));
+
+            if (match) {
+                this.setValue(selectEl.multiple ? [...this.appliedValues.filter((value) => value !== match[0]), match[0]] : match[0]);
+            } else if (tomSelect.settings.create) {
+                tomSelect.createItem(query);
+            }
+        },
+
+        /**
+         * Shows a selection that was set on the posted select by something other than Tom Select
+         * (browser autofill, another script) in Tom Select, with one `rz:combobox:change`.
+         */
+        onSelectChanged() {
+            const selectEl = this.$refs.selectInput;
+            if (!this.tomSelect || !selectEl) return;
+
+            const selected = this.toValueList(Array.from(selectEl.selectedOptions || []).map((option) => option.value));
+            if (this.sameValues(selected, this.toValueList(this.tomSelect.getValue()))) return;
+            this.setValue(selected);
+        },
+
         syncSelectedState(emit = true) {
             const selectEl = this.$refs.selectInput;
             if (!selectEl) return;
@@ -285,6 +345,8 @@ export default function rzCombobox() {
          */
         destroy() {
             destroyed = true;
+            removeSelectListener?.();
+            removeSelectListener = null;
             if (this.tomSelect) {
                 this.tomSelect.destroy();
                 this.tomSelect = null;
