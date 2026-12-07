@@ -1,0 +1,127 @@
+@page "/_tests/state-contract"
+@layout HarnessLayout
+@* Decisions CSC-D2 and CSC-D3: application code writes a component's writable state (x-syncprop,
+   Rizzy.$data) and the component converges: rendered state, ARIA, posted value and one change event,
+   none for the initial render. Mapped only when Docs:EnableTestPages is true. *@
+
+<PageTitle>State contract harness</PageTitle>
+
+<div class="space-y-8 p-6 max-w-xl"
+     x-data="{ volume: [30], range: [20, 80], code: '', tab: 'account', bold: false, when: [], panelOpen: false, moreOpen: false, sliderChanges: 0, otpChanges: 0, tabChanges: 0, comboChanges: 0, toggleChanges: 0, dateChanges: 0, colorChanges: 0, sheetOpens: 0, sheetCloses: 0 }">
+    <h1 class="text-2xl font-semibold">State contract harness</h1>
+
+    <section class="space-y-2">
+        <form id="slider-form" x-on:change="sliderChanges++">
+            <RzSlider id="volume-slider" Name="volume" Value="@(new double[] { 30 })" Step="5" x-syncprop="volume -> values" AriaLabel="Volume" />
+            <RzSlider id="range-slider" Name="range" Value="@(new double[] { 20, 80 })" MinStepsBetweenThumbs="10" x-syncprop="range -> values" AriaLabels="@(new[] { "Minimum", "Maximum" })" />
+        </form>
+        <p>App volume: <span id="app-volume" x-text="volume[0]"></span>; slider changes: <span id="slider-changes" x-text="sliderChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:inputotp:onchange="otpChanges++">
+        <form id="otp-form">
+            <RzInputOTP id="otp" Length="6" Name="code" AriaLabel="Verification code" x-syncprop="code -> value">
+                <InputOTPGroup>
+                    <InputOTPSlot Index="0" />
+                    <InputOTPSlot Index="1" />
+                    <InputOTPSlot Index="2" />
+                    <InputOTPSlot Index="3" />
+                    <InputOTPSlot Index="4" />
+                    <InputOTPSlot Index="5" />
+                </InputOTPGroup>
+            </RzInputOTP>
+        </form>
+        <p>App code: <span id="app-code" x-text="code"></span>; OTP changes: <span id="otp-changes" x-text="otpChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:tabs-change="tabChanges++">
+        <RzTabs id="tabs" DefaultValue="account" x-syncprop="tab -> selectedTab">
+            <TabsList AriaLabel="Settings">
+                <TabsTrigger Value="account">Account</TabsTrigger>
+                <TabsTrigger Value="password">Password</TabsTrigger>
+                <TabsTrigger Value="billing" Disabled="true">Billing</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="account"><p id="panel-account">Account settings</p></TabsContent>
+            <TabsContent Value="password"><p id="panel-password">Password settings</p></TabsContent>
+            <TabsContent Value="billing"><p id="panel-billing">Billing settings</p></TabsContent>
+        </RzTabs>
+        <p>App tab: <span id="app-tab" x-text="tab"></span>; tab changes: <span id="tab-changes" x-text="tabChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:combobox:change="comboChanges++">
+        <EditForm Model="_model" id="combo-form">
+            <Field>
+                <Label>Fruit</Label>
+                <RzCombobox id="fruit" TItem="string" TValue="string" Items="_fruits"
+                            @bind-Value="_model.Fruit" For="@(() => _model.Fruit)" Placeholder="Pick a fruit..." />
+            </Field>
+            <Field>
+                <Label>Skills</Label>
+                <RzCombobox id="skills" TItem="string" TValue="IEnumerable<string>" Items="_skills" Multiple="true"
+                            @bind-Value="_model.Skills" For="@(() => _model.Skills)" Placeholder="Pick skills..." />
+            </Field>
+        </EditForm>
+        <p>Combobox changes: <span id="combo-changes" x-text="comboChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:toggle:change="toggleChanges++">
+        <form id="toggle-form">
+            <RzToggle id="pinned-toggle" DefaultPressed="true" Name="pinned" aria-label="Pinned">P</RzToggle>
+            <RzToggle id="bold-toggle" Name="bold" Value="yes" x-syncprop="bold -> pressed" aria-label="Bold">B</RzToggle>
+        </form>
+        <p>App bold: <span id="app-bold" x-text="bold"></span>; toggle changes: <span id="toggle-changes" x-text="toggleChanges"></span></p>
+    </section>
+
+    <section class="space-y-2">
+        <form id="date-form" x-on:change="dateChanges++">
+            <RzCalendarProvider id="when" Name="When" Value="@_date" x-syncprop.init-child="when -> dates">
+                <div id="when-calendar"><RzCalendar /></div>
+            </RzCalendarProvider>
+        </form>
+        <p>App dates: <span id="app-when" x-text="when.join(',')"></span>; date changes: <span id="date-changes" x-text="dateChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:colorpicker:onchange="colorChanges++">
+        <RzColorPickerProvider id="accent" Value="#22c55e">
+            <RzColorPickerTrigger>
+                <RzColorSwatch id="accent-swatch" x-model="colorPicker.value" />
+            </RzColorPickerTrigger>
+        </RzColorPickerProvider>
+        <p>Color changes: <span id="color-changes" x-text="colorChanges"></span></p>
+    </section>
+
+    <section class="space-y-2" x-on:rz:sheet:open="sheetOpens++" x-on:rz:sheet:close="sheetCloses++">
+        <RzSheet id="panel" x-syncprop="panelOpen -> open">
+            <SheetTrigger AsChild><RzButton id="panel-trigger">Open panel</RzButton></SheetTrigger>
+            <SheetContent>
+                <SheetHeader>
+                    <SheetTitle>Panel</SheetTitle>
+                    <SheetDescription>Panel content.</SheetDescription>
+                </SheetHeader>
+                <p id="panel-body">Panel body</p>
+            </SheetContent>
+        </RzSheet>
+        <p>Sheet opens: <span id="sheet-opens" x-text="sheetOpens"></span>; closes: <span id="sheet-closes" x-text="sheetCloses"></span></p>
+    </section>
+
+    <section class="space-y-2">
+        <RzCollapsible id="more" x-syncprop="moreOpen -> isOpen">
+            <CollapsibleTrigger AsChild><RzButton id="more-trigger">Show more</RzButton></CollapsibleTrigger>
+            <CollapsibleContent><p id="more-body">More content</p></CollapsibleContent>
+        </RzCollapsible>
+        <p>App more: <span id="app-more" x-text="moreOpen"></span></p>
+    </section>
+</div>
+
+@code {
+    private readonly string[] _fruits = ["Apple", "Banana", "Cherry"];
+    private readonly string[] _skills = ["C#", "JavaScript", "SQL"];
+    private readonly StateModel _model = new() { Fruit = "Apple", Skills = ["C#"] };
+    private readonly DateOnly? _date = new DateOnly(2026, 3, 10);
+
+    private sealed class StateModel
+    {
+        public string? Fruit { get; set; }
+        public IEnumerable<string>? Skills { get; set; }
+    }
+}

@@ -194,34 +194,30 @@
             </section>
 
             <section class="my-8 py-2">
-                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">
-                    Alpine API
-                </RzHeading>
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
                 <RzParagraph>
-                    Collapsible behavior is powered by the Alpine.js <code>rzCollapsible</code> <code>x-data</code> component.
-                    Use the following methods when interacting with the client-side state programmatically.
+                    Collapsible behavior is powered by the Alpine.js <code>rzCollapsible</code> <code>x-data</code> component. Properties marked <em>Yes</em> can be assigned from your code (<code>x-syncprop</code> or <code>Rizzy.$data</code>); the component then updates as if the user had made the change. Read-only properties change only through the methods. Anything not listed here is internal.
                 </RzParagraph>
-
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
                 <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                     <table class="w-full text-sm">
                         <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
-                            <tr>
-                                <th scope="col" class="w-1/5 px-4 py-3">Method</th>
-                                <th scope="col" class="w-1/5 px-4 py-3">Parameters</th>
-                                <th scope="col" class="px-4 py-3">Description</th>
-                            </tr>
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
                         </thead>
                         <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                            <tr class="align-top">
-                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">toggle</code></td>
-                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">None</code></td>
-                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Toggles the collapsible open/closed state.</td>
-                            </tr>
-                            <tr class="align-top">
-                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">state</code></td>
-                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">None</code></td>
-                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Returns the current state string as <code>open</code> or <code>closed</code>.</td>
-                            </tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">isOpen</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Yes</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the content is shown. Assigning it shows or hides the content and updates the trigger's <code>aria-expanded</code> and <code>data-state</code>. The collapsible sends no event.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">toggle</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Toggles the collapsible open or closed.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">state</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Returns <code>open</code> or <code>closed</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>

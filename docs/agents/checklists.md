@@ -93,6 +93,8 @@ the pull request.
 - [ ] **G2** Parameters table; for interactive components the Alpine state/methods (supported only),
       events (catalog fields), protected directives and reserved refs, form participation, keyboard and
       composition limits.
+- [ ] **G2a** Every Alpine state property is marked writable or read-only; each writable one converges
+      and has an application→component browser test in both runtimes (alpine §10.8).
 - [ ] **G3** New component listed in `src/RizzyUI.Docs/Components/ComponentList.razor`.
 - [ ] **G4** Examples work in both runtimes (the docs scan passes).
 

@@ -272,13 +272,35 @@
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine.js API">Alpine.js API</RzHeading>
                 <RzParagraph>
-                    <code>RzColorPickerProvider</code> exposes <code>colorPicker.value</code>, <code>colorPicker.open</code>,
-                    <code>colorPicker.setValue(value)</code>, <code>colorPicker.getValue()</code>, and
-                    <code>colorPicker.updateConfiguration(config)</code>.
+                    Properties marked <em>Yes</em> can be assigned from your code (<code>x-syncprop</code> or <code>Rizzy.$data</code>); the component then updates as if the user had made the change. Read-only properties change only through the methods. Anything not listed here is internal.
                 </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">colorPicker.value</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 font-medium">Yes</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The current color. Assigning it (or calling <code>colorPicker.setValue</code>) trims it, writes the picker input and sends <code>rz:colorpicker:onchange</code> once; assigning the current color sends nothing.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">colorPicker.open</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">event?</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the picker, positioned at the element that raised <code>event</code>.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">colorPicker.setValue</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sets the color as described for <code>colorPicker.value</code>.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">colorPicker.getValue</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Returns the current color.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">colorPicker.updateConfiguration</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">config</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges options into this picker's Coloris configuration.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
                 <RzParagraph>
-                    On color changes, the provider dispatches <code>rz:colorpicker:onchange</code> (also available as
-                    <code>Constants.Events.ColorPickerOnChange</code> in C#).
+                    When the color changes, picked or assigned, the provider dispatches <code>rz:colorpicker:onchange</code> from its input (also available as <code>Constants.Events.ColorPickerOnChange</code> in C#).
                 </RzParagraph>
                 <div class="overflow-x-auto not-prose">
                     <table class="w-full border-collapse text-sm">

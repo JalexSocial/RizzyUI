@@ -16,6 +16,8 @@ export default function rzColorPickerProvider() {
         _isSyncingFromInput: false,
         _isSyncingToInput: false,
         _inputListenerAttached: false,
+        // The value last announced with rz:colorpicker:onchange (CSC-D3).
+        _announcedValue: '',
 
         destroy() {
             destroyed = true;
@@ -28,6 +30,7 @@ export default function rzColorPickerProvider() {
             this.colorPicker.updateConfiguration = this.updateConfiguration.bind(this);
 
             this.colorPicker.value = this.readValue(this.$el.dataset.initialValue || '');
+            this._announcedValue = this.colorPicker.value;
             this.config = this.readConfig();
 
             this.$watch('colorPicker.value', (next) => {
@@ -39,6 +42,9 @@ export default function rzColorPickerProvider() {
                 }
 
                 this.syncInputFromState();
+                // A write from outside the picker (x-syncprop, Rizzy.$data, setValue) announces the
+                // change once, as a pick does; a pick has already announced it (CSC-D3).
+                this.announceChange(this.$refs.input);
             });
 
             const assets = JSON.parse(this.$el.dataset.assets || '[]');
@@ -83,16 +89,7 @@ export default function rzColorPickerProvider() {
                     }
 
                     this.syncStateFromInput(inputEl);
-                    inputEl.dispatchEvent(new CustomEvent('rz:colorpicker:onchange', {
-                        bubbles: true,
-                        composed: true,
-                        detail: {
-                            colorPicker: this.colorPicker,
-                            updateConfiguration: this.updateConfiguration.bind(this),
-                            el: inputEl,
-                            providerEl: this.$el,
-                        }
-                    }));
+                    this.announceChange(inputEl);
                 },
                 ...this.config,
             };
@@ -109,6 +106,29 @@ export default function rzColorPickerProvider() {
             }
 
             this.syncInputFromState();
+        },
+
+        /**
+         * Dispatches `rz:colorpicker:onchange` from the picker input when the value differs from the
+         * last announced one.
+         * @param {HTMLElement} inputEl
+         */
+        announceChange(inputEl) {
+            if (!inputEl || this.colorPicker.value === this._announcedValue) {
+                return;
+            }
+
+            this._announcedValue = this.colorPicker.value;
+            inputEl.dispatchEvent(new CustomEvent('rz:colorpicker:onchange', {
+                bubbles: true,
+                composed: true,
+                detail: {
+                    colorPicker: this.colorPicker,
+                    updateConfiguration: this.updateConfiguration.bind(this),
+                    el: inputEl,
+                    providerEl: this.$el,
+                }
+            }));
         },
 
         openPicker(event) {

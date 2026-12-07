@@ -15,6 +15,9 @@ export default function rzSlider() {
         trackEl: null,
         thumbEls: [],
         inputEls: [],
+        // The values last applied and announced with `change`; an outside write that leaves the
+        // normalized values equal to these is a no-op (CSC-D2, CSC-D3).
+        committedValues: [],
 
         init() {
             const dataset = this.$el.dataset;
@@ -35,8 +38,10 @@ export default function rzSlider() {
             this.inputEls = this.$el.querySelectorAll('[data-slider-input]');
 
             this.values = this.applyConstraints(this.values, -1, null);
+            this.committedValues = [...this.values];
             this.syncDom();
             this.syncHiddenInputs();
+            this.$watch('values', () => this.onValuesChanged());
 
             if (assets.length > 0) {
                 require(assets, nonce);
@@ -72,8 +77,12 @@ export default function rzSlider() {
         },
 
         handlePointerUp() {
+            const wasDragging = this.dragging;
             this.dragging = false;
             this.activeThumbIndex = null;
+            if (wasDragging) {
+                this.commitValues();
+            }
         },
 
         handleTrackPointerDown(event) {
@@ -92,6 +101,7 @@ export default function rzSlider() {
             this.values = this.applyConstraints(this.values, thumbIndex, value);
             this.syncDom();
             this.syncHiddenInputs();
+            this.commitValues();
             this.focusThumb(thumbIndex);
             event.preventDefault();
         },
@@ -130,7 +140,64 @@ export default function rzSlider() {
             this.values = this.applyConstraints(this.values, thumbIndex, nextValue);
             this.syncDom();
             this.syncHiddenInputs();
+            this.commitValues();
             event.preventDefault();
+        },
+
+        /**
+         * Applies a write to `values` from outside the slider (x-syncprop, Rizzy.$data): the values are
+         * normalized to one finite number per thumb and constrained like user input, then the thumbs,
+         * ARIA and hidden inputs follow and `change` is dispatched once (CSC-D2, RZUI-063). The
+         * slider's own handlers have already synchronized, so for them this is a no-op.
+         */
+        onValuesChanged() {
+            const normalized = this.normalizeValues(this.values);
+            if (!this.sameValues(normalized, this.values)) {
+                this.values = normalized;
+                return;
+            }
+
+            this.syncDom();
+            this.syncHiddenInputs();
+            if (!this.dragging) {
+                this.commitValues();
+            }
+        },
+
+        /**
+         * Dispatches a bubbling `change` on the slider when its values differ from the last committed
+         * values: once per key press, track press or completed drag, and once per outside write,
+         * never for drag moves or the initial value (CSC-D3).
+         */
+        commitValues() {
+            if (this.sameValues(this.values, this.committedValues)) {
+                return;
+            }
+
+            this.committedValues = [...this.values];
+            this.$el.dispatchEvent(new Event('change', { bubbles: true }));
+        },
+
+        normalizeValues(next) {
+            const source = Array.isArray(next) ? next : [next];
+            const count = this.thumbEls.length || source.length;
+            const values = [];
+            for (let index = 0; index < count; index += 1) {
+                const parsed = Number(source[index]);
+                values.push(source[index] !== null && source[index] !== '' && Number.isFinite(parsed)
+                    ? parsed
+                    : (this.committedValues[index] ?? this.min));
+            }
+
+            return this.applyConstraints(values, -1, null);
+        },
+
+        sameValues(left, right) {
+            if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) {
+                return false;
+            }
+
+            return left.every((value, index) => value === right[index]);
         },
 
         syncDom() {

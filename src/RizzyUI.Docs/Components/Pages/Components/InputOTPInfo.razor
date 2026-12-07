@@ -283,14 +283,35 @@
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
                 <RzParagraph>
-                    The <code>rzInputOTP</code> Alpine state exposes <code>value</code>, <code>length</code>, <code>activeIndex</code>, <code>isFocused</code>, and
-                    <code>slots[]</code> (with <code>char</code>, <code>isActive</code>, <code>isSelected</code>, and <code>hasFakeCaret</code> for each slot). It handles click-to-focus,
-                    keyboard navigation (Arrow keys, Home, End), backspace behavior, and paste normalization. Double-clicking a slot selects all currently
-                    filled slots, then Backspace clears all slots and typing a valid character replaces selection with a fresh first-slot value. The API also
-                    exposes <code>getValue()</code> and <code>setValue(newValue)</code>. It dispatches <code>rz:inputotp:oninput</code> for any value change and
-                    <code>rz:inputotp:onchange</code> when a value change results in all slots being filled. Slot focus is constrained so users can only
-                    focus already-filled slots or the next slot in sequence.
+                    This page uses the <code>rzInputOTP</code> Alpine <code>x-data</code> component. It handles click-to-focus, keyboard navigation (Arrow keys, Home, End), backspace and paste normalization. Double-clicking a slot selects all filled slots; Backspace then clears them and typing a valid character starts again from the first slot. Slot focus is limited to filled slots and the next empty one. Properties marked <em>Yes</em> can be assigned from your code (<code>x-syncprop</code> or <code>Rizzy.$data</code>); the component then updates as if the user had made the change. Read-only properties change only through the methods. Anything not listed here is internal.
                 </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">value</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 font-medium">Yes</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The entered code. Assigning it goes through <code>setValue()</code>: characters not allowed by <code>OtpType</code> are removed, the value is cut to <code>Length</code> and transformed by <code>TextTransform</code>, then the native input and slots follow. <code>rz:inputotp:oninput</code> fires when the value changes, and <code>rz:inputotp:onchange</code> when it changes and fills every slot.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">length</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">number</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Number of slots.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">activeIndex</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">number</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Index of the slot the caret is in.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">isFocused</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the native input has focus.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">slots</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">object[]</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Per slot: <code>char</code>, <code>isActive</code>, <code>isSelected</code> and <code>hasFakeCaret</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">getValue</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Returns the current value.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">setValue</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">newValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sets the value as described for <code>value</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </MainContent>
     </RzArticle>

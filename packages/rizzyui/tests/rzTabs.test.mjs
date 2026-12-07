@@ -42,10 +42,26 @@ function createTabsInstance(rzTabs, triggers, defaultValue = '') {
     dataset: { defaultValue },
     querySelectorAll(selector) {
       return selector === '[role="tab"]' ? triggers : [];
+    },
+    dispatchEvent(event) {
+      tabs.dispatched.push({ name: event.type, detail: event.detail });
+      return true;
     }
   };
   tabs.$dispatch = (name, detail) => {
     tabs.dispatched.push({ name, detail });
+  };
+  // Alpine's $watch runs the callback after a write; `tabs.write(value)` models an outside write
+  // (x-syncprop, Rizzy.$data) followed by the watcher, as often as the value keeps changing.
+  tabs.watchers = [];
+  tabs.$watch = (property, callback) => tabs.watchers.push({ property, callback });
+  tabs.write = (value) => {
+    tabs.selectedTab = value;
+    let seen;
+    while (seen !== tabs.selectedTab) {
+      seen = tabs.selectedTab;
+      for (const watcher of tabs.watchers) watcher.callback(seen);
+    }
   };
   tabs.$nextTick = (callback) => callback();
   tabs.dispatched = [];
@@ -212,5 +228,40 @@ test('rzTabs ignores the triggers and keys of a tab set nested in one of its pan
     innerOne.list = innerList;
     tabs.onListKeydown({ key: 'Home', target: innerOne, currentTarget: innerList, preventDefault() {} });
     assert.equal(tabs.selectedTab, 'outer-two');
+  });
+});
+
+test('rzTabs applies an outside write to selectedTab once and rejects unknown or disabled tabs (CSC-D2, RZUI-066)', async () => {
+  const rzTabs = await loadDefaultFactory('../src/js/lib/components/rzTabs.js', 'rzTabs');
+  const triggers = [createTrigger('account'), createTrigger('password'), createTrigger('billing', { disabled: true })];
+
+  withMutationObserver(() => {
+    const tabs = createTabsInstance(rzTabs, triggers, 'account');
+    tabs.init();
+    assert.deepEqual(tabs.dispatched, [], 'the initial selection is not announced');
+
+    tabs.write('password');
+    assert.equal(tabs.selectedTab, 'password');
+    assert.deepEqual(tabs.dispatched, [{ name: 'rz:tabs-change', detail: { value: 'password' } }]);
+
+    tabs.write('missing');
+    assert.equal(tabs.selectedTab, 'password');
+    tabs.write('billing');
+    assert.equal(tabs.selectedTab, 'password');
+    tabs.write('password');
+    assert.equal(tabs.dispatched.length, 1, 'rejected writes and no-ops send nothing');
+  });
+});
+
+test('rzTabs click activation sends one rz:tabs-change even after its watcher runs (CSC-D3)', async () => {
+  const rzTabs = await loadDefaultFactory('../src/js/lib/components/rzTabs.js', 'rzTabs');
+  const triggers = [createTrigger('account'), createTrigger('password')];
+
+  withMutationObserver(() => {
+    const tabs = createTabsInstance(rzTabs, triggers, 'account');
+    tabs.init();
+    tabs.onTriggerClick({ currentTarget: triggers[1] });
+    for (const watcher of tabs.watchers) watcher.callback(tabs.selectedTab);
+    assert.deepEqual(tabs.dispatched, [{ name: 'rz:tabs-change', detail: { value: 'password' } }]);
   });
 });
