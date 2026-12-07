@@ -1,0 +1,423 @@
+@page "/components/context-menu"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Context Menu</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Context Menu</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Context Menu" class="scroll-mt-20">Context Menu</RzHeading>
+
+            <RzParagraph class="lead">
+                Displays a menu at the pointer, triggered by a right-click. Use it for the actions people expect to find "on" a thing: a file in a list, a row in a table, a card on a board. You wrap the area in an <code>RzContextMenu</code> with a <code>ContextMenuTrigger</code>, then describe the menu with <code>ContextMenuContent</code> and its items: plain items, checkbox and radio items, labels, separators, shortcuts and submenus.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The root is an Alpine <code>x-data="rzContextMenu"</code> component. The menu and every submenu are teleported to <code>&lt;body&gt;</code> (<code>x-teleport="body"</code>), so they float above everything, and Floating UI opens them at the pointer, flipping to the left near the edge of the screen. The menu is modal while it's open: the page doesn't scroll, focus moves into the menu, and Escape or a click outside closes it. Everything is driven by delegated listeners, so the menu parts are plain, CSP-safe markup.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Right-click the dashed box (or long-press it on a touch screen, or focus it and press the ContextMenu key or Shift+F10). This is the full shadcn/ui demo: shortcuts, a disabled item, a submenu, checkbox items and a radio group.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-[460px] w-full items-start justify-center p-8">
+                        <RzContextMenu>
+                            <ContextMenuTrigger class="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+                                Right click here
+                            </ContextMenuTrigger>
+                            <ContextMenuContent class="w-52">
+                                <ContextMenuItem Inset>
+                                    Back
+                                    <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+                                </ContextMenuItem>
+                                <ContextMenuItem Inset Disabled>
+                                    Forward
+                                    <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+                                </ContextMenuItem>
+                                <ContextMenuItem Inset>
+                                    Reload
+                                    <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+                                </ContextMenuItem>
+                                <ContextMenuSub>
+                                    <ContextMenuSubTrigger Inset>More Tools</ContextMenuSubTrigger>
+                                    <ContextMenuSubContent class="w-44">
+                                        <ContextMenuItem>Save Page...</ContextMenuItem>
+                                        <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+                                        <ContextMenuItem>Name Window...</ContextMenuItem>
+                                        <ContextMenuSeparator />
+                                        <ContextMenuItem>Developer Tools</ContextMenuItem>
+                                        <ContextMenuSeparator />
+                                        <ContextMenuItem Variant="ContextMenuItemVariant.Destructive">Delete</ContextMenuItem>
+                                    </ContextMenuSubContent>
+                                </ContextMenuSub>
+                                <ContextMenuSeparator />
+                                <ContextMenuCheckboxItem Checked>Show Bookmarks</ContextMenuCheckboxItem>
+                                <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+                                <ContextMenuSeparator />
+                                <ContextMenuRadioGroup Name="person" Value="pedro">
+                                    <ContextMenuLabel Inset>People</ContextMenuLabel>
+                                    <ContextMenuRadioItem Value="pedro">Pedro Duarte</ContextMenuRadioItem>
+                                    <ContextMenuRadioItem Value="colm">Colm Tuite</ContextMenuRadioItem>
+                                </ContextMenuRadioGroup>
+                            </ContextMenuContent>
+                        </RzContextMenu>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzContextMenu&gt;
+                    &lt;ContextMenuTrigger class=&quot;flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm&quot;&gt;
+                        Right click here
+                    &lt;/ContextMenuTrigger&gt;
+                    &lt;ContextMenuContent class=&quot;w-52&quot;&gt;
+                        &lt;ContextMenuItem Inset&gt;
+                            Back
+                            &lt;ContextMenuShortcut&gt;⌘[&lt;/ContextMenuShortcut&gt;
+                        &lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuItem Inset Disabled&gt;
+                            Forward
+                            &lt;ContextMenuShortcut&gt;⌘]&lt;/ContextMenuShortcut&gt;
+                        &lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuItem Inset&gt;
+                            Reload
+                            &lt;ContextMenuShortcut&gt;⌘R&lt;/ContextMenuShortcut&gt;
+                        &lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuSub&gt;
+                            &lt;ContextMenuSubTrigger Inset&gt;More Tools&lt;/ContextMenuSubTrigger&gt;
+                            &lt;ContextMenuSubContent class=&quot;w-44&quot;&gt;
+                                &lt;ContextMenuItem&gt;Save Page...&lt;/ContextMenuItem&gt;
+                                &lt;ContextMenuItem&gt;Create Shortcut...&lt;/ContextMenuItem&gt;
+                                &lt;ContextMenuItem&gt;Name Window...&lt;/ContextMenuItem&gt;
+                                &lt;ContextMenuSeparator /&gt;
+                                &lt;ContextMenuItem&gt;Developer Tools&lt;/ContextMenuItem&gt;
+                                &lt;ContextMenuSeparator /&gt;
+                                &lt;ContextMenuItem Variant=&quot;ContextMenuItemVariant.Destructive&quot;&gt;Delete&lt;/ContextMenuItem&gt;
+                            &lt;/ContextMenuSubContent&gt;
+                        &lt;/ContextMenuSub&gt;
+                        &lt;ContextMenuSeparator /&gt;
+                        &lt;ContextMenuCheckboxItem Checked&gt;Show Bookmarks&lt;/ContextMenuCheckboxItem&gt;
+                        &lt;ContextMenuCheckboxItem&gt;Show Full URLs&lt;/ContextMenuCheckboxItem&gt;
+                        &lt;ContextMenuSeparator /&gt;
+                        &lt;ContextMenuRadioGroup Name=&quot;person&quot; Value=&quot;pedro&quot;&gt;
+                            &lt;ContextMenuLabel Inset&gt;People&lt;/ContextMenuLabel&gt;
+                            &lt;ContextMenuRadioItem Value=&quot;pedro&quot;&gt;Pedro Duarte&lt;/ContextMenuRadioItem&gt;
+                            &lt;ContextMenuRadioItem Value=&quot;colm&quot;&gt;Colm Tuite&lt;/ContextMenuRadioItem&gt;
+                        &lt;/ContextMenuRadioGroup&gt;
+                    &lt;/ContextMenuContent&gt;
+                &lt;/RzContextMenu&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> the trigger listens for the browser's <code>contextmenu</code> event, cancels the native menu and opens ours at the pointer. Choosing an item closes the menu and dispatches <code>rz:context-menu:select</code> on the root, so you never have to wire a handler per item.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Selections" class="scroll-mt-20">Handling Selections</RzHeading>
+
+                <RzParagraph>
+                    Each item can carry a <code>Value</code>. Listen for <code>rz:context-menu:select</code> anywhere above the menu and read <code>detail.value</code>, or point htmx at it. Calling <code>preventDefault()</code> on the event keeps the menu open, which is handy for items that toggle something in place.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Posting the chosen action with htmx" class="mb-10">
+                &lt;div hx-post=&quot;/files/report.pdf/actions&quot;
+                     hx-trigger=&quot;rz:context-menu:select&quot;
+                     hx-vals=&quot;js:{ action: event.detail.value }&quot;
+                     hx-target=&quot;#file-list&quot;&gt;
+                    &lt;RzContextMenu&gt;
+                        &lt;ContextMenuTrigger&gt;report.pdf&lt;/ContextMenuTrigger&gt;
+                        &lt;ContextMenuContent&gt;
+                            &lt;ContextMenuItem Value=&quot;rename&quot;&gt;Rename&lt;/ContextMenuItem&gt;
+                            &lt;ContextMenuItem Value=&quot;duplicate&quot;&gt;Duplicate&lt;/ContextMenuItem&gt;
+                            &lt;ContextMenuSeparator /&gt;
+                            &lt;ContextMenuItem Value=&quot;delete&quot; Variant=&quot;ContextMenuItemVariant.Destructive&quot;&gt;Delete&lt;/ContextMenuItem&gt;
+                        &lt;/ContextMenuContent&gt;
+                    &lt;/RzContextMenu&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    Need a link instead? Render the item as an anchor with <code>Element="a"</code> and an <code>href</code>; Enter follows it like any other link.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Icons" class="scroll-mt-20">With Icons</RzHeading>
+
+                <RzParagraph>
+                    Drop a <code>Blazicon</code> at the start of an item. Icons are sized to 16px and muted automatically, and a destructive item tints its icon too.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-[300px] w-full items-start justify-center p-8">
+                        <RzContextMenu>
+                            <ContextMenuTrigger class="flex h-[120px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+                                Right click a file
+                            </ContextMenuTrigger>
+                            <ContextMenuContent class="w-48">
+                                <ContextMenuItem><Blazicon Svg="Lucide.Copy" /> Copy</ContextMenuItem>
+                                <ContextMenuItem><Blazicon Svg="Lucide.Scissors" /> Cut</ContextMenuItem>
+                                <ContextMenuItem><Blazicon Svg="Lucide.Pencil" /> Rename</ContextMenuItem>
+                                <ContextMenuSeparator />
+                                <ContextMenuItem Variant="ContextMenuItemVariant.Destructive"><Blazicon Svg="Lucide.Trash2" /> Delete</ContextMenuItem>
+                            </ContextMenuContent>
+                        </RzContextMenu>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzContextMenu&gt;
+                    &lt;ContextMenuTrigger class=&quot;flex h-[120px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm&quot;&gt;
+                        Right click a file
+                    &lt;/ContextMenuTrigger&gt;
+                    &lt;ContextMenuContent class=&quot;w-48&quot;&gt;
+                        &lt;ContextMenuItem&gt;&lt;Blazicon Svg=&quot;Lucide.Copy&quot; /&gt; Copy&lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuItem&gt;&lt;Blazicon Svg=&quot;Lucide.Scissors&quot; /&gt; Cut&lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuItem&gt;&lt;Blazicon Svg=&quot;Lucide.Pencil&quot; /&gt; Rename&lt;/ContextMenuItem&gt;
+                        &lt;ContextMenuSeparator /&gt;
+                        &lt;ContextMenuItem Variant=&quot;ContextMenuItemVariant.Destructive&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Trash2&quot; /&gt; Delete&lt;/ContextMenuItem&gt;
+                    &lt;/ContextMenuContent&gt;
+                &lt;/RzContextMenu&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The menu follows the WAI-ARIA APG Menu pattern as Radix ContextMenu does: <code>ContextMenuContent</code> is a <code>role="menu"</code>, items are <code>menuitem</code>, <code>menuitemcheckbox</code> or <code>menuitemradio</code> with <code>aria-checked</code>, and a sub trigger carries <code>aria-haspopup="menu"</code>, <code>aria-expanded</code> and <code>aria-controls</code>. When the menu opens, focus moves to it; Escape closes every open menu and returns focus to the element that had it. Disabled items get <code>aria-disabled</code> and are skipped by the keyboard.
+                </RzParagraph>
+                <RzParagraph>
+                    Known limitation: like any context menu, it relies on the right-click gesture. Make sure every action is also reachable another way, for example from a toolbar or a regular <a href="/components/dropdown">dropdown menu</a>.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ContextMenu / Shift+F10</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the menu at the trigger when the trigger (or something inside it) has focus.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowDown / ArrowUp</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the next or previous enabled item. From the menu itself, ArrowDown focuses the first item and ArrowUp the last.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Home / End</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the first or last item.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter / Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Chooses the focused item; on a sub trigger, opens the submenu and focuses its first item.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowRight</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the focused submenu and focuses its first item.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowLeft</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the current submenu and returns focus to its trigger.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Escape</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the menu (and all submenus) and restores focus.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Letter keys</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Typeahead: moves focus to the next item whose text starts with the typed characters.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzContextMenu Parameters" class="scroll-mt-20">RzContextMenu</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The trigger and the content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuTrigger Parameters" class="scroll-mt-20">ContextMenuTrigger</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lets the browser's own context menu show instead.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AsChild</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges the trigger behavior onto the only child element instead of rendering a <code>&lt;span&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The area that responds to a right-click.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuContent / ContextMenuSubContent Parameters" class="scroll-mt-20">ContextMenuContent / ContextMenuSubContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The menu's items.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuItem Parameters" class="scroll-mt-20">ContextMenuItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value reported in <code>rz:context-menu:select</code>; defaults to the item's text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text typeahead matches; defaults to the item's text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Destructive</code> draws the item in the destructive color.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">ContextMenuItemVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Inset</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Indents the item to line up with checkbox and radio items.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuCheckboxItem Parameters" class="scroll-mt-20">ContextMenuCheckboxItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Checked</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the item starts checked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Reported in <code>rz:context-menu:checked-change</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text typeahead matches.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuRadioGroup Parameters" class="scroll-mt-20">ContextMenuRadioGroup</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value of the item that starts checked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Name</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Reported as <code>group</code> in <code>rz:context-menu:value-change</code>; defaults to the group's id.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuRadioItem Parameters" class="scroll-mt-20">ContextMenuRadioItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code> <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">Required</span></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's value.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">—</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text typeahead matches.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuSubTrigger Parameters" class="scroll-mt-20">ContextMenuSubTrigger</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Inset</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Indents the trigger to line up with checkbox and radio items.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text typeahead matches.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the trigger.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuLabel Parameters" class="scroll-mt-20">ContextMenuLabel</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Inset</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Indents the label to line up with checkbox and radio items.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ContextMenuSub, ContextMenuGroup, ContextMenuSeparator, ContextMenuShortcut Parameters" class="scroll-mt-20">ContextMenuSub, ContextMenuGroup, ContextMenuSeparator, ContextMenuShortcut</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. <code>ContextMenuSub</code> holds a sub trigger and sub content; <code>ContextMenuGroup</code> is a <code>role="group"</code>; <code>ContextMenuShortcut</code> shows a shortcut hint only.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzContextMenu</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">open</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 font-medium">Read-only</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the menu is open. A right-click on the trigger opens it.</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">hide</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the menu and any open submenus, and restores focus.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    Every event is dispatched on the <code>RzContextMenu</code> root (not on the teleported menu) and bubbles, so <code>hx-trigger</code> and <code>x-on</code> on an ancestor both work.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:context-menu:open-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, open }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When the menu opens or closes.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:context-menu:select</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, itemId, value }</code>. Cancelable: <code>preventDefault()</code> keeps the menu open.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When any item (including checkbox and radio items) is chosen.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:context-menu:checked-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, itemId, value, checked }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When a checkbox item is toggled, before <code>select</code>.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:context-menu:value-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, group, value }</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">When a different radio item is chosen, before <code>select</code>.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

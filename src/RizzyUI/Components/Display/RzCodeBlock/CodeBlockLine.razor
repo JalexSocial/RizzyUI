@@ -1,0 +1,4 @@
+@namespace RizzyUI
+@inherits RzComponent<CodeBlockLine.Slots>
+
+<HtmlElement Element="@EffectiveElement" data-slot="code-block-line" @attributes="@AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()" data-variant="@Variant.ToString().ToLowerInvariant()" data-line="@LineNumber"><span class="@SlotClasses.GetContent()" data-slot="@CodeBlockLine.SlotNames.NameOf(SlotTypes.Content)">@if (ChildContent is null){@("\n")}else{@ChildContent}</span></HtmlElement>

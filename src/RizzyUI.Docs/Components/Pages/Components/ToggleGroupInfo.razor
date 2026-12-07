@@ -1,0 +1,414 @@
+@page "/components/toggle-group"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Toggle Group</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Toggle Group</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Toggle Group" class="scroll-mt-20">Toggle Group</RzHeading>
+
+            <RzParagraph class="lead">
+                A set of two-state buttons that can be toggled on or off. Think of the bold, italic and underline buttons in a text editor, or a row of view switches. The suite is <code>RzToggleGroup</code> and its <code>ToggleGroupItem</code>s. Pick <code>Type</code> to decide whether one item or several can be pressed at once, and the group takes care of the rest: shared styling, arrow-key focus and a change event you can hook htmx to.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>The group root is an Alpine <code>x-data="rzToggleGroup"</code> component. The server renders every item's pressed state (<code>data-state</code> plus <code>aria-checked</code> or <code>aria-pressed</code>), so the group reads correctly before any script runs. Alpine then keeps that state in sync, moves focus between items with the arrow keys (one tab stop for the whole group) and dispatches <code>rz:toggle-group:change</code>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Let's start with the classic formatting toolbar. With <code>Type="ToggleGroupType.Multiple"</code> each item toggles on its own, so bold and italic can both be on. Icon-only items need an <code>AriaLabel</code> so screen readers have something to announce.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" AriaLabel="Text formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold">
+                                <Blazicon Svg="Lucide.Bold" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic">
+                                <Blazicon Svg="Lucide.Italic" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline">
+                                <Blazicon Svg="Lucide.Underline" />
+                            </ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; AriaLabel=&quot;Text formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> each item is a real <code>&lt;button&gt;</code>. Clicking one flips its <code>data-state</code> between <code>on</code> and <code>off</code>, and the group dispatches a single change event describing the new set of pressed values.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Outline" class="scroll-mt-20">Outline</RzHeading>
+
+                <RzParagraph>
+                    Set <code>Variant="ToggleVariant.Outline"</code> on the group and every item picks up the bordered look. With the default spacing of 0 the items join into one segmented control: only the outer corners are rounded and the borders collapse into each other.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" AriaLabel="Text formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold">
+                                <Blazicon Svg="Lucide.Bold" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic">
+                                <Blazicon Svg="Lucide.Italic" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline">
+                                <Blazicon Svg="Lucide.Underline" />
+                            </ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; AriaLabel=&quot;Text formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Single" class="scroll-mt-20">Single Selection</RzHeading>
+
+                <RzParagraph>
+                    When only one option makes sense at a time, like text alignment, use <code>Type="ToggleGroupType.Single"</code> (the default). The items now behave like a radio group: they get <code>role="radio"</code> and <code>aria-checked</code>, and pressing one releases the others. Clicking the pressed item again clears the selection, just like shadcn/ui. Use <code>DefaultValue</code> to start with an item pressed.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Variant="ToggleVariant.Outline" DefaultValue="center" AriaLabel="Text alignment">
+                            <ToggleGroupItem Value="left" AriaLabel="Align left">
+                                <Blazicon Svg="Lucide.TextAlignStart" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="center" AriaLabel="Align center">
+                                <Blazicon Svg="Lucide.TextAlignCenter" />
+                            </ToggleGroupItem>
+                            <ToggleGroupItem Value="right" AriaLabel="Align right">
+                                <Blazicon Svg="Lucide.TextAlignEnd" />
+                            </ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Variant=&quot;ToggleVariant.Outline&quot; DefaultValue=&quot;center&quot; AriaLabel=&quot;Text alignment&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;left&quot; AriaLabel=&quot;Align left&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.TextAlignStart&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;center&quot; AriaLabel=&quot;Align center&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.TextAlignCenter&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;right&quot; AriaLabel=&quot;Align right&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.TextAlignEnd&quot; /&gt;
+                    &lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Sizes" class="scroll-mt-20">Sizes</RzHeading>
+
+                <RzParagraph>
+                    <code>Size</code> applies to every item: <code>Small</code> for dense toolbars, <code>Large</code> for touch-friendly targets.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full flex-col items-center justify-center gap-4 p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" Size="ToggleSize.Small" AriaLabel="Small formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.Bold" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic"><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+                        </RzToggleGroup>
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" Size="ToggleSize.Large" AriaLabel="Large formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.Bold" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic"><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; Size=&quot;ToggleSize.Small&quot; AriaLabel=&quot;Small formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; Size=&quot;ToggleSize.Large&quot; AriaLabel=&quot;Large formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Spacing" class="scroll-mt-20">Spacing</RzHeading>
+
+                <RzParagraph>
+                    Prefer separate buttons over a joined control? Give the group some <code>Spacing</code>. The value is a Tailwind spacing step (0 to 6, or 8), and once it is above 0 each item keeps its own rounded corners and border.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" Spacing="2" Size="ToggleSize.Small" AriaLabel="Filters">
+                            <ToggleGroupItem Value="star"><Blazicon Svg="Lucide.Star" /> Star</ToggleGroupItem>
+                            <ToggleGroupItem Value="heart"><Blazicon Svg="Lucide.Heart" /> Heart</ToggleGroupItem>
+                            <ToggleGroupItem Value="bookmark"><Blazicon Svg="Lucide.Bookmark" /> Bookmark</ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; Spacing=&quot;2&quot; Size=&quot;ToggleSize.Small&quot; AriaLabel=&quot;Filters&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;star&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Star&quot; /&gt; Star&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;heart&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Heart&quot; /&gt; Heart&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;bookmark&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Bookmark&quot; /&gt; Bookmark&lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Vertical" class="scroll-mt-20">Vertical</RzHeading>
+
+                <RzParagraph>
+                    Set <code>Orientation="Orientation.Vertical"</code> to stack the items. The arrow keys follow along: Up and Down now move focus instead of Left and Right.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" Orientation="Orientation.Vertical" AriaLabel="Text formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.Bold" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic"><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; Orientation=&quot;Orientation.Vertical&quot; AriaLabel=&quot;Text formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Disabled" class="scroll-mt-20">Disabled</RzHeading>
+
+                <RzParagraph>
+                    <code>Disabled</code> on the group turns off every item. You can also disable a single <code>ToggleGroupItem</code>; arrow-key focus skips it.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" AriaLabel="Text formatting">
+                            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.Bold" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic" Disabled><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+                            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+                        </RzToggleGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Variant=&quot;ToggleVariant.Outline&quot; AriaLabel=&quot;Text formatting&quot;&gt;
+                    &lt;ToggleGroupItem Value=&quot;bold&quot; AriaLabel=&quot;Toggle bold&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Bold&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;italic&quot; AriaLabel=&quot;Toggle italic&quot; Disabled&gt;&lt;Blazicon Svg=&quot;Lucide.Italic&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                    &lt;ToggleGroupItem Value=&quot;underline&quot; AriaLabel=&quot;Toggle underline&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Underline&quot; /&gt;&lt;/ToggleGroupItem&gt;
+                &lt;/RzToggleGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Forms and htmx" class="scroll-mt-20">Forms and htmx</RzHeading>
+
+                <RzParagraph>
+                    Give the group a <code>Name</code> and each pressed item posts its <code>Value</code> under that name, just like a set of checkboxes (or a radio group, for single selection). Because the group dispatches <code>rz:toggle-group:change</code> and the event bubbles, you can also let htmx react the moment the selection changes:
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Filtering with htmx" class="mb-10">
+                &lt;form hx-get=&quot;/sessions&quot; hx-trigger=&quot;rz:toggle-group:change&quot; hx-target=&quot;#results&quot;&gt;
+                    &lt;RzToggleGroup Type=&quot;ToggleGroupType.Multiple&quot; Name=&quot;track&quot; Variant=&quot;ToggleVariant.Outline&quot; AriaLabel=&quot;Tracks&quot;&gt;
+                        &lt;ToggleGroupItem Value=&quot;web&quot;&gt;Web&lt;/ToggleGroupItem&gt;
+                        &lt;ToggleGroupItem Value=&quot;cloud&quot;&gt;Cloud&lt;/ToggleGroupItem&gt;
+                        &lt;ToggleGroupItem Value=&quot;ai&quot;&gt;AI&lt;/ToggleGroupItem&gt;
+                    &lt;/RzToggleGroup&gt;
+                &lt;/form&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> each item renders a hidden <code>&lt;input name="track"&gt;</code> that is enabled only while the item is pressed, so the browser (and htmx) serialize exactly the pressed values.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    In single mode the group is a <code>role="group"</code> of <code>role="radio"</code> buttons with <code>aria-checked</code>; in multiple mode the items are toggle buttons with <code>aria-pressed</code>, following the WAI-ARIA APG toolbar and toggle button patterns as Radix does. Name the group with <code>AriaLabel</code>. With <code>RovingFocus</code> (on by default) the whole group is a single tab stop: Tab lands on the pressed item, or the first enabled one.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus into the group (to the pressed item, or the first enabled item) and then out of it.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowRight / ArrowDown</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the next enabled item (Right and Left for a horizontal group, Down and Up for a vertical one). Wraps around when <code>Loop</code> is on.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ArrowLeft / ArrowUp</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the previous enabled item.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Home / End</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the first or last enabled item.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Space / Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Presses or releases the focused item.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzToggleGroup Parameters" class="scroll-mt-20">RzToggleGroup</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Type</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether one item (<code>Single</code>) or several (<code>Multiple</code>) can be pressed at once.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">ToggleGroupType</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Single</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The look of every item: <code>Default</code> or <code>Outline</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">ToggleVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The size of every item: <code>Small</code>, <code>Default</code> or <code>Large</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">ToggleSize</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Spacing</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The gap between items as a Tailwind spacing step (0–6 or 8). At 0 the items join into one control.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">int</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">0</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Orientation</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Lays the items out in a row or a column; also decides which arrow keys move focus.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Orientation</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Horizontal</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value pressed at first in single mode.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultValues</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The values pressed at first in multiple mode.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">IEnumerable&lt;string&gt;?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables every item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">RovingFocus</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Makes the group one tab stop with arrow-key focus. When false, every item is a tab stop.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Loop</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether arrow-key focus wraps from the last item to the first.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Name</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Form field name; each pressed item posts its <code>Value</code> under it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The group's accessible name.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The <code>ToggleGroupItem</code>s.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="ToggleGroupItem Parameters" class="scroll-mt-20">ToggleGroupItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code> <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">Required</span></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value this item stands for.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">—</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables this item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Accessible name for an icon-only item.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's icon and text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The interactive behavior lives in the <code>rzToggleGroup</code> Alpine <code>x-data</code> component. You can reach it with <code>Rizzy.$data(id)</code>. Properties marked <em>Yes</em> can be assigned from your code; read-only properties change only through the component itself or its methods. Anything not listed here is internal and may change.
+                </RzParagraph>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine State" class="scroll-mt-20">Alpine State</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="w-1/5 px-4 py-3">Writable</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">values</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string[]</code></td><td class="px-4 py-4 font-medium">Yes</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The pressed values in item order. Assigning it presses exactly those items (unknown and disabled values are dropped; single mode keeps the first), updates the hidden inputs and sends <code>rz:toggle-group:change</code> once.</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="Alpine Methods" class="scroll-mt-20">Alpine Methods</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Method</th><th scope="col" class="w-1/5 px-4 py-3">Parameters</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">value</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">—</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Returns the pressed value as a string in single mode (an empty string when nothing is pressed, as in Radix), or an array in multiple mode.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">setValue</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sets the selection: a string in single mode (an empty string or <code>null</code> clears it), an array in multiple mode.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">toggleItem</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Presses or releases one item, as a click would.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    All events bubble, so you can listen for them on the component or any ancestor, including with <code>hx-trigger</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:toggle-group:change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ id, value, values }</code>: <code>value</code> is a string in single mode (empty when nothing is pressed) and an array in multiple mode; <code>values</code> is always an array.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Once per effective change, from a click, a key or an assignment to <code>values</code>. Dispatched on the group root.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

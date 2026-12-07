@@ -1,0 +1,15 @@
+@namespace RizzyUI
+@inherits RzComponent<ResizablePanel.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="resizable-panel" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-resizable-panel
+             data-default-size="@Format(DefaultSize)"
+             data-min-size="@Format(MinSize)"
+             data-max-size="@Format(MaxSize)"
+             data-collapsible="@(Collapsible ? "true" : null)"
+             data-collapsed-size="@(Collapsible ? Format(CollapsedSize) : null)">
+    @ChildContent
+</HtmlElement>

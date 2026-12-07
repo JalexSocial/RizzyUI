@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<QuestionnaireTitle.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="questionnaire-title" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuGroup.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="group" data-slot="context-menu-group" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

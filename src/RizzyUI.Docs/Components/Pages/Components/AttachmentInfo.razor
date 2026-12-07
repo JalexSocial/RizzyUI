@@ -1,0 +1,372 @@
+@page "/components/attachment"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Attachment</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Attachment</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Attachment" class="scroll-mt-20">Attachment</RzHeading>
+
+            <RzParagraph class="lead">
+                A compact card for a file: something a person attached to a message, a document an assistant produced, an upload in progress. <code>RzAttachment</code> holds a <code>AttachmentMedia</code> (an icon or a thumbnail), an <code>AttachmentContent</code> with a title and a description, and optional <code>AttachmentActions</code>. Its <code>State</code> covers the whole life of an upload, from idle to done or failed.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Attachment is markup and Tailwind; there is no Alpine component. The state, size and orientation become <code>data-state</code>, <code>data-size</code> and <code>data-orientation</code> on the root, and every part styles itself from those, which means you can swap the server-rendered state from htmx (for example by re-rendering the card as an upload progresses) without touching any script.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    A file icon, a name and a line of detail. The title truncates with an ellipsis when the card runs out of room.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzAttachment>
+                            <AttachmentMedia>
+                                <Blazicon Svg="Lucide.FileText" />
+                            </AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>quarterly-report.pdf</AttachmentTitle>
+                                <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+                            </AttachmentContent>
+                        </RzAttachment>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzAttachment&gt;
+                    &lt;AttachmentMedia&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;
+                    &lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;quarterly-report.pdf&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;PDF · 2.4 MB&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="States" class="scroll-mt-20">Upload States</RzHeading>
+
+                <RzParagraph>
+                    <code>State</code> tells people where an upload stands. <code>Idle</code> draws a dashed border for a file that's picked but not sent yet, <code>Uploading</code> and <code>Processing</code> make the title shimmer and set <code>aria-busy</code>, <code>Error</code> tints the border and description, and <code>Done</code> (the default) is the plain card.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full flex-wrap items-center justify-center gap-3 p-8">
+                        <RzAttachment State="AttachmentState.Idle">
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileText" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>notes.md</AttachmentTitle>
+                                <AttachmentDescription>Ready to send</AttachmentDescription>
+                            </AttachmentContent>
+                        </RzAttachment>
+                        <RzAttachment State="AttachmentState.Uploading">
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileSpreadsheet" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>budget-2027.xlsx</AttachmentTitle>
+                                <AttachmentDescription>Uploading… 64%</AttachmentDescription>
+                            </AttachmentContent>
+                        </RzAttachment>
+                        <RzAttachment State="AttachmentState.Error">
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileVideoCamera" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>demo-recording.mov</AttachmentTitle>
+                                <AttachmentDescription>File is larger than 100 MB</AttachmentDescription>
+                            </AttachmentContent>
+                        </RzAttachment>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzAttachment State=&quot;AttachmentState.Idle&quot;&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;notes.md&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;Ready to send&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                &lt;RzAttachment State=&quot;AttachmentState.Uploading&quot;&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileSpreadsheet&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;budget-2027.xlsx&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;Uploading… 64%&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                &lt;RzAttachment State=&quot;AttachmentState.Error&quot;&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileVideoCamera&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;demo-recording.mov&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;File is larger than 100 MB&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Actions" class="scroll-mt-20">Actions</RzHeading>
+
+                <RzParagraph>
+                    <code>AttachmentActions</code> holds small ghost icon buttons, such as remove or download. They only show an icon, so give each one an <code>aria-label</code>.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzAttachment>
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileArchive" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>assets.zip</AttachmentTitle>
+                                <AttachmentDescription>ZIP · 18 MB</AttachmentDescription>
+                            </AttachmentContent>
+                            <AttachmentActions>
+                                <AttachmentAction aria-label="Download assets.zip"><Blazicon Svg="Lucide.Download" /></AttachmentAction>
+                                <AttachmentAction aria-label="Remove assets.zip"><Blazicon Svg="Lucide.X" /></AttachmentAction>
+                            </AttachmentActions>
+                        </RzAttachment>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzAttachment&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileArchive&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;assets.zip&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;ZIP · 18 MB&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                    &lt;AttachmentActions&gt;
+                        &lt;AttachmentAction aria-label=&quot;Download assets.zip&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Download&quot; /&gt;&lt;/AttachmentAction&gt;
+                        &lt;AttachmentAction aria-label=&quot;Remove assets.zip&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.X&quot; /&gt;&lt;/AttachmentAction&gt;
+                    &lt;/AttachmentActions&gt;
+                &lt;/RzAttachment&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Trigger" class="scroll-mt-20">Clickable Cards</RzHeading>
+
+                <RzParagraph>
+                    To make the whole card open the file, add an <code>AttachmentTrigger</code>. It's an invisible button stretched over the card; with <code>AsChild</code> you can make it a link instead. Actions stay clickable above it, and the card picks up a hover background and a focus ring.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <RzAttachment>
+                            <AttachmentTrigger AsChild>
+                                <a href="#attachment-preview" aria-label="Open quarterly-report.pdf"></a>
+                            </AttachmentTrigger>
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileText" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>quarterly-report.pdf</AttachmentTitle>
+                                <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+                            </AttachmentContent>
+                            <AttachmentActions>
+                                <AttachmentAction aria-label="Remove quarterly-report.pdf" class="relative z-20"><Blazicon Svg="Lucide.X" /></AttachmentAction>
+                            </AttachmentActions>
+                        </RzAttachment>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzAttachment&gt;
+                    &lt;AttachmentTrigger AsChild&gt;
+                        &lt;a href=&quot;#attachment-preview&quot; aria-label=&quot;Open quarterly-report.pdf&quot;&gt;&lt;/a&gt;
+                    &lt;/AttachmentTrigger&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;quarterly-report.pdf&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;PDF · 2.4 MB&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                    &lt;AttachmentActions&gt;
+                        &lt;AttachmentAction aria-label=&quot;Remove quarterly-report.pdf&quot; class=&quot;relative z-20&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.X&quot; /&gt;&lt;/AttachmentAction&gt;
+                    &lt;/AttachmentActions&gt;
+                &lt;/RzAttachment&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Images" class="scroll-mt-20">Images</RzHeading>
+
+                <RzParagraph>
+                    For pictures, set <code>Variant="AttachmentMediaVariant.Image"</code> on the media and put an <code>&lt;img&gt;</code> inside; it's cropped to a square. Until the attachment is <code>Done</code> (or <code>Idle</code>) the thumbnail is dimmed. The vertical orientation turns the card into a thumbnail tile, which works well in an <code>AttachmentGroup</code>.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full items-center justify-center p-8">
+                        <AttachmentGroup>
+                            <RzAttachment Orientation="Orientation.Vertical">
+                                <AttachmentMedia Variant="AttachmentMediaVariant.Image">
+                                    <img src="/images/card1.jpg" alt="" />
+                                </AttachmentMedia>
+                                <AttachmentContent>
+                                    <AttachmentTitle>portrait.jpg</AttachmentTitle>
+                                    <AttachmentDescription>1.8 MB</AttachmentDescription>
+                                </AttachmentContent>
+                            </RzAttachment>
+                            <RzAttachment Orientation="Orientation.Vertical" State="AttachmentState.Processing">
+                                <AttachmentMedia Variant="AttachmentMediaVariant.Image">
+                                    <img src="/images/card2.jpg" alt="" />
+                                </AttachmentMedia>
+                                <AttachmentContent>
+                                    <AttachmentTitle>coffee.jpg</AttachmentTitle>
+                                    <AttachmentDescription>Processing…</AttachmentDescription>
+                                </AttachmentContent>
+                            </RzAttachment>
+                        </AttachmentGroup>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;AttachmentGroup&gt;
+                    &lt;RzAttachment Orientation=&quot;Orientation.Vertical&quot;&gt;
+                        &lt;AttachmentMedia Variant=&quot;AttachmentMediaVariant.Image&quot;&gt;
+                            &lt;img src=&quot;/images/card1.jpg&quot; alt=&quot;&quot; /&gt;
+                        &lt;/AttachmentMedia&gt;
+                        &lt;AttachmentContent&gt;
+                            &lt;AttachmentTitle&gt;portrait.jpg&lt;/AttachmentTitle&gt;
+                            &lt;AttachmentDescription&gt;1.8 MB&lt;/AttachmentDescription&gt;
+                        &lt;/AttachmentContent&gt;
+                    &lt;/RzAttachment&gt;
+                    &lt;RzAttachment Orientation=&quot;Orientation.Vertical&quot; State=&quot;AttachmentState.Processing&quot;&gt;
+                        &lt;AttachmentMedia Variant=&quot;AttachmentMediaVariant.Image&quot;&gt;
+                            &lt;img src=&quot;/images/card2.jpg&quot; alt=&quot;&quot; /&gt;
+                        &lt;/AttachmentMedia&gt;
+                        &lt;AttachmentContent&gt;
+                            &lt;AttachmentTitle&gt;coffee.jpg&lt;/AttachmentTitle&gt;
+                            &lt;AttachmentDescription&gt;Processing…&lt;/AttachmentDescription&gt;
+                        &lt;/AttachmentContent&gt;
+                    &lt;/RzAttachment&gt;
+                &lt;/AttachmentGroup&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Sizes" class="scroll-mt-20">Sizes</RzHeading>
+
+                <RzParagraph>
+                    <code>Size</code> shrinks the card for tighter spots, such as the row of attachments above a chat input.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full flex-col items-center justify-center gap-3 p-8">
+                        <RzAttachment Size="AttachmentSize.Small">
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileText" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>small.pdf</AttachmentTitle>
+                                <AttachmentDescription>Small</AttachmentDescription>
+                            </AttachmentContent>
+                        </RzAttachment>
+                        <RzAttachment Size="AttachmentSize.ExtraSmall">
+                            <AttachmentMedia><Blazicon Svg="Lucide.FileText" /></AttachmentMedia>
+                            <AttachmentContent>
+                                <AttachmentTitle>extra-small.pdf</AttachmentTitle>
+                            </AttachmentContent>
+                        </RzAttachment>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzAttachment Size=&quot;AttachmentSize.Small&quot;&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;small.pdf&lt;/AttachmentTitle&gt;
+                        &lt;AttachmentDescription&gt;Small&lt;/AttachmentDescription&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                &lt;RzAttachment Size=&quot;AttachmentSize.ExtraSmall&quot;&gt;
+                    &lt;AttachmentMedia&gt;&lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;&lt;/AttachmentMedia&gt;
+                    &lt;AttachmentContent&gt;
+                        &lt;AttachmentTitle&gt;extra-small.pdf&lt;/AttachmentTitle&gt;
+                    &lt;/AttachmentContent&gt;
+                &lt;/RzAttachment&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The card is a plain container, so screen readers read the title and description in order. While the state is <code>Uploading</code> or <code>Processing</code> the root has <code>aria-busy="true"</code>. The progress itself isn't announced; if it matters, write it into the description and put that inside an <code>aria-live="polite"</code> region, or announce only the finished or failed result. <code>AttachmentTrigger</code> and <code>AttachmentAction</code> usually contain no text, so each needs an <code>aria-label</code> that names the file. Thumbnails that only repeat the title can use <code>alt=""</code>.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzAttachment Parameters" class="scroll-mt-20">RzAttachment</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">State</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Idle</code>, <code>Uploading</code>, <code>Processing</code>, <code>Error</code> or <code>Done</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">AttachmentState</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Done</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Default</code>, <code>Small</code> or <code>ExtraSmall</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">AttachmentSize</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Default</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Orientation</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Horizontal</code> for a row card, <code>Vertical</code> for a thumbnail tile.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Orientation</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Horizontal</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The media, content, actions and trigger.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="AttachmentMedia Parameters" class="scroll-mt-20">AttachmentMedia</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Icon</code> for an icon on a muted square, <code>Image</code> for a cropped thumbnail.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">AttachmentMediaVariant</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Icon</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">An icon or an <code>&lt;img&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="AttachmentTrigger Parameters" class="scroll-mt-20">AttachmentTrigger</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AsChild</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Merges the trigger onto the only child (usually an <code>&lt;a&gt;</code>) instead of rendering a <code>&lt;button&gt;</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The child element with <code>AsChild</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="AttachmentGroup, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction Parameters" class="scroll-mt-20">AttachmentGroup, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. <code>AttachmentAction</code> renders a ghost icon button; pass <code>aria-label</code> and any other button attributes straight through.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

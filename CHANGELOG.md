@@ -18,6 +18,20 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+### Added
+
+- **Twelve components ported from shadcn/ui**, each with a docs page and bUnit and runtime tests:
+  - **`RzContextMenu`**: a menu that opens at the pointer on right-click, long-press, or the ContextMenu key or Shift+F10. It supports checkbox and radio items, submenus with a pointer grace area, typeahead, shortcuts and destructive items. It dispatches `rz:context-menu:select` (cancelable), `checked-change`, `value-change` and `open-change`.
+  - **`RzHoverCard`**: a preview card for a link that opens on hover or focus after a delay and stays open while the pointer is on it. Taps on touch screens follow the link.
+  - **`RzResizablePanelGroup`** with `ResizablePanel` and `ResizableHandle`: resizable layouts in percent, with minimum, maximum and collapsible panels, a keyboard-operable separator (APG Window Splitter) and an optional saved layout (`AutoSaveId`). It dispatches `rz:resizable:layout-change`. Sizes are applied through the CSSOM, so it works under a strict CSP.
+  - **`RzToggleGroup`**: single or multiple toggle buttons with roving focus, the outline variant joined into one control, and form posting by `Name`. It dispatches `rz:toggle-group:change`.
+  - **Chat primitives:** `RzMessage`, `RzBubble`, `RzAttachment` (upload states), `RzMarker` and `RzTrace` (agent steps with expandable details).
+  - **`RzMessageScroller`**: a chat transcript that follows new content, lines up anchor messages and keeps the reading position when older rows are prepended. It includes a scroll-to-end button.
+  - **`RzCodeBlock`**: a header, line numbers, added, removed and highlighted lines, wrapping, and a copy button with an announced result.
+  - **`RzQuestionnaire`**: a native form that shows one question at a time. It checks answers, supports Skip and letter or number shortcuts, and posts the answers by question name.
+- **CSS utilities from shadcn/ui** (`rizzyui-utilities.css`): `no-scrollbar`, `scrollbar-thin`, `scrollbar-gutter-stable`, `scroll-fade-*` and `shimmer`. The shimmer stops under `prefers-reduced-motion`.
+- **Localized strings** for the new components in all six languages.
+
 ## [1.0.0-preview.5] - 2026-12-07
 
 ### Added

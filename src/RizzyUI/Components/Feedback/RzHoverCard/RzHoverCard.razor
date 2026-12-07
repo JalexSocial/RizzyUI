@@ -1,0 +1,17 @@
+@namespace RizzyUI
+@inherits RzComponent<RzHoverCard.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 id="@Id"
+                 data-slot="hover-card" @attributes="@AdditionalAttributes"
+                 class="@SlotClasses.GetBase()"
+                 data-alpine-root="@Id"
+                 x-data="rzHoverCard" x-load="@LoadStrategyOrNull"
+                 data-content-id="@ContentId"
+                 data-open-delay="@OpenDelay"
+                 data-close-delay="@CloseDelay"
+                 data-default-open="@DefaultOpen.ToString().ToLowerInvariant()">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

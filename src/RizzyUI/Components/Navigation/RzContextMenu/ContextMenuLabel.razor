@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuLabel.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="context-menu-label" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-inset="@(Inset ? "" : null)">
+    @ChildContent
+</HtmlElement>

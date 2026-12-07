@@ -1,0 +1,23 @@
+@namespace RizzyUI
+@inherits RzComponent<ToggleGroupItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             id="@Id"
+             type="button" role="@(IsSingle ? "radio" : null)" data-slot="toggle-group-item" @attributes="@AdditionalAttributes"
+             class="@SlotClasses.GetBase()"
+             disabled="@IsDisabled"
+             aria-label="@AriaLabel"
+             aria-pressed="@(IsSingle ? null : (Pressed ? "true" : "false"))"
+             aria-checked="@(IsSingle ? (Pressed ? "true" : "false") : null)"
+             data-state="@(Pressed ? "on" : "off")"
+             data-disabled="@(IsDisabled ? "" : null)"
+             data-value="@Value"
+             data-variant="@Group!.VariantName"
+             data-size="@Group.SizeName"
+             data-spacing="@Group.SpacingValue">
+    @ChildContent
+    @if (!string.IsNullOrEmpty(Group.Name))
+    {
+        <input type="hidden" data-toggle-group-input name="@Group.Name" value="@Value" disabled="@(!Pressed || IsDisabled)" />
+    }
+</HtmlElement>

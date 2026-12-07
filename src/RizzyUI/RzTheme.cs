@@ -411,6 +411,110 @@ public partial class RzTheme
         TabsTrigger = RizzyUI.TabsTrigger.DefaultDescriptor;
         TabsContent = RizzyUI.TabsContent.DefaultDescriptor;
 
+        // RzToggleGroup Family
+        RzToggleGroup = RizzyUI.RzToggleGroup.DefaultDescriptor;
+        ToggleGroupItem = RizzyUI.ToggleGroupItem.DefaultDescriptor;
+
+        // RzHoverCard Family
+        RzHoverCard = RizzyUI.RzHoverCard.DefaultDescriptor;
+        HoverCardTrigger = RizzyUI.HoverCardTrigger.DefaultDescriptor;
+        HoverCardContent = RizzyUI.HoverCardContent.DefaultDescriptor;
+
+        // RzContextMenu Family
+        RzContextMenu = RizzyUI.RzContextMenu.DefaultDescriptor;
+        ContextMenuTrigger = RizzyUI.ContextMenuTrigger.DefaultDescriptor;
+        ContextMenuContent = RizzyUI.ContextMenuContent.DefaultDescriptor;
+        ContextMenuItem = RizzyUI.ContextMenuItem.DefaultDescriptor;
+        ContextMenuCheckboxItem = RizzyUI.ContextMenuCheckboxItem.DefaultDescriptor;
+        ContextMenuRadioGroup = RizzyUI.ContextMenuRadioGroup.DefaultDescriptor;
+        ContextMenuRadioItem = RizzyUI.ContextMenuRadioItem.DefaultDescriptor;
+        ContextMenuLabel = RizzyUI.ContextMenuLabel.DefaultDescriptor;
+        ContextMenuSeparator = RizzyUI.ContextMenuSeparator.DefaultDescriptor;
+        ContextMenuShortcut = RizzyUI.ContextMenuShortcut.DefaultDescriptor;
+        ContextMenuGroup = RizzyUI.ContextMenuGroup.DefaultDescriptor;
+        ContextMenuSub = RizzyUI.ContextMenuSub.DefaultDescriptor;
+        ContextMenuSubTrigger = RizzyUI.ContextMenuSubTrigger.DefaultDescriptor;
+        ContextMenuSubContent = RizzyUI.ContextMenuSubContent.DefaultDescriptor;
+
+        // RzResizablePanelGroup Family
+        RzResizablePanelGroup = RizzyUI.RzResizablePanelGroup.DefaultDescriptor;
+        ResizablePanel = RizzyUI.ResizablePanel.DefaultDescriptor;
+        ResizableHandle = RizzyUI.ResizableHandle.DefaultDescriptor;
+
+        // RzMessage Family
+        RzMessage = RizzyUI.RzMessage.DefaultDescriptor;
+        MessageGroup = RizzyUI.MessageGroup.DefaultDescriptor;
+        MessageAvatar = RizzyUI.MessageAvatar.DefaultDescriptor;
+        MessageContent = RizzyUI.MessageContent.DefaultDescriptor;
+        MessageHeader = RizzyUI.MessageHeader.DefaultDescriptor;
+        MessageFooter = RizzyUI.MessageFooter.DefaultDescriptor;
+
+        // RzBubble Family
+        RzBubble = RizzyUI.RzBubble.DefaultDescriptor;
+        BubbleGroup = RizzyUI.BubbleGroup.DefaultDescriptor;
+        BubbleContent = RizzyUI.BubbleContent.DefaultDescriptor;
+        BubbleReactions = RizzyUI.BubbleReactions.DefaultDescriptor;
+
+        // RzMarker Family
+        RzMarker = RizzyUI.RzMarker.DefaultDescriptor;
+        MarkerIcon = RizzyUI.MarkerIcon.DefaultDescriptor;
+        MarkerContent = RizzyUI.MarkerContent.DefaultDescriptor;
+
+        // RzAttachment Family
+        RzAttachment = RizzyUI.RzAttachment.DefaultDescriptor;
+        AttachmentGroup = RizzyUI.AttachmentGroup.DefaultDescriptor;
+        AttachmentMedia = RizzyUI.AttachmentMedia.DefaultDescriptor;
+        AttachmentContent = RizzyUI.AttachmentContent.DefaultDescriptor;
+        AttachmentTitle = RizzyUI.AttachmentTitle.DefaultDescriptor;
+        AttachmentDescription = RizzyUI.AttachmentDescription.DefaultDescriptor;
+        AttachmentActions = RizzyUI.AttachmentActions.DefaultDescriptor;
+        AttachmentAction = RizzyUI.AttachmentAction.DefaultDescriptor;
+        AttachmentTrigger = RizzyUI.AttachmentTrigger.DefaultDescriptor;
+
+        // RzCodeBlock Family
+        RzCodeBlock = RizzyUI.RzCodeBlock.DefaultDescriptor;
+        CodeBlockHeader = RizzyUI.CodeBlockHeader.DefaultDescriptor;
+        CodeBlockTitle = RizzyUI.CodeBlockTitle.DefaultDescriptor;
+        CodeBlockActions = RizzyUI.CodeBlockActions.DefaultDescriptor;
+        CodeBlockFooter = RizzyUI.CodeBlockFooter.DefaultDescriptor;
+        CodeBlockContent = RizzyUI.CodeBlockContent.DefaultDescriptor;
+        CodeBlockLine = RizzyUI.CodeBlockLine.DefaultDescriptor;
+        CodeBlockCopyButton = RizzyUI.CodeBlockCopyButton.DefaultDescriptor;
+
+        // RzMessageScroller Family
+        RzMessageScroller = RizzyUI.RzMessageScroller.DefaultDescriptor;
+        MessageScrollerViewport = RizzyUI.MessageScrollerViewport.DefaultDescriptor;
+        MessageScrollerContent = RizzyUI.MessageScrollerContent.DefaultDescriptor;
+        MessageScrollerItem = RizzyUI.MessageScrollerItem.DefaultDescriptor;
+        MessageScrollerButton = RizzyUI.MessageScrollerButton.DefaultDescriptor;
+
+        // RzTrace Family
+        RzTrace = RizzyUI.RzTrace.DefaultDescriptor;
+        TraceLine = RizzyUI.TraceLine.DefaultDescriptor;
+        TraceIcon = RizzyUI.TraceIcon.DefaultDescriptor;
+        TraceTitle = RizzyUI.TraceTitle.DefaultDescriptor;
+        TraceDescription = RizzyUI.TraceDescription.DefaultDescriptor;
+        TraceCollapsible = RizzyUI.TraceCollapsible.DefaultDescriptor;
+        TraceCollapsibleTrigger = RizzyUI.TraceCollapsibleTrigger.DefaultDescriptor;
+        TraceCollapsibleContent = RizzyUI.TraceCollapsibleContent.DefaultDescriptor;
+
+        // RzQuestionnaire Family
+        RzQuestionnaire = RizzyUI.RzQuestionnaire.DefaultDescriptor;
+        QuestionnaireProgress = RizzyUI.QuestionnaireProgress.DefaultDescriptor;
+        QuestionnaireItem = RizzyUI.QuestionnaireItem.DefaultDescriptor;
+        QuestionnaireTitle = RizzyUI.QuestionnaireTitle.DefaultDescriptor;
+        QuestionnaireDescription = RizzyUI.QuestionnaireDescription.DefaultDescriptor;
+        QuestionnaireChoices = RizzyUI.QuestionnaireChoices.DefaultDescriptor;
+        QuestionnaireChoice = RizzyUI.QuestionnaireChoice.DefaultDescriptor;
+        QuestionnaireChoiceDescription = RizzyUI.QuestionnaireChoiceDescription.DefaultDescriptor;
+        QuestionnaireInput = RizzyUI.QuestionnaireInput.DefaultDescriptor;
+        QuestionnaireError = RizzyUI.QuestionnaireError.DefaultDescriptor;
+        QuestionnaireActions = RizzyUI.QuestionnaireActions.DefaultDescriptor;
+        QuestionnairePrevious = RizzyUI.QuestionnairePrevious.DefaultDescriptor;
+        QuestionnaireSkip = RizzyUI.QuestionnaireSkip.DefaultDescriptor;
+        QuestionnaireNext = RizzyUI.QuestionnaireNext.DefaultDescriptor;
+        QuestionnaireSubmit = RizzyUI.QuestionnaireSubmit.DefaultDescriptor;
+
         // Typography Family
         RzAnimatedGradientText = RizzyUI.RzAnimatedGradientText.DefaultDescriptor;
         RzHeading = RizzyUI.RzHeading.DefaultDescriptor;

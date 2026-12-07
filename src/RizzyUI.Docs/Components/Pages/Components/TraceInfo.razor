@@ -1,0 +1,265 @@
+@page "/components/trace"
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Trace</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Trace</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Trace" class="scroll-mt-20">Trace</RzHeading>
+
+            <RzParagraph class="lead">
+                A compact log of what an agent or a long-running job did: "Searched the docs", "Read 3 files", "Ran the tests". Each step is a <code>TraceLine</code> with an icon, a title and a short description, and a <code>Status</code> that shows whether it's running, failed or still pending. Wrap a step in a <code>TraceCollapsible</code> to let people expand it for the details. Everything lives in an <code>RzTrace</code>.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Trace is markup and Tailwind. The collapsible steps are built on <a href="/components/collapsible">Collapsible</a>, so expanding one uses the same Alpine component, with its <code>aria-expanded</code> and <code>aria-controls</code> wiring. A running step's title uses the <code>shimmer</code> utility, which stops for people who prefer reduced motion.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic" class="scroll-mt-20">Basic Usage</RzHeading>
+
+                <RzParagraph>
+                    Here's an agent partway through a task. Finished steps (the default status) are muted, the running step shimmers, and the pending step has a faded icon.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-md items-center justify-center p-8">
+                        <RzTrace>
+                            <TraceLine>
+                                <TraceIcon><Blazicon Svg="Lucide.Search" /></TraceIcon>
+                                <TraceTitle>Searched the docs for "antiforgery"</TraceTitle>
+                                <TraceDescription>0.4s</TraceDescription>
+                            </TraceLine>
+                            <TraceLine>
+                                <TraceIcon><Blazicon Svg="Lucide.FileText" /></TraceIcon>
+                                <TraceTitle>Read Program.cs</TraceTitle>
+                            </TraceLine>
+                            <TraceLine Status="TraceStatus.Running">
+                                <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                <TraceTitle>Running the tests</TraceTitle>
+                            </TraceLine>
+                            <TraceLine Status="TraceStatus.Pending">
+                                <TraceIcon><Blazicon Svg="Lucide.GitPullRequest" /></TraceIcon>
+                                <TraceTitle>Open a pull request</TraceTitle>
+                            </TraceLine>
+                        </RzTrace>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace&gt;
+                    &lt;TraceLine&gt;
+                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Search&quot; /&gt;&lt;/TraceIcon&gt;
+                        &lt;TraceTitle&gt;Searched the docs for &quot;antiforgery&quot;&lt;/TraceTitle&gt;
+                        &lt;TraceDescription&gt;0.4s&lt;/TraceDescription&gt;
+                    &lt;/TraceLine&gt;
+                    &lt;TraceLine&gt;
+                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileText&quot; /&gt;&lt;/TraceIcon&gt;
+                        &lt;TraceTitle&gt;Read Program.cs&lt;/TraceTitle&gt;
+                    &lt;/TraceLine&gt;
+                    &lt;TraceLine Status=&quot;TraceStatus.Running&quot;&gt;
+                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.LoaderCircle&quot; class=&quot;animate-spin&quot; /&gt;&lt;/TraceIcon&gt;
+                        &lt;TraceTitle&gt;Running the tests&lt;/TraceTitle&gt;
+                    &lt;/TraceLine&gt;
+                    &lt;TraceLine Status=&quot;TraceStatus.Pending&quot;&gt;
+                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.GitPullRequest&quot; /&gt;&lt;/TraceIcon&gt;
+                        &lt;TraceTitle&gt;Open a pull request&lt;/TraceTitle&gt;
+                    &lt;/TraceLine&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    <strong>How It Works:</strong> <code>Status</code> becomes a <code>data-status</code> attribute on the line, and the styles key off it. To update a step as the job progresses, re-render the line from the server (an htmx swap or an SSE message) with its new status.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Collapsible" class="scroll-mt-20">Expandable Steps</RzHeading>
+
+                <RzParagraph>
+                    Put a line in a <code>TraceCollapsibleTrigger</code> and the details in a <code>TraceCollapsibleContent</code>, both inside a <code>TraceCollapsible</code>. The trigger adds a chevron that turns when the step opens, and the details hang off a thin rule so they read as part of the step. <code>DefaultOpen</code> starts a step expanded.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-96 w-full max-w-md items-start justify-center p-8">
+                        <RzTrace>
+                            <TraceCollapsible DefaultOpen>
+                                <TraceCollapsibleTrigger>
+                                    <TraceLine>
+                                        <TraceIcon><Blazicon Svg="Lucide.Brain" /></TraceIcon>
+                                        <TraceTitle>Thought for 6 seconds</TraceTitle>
+                                    </TraceLine>
+                                </TraceCollapsibleTrigger>
+                                <TraceCollapsibleContent>
+                                    The error only happens on the second POST, so the token is probably being cached.
+                                    Checking how the form renders its hidden antiforgery field next.
+                                </TraceCollapsibleContent>
+                            </TraceCollapsible>
+                            <TraceCollapsible>
+                                <TraceCollapsibleTrigger>
+                                    <TraceLine Status="TraceStatus.Error">
+                                        <TraceIcon><Blazicon Svg="Lucide.SquareTerminal" /></TraceIcon>
+                                        <TraceTitle>dotnet test</TraceTitle>
+                                        <TraceDescription>2 failed</TraceDescription>
+                                    </TraceLine>
+                                </TraceCollapsibleTrigger>
+                                <TraceCollapsibleContent>
+                                    FormTests.Submits_twice: expected 200, got 400.<br />
+                                    FormTests.Refreshes_token: expected a new token.
+                                </TraceCollapsibleContent>
+                            </TraceCollapsible>
+                        </RzTrace>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Brain&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Thought for 6 seconds&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            The error only happens on the second POST, so the token is probably being cached.
+                            Checking how the form renders its hidden antiforgery field next.
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                    &lt;TraceCollapsible&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.SquareTerminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;dotnet test&lt;/TraceTitle&gt;
+                                &lt;TraceDescription&gt;2 failed&lt;/TraceDescription&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            FormTests.Submits_twice: expected 200, got 400.&lt;br /&gt;
+                            FormTests.Refreshes_token: expected a new token.
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Links" class="scroll-mt-20">Linked Steps</RzHeading>
+
+                <RzParagraph>
+                    A step can also be a link or a button, for example to open the file the agent read. Wrap the line in the element; <code>RzTrace</code> styles any direct child that holds a line with a hover color and a focus ring.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-40 w-full max-w-md items-center justify-center p-8">
+                        <RzTrace>
+                            <a href="#trace-file">
+                                <TraceLine>
+                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                    <TraceTitle>Edited Components/Form/RzInput.razor</TraceTitle>
+                                    <TraceDescription>+12 −3</TraceDescription>
+                                </TraceLine>
+                            </a>
+                        </RzTrace>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace&gt;
+                    &lt;a href=&quot;#trace-file&quot;&gt;
+                        &lt;TraceLine&gt;
+                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                            &lt;TraceTitle&gt;Edited Components/Form/RzInput.razor&lt;/TraceTitle&gt;
+                            &lt;TraceDescription&gt;+12 −3&lt;/TraceDescription&gt;
+                        &lt;/TraceLine&gt;
+                    &lt;/a&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Lines are plain text in document order; icons are wrapped in <code>aria-hidden</code> spans, so the title carries the meaning, and the status must be in the words too ("2 failed", "Running the tests"), not only in the color or the shimmer. Expandable steps are real buttons with <code>aria-expanded</code> and <code>aria-controls</code> pointing at their details. If the trace updates live, put it in an <code>aria-live="polite"</code> region (or a <a href="/components/message-scroller">Message Scroller</a> log) and prefer announcing finished steps over every status change.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Key</th>
+                <th scope="col" class="px-4 py-3">Effect</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves to the next expandable or linked step.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Enter / Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Expands or collapses the focused step (or follows the link).</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Parameters" class="scroll-mt-20">Component Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="TraceLine Parameters" class="scroll-mt-20">TraceLine</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Status</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Done</code>, <code>Running</code> (title shimmers), <code>Error</code> (destructive color) or <code>Pending</code> (dimmed).</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">TraceStatus</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Done</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The icon, title and description.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="TraceCollapsible Parameters" class="scroll-mt-20">TraceCollapsible</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultOpen</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the step starts expanded.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">A trigger and its content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="RzTrace, TraceIcon, TraceTitle, TraceDescription, TraceCollapsibleTrigger, TraceCollapsibleContent Parameters" class="scroll-mt-20">RzTrace, TraceIcon, TraceTitle, TraceDescription, TraceCollapsibleTrigger, TraceCollapsibleContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Their content. <code>TraceIcon</code> holds one 16px icon, <code>TraceTitle</code> truncates, <code>TraceDescription</code> uses tabular numbers for times and counts.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

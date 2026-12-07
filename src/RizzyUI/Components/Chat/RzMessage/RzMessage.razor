@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@inherits RzComponent<RzMessage.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="message" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-align="@(Align == MessageAlign.End ? "end" : "start")">
+    @ChildContent
+</HtmlElement>

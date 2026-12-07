@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<MessageHeader.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="message-header" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

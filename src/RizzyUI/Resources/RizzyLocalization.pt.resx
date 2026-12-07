@@ -198,4 +198,43 @@
   <data name="RzToastProvider.NetworkErrorText" xml:space="preserve">
     <value>Não foi possível contatar o servidor. Verifique sua conexão.</value>
   </data>
+  <data name="CodeBlockCopyButton.CopyLabel" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="CodeBlockCopyButton.CopiedLabel" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="MessageScrollerViewport.AriaLabel" xml:space="preserve">
+    <value>Mensagens</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToEnd" xml:space="preserve">
+    <value>Rolar até o fim</value>
+  </data>
+  <data name="MessageScrollerButton.ScrollToStart" xml:space="preserve">
+    <value>Rolar até o início</value>
+  </data>
+  <data name="QuestionnaireProgress.Format" xml:space="preserve">
+    <value>Pergunta {current} de {total}</value>
+  </data>
+  <data name="QuestionnaireProgress.AriaLabel" xml:space="preserve">
+    <value>Progresso do questionário</value>
+  </data>
+  <data name="QuestionnaireError.Required" xml:space="preserve">
+    <value>Escolha uma resposta para continuar.</value>
+  </data>
+  <data name="QuestionnaireError.Optional" xml:space="preserve">
+    <value>Escolha uma resposta ou pule esta pergunta.</value>
+  </data>
+  <data name="QuestionnairePrevious.Label" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="QuestionnaireSkip.Label" xml:space="preserve">
+    <value>Pular</value>
+  </data>
+  <data name="QuestionnaireNext.Label" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="QuestionnaireSubmit.Label" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
 </root>

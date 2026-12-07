@@ -4,6 +4,7 @@
 @import "../js/lib/flatpickr/flatpickr.css";
 @import "../js/lib/tom-select/tom-select.rizzy.css";
 @import "tw-animate-css";
+@import "./rizzyui-utilities.css";
 
 @custom-variant dark (&:is(.dark *));
 

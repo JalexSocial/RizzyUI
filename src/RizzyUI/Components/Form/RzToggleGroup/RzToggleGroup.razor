@@ -1,0 +1,23 @@
+@namespace RizzyUI
+@inherits RzComponent<RzToggleGroup.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 id="@Id"
+                 role="group" data-slot="toggle-group" @attributes="@AdditionalAttributes"
+                 class="@SlotClasses.GetBase()"
+                 aria-label="@AriaLabel"
+                 data-alpine-root="@Id"
+                 x-data="rzToggleGroup" x-load="@LoadStrategyOrNull"
+                 data-type="@(Type == ToggleGroupType.Multiple ? "multiple" : "single")"
+                 data-variant="@VariantName"
+                 data-size="@SizeName"
+                 data-spacing="@SpacingValue"
+                 data-orientation="@(Orientation == Orientation.Vertical ? "vertical" : "horizontal")"
+                 data-default-value="@DefaultValueJson"
+                 data-roving-focus="@RovingFocus.ToString().ToLowerInvariant()"
+                 data-loop="@Loop.ToString().ToLowerInvariant()"
+                 data-disabled="@(Disabled ? "" : null)">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

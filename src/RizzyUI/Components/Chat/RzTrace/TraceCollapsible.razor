@@ -1,0 +1,8 @@
+@namespace RizzyUI
+@inherits RzComponent<TraceCollapsible.Slots>
+
+<RzCollapsible AsChild DefaultOpen="@DefaultOpen" Id="@Id">
+    <HtmlElement Element="@EffectiveElement" data-slot="trace-collapsible" @attributes="@AdditionalAttributes" class="@SlotClasses.GetBase()">
+        @ChildContent
+    </HtmlElement>
+</RzCollapsible>

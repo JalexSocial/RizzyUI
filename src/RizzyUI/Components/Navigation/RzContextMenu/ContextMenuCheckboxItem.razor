@@ -1,0 +1,20 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<ContextMenuCheckboxItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="menuitemcheckbox" data-slot="context-menu-checkbox-item" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             tabindex="-1"
+             aria-checked="@(Checked ? "true" : "false")"
+             data-state="@(Checked ? "checked" : "unchecked")"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? "" : null)"
+             data-value="@Value"
+             data-text-value="@TextValue">
+    <span class="@SlotClasses.GetIndicator()" data-slot="@ContextMenuCheckboxItem.SlotNames.NameOf(SlotTypes.Indicator)" aria-hidden="true">
+        <Blazicon Svg="Lucide.Check" class="@SlotClasses.GetIcon()" />
+    </span>
+    @ChildContent
+</HtmlElement>

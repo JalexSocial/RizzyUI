@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<AttachmentTitle.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="attachment-title" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

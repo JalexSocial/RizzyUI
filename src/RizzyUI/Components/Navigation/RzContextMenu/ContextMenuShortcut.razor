@@ -1,0 +1,9 @@
+@namespace RizzyUI
+@inherits RzComponent<ContextMenuShortcut.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="context-menu-shortcut" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

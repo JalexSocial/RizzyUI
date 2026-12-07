@@ -1,0 +1,20 @@
+@namespace RizzyUI
+@inherits RzComponent<RzMessageScroller.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="message-scroller" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 data-alpine-root="@Id"
+                 x-data="rzMessageScroller" x-load="@LoadStrategyOrNull"
+                 data-auto-scroll="@(AutoScroll ? "true" : "false")"
+                 data-default-scroll-position="@PositionName"
+                 data-scroll-edge-threshold="@ScrollEdgeThreshold.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                 data-scroll-previous-item-peek="@ScrollPreviousItemPeek.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                 data-scroll-margin="@ScrollMargin.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                 data-preserve-scroll-on-prepend="@(PreserveScrollOnPrepend ? "true" : "false")"
+                 data-pending-scroll="@(IsPendingScroll ? "" : null)">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>
