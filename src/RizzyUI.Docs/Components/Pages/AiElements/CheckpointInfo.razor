@@ -1,0 +1,195 @@
+@page "/ai-elements/checkpoint"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Checkpoint</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Checkpoint</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Checkpoint" class="scroll-mt-20">Checkpoint</RzHeading>
+
+            <RzParagraph class="lead">
+                A marker in the conversation that the person can go back to. It sits between turns with a label, like <em>Button renamed</em>, and a <em>Restore</em> button that drops everything after it.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Checkpoint is a recipe built from <a href="/components/marker">Marker</a> and <a href="/components/buttons">Button</a>: a separator marker whose content holds the label and an extra-small outline button.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Press <em>Continue</em> to send the next message, then <em>Restore</em> to go back to the checkpoint. Restore only shows once something has happened after the checkpoint; there's nothing to undo before that.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" data-ai-start="3" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u1" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Rename the Button component to Action.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a1">
+                                    <MessageContent>
+                                        <p>Renamed Button to Action in Components/Button.razor.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMarker data-ai-key="m1" Variant="MarkerVariant.Separator">
+                                    <MarkerContent class="inline-flex items-center gap-2">
+                                        Button renamed
+                                        <RzButton Outline Size="Size.ExtraSmall" class="in-[[data-ai-key]:last-child]:hidden" aria-label="Restore to Button renamed" x-on:click="restore">Restore</RzButton>
+                                    </MarkerContent>
+                                </RzMarker>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="atUserTurn" x-cloak x-on:click="play">Continue</RzButton>
+                            <template data-ai-step data-ai-key="u1">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Rename the Button component to Action.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a1">
+                                <RzMessage>
+                                    <MessageContent>
+                                        <p>Renamed Button to Action in Components/Button.razor.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="m1">
+                                <RzMarker Variant="MarkerVariant.Separator">
+                                    <MarkerContent class="inline-flex items-center gap-2">
+                                        Button renamed
+                                        <RzButton Outline Size="Size.ExtraSmall" class="in-[[data-ai-key]:last-child]:hidden" aria-label="Restore to Button renamed" x-on:click="restore">Restore</RzButton>
+                                    </MarkerContent>
+                                </RzMarker>
+                            </template>
+                            <template data-ai-step data-ai-key="u2" data-ai-user>
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Update the docs to match.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a2" data-ai-delay="500">
+                                <RzMessage>
+                                    <MessageContent>
+                                        <p data-ai-type>Updated the Button page to say Action.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Rename the Button component to Action.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent&gt;
+                        &lt;p&gt;Renamed Button to Action in Components/Button.razor.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMarker Variant=&quot;MarkerVariant.Separator&quot;&gt;
+                    &lt;MarkerContent class=&quot;inline-flex items-center gap-2&quot;&gt;
+                        Button renamed
+                        &lt;RzButton Outline Size=&quot;Size.ExtraSmall&quot; class=&quot;in-[[data-ai-key]:last-child]:hidden&quot; aria-label=&quot;Restore to Button renamed&quot; x-on:click=&quot;restore&quot;&gt;Restore&lt;/RzButton&gt;
+                    &lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Update the docs to match.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent&gt;
+                        &lt;p data-ai-type&gt;Updated the Button page to say Action.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Render the checkpoint after the turn it belongs to. Give the button an <code>aria-label</code> that names the checkpoint, so <em>Restore</em> makes sense when it's read on its own.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Checkpoint" class="mb-10">
+                &lt;RzMarker Variant=&quot;MarkerVariant.Separator&quot;&gt;
+                    &lt;MarkerContent class=&quot;inline-flex items-center gap-2&quot;&gt;
+                        Button renamed
+                        &lt;RzButton Outline Size=&quot;Size.ExtraSmall&quot; aria-label=&quot;Restore to Button renamed&quot; hx-post=&quot;/threads/42/restore/rename&quot;&gt;Restore&lt;/RzButton&gt;
+                    &lt;/MarkerContent&gt;
+                &lt;/RzMarker&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    A checkpoint is a point in your saved conversation, usually the id of the message it follows. Make <em>Restore</em> a request, such as <code>hx-post</code> to an endpoint that deletes the later messages (and undoes whatever your agent changed since), then returns the conversation to swap in.
+                </RzParagraph>
+                <RzParagraph>
+                    Leave the button out on the newest checkpoint: there's nothing after it to restore.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The marker is a separator with its label as text, and the button is an ordinary button reached with <kbd>Tab</kbd>. Restoring removes content, so after the swap move focus somewhere sensible, such as the message box, rather than leaving it on a button that no longer exists.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/marker">Marker</a>, <a href="/components/buttons">Button</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

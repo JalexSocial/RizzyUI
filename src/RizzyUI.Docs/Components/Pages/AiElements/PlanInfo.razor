@@ -1,0 +1,483 @@
+@page "/ai-elements/plan"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Plan</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Plan</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Plan" class="scroll-mt-20">Plan</RzHeading>
+
+            <RzParagraph class="lead">
+                The agent's plan for a task: a title with its progress, like <em>2 of 4 done</em>, over every step it intends to take. Steps it hasn't reached yet are already there, waiting their turn, so people can see the whole route before the work is finished.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Plan is a recipe built from <a href="/components/trace">Trace</a>. The title line is the trigger of a <code>TraceCollapsible</code>, with the progress in a <code>TraceDescription</code>, and each step is a <code>TraceLine</code> in the content.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Upgrade the app to htmx 4.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>4 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Upgraded to htmx 4. The end-to-end tests pass.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Upgrade the app to htmx 4.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="500">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>0 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>1 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>2 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Pending">
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>3 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                                        <TraceTitle>Plan: upgrade to htmx 4</TraceTitle>
+                                                        <TraceDescription>4 of 4 done</TraceDescription>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the htmx package</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Update the extension imports</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Fix the renamed events</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Run the end-to-end tests</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Upgraded to htmx 4. The end-to-end tests pass.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Upgrade the app to htmx 4.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible DefaultOpen&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Route&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Plan: upgrade to htmx 4&lt;/TraceTitle&gt;
+                                        &lt;TraceDescription&gt;4 of 4 done&lt;/TraceDescription&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Update the htmx package&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Update the extension imports&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Fix the renamed events&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Run the end-to-end tests&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Upgraded to htmx 4. The end-to-end tests pass.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Render every step from the start. Pick the icon and status from where the step is: done, current or still to come.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Step</th>
+                <th scope="col" class="px-4 py-3">Icon</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CircleCheck</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Current</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CircleDot</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Running</code> while the agent works, then <code>Done</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">To come</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Circle</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Pending</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Details" class="scroll-mt-20">Details</RzHeading>
+
+                <RzParagraph>
+                    Put anything that explains the plan above the steps. Give the content a column layout with a gap so the text and the step list sit apart.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-sm p-8 text-sm">
+                        <div x-data="previewFit" class="w-full">
+                            <RzTrace class="max-w-sm">
+                                <TraceCollapsible DefaultOpen>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine>
+                                            <TraceIcon><Blazicon Svg="Lucide.Route" /></TraceIcon>
+                                            <TraceTitle>Plan: add dark mode</TraceTitle>
+                                            <TraceDescription>1 of 4 done</TraceDescription>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent class="flex flex-col gap-3">
+                                        <p>Store the theme in a cookie so the server renders the right one and the page doesn't flash on load.</p>
+                                        <RzTrace>
+                                            <TraceLine>
+                                                <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                            </TraceLine>
+                                            <TraceLine Status="TraceStatus.Pending">
+                                                <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                <TraceTitle>Read the theme from a cookie on the server</TraceTitle>
+                                            </TraceLine>
+                                            <TraceLine Status="TraceStatus.Pending">
+                                                <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                            </TraceLine>
+                                            <TraceLine Status="TraceStatus.Pending">
+                                                <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                <TraceTitle>Check contrast on the charts</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                            </RzTrace>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace class=&quot;max-w-sm&quot;&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Route&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Plan: add dark mode&lt;/TraceTitle&gt;
+                                &lt;TraceDescription&gt;1 of 4 done&lt;/TraceDescription&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent class=&quot;flex flex-col gap-3&quot;&gt;
+                            &lt;p&gt;Store the theme in a cookie so the server renders the right one and the page doesn't flash on load.&lt;/p&gt;
+                            &lt;RzTrace&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Add a dark variant to the theme tokens&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceLine Status=&quot;TraceStatus.Pending&quot;&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Read the theme from a cookie on the server&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceLine Status=&quot;TraceStatus.Pending&quot;&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Add a toggle to the settings page&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceLine Status=&quot;TraceStatus.Pending&quot;&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Check contrast on the charts&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Plan or Task" class="scroll-mt-20">Plan or Task</RzHeading>
+
+                <RzParagraph>
+                    A plan lists every step up front and fills in as the agent works. When the agent decides its steps as it goes, a <a href="/ai-elements/task">Task</a> fits better: it shows each step only once it has happened.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Keep the plan as data on the server: a title and a list of steps with their state. Each time a step changes, render the plan again and swap it in by id with htmx, for example with an out-of-band swap from a server-sent event. The plan is one block, so replacing it whole is simpler than patching single lines.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The title is a disclosure button with <code>aria-expanded</code>, operated with <kbd>Enter</kbd> or <kbd>Space</kbd>. The step icons are decorative; the title's <em>2 of 4 done</em> is what tells screen reader users how far along it is, so keep it in the trigger.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

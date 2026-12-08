@@ -424,6 +424,12 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<DropdownMenuGroup.Slots>, DropdownMenuGroup.Slots> DropdownMenuGroup { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuItem"/> component. </summary>
     public virtual TvDescriptor<RzComponent<DropdownMenuItem.Slots>, DropdownMenuItem.Slots> DropdownMenuItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuCheckboxItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DropdownMenuCheckboxItem.Slots>, DropdownMenuCheckboxItem.Slots> DropdownMenuCheckboxItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuRadioGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DropdownMenuRadioGroup.Slots>, DropdownMenuRadioGroup.Slots> DropdownMenuRadioGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuRadioItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DropdownMenuRadioItem.Slots>, DropdownMenuRadioItem.Slots> DropdownMenuRadioItem { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuLabel"/> component. </summary>
     public virtual TvDescriptor<RzComponent<DropdownMenuLabel.Slots>, DropdownMenuLabel.Slots> DropdownMenuLabel { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DropdownMenuSeparator"/> component. </summary>

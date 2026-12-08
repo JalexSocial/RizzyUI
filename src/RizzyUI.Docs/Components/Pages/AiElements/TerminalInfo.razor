@@ -1,0 +1,625 @@
+@page "/ai-elements/terminal"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Terminal</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Terminal</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Terminal" class="scroll-mt-20">Terminal</RzHeading>
+
+            <RzParagraph class="lead">
+                A line for a shell command the agent runs. It opens while the command runs so the output streams in, then reads <em>Ran</em> and closes when the command exits. A command that exits with an error says so in the title.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Terminal is a recipe built from <a href="/components/trace">Trace</a> and <a href="/components/code-block">Code Block</a>: a <code>TraceCollapsible</code> per command with the output in a small, wrapping code block that scrolls past sixteen lines.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Run the checks, then publish the app.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet publish -c Release</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_publish" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p>Formatting and tests pass, and the release build is in bin/Release/net10.0/publish.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Run the checks, then publish the app.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Running dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent data-ai-type Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Running dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent data-ai-type Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Running dotnet publish -c Release</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent data-ai-type Wrap Code="@_publish" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet publish -c Release</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_publish" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet format --verify-no-changes</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_format" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet test</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_test" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet publish -c Release</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_publish" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Formatting and tests pass, and the release build is in bin/Release/net10.0/publish.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Run the checks, then publish the app.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Ran dotnet format --verify-no-changes&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                        &lt;CodeBlockContent Wrap Code=&quot;@@_format&quot; class=&quot;max-h-64&quot; /&gt;
+                                    &lt;/RzCodeBlock&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Ran dotnet test&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                        &lt;CodeBlockContent Wrap Code=&quot;@@_test&quot; class=&quot;max-h-64&quot; /&gt;
+                                    &lt;/RzCodeBlock&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Ran dotnet publish -c Release&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                        &lt;CodeBlockContent Wrap Code=&quot;@@_publish&quot; class=&quot;max-h-64&quot; /&gt;
+                                    &lt;/RzCodeBlock&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Formatting and tests pass, and the release build is in bin/Release/net10.0/publish.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+
+                @@code {
+                    private const string _format = &quot;&quot;&quot;
+                          Determining projects to check...
+                          Formatted 0 of 84 files.
+                          Format complete in 2.9s.
+                        &quot;&quot;&quot;;
+
+                    private const string _test = &quot;&quot;&quot;
+                          Restore complete (0.6s)
+                          Shop succeeded (2.1s) → bin/Debug/net10.0/Shop.dll
+                          Shop.Tests succeeded (1.4s) → bin/Debug/net10.0/Shop.Tests.dll
+
+                        Test summary: total: 15, failed: 0, succeeded: 15, skipped: 0, duration: 1.9s
+                        &quot;&quot;&quot;;
+
+                    private const string _publish = &quot;&quot;&quot;
+                          Restore complete (0.5s)
+                          Shop succeeded (6.8s) → bin/Release/net10.0/publish/
+
+                        Build succeeded in 7.6s
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Pass the output to <code>CodeBlockContent</code> through <code>Code</code>. It is rendered as text, so ANSI codes and angle brackets show up as they are; strip color codes on the server first.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Command" class="mb-10">
+                &lt;RzTrace&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Ran dotnet test&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                &lt;CodeBlockContent Wrap Code=&quot;@@_output&quot; class=&quot;max-h-64&quot; /&gt;
+                            &lt;/RzCodeBlock&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Exit code" class="scroll-mt-20">Exit Code</RzHeading>
+
+                <RzParagraph>
+                    A command that exits with anything other than <code>0</code> failed. Give the line <code>TraceStatus.Error</code>, say the exit code in the title and open it so the output is the first thing people see.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-sm p-8 text-sm">
+                        <div x-data="previewFit" class="w-full">
+                            <RzTrace class="max-w-sm">
+                                <TraceLine>
+                                    <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                    <TraceTitle>Ran dotnet restore</TraceTitle>
+                                </TraceLine>
+                                <TraceCollapsible DefaultOpen>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine Status="TraceStatus.Error">
+                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                            <TraceTitle>dotnet build exited with code 1</TraceTitle>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent>
+                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                            <CodeBlockContent Wrap Code="@_buildError" class="max-h-64" />
+                                        </RzCodeBlock>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                            </RzTrace>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace class=&quot;max-w-sm&quot;&gt;
+                    &lt;TraceLine&gt;
+                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                        &lt;TraceTitle&gt;Ran dotnet restore&lt;/TraceTitle&gt;
+                    &lt;/TraceLine&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;dotnet build exited with code 1&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                &lt;CodeBlockContent Wrap Code=&quot;@@_buildError&quot; class=&quot;max-h-64&quot; /&gt;
+                            &lt;/RzCodeBlock&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+
+                @@code {
+                    private const string _buildError = &quot;&quot;&quot;
+                          Restore complete (0.4s)
+                          Shop failed with 1 error(s) (1.8s)
+                            Components/Pages/Checkout.razor(42,17): error CS0103: The name 'cart' does not exist in the current context
+
+                        Build failed with 1 error(s) in 2.4s
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Titles" class="scroll-mt-20">Titles</RzHeading>
+
+                <RzParagraph>
+                    Write the title from the command's state.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Command</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                <th scope="col" class="px-4 py-3">Title</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Running</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Running</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Running dotnet build</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Exited with <code>0</code></code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Ran dotnet build</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Exited with another code</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Error</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">dotnet build exited with code 1</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Stream the output with server-sent events and append each chunk to the code block's <code>&lt;code&gt;</code> element with <code>hx-swap="beforeend"</code>, or re-render the whole line every few hundred milliseconds if that's simpler. Open the line once the first output arrives so there's something to read, and swap in the finished, closed line when the command exits.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each command is a disclosure button with <code>aria-expanded</code>. The output block is focusable, so keyboard users can scroll long output with the arrow keys. Streaming output isn't announced line by line; the title change when the command exits is the announcement that matters.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>, <a href="/components/code-block">Code Block</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _format = """
+          Determining projects to check...
+          Formatted 0 of 84 files.
+          Format complete in 2.9s.
+        """;
+
+    private const string _test = """
+          Restore complete (0.6s)
+          Shop succeeded (2.1s) → bin/Debug/net10.0/Shop.dll
+          Shop.Tests succeeded (1.4s) → bin/Debug/net10.0/Shop.Tests.dll
+
+        Test summary: total: 15, failed: 0, succeeded: 15, skipped: 0, duration: 1.9s
+        """;
+
+    private const string _publish = """
+          Restore complete (0.5s)
+          Shop succeeded (6.8s) → bin/Release/net10.0/publish/
+
+        Build succeeded in 7.6s
+        """;
+
+    private const string _buildError = """
+          Restore complete (0.4s)
+          Shop failed with 1 error(s) (1.8s)
+            Components/Pages/Checkout.razor(42,17): error CS0103: The name 'cart' does not exist in the current context
+
+        Build failed with 1 error(s) in 2.4s
+        """;
+}

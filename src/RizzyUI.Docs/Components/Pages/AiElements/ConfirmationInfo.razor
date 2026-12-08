@@ -1,0 +1,309 @@
+@page "/ai-elements/confirmation"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Confirmation</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Confirmation</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Confirmation" class="scroll-mt-20">Confirmation</RzHeading>
+
+            <RzParagraph class="lead">
+                A question the agent asks before it does something it can't take back. It names the action, says where it will happen and offers <em>Deny</em> and <em>Approve</em>. Once the person answers, it turns into a line saying what happened.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Confirmation is a recipe built from <a href="/components/item">Item</a> and <a href="/components/buttons">Button</a>. After the answer, the item is replaced by a <a href="/components/trace">Trace</a> line.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Press <em>Send message</em>, wait for the question, then approve or deny it. <em>Reset</em> starts over.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" data-ai-start="0" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4"></div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="atUserTurn" x-cloak x-on:click="play">Send message</RzButton>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-cloak x-on:click="reset">Reset</RzButton>
+                            <template data-ai-step data-ai-key="u" data-ai-user>
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Clean up the build folder.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="600">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Thinking</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    <span data-ai-type>The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.</span>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Thought</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Thought</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <RzItem Variant="ItemVariant.Outline" Size="Size.Small">
+                                            <ItemMedia Variant="ItemMediaVariant.Icon">
+                                                <Blazicon Svg="Lucide.Terminal" />
+                                            </ItemMedia>
+                                            <ItemContent>
+                                                <ItemTitle>Run rm -rf bin obj?</ItemTitle>
+                                                <ItemDescription>The command runs in this project.</ItemDescription>
+                                            </ItemContent>
+                                            <ItemActions>
+                                                <RzButton Outline Size="Size.Small" x-on:click="choose" data-ai-choice="deny">Deny</RzButton>
+                                                <RzButton Variant="ThemeVariant.Primary" Size="Size.Small" x-on:click="choose" data-ai-choice="approve">Approve</RzButton>
+                                            </ItemActions>
+                                        </RzItem>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-wait data-ai-when="approve">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Thought</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <RzTrace>
+                                            <TraceLine Status="TraceStatus.Running">
+                                                <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                <TraceTitle>Running rm -rf bin obj</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900" data-ai-when="approve">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Thought</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <RzTrace>
+                                            <TraceLine>
+                                                <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                <TraceTitle>Ran rm -rf bin obj</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                        <p data-ai-type>Removed the bin and obj folders.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="600" data-ai-when="deny">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Thought</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <RzTrace>
+                                            <TraceLine>
+                                                <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                <TraceTitle>Denied rm -rf bin obj</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                        <p data-ai-type>Okay, I left the bin and obj folders in place.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Clean up the build folder.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Thought&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent class=&quot;whitespace-pre-wrap&quot;&gt;
+                                    The build output lives in bin and obj. Deleting them can't be undone, so I should ask before I run the command.
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Ran rm -rf bin obj&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Removed the bin and obj folders.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Put the action in the title as a question, and use the description for where or how it will run. Keep the buttons' labels short; the title already says what they apply to.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Approval" class="mb-10">
+                &lt;RzItem Variant=&quot;ItemVariant.Outline&quot; Size=&quot;Size.Small&quot;&gt;
+                    &lt;ItemMedia Variant=&quot;ItemMediaVariant.Icon&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;
+                    &lt;/ItemMedia&gt;
+                    &lt;ItemContent&gt;
+                        &lt;ItemTitle&gt;Run rm -rf bin obj?&lt;/ItemTitle&gt;
+                        &lt;ItemDescription&gt;The command runs in this project.&lt;/ItemDescription&gt;
+                    &lt;/ItemContent&gt;
+                    &lt;ItemActions&gt;
+                        &lt;RzButton Outline Size=&quot;Size.Small&quot; hx-post=&quot;/approvals/7/deny&quot;&gt;Deny&lt;/RzButton&gt;
+                        &lt;RzButton Variant=&quot;ThemeVariant.Primary&quot; Size=&quot;Size.Small&quot; hx-post=&quot;/approvals/7/approve&quot;&gt;Approve&lt;/RzButton&gt;
+                    &lt;/ItemActions&gt;
+                &lt;/RzItem&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="After the answer" class="scroll-mt-20">After the Answer</RzHeading>
+
+                <RzParagraph>
+                    Replace the item with a line once the person has answered. An approved action runs, so it starts as <em>Running…</em> with <code>TraceStatus.Running</code> and becomes <em>Ran…</em>. A denied one becomes <em>Denied…</em> with no status: nothing failed, the person just said no.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    The answer has to reach the server, because the server is what runs the tool. Make each button a request, such as <code>hx-post</code> to an endpoint that records the decision and resumes the agent, and have it return the markup that replaces the item. Disable both buttons while the request is in flight with <code>hx-disabled-elt</code>, so a double click doesn't answer twice.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Both buttons are reachable with <kbd>Tab</kbd> and activated with <kbd>Enter</kbd> or <kbd>Space</kbd>. When the item appears in the middle of a streamed reply, people using a screen reader may not notice it; announce it in a polite live region, for example the message scroller's, rather than moving focus onto it.
+                </RzParagraph>
+                <RzParagraph>
+                    After the answer, the item is replaced. Put focus back on the message box so it isn't lost.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/item">Item</a>, <a href="/components/buttons">Button</a>, <a href="/components/trace">Trace</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

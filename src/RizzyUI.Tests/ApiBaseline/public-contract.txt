@@ -805,6 +805,18 @@ RizzyUI.DialogTrigger
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
+RizzyUI.DropdownMenuCheckboxItem
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  Checked: System.Boolean
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DropdownMenuCheckboxItem.Slots
+  ConfigureClasses: System.Action<RizzyUI.DropdownMenuCheckboxItem.Slots>
+  Disabled: System.Boolean
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  TextValue: System.String
+  Value: System.String
 RizzyUI.DropdownMenuContent
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment [EditorRequired]
@@ -840,6 +852,27 @@ RizzyUI.DropdownMenuLabel
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
+RizzyUI.DropdownMenuRadioGroup
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DropdownMenuRadioGroup.Slots
+  ConfigureClasses: System.Action<RizzyUI.DropdownMenuRadioGroup.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  Name: System.String
+  Value: System.String
+RizzyUI.DropdownMenuRadioItem
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DropdownMenuRadioItem.Slots
+  ConfigureClasses: System.Action<RizzyUI.DropdownMenuRadioItem.Slots>
+  Disabled: System.Boolean
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  TextValue: System.String
+  Value: System.String [EditorRequired]
 RizzyUI.DropdownMenuSeparator
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   Classes: RizzyUI.DropdownMenuSeparator.Slots
@@ -3741,10 +3774,13 @@ RizzyUI.DialogFooter.SlotTypes: Base=0
 RizzyUI.DialogHeader.SlotTypes: Base=0
 RizzyUI.DialogTitle.SlotTypes: Base=0
 RizzyUI.DialogTrigger.SlotTypes: Base=0
+RizzyUI.DropdownMenuCheckboxItem.SlotTypes: Base=0, Icon=1, Indicator=2
 RizzyUI.DropdownMenuContent.SlotTypes: Base=0, InnerContainer=1
 RizzyUI.DropdownMenuGroup.SlotTypes: Base=0
 RizzyUI.DropdownMenuItem.SlotTypes: Base=0, Icon=1
 RizzyUI.DropdownMenuLabel.SlotTypes: Base=0
+RizzyUI.DropdownMenuRadioGroup.SlotTypes: Base=0
+RizzyUI.DropdownMenuRadioItem.SlotTypes: Base=0, Icon=1, Indicator=2
 RizzyUI.DropdownMenuSeparator.SlotTypes: Base=0
 RizzyUI.DropdownMenuShortcut.SlotTypes: Base=0
 RizzyUI.DropdownMenuSub.SlotTypes: Base=0

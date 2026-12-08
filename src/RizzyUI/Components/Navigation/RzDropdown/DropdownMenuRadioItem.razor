@@ -1,0 +1,24 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<DropdownMenuRadioItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             role="menuitemradio" data-slot="dropdown-menu-radio-item" @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             type="@(EffectiveElement.Equals("button", StringComparison.OrdinalIgnoreCase) ? "button" : null)"
+             tabindex="-1"
+             x-on:click="handleItemClick"
+             x-on:mouseenter="handleItemMouseEnter"
+             aria-checked="@(IsChecked ? "true" : "false")"
+             data-state="@(IsChecked ? "checked" : "unchecked")"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? "" : null)"
+             disabled="@(Disabled ? "disabled" : null)"
+             data-value="@Value"
+             data-text-value="@TextValue">
+    <span class="@SlotClasses.GetIndicator()" data-slot="@DropdownMenuRadioItem.SlotNames.NameOf(SlotTypes.Indicator)" aria-hidden="true">
+        <Blazicon Svg="Lucide.Circle" class="@SlotClasses.GetIcon()" />
+    </span>
+    @ChildContent
+</HtmlElement>

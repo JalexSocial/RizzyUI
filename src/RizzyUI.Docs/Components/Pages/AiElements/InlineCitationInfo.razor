@@ -1,0 +1,239 @@
+@page "/ai-elements/inline-citation"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Inline Citation</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Inline Citation</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Inline Citation" class="scroll-mt-20">Inline Citation</RzHeading>
+
+            <RzParagraph class="lead">
+                A small hostname button placed right after the claim it supports. Hover it to see the source's title and a short description, with a link to the page.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Inline Citation is a recipe built from <a href="/components/hover-card">Hover Card</a> and <a href="/components/buttons">Button</a>: an extra-small secondary button as the trigger, and the source in the card.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Hover or focus a citation.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex min-h-96 w-full justify-center px-6">
+                        <div x-data="previewFit" class="w-full">
+                            <div class="mx-auto flex max-w-sm flex-col gap-3 py-6 text-sm leading-relaxed">
+                                <div>
+                                    A Blazor page with streaming rendering sends its layout and placeholders right away, so the page appears before slow data has loaded.
+                                    <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                        <HoverCardTrigger AsChild>
+                                            <RzButton Variant="ThemeVariant.Secondary" Size="Size.ExtraSmall">learn.microsoft.com</RzButton>
+                                        </HoverCardTrigger>
+                                        <HoverCardContent class="flex w-64 flex-col gap-1">
+                                            <div class="font-medium">Streaming rendering</div>
+                                            <p class="text-muted-foreground">How a Blazor page sends its markup first and fills in slow content later.</p>
+                                            <a href="https://learn.microsoft.com/aspnet/core/blazor/components/rendering#streaming-rendering" target="_blank" rel="noreferrer" class="text-xs text-muted-foreground underline-offset-4 hover:underline">learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></a>
+                                        </HoverCardContent>
+                                    </RzHoverCard>
+                                </div>
+                                <div>
+                                    Mark the component with the attribute and render a placeholder while the data loads. When it arrives, the finished markup streams into the same response and replaces the placeholder, without a second request from the browser.
+                                    <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                        <HoverCardTrigger AsChild>
+                                            <RzButton Variant="ThemeVariant.Secondary" Size="Size.ExtraSmall">learn.microsoft.com</RzButton>
+                                        </HoverCardTrigger>
+                                        <HoverCardContent class="flex w-64 flex-col gap-1">
+                                            <div class="font-medium">StreamRenderingAttribute</div>
+                                            <p class="text-muted-foreground">Turns on streaming rendering for a component.</p>
+                                            <a href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.components.streamrenderingattribute" target="_blank" rel="noreferrer" class="text-xs text-muted-foreground underline-offset-4 hover:underline">learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></a>
+                                        </HoverCardContent>
+                                    </RzHoverCard>
+                                    htmx works with the same idea for content you load later: the response replaces a target element.
+                                    <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                        <HoverCardTrigger AsChild>
+                                            <RzButton Variant="ThemeVariant.Secondary" Size="Size.ExtraSmall">htmx.org</RzButton>
+                                        </HoverCardTrigger>
+                                        <HoverCardContent class="flex w-64 flex-col gap-1">
+                                            <div class="font-medium">Swapping</div>
+                                            <p class="text-muted-foreground">How htmx puts the content of a response into the page.</p>
+                                            <a href="https://htmx.org/docs/#swapping" target="_blank" rel="noreferrer" class="text-xs text-muted-foreground underline-offset-4 hover:underline">htmx.org<span class="sr-only"> (opens in a new tab)</span></a>
+                                        </HoverCardContent>
+                                    </RzHoverCard>
+                                </div>
+                                <div>
+                                    For updates that keep coming, such as a reply being written, server-sent events push each piece as it's ready.
+                                    <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                        <HoverCardTrigger AsChild>
+                                            <RzButton Variant="ThemeVariant.Secondary" Size="Size.ExtraSmall">developer.mozilla.org</RzButton>
+                                        </HoverCardTrigger>
+                                        <HoverCardContent class="flex w-64 flex-col gap-1">
+                                            <div class="font-medium">Server-sent events</div>
+                                            <p class="text-muted-foreground">Push a stream of updates from the server over one connection.</p>
+                                            <a href="https://developer.mozilla.org/docs/Web/API/Server-sent_events" target="_blank" rel="noreferrer" class="text-xs text-muted-foreground underline-offset-4 hover:underline">developer.mozilla.org<span class="sr-only"> (opens in a new tab)</span></a>
+                                        </HoverCardContent>
+                                    </RzHoverCard>
+                                    All of it rides on chunked responses, so there's nothing extra to configure.
+                                    <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                        <HoverCardTrigger AsChild>
+                                            <RzButton Variant="ThemeVariant.Secondary" Size="Size.ExtraSmall">developer.mozilla.org</RzButton>
+                                        </HoverCardTrigger>
+                                        <HoverCardContent class="flex w-64 flex-col gap-1">
+                                            <div class="font-medium">Transfer-Encoding</div>
+                                            <p class="text-muted-foreground">Send a response as a series of chunks.</p>
+                                            <a href="https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Transfer-Encoding" target="_blank" rel="noreferrer" class="text-xs text-muted-foreground underline-offset-4 hover:underline">developer.mozilla.org<span class="sr-only"> (opens in a new tab)</span></a>
+                                        </HoverCardContent>
+                                    </RzHoverCard>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div class=&quot;mx-auto flex max-w-sm flex-col gap-3 py-6 text-sm leading-relaxed&quot;&gt;
+                    &lt;div&gt;
+                        A Blazor page with streaming rendering sends its layout and placeholders right away, so the page appears before slow data has loaded.
+                        &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                            &lt;HoverCardTrigger AsChild&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;learn.microsoft.com&lt;/RzButton&gt;
+                            &lt;/HoverCardTrigger&gt;
+                            &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                                &lt;div class=&quot;font-medium&quot;&gt;Streaming rendering&lt;/div&gt;
+                                &lt;p class=&quot;text-muted-foreground&quot;&gt;How a Blazor page sends its markup first and fills in slow content later.&lt;/p&gt;
+                                &lt;a href=&quot;https://learn.microsoft.com/aspnet/core/blazor/components/rendering#streaming-rendering&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;learn.microsoft.com&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                            &lt;/HoverCardContent&gt;
+                        &lt;/RzHoverCard&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                        Mark the component with the attribute and render a placeholder while the data loads. When it arrives, the finished markup streams into the same response and replaces the placeholder, without a second request from the browser.
+                        &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                            &lt;HoverCardTrigger AsChild&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;learn.microsoft.com&lt;/RzButton&gt;
+                            &lt;/HoverCardTrigger&gt;
+                            &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                                &lt;div class=&quot;font-medium&quot;&gt;StreamRenderingAttribute&lt;/div&gt;
+                                &lt;p class=&quot;text-muted-foreground&quot;&gt;Turns on streaming rendering for a component.&lt;/p&gt;
+                                &lt;a href=&quot;https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.components.streamrenderingattribute&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;learn.microsoft.com&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                            &lt;/HoverCardContent&gt;
+                        &lt;/RzHoverCard&gt;
+                        htmx works with the same idea for content you load later: the response replaces a target element.
+                        &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                            &lt;HoverCardTrigger AsChild&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;htmx.org&lt;/RzButton&gt;
+                            &lt;/HoverCardTrigger&gt;
+                            &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                                &lt;div class=&quot;font-medium&quot;&gt;Swapping&lt;/div&gt;
+                                &lt;p class=&quot;text-muted-foreground&quot;&gt;How htmx puts the content of a response into the page.&lt;/p&gt;
+                                &lt;a href=&quot;https://htmx.org/docs/#swapping&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;htmx.org&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                            &lt;/HoverCardContent&gt;
+                        &lt;/RzHoverCard&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                        For updates that keep coming, such as a reply being written, server-sent events push each piece as it's ready.
+                        &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                            &lt;HoverCardTrigger AsChild&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;developer.mozilla.org&lt;/RzButton&gt;
+                            &lt;/HoverCardTrigger&gt;
+                            &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                                &lt;div class=&quot;font-medium&quot;&gt;Server-sent events&lt;/div&gt;
+                                &lt;p class=&quot;text-muted-foreground&quot;&gt;Push a stream of updates from the server over one connection.&lt;/p&gt;
+                                &lt;a href=&quot;https://developer.mozilla.org/docs/Web/API/Server-sent_events&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;developer.mozilla.org&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                            &lt;/HoverCardContent&gt;
+                        &lt;/RzHoverCard&gt;
+                        All of it rides on chunked responses, so there's nothing extra to configure.
+                        &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                            &lt;HoverCardTrigger AsChild&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;developer.mozilla.org&lt;/RzButton&gt;
+                            &lt;/HoverCardTrigger&gt;
+                            &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                                &lt;div class=&quot;font-medium&quot;&gt;Transfer-Encoding&lt;/div&gt;
+                                &lt;p class=&quot;text-muted-foreground&quot;&gt;Send a response as a series of chunks.&lt;/p&gt;
+                                &lt;a href=&quot;https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Transfer-Encoding&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;developer.mozilla.org&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                            &lt;/HoverCardContent&gt;
+                        &lt;/RzHoverCard&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Put the citation after the sentence it supports. Use the hostname as the label, without a leading <code>www.</code>, so people can judge the source at a glance.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Citation" class="mb-10">
+                &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                    &lt;HoverCardTrigger AsChild&gt;
+                        &lt;RzButton Variant=&quot;ThemeVariant.Secondary&quot; Size=&quot;Size.ExtraSmall&quot;&gt;learn.microsoft.com&lt;/RzButton&gt;
+                    &lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-1&quot;&gt;
+                        &lt;div class=&quot;font-medium&quot;&gt;Streaming rendering&lt;/div&gt;
+                        &lt;p class=&quot;text-muted-foreground&quot;&gt;How a Blazor page sends its markup first and fills in slow content later.&lt;/p&gt;
+                        &lt;a href=&quot;https://learn.microsoft.com/aspnet/core/blazor/components/rendering#streaming-rendering&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot; class=&quot;text-xs text-muted-foreground underline-offset-4 hover:underline&quot;&gt;learn.microsoft.com&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Inside text" class="scroll-mt-20">Inside Text</RzHeading>
+
+                <RzParagraph>
+                    The hover card's root uses <code>display: contents</code>, so the citation flows inline with the text around it. Its markup is a <code>div</code>, though, which isn't allowed inside a <code>p</code>; wrap cited text in a <code>div</code>, as the example does, or the browser will split your paragraph.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Models usually return citations as markers in the text, like <code>[1]</code>, with a list of sources alongside. Replace each marker with the citation component when you render the reply, and keep the source list for a <a href="/ai-elements/sources">Sources</a> line at the end if you want both.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each citation is a button reached with <kbd>Tab</kbd>; the card opens on focus and closes with <kbd>Escape</kbd>. The link inside opens in a new tab and says so in visually hidden text. The card content isn't announced when it opens, so the hostname on the button should be enough to know what the source is.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/hover-card">Hover Card</a>, <a href="/components/buttons">Button</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

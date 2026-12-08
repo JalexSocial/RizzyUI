@@ -1,0 +1,229 @@
+@page "/ai-elements/model-selector"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Model Selector</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Model Selector</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Model Selector" class="scroll-mt-20">Model Selector</RzHeading>
+
+            <RzParagraph class="lead">
+                Two small menus in the bottom row of a message box: one picks the model and one picks how hard it should think. Each trigger shows the current choice, and the menus group the models by provider.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Model Selector is a recipe built from <a href="/components/input">Input Group</a> and <a href="/components/dropdown">Dropdown Menu</a>. The choices are <code>DropdownMenuRadioItem</code>s in a <code>DropdownMenuRadioGroup</code>, which tells you about a new choice with the <code>rz:dropdown-menu:value-change</code> event.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Pick a model and an effort level. The trigger labels follow your choice, and <em>Send</em> turns on once there's text.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex min-h-[26rem] w-full justify-center px-6">
+                        <div x-data="promptInputDemo" x-on:rz:dropdown-menu:value-change="onMenuChange" class="mx-auto w-full max-w-lg py-6">
+                            <EditForm Model="_model" x-on:submit="submit">
+                                <RzInputGroup>
+                                    <InputGroupTextarea For="@(() => _model.Message)" Placeholder="Ask the agent to change your code..." class="p-3" x-on:input="onInput" x-on:keydown="onKeydown" />
+                                    <InputGroupAddon Align="InputGroupAddonAlign.BlockEnd">
+                                        <InputGroupButton Variant="ThemeVariant.Default" Outline Size="InputGroupButtonSize.IconSmall" class="rounded-full" type="button" aria-label="Attach files"><Blazicon Svg="Lucide.Plus" /></InputGroupButton>
+                                        <RzDropdownMenu Anchor="AnchorPoint.BottomStart">
+                                            <DropdownMenuTrigger AsChild>
+                                                <InputGroupButton Variant="ThemeVariant.Default" Outline Size="InputGroupButtonSize.Small" aria-label="Model: GPT-5" data-menu-trigger="model" data-menu-name="Model" class="ml-auto"><span data-menu-label="model">GPT-5</span><Blazicon Svg="Lucide.ChevronDown" /></InputGroupButton>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent class="w-48">
+                                                <DropdownMenuRadioGroup Name="model" Value="gpt-5">
+                                                    <DropdownMenuGroup>
+                                                        <DropdownMenuLabel>OpenAI</DropdownMenuLabel>
+                                                        <DropdownMenuRadioItem Value="gpt-5">GPT-5</DropdownMenuRadioItem>
+                                                        <DropdownMenuRadioItem Value="gpt-5-mini">GPT-5 mini</DropdownMenuRadioItem>
+                                                    </DropdownMenuGroup>
+                                                    <DropdownMenuSeparator />
+                                                    <DropdownMenuGroup>
+                                                        <DropdownMenuLabel>Anthropic</DropdownMenuLabel>
+                                                        <DropdownMenuRadioItem Value="claude-sonnet-4-5">Claude Sonnet 4.5</DropdownMenuRadioItem>
+                                                        <DropdownMenuRadioItem Value="claude-haiku-4-5">Claude Haiku 4.5</DropdownMenuRadioItem>
+                                                    </DropdownMenuGroup>
+                                                </DropdownMenuRadioGroup>
+                                            </DropdownMenuContent>
+                                        </RzDropdownMenu>
+                                        <RzDropdownMenu Anchor="AnchorPoint.BottomStart">
+                                            <DropdownMenuTrigger AsChild>
+                                                <InputGroupButton Variant="ThemeVariant.Default" Outline Size="InputGroupButtonSize.Small" aria-label="Effort: Medium" data-menu-trigger="effort" data-menu-name="Effort"><span class="text-muted-foreground">Effort</span><span data-menu-label="effort">Medium</span><Blazicon Svg="Lucide.ChevronDown" /></InputGroupButton>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent class="w-36">
+                                                <DropdownMenuGroup>
+                                                    <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                                                    <DropdownMenuRadioGroup Name="effort" Value="medium">
+                                                        <DropdownMenuRadioItem Value="low">Low</DropdownMenuRadioItem>
+                                                        <DropdownMenuRadioItem Value="medium">Medium</DropdownMenuRadioItem>
+                                                        <DropdownMenuRadioItem Value="high">High</DropdownMenuRadioItem>
+                                                    </DropdownMenuRadioGroup>
+                                                </DropdownMenuGroup>
+                                            </DropdownMenuContent>
+                                        </RzDropdownMenu>
+                                        <InputGroupButton Variant="ThemeVariant.Primary" Size="InputGroupButtonSize.IconSmall" class="rounded-full" type="submit" aria-label="Send" disabled x-bind:disabled="cannotSend"><Blazicon Svg="Lucide.ArrowUp" /></InputGroupButton>
+                                    </InputGroupAddon>
+                                </RzInputGroup>
+                            </EditForm>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div x-data=&quot;promptInput&quot; x-on:rz:dropdown-menu:value-change=&quot;onMenuChange&quot; class=&quot;mx-auto w-full max-w-lg py-6&quot;&gt;
+                    &lt;EditForm Model=&quot;_model&quot; x-on:submit=&quot;submit&quot;&gt;
+                        &lt;RzInputGroup&gt;
+                            &lt;InputGroupTextarea For=&quot;@@(() =&gt; _model.Message)&quot; Placeholder=&quot;Ask the agent to change your code...&quot; class=&quot;p-3&quot; x-on:input=&quot;onInput&quot; x-on:keydown=&quot;onKeydown&quot; /&gt;
+                            &lt;InputGroupAddon Align=&quot;InputGroupAddonAlign.BlockEnd&quot;&gt;
+                                &lt;InputGroupButton Variant=&quot;ThemeVariant.Default&quot; Outline Size=&quot;InputGroupButtonSize.IconSmall&quot; class=&quot;rounded-full&quot; type=&quot;button&quot; aria-label=&quot;Attach files&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Plus&quot; /&gt;&lt;/InputGroupButton&gt;
+                                &lt;RzDropdownMenu Anchor=&quot;AnchorPoint.BottomStart&quot;&gt;
+                                    &lt;DropdownMenuTrigger AsChild&gt;
+                                        &lt;InputGroupButton Variant=&quot;ThemeVariant.Default&quot; Outline Size=&quot;InputGroupButtonSize.Small&quot; aria-label=&quot;Model: GPT-5&quot; data-menu-trigger=&quot;model&quot; data-menu-name=&quot;Model&quot; class=&quot;ml-auto&quot;&gt;&lt;span data-menu-label=&quot;model&quot;&gt;GPT-5&lt;/span&gt;&lt;Blazicon Svg=&quot;Lucide.ChevronDown&quot; /&gt;&lt;/InputGroupButton&gt;
+                                    &lt;/DropdownMenuTrigger&gt;
+                                    &lt;DropdownMenuContent class=&quot;w-48&quot;&gt;
+                                        &lt;DropdownMenuRadioGroup Name=&quot;model&quot; Value=&quot;gpt-5&quot;&gt;
+                                            &lt;DropdownMenuGroup&gt;
+                                                &lt;DropdownMenuLabel&gt;OpenAI&lt;/DropdownMenuLabel&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;gpt-5&quot;&gt;GPT-5&lt;/DropdownMenuRadioItem&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;gpt-5-mini&quot;&gt;GPT-5 mini&lt;/DropdownMenuRadioItem&gt;
+                                            &lt;/DropdownMenuGroup&gt;
+                                            &lt;DropdownMenuSeparator /&gt;
+                                            &lt;DropdownMenuGroup&gt;
+                                                &lt;DropdownMenuLabel&gt;Anthropic&lt;/DropdownMenuLabel&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;claude-sonnet-4-5&quot;&gt;Claude Sonnet 4.5&lt;/DropdownMenuRadioItem&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;claude-haiku-4-5&quot;&gt;Claude Haiku 4.5&lt;/DropdownMenuRadioItem&gt;
+                                            &lt;/DropdownMenuGroup&gt;
+                                        &lt;/DropdownMenuRadioGroup&gt;
+                                    &lt;/DropdownMenuContent&gt;
+                                &lt;/RzDropdownMenu&gt;
+                                &lt;RzDropdownMenu Anchor=&quot;AnchorPoint.BottomStart&quot;&gt;
+                                    &lt;DropdownMenuTrigger AsChild&gt;
+                                        &lt;InputGroupButton Variant=&quot;ThemeVariant.Default&quot; Outline Size=&quot;InputGroupButtonSize.Small&quot; aria-label=&quot;Effort: Medium&quot; data-menu-trigger=&quot;effort&quot; data-menu-name=&quot;Effort&quot;&gt;&lt;span class=&quot;text-muted-foreground&quot;&gt;Effort&lt;/span&gt;&lt;span data-menu-label=&quot;effort&quot;&gt;Medium&lt;/span&gt;&lt;Blazicon Svg=&quot;Lucide.ChevronDown&quot; /&gt;&lt;/InputGroupButton&gt;
+                                    &lt;/DropdownMenuTrigger&gt;
+                                    &lt;DropdownMenuContent class=&quot;w-36&quot;&gt;
+                                        &lt;DropdownMenuGroup&gt;
+                                            &lt;DropdownMenuLabel&gt;Effort&lt;/DropdownMenuLabel&gt;
+                                            &lt;DropdownMenuRadioGroup Name=&quot;effort&quot; Value=&quot;medium&quot;&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;low&quot;&gt;Low&lt;/DropdownMenuRadioItem&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;medium&quot;&gt;Medium&lt;/DropdownMenuRadioItem&gt;
+                                                &lt;DropdownMenuRadioItem Value=&quot;high&quot;&gt;High&lt;/DropdownMenuRadioItem&gt;
+                                            &lt;/DropdownMenuRadioGroup&gt;
+                                        &lt;/DropdownMenuGroup&gt;
+                                    &lt;/DropdownMenuContent&gt;
+                                &lt;/RzDropdownMenu&gt;
+                                &lt;InputGroupButton Variant=&quot;ThemeVariant.Primary&quot; Size=&quot;InputGroupButtonSize.IconSmall&quot; class=&quot;rounded-full&quot; type=&quot;submit&quot; aria-label=&quot;Send&quot; disabled x-bind:disabled=&quot;cannotSend&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.ArrowUp&quot; /&gt;&lt;/InputGroupButton&gt;
+                            &lt;/InputGroupAddon&gt;
+                        &lt;/RzInputGroup&gt;
+                    &lt;/EditForm&gt;
+                &lt;/div&gt;
+
+                @@code {
+                    private sealed class PromptModel
+                    {
+                        public string Message { get; set; } = &quot;&quot;;
+                    }
+
+                    private readonly PromptModel _model = new();
+                }
+                </RzCodeViewer>
+
+                <RzCodeViewer Language="@CodeLanguage.JavaScript" ViewerTitle="promptInput.js" class="mb-10">
+                Alpine.data('promptInput', () =&gt; ({
+                    canSend: false,
+                    get cannotSend() { return !this.canSend; },
+                    onInput(event) { this.canSend = event.target.value.trim().length &gt; 0; },
+                    onKeydown(event) {
+                        if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+                        event.preventDefault();
+                        event.target.form?.requestSubmit();
+                    },
+                    onMenuChange(event) {
+                        const { group, text } = event.detail;
+                        this.$root.querySelector(`[data-menu-label=&quot;${group}&quot;]`).textContent = text;
+                        const trigger = this.$root.querySelector(`[data-menu-trigger=&quot;${group}&quot;]`);
+                        trigger.setAttribute('aria-label', `${trigger.dataset.menuName}: ${text}`);
+                    },
+                    submit(event) {
+                        event.preventDefault();
+                        // Send the message, then clear the box.
+                    },
+                }));
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Give each radio group a <code>Name</code> and the current <code>Value</code>. When someone picks an item, the group updates its own checked state and dispatches <code>rz:dropdown-menu:value-change</code> with <code>{ group, value, text }</code>. Listen for it on any ancestor to update the trigger's label, as the script above does.
+                </RzParagraph>
+                <RzParagraph>
+                    Group a long model list by provider with a <code>DropdownMenuLabel</code> per group and a separator between them; keep them inside one radio group so there's a single choice.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Sending the choice" class="scroll-mt-20">Sending the Choice</RzHeading>
+
+                <RzParagraph>
+                    The menus only change the page. To send the choice with the message, mirror it into hidden inputs in the form from the same event handler, or include it with <code>hx-vals</code> when the form is submitted. On the server, validate it against the models you actually offer.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each trigger's <code>aria-label</code> includes what it picks and the current value, like <em>Model: GPT-5</em>, and is updated with the choice. The menu follows the menu button pattern: <kbd>Enter</kbd>, <kbd>Space</kbd> or <kbd>ArrowDown</kbd> opens it, the arrow keys move between items, <kbd>Enter</kbd> picks one and <kbd>Escape</kbd> closes it and returns focus to the trigger. Items are <code>menuitemradio</code>s with <code>aria-checked</code>.
+                </RzParagraph>
+                <RzParagraph>
+                    <kbd>Enter</kbd> in the message box sends the message and <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a new line.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/input">Input Group</a>, <a href="/components/dropdown">Dropdown Menu</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private sealed class PromptModel
+    {
+        public string Message { get; set; } = "";
+    }
+
+    private readonly PromptModel _model = new();
+}

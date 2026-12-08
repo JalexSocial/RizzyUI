@@ -1,0 +1,534 @@
+@page "/ai-elements/stack-trace"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Stack Trace</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Stack Trace</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Stack Trace" class="scroll-mt-20">Stack Trace</RzHeading>
+
+            <RzParagraph class="lead">
+                A failed command's stack trace, cut down to what matters. The exception is the title, your own frames are links to the file and line, and the framework frames fold away under a single line.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Stack Trace is a recipe built from <a href="/components/trace">Trace</a>. The exception heads a <code>TraceCollapsible</code>; inside, each of your frames is a link around a <code>TraceLine</code>, and the framework frames sit in a nested collapsible as a plain list.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Reset the database and seed it.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet ef database update</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_migrate" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Failed: System.NullReferenceException: Object reference not set to an instance of an object.</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="flex flex-col gap-2">
+                                                    <p class="font-mono text-xs text-destructive">System.NullReferenceException: Object reference not set to an instance of an object.</p>
+                                                    <RzTrace>
+                                                        <a href="#Seeder/Program.cs:27">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>SeedUsers in Seeder/Program.cs:27</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <a href="#Seeder/Program.cs:51">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>Main in Seeder/Program.cs:51</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.Layers" /></TraceIcon>
+                                                                    <TraceTitle>4 framework frames</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <ol class="flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
+                                                                    <li class="whitespace-nowrap">at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)</li>
+                                                                    <li class="whitespace-nowrap">at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</li>
+                                                                    <li class="whitespace-nowrap">at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)</li>
+                                                                    <li class="whitespace-nowrap">at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)</li>
+                                                                </ol>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>The migrations ran, but the seed failed in SeedUsers. One fixture has no profile, so profile.Email is null.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Reset the database and seed it.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceLine Status="TraceStatus.Running">
+                                                <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                <TraceTitle>Running dotnet ef database update</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet ef database update</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_migrate" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceLine Status="TraceStatus.Running">
+                                                <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                <TraceTitle>Running dotnet run --project Seeder</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1200">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet ef database update</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_migrate" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Failed: System.NullReferenceException: Object reference not set to an instance of an object.</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="flex flex-col gap-2">
+                                                    <p class="font-mono text-xs text-destructive">System.NullReferenceException: Object reference not set to an instance of an object.</p>
+                                                    <RzTrace>
+                                                        <a href="#Seeder/Program.cs:27">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>SeedUsers in Seeder/Program.cs:27</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <a href="#Seeder/Program.cs:51">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>Main in Seeder/Program.cs:51</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.Layers" /></TraceIcon>
+                                                                    <TraceTitle>4 framework frames</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <ol class="flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
+                                                                    <li class="whitespace-nowrap">at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)</li>
+                                                                    <li class="whitespace-nowrap">at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</li>
+                                                                    <li class="whitespace-nowrap">at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)</li>
+                                                                    <li class="whitespace-nowrap">at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)</li>
+                                                                </ol>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Ran dotnet ef database update</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzCodeBlock Size="CodeBlockSize.Small">
+                                                        <CodeBlockContent Wrap Code="@_migrate" class="max-h-64" />
+                                                    </RzCodeBlock>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                        <TraceTitle>Failed: System.NullReferenceException: Object reference not set to an instance of an object.</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent class="flex flex-col gap-2">
+                                                    <p class="font-mono text-xs text-destructive">System.NullReferenceException: Object reference not set to an instance of an object.</p>
+                                                    <RzTrace>
+                                                        <a href="#Seeder/Program.cs:27">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>SeedUsers in Seeder/Program.cs:27</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <a href="#Seeder/Program.cs:51">
+                                                            <TraceLine>
+                                                                <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                <TraceTitle>Main in Seeder/Program.cs:51</TraceTitle>
+                                                            </TraceLine>
+                                                        </a>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.Layers" /></TraceIcon>
+                                                                    <TraceTitle>4 framework frames</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <ol class="flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
+                                                                    <li class="whitespace-nowrap">at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)</li>
+                                                                    <li class="whitespace-nowrap">at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</li>
+                                                                    <li class="whitespace-nowrap">at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)</li>
+                                                                    <li class="whitespace-nowrap">at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)</li>
+                                                                </ol>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>The migrations ran, but the seed failed in SeedUsers. One fixture has no profile, so profile.Email is null.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Reset the database and seed it.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Ran dotnet ef database update&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                        &lt;CodeBlockContent Wrap Code=&quot;@@_migrate&quot; class=&quot;max-h-64&quot; /&gt;
+                                    &lt;/RzCodeBlock&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                            &lt;TraceCollapsible DefaultOpen&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Failed: System.NullReferenceException: Object reference not set to an instance of an object.&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent class=&quot;flex flex-col gap-2&quot;&gt;
+                                    &lt;p class=&quot;font-mono text-xs text-destructive&quot;&gt;System.NullReferenceException: Object reference not set to an instance of an object.&lt;/p&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;a href=&quot;#Seeder/Program.cs:27&quot;&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;SeedUsers in Seeder/Program.cs:27&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                        &lt;/a&gt;
+                                        &lt;a href=&quot;#Seeder/Program.cs:51&quot;&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;Main in Seeder/Program.cs:51&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                        &lt;/a&gt;
+                                        &lt;TraceCollapsible&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Layers&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;4 framework frames&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;ol class=&quot;flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs&quot;&gt;
+                                                    &lt;li class=&quot;whitespace-nowrap&quot;&gt;at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&lt;/li&gt;
+                                                    &lt;li class=&quot;whitespace-nowrap&quot;&gt;at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&lt;/li&gt;
+                                                    &lt;li class=&quot;whitespace-nowrap&quot;&gt;at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)&lt;/li&gt;
+                                                    &lt;li class=&quot;whitespace-nowrap&quot;&gt;at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&lt;/li&gt;
+                                                &lt;/ol&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;The migrations ran, but the seed failed in SeedUsers. One fixture has no profile, so profile.Email is null.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+
+                @@code {
+                    private const string _migrate = &quot;&quot;&quot;
+                        Build started...
+                        Build succeeded.
+                        Applying migration '20260912_Init'.
+                        Applying migration '20260920_AddProfiles'.
+                        Done.
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Split the trace on the server. The first line is the exception. A frame with <code>in &lt;file&gt;:line &lt;n&gt;</code> comes from code with symbols, usually yours; the rest are framework frames.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.CSharp" ViewerTitle="Splitting the frames" class="mb-10">
+                var lines = exception.ToString().Split('\n', StringSplitOptions.TrimEntries);
+                var frames = lines.Skip(1).Where(l =&gt; l.StartsWith(&quot;at &quot;)).ToList();
+                var appFrames = frames.Where(l =&gt; l.Contains(&quot; in &quot;) &amp;&amp; !l.StartsWith(&quot;at System.&quot;) &amp;&amp; !l.StartsWith(&quot;at Microsoft.&quot;)).ToList();
+                var frameworkFrames = frames.Except(appFrames).ToList();
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Frame Links" class="scroll-mt-20">Frame Links</RzHeading>
+
+                <RzParagraph>
+                    Point each frame link wherever opening a file makes sense in your app: an editor URL, a source browser, or an htmx request that loads the file into a panel. The example links to a fragment.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-sm p-8 text-sm">
+                        <div x-data="previewFit" class="w-full">
+                            <RzTrace class="max-w-sm">
+                                <TraceCollapsible DefaultOpen>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine Status="TraceStatus.Error">
+                                            <TraceIcon><Blazicon Svg="Lucide.CircleX" /></TraceIcon>
+                                            <TraceTitle>Failed: System.NullReferenceException: Object reference not set to an instance of an object.</TraceTitle>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent class="flex flex-col gap-2">
+                                        <p class="font-mono text-xs text-destructive">System.NullReferenceException: Object reference not set to an instance of an object.</p>
+                                        <RzTrace>
+                                            <a href="#Billing/InvoiceFormatter.cs:42">
+                                                <TraceLine>
+                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                    <TraceTitle>Format in Billing/InvoiceFormatter.cs:42</TraceTitle>
+                                                </TraceLine>
+                                            </a>
+                                            <a href="#Components/InvoiceRow.razor:18">
+                                                <TraceLine>
+                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                    <TraceTitle>BuildRenderTree in Components/InvoiceRow.razor:18</TraceTitle>
+                                                </TraceLine>
+                                            </a>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Layers" /></TraceIcon>
+                                                        <TraceTitle>3 framework frames</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <ol class="flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
+                                                        <li class="whitespace-nowrap">at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception&amp; renderFragmentException)</li>
+                                                        <li class="whitespace-nowrap">at Microsoft.AspNetCore.Components.RenderTree.Renderer.RenderInExistingBatch(RenderQueueEntry renderQueueEntry)</li>
+                                                        <li class="whitespace-nowrap">at Microsoft.AspNetCore.Components.RenderTree.Renderer.ProcessRenderQueue()</li>
+                                                    </ol>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                            </RzTrace>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace class=&quot;max-w-sm&quot;&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleX&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Failed: System.NullReferenceException: Object reference not set to an instance of an object.&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent class=&quot;flex flex-col gap-2&quot;&gt;
+                            &lt;p class=&quot;font-mono text-xs text-destructive&quot;&gt;System.NullReferenceException: Object reference not set to an instance of an object.&lt;/p&gt;
+                            &lt;RzTrace&gt;
+                                &lt;a href=&quot;#Billing/InvoiceFormatter.cs:42&quot;&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Format in Billing/InvoiceFormatter.cs:42&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/a&gt;
+                                &lt;a href=&quot;#Components/InvoiceRow.razor:18&quot;&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;BuildRenderTree in Components/InvoiceRow.razor:18&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/a&gt;
+                                &lt;TraceCollapsible&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Layers&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;3 framework frames&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        &lt;ol class=&quot;flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs&quot;&gt;
+                                            &lt;li class=&quot;whitespace-nowrap&quot;&gt;at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception&amp;amp; renderFragmentException)&lt;/li&gt;
+                                            &lt;li class=&quot;whitespace-nowrap&quot;&gt;at Microsoft.AspNetCore.Components.RenderTree.Renderer.RenderInExistingBatch(RenderQueueEntry renderQueueEntry)&lt;/li&gt;
+                                            &lt;li class=&quot;whitespace-nowrap&quot;&gt;at Microsoft.AspNetCore.Components.RenderTree.Renderer.ProcessRenderQueue()&lt;/li&gt;
+                                        &lt;/ol&gt;
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Don't send raw exception text to people who shouldn't see it. Stack traces reveal paths and type names, so render this only for developers, or in development, and log the full exception on the server either way.
+                </RzParagraph>
+                <RzParagraph>
+                    The exception text goes through Razor's encoding like any other string, so it can't inject markup.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The exception line and the framework frames are disclosure buttons with <code>aria-expanded</code>. Frame links are ordinary links named by their method, file and line. The frames list scrolls sideways instead of wrapping, so long lines stay readable.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>, <a href="/components/code-block">Code Block</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _migrate = """
+        Build started...
+        Build succeeded.
+        Applying migration '20260912_Init'.
+        Applying migration '20260920_AddProfiles'.
+        Done.
+        """;
+}

@@ -20,6 +20,8 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Added
 
+- **Dropdown Menu checkbox and radio items:** `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` and `DropdownMenuRadioItem`. Picking one updates its checked state in place and dispatches `rz:dropdown-menu:checked-change` (`{ itemId, value, checked }`) or `rz:dropdown-menu:value-change` (`{ group, value, text }`), from submenus too.
+- **AI Elements docs:** a new sidebar section with 20 recipes for agent and chat interfaces, built from existing components: Chain of Thought, Chat, Checkpoint, Confirmation, Context, File Tree, Inline Citation, Model Selector, Plan, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Suggestion, Task, Terminal, Test Results and Tool. Each page has a working example and notes on rendering it from the server with htmx.
 - **Twelve components ported from shadcn/ui**, each with a docs page and bUnit and runtime tests:
   - **`RzContextMenu`**: a menu that opens at the pointer on right-click, long-press, or the ContextMenu key or Shift+F10. It supports checkbox and radio items, submenus with a pointer grace area, typeahead, shortcuts and destructive items. It dispatches `rz:context-menu:select` (cancelable), `checked-change`, `value-change` and `open-change`.
   - **`RzHoverCard`**: a preview card for a link that opens on hover or focus after a delay and stays open while the pointer is on it. Taps on touch screens follow the link.

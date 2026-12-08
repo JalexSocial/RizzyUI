@@ -185,6 +185,9 @@ public partial class RzTheme
         DropdownMenuContent = RizzyUI.DropdownMenuContent.DefaultDescriptor;
         DropdownMenuGroup = RizzyUI.DropdownMenuGroup.DefaultDescriptor;
         DropdownMenuItem = RizzyUI.DropdownMenuItem.DefaultDescriptor;
+        DropdownMenuCheckboxItem = RizzyUI.DropdownMenuCheckboxItem.DefaultDescriptor;
+        DropdownMenuRadioGroup = RizzyUI.DropdownMenuRadioGroup.DefaultDescriptor;
+        DropdownMenuRadioItem = RizzyUI.DropdownMenuRadioItem.DefaultDescriptor;
         DropdownMenuLabel = RizzyUI.DropdownMenuLabel.DefaultDescriptor;
         DropdownMenuSeparator = RizzyUI.DropdownMenuSeparator.DefaultDescriptor;
         DropdownMenuShortcut = RizzyUI.DropdownMenuShortcut.DefaultDescriptor;
