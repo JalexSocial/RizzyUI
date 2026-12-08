@@ -1,0 +1,648 @@
+@page "/ai-elements/chat"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Chat</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Chat</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Chat" class="scroll-mt-20">Chat</RzHeading>
+
+            <RzParagraph class="lead">
+                A whole conversation with an agent: a header, the messages, and a message box at the bottom. Each reply can show the agent's thinking and the commands it ran before its answer, and the view keeps the newest question in sight as the reply grows.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Chat is a recipe that puts the other AI Elements together. The conversation is a <a href="/components/message-scroller">Message Scroller</a> of <a href="/components/message">Message</a>s; replies use <a href="/ai-elements/reasoning">Reasoning</a> and <a href="/ai-elements/tool">Tool</a> lines and <a href="/components/markdown">Markdown</a>; the box is a <a href="/ai-elements/prompt-input">Prompt Input</a>; and the empty state is <a href="/components/empty">Empty</a>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The message box is filled in with the next message of a short script. Press <em>Send</em> to play each turn, and the reset button to start again. Anything else you type gets a canned answer.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full">
+                        <div x-data="aiScript" data-ai-start="0" class="flex h-[50rem] w-full flex-col gap-4">
+                            <div class="flex items-start justify-between gap-4 p-8 pb-4">
+                                <div class="flex flex-col gap-1">
+                                    <div class="font-medium">New Thread</div>
+                                    <div class="text-sm text-muted-foreground">Ask the agent to change your code.</div>
+                                </div>
+                                <RzTooltip>
+                                    <TooltipTrigger AsChild>
+                                        <RzButton Outline class="size-9 p-0" aria-label="Reset conversation" x-on:click="reset" x-bind:disabled="playing"><Blazicon Svg="Lucide.RotateCw" /></RzButton>
+                                    </TooltipTrigger>
+                                    <TooltipContent>Reset conversation</TooltipContent>
+                                </RzTooltip>
+                            </div>
+                            <div class="min-h-0 flex-1">
+                                <RzEmpty class="h-full" x-show="pristine">
+                                    <EmptyHeader>
+                                        <EmptyMedia Variant="EmptyMediaVariant.Icon">
+                                            <Blazicon Svg="Lucide.MessageCircleDashed" />
+                                        </EmptyMedia>
+                                        <EmptyTitle>What should we build?</EmptyTitle>
+                                        <EmptyDescription>Ask for a change and the agent works through it here.</EmptyDescription>
+                                    </EmptyHeader>
+                                </RzEmpty>
+                                <RzMessageScroller class="h-full" x-show="started" x-cloak>
+                                    <MessageScrollerViewport>
+                                        <MessageScrollerContent data-ai-stage class="gap-6 px-8 py-0"></MessageScrollerContent>
+                                    </MessageScrollerViewport>
+                                    <MessageScrollerButton />
+                                </RzMessageScroller>
+                            </div>
+                            <div class="p-8 pt-0">
+                                <EditForm Model="_model" class="w-full" x-on:submit="send">
+                                    <RzInputGroup>
+                                        <InputGroupTextarea For="@(() => _model.Message)" Placeholder="Ask the agent..." aria-label="Message" class="min-h-14" data-ai-prompt-field x-on:keydown="onKeydown" />
+                                        <InputGroupAddon Align="InputGroupAddonAlign.BlockEnd" class="pt-1">
+                                            <RzDropdownMenu Anchor="AnchorPoint.TopStart">
+                                                <DropdownMenuTrigger AsChild>
+                                                    <InputGroupButton Variant="ThemeVariant.Default" Outline Size="InputGroupButtonSize.IconSmall" type="button" aria-label="Add context"><Blazicon Svg="Lucide.Plus" /></InputGroupButton>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent class="w-44">
+                                                    <DropdownMenuItem Icon="Lucide.Paperclip">Add Photos &amp; Files</DropdownMenuItem>
+                                                    <DropdownMenuSeparator />
+                                                    <DropdownMenuItem Icon="Lucide.Telescope">Deep Research</DropdownMenuItem>
+                                                    <DropdownMenuItem Icon="Lucide.Globe">Web Search</DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </RzDropdownMenu>
+                                            <InputGroupButton Variant="ThemeVariant.Primary" Size="InputGroupButtonSize.IconSmall" class="ml-auto" type="submit"><Blazicon Svg="Lucide.ArrowUp" /><span class="sr-only">Send</span></InputGroupButton>
+                                        </InputGroupAddon>
+                                    </RzInputGroup>
+                                </EditForm>
+                            </div>
+                            <template data-ai-fallback-user>
+                                <MessageScrollerItem ScrollAnchor>
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                                <BubbleContent><span data-ai-text></span></BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-fallback-reply>
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent>
+                                            <p>This example only knows its scripted messages. Press reset to start over.</p>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="u1" data-ai-user data-ai-prompt="Add a dark mode toggle to the settings page.">
+                                <MessageScrollerItem ScrollAnchor>
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                                <BubbleContent>Add a dark mode toggle to the settings page.</BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a1" data-ai-delay="400">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible DefaultOpen>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                            <TraceTitle>Thinking</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        <span data-ai-type>The settings page has an Appearance section. RizzyUI ships a dark mode toggle, so I need to check the theme provider is set up in App.razor first.</span>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a1" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The settings page has an Appearance section. RizzyUI ships a dark mode toggle, so I need to check the theme provider is set up in App.razor first.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceLine Status="TraceStatus.Running">
+                                                    <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                    <TraceTitle>Running grep -n RzThemeProvider Components/App.razor</TraceTitle>
+                                                </TraceLine>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a1" data-ai-delay="800">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The settings page has an Appearance section. RizzyUI ships a dark mode toggle, so I need to check the theme provider is set up in App.razor first.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran grep -n RzThemeProvider Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_grep" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a1" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The settings page has an Appearance section. RizzyUI ships a dark mode toggle, so I need to check the theme provider is set up in App.razor first.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran grep -n RzThemeProvider Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_grep" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                            <RzMarkdown Content="@_reply1" ProseWidth="ProseWidth.Full" class="prose-sm" />
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="u2" data-ai-wait data-ai-user data-ai-prompt="Make it follow the system setting.">
+                                <MessageScrollerItem ScrollAnchor>
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                                <BubbleContent>Make it follow the system setting.</BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a2" data-ai-delay="400">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible DefaultOpen>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                            <TraceTitle>Thinking</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        <span data-ai-type>The provider defaults to light. Starting from the system setting means changing its default.</span>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a2" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The provider defaults to light. Starting from the system setting means changing its default.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceLine Status="TraceStatus.Running">
+                                                    <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                    <TraceTitle>Running sed -n 14p Components/App.razor</TraceTitle>
+                                                </TraceLine>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a2" data-ai-delay="800">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The provider defaults to light. Starting from the system setting means changing its default.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran sed -n 14p Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_sed" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a2" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Thought</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent class="whitespace-pre-wrap">
+                                                        The provider defaults to light. Starting from the system setting means changing its default.
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran sed -n 14p Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_sed" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                            <RzMarkdown Content="@_reply2" ProseWidth="ProseWidth.Full" class="prose-sm" />
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="u3" data-ai-wait data-ai-user data-ai-prompt="Build it for release.">
+                                <MessageScrollerItem ScrollAnchor>
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                                <BubbleContent>Build it for release.</BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a3" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceLine Status="TraceStatus.Running">
+                                                    <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                    <TraceTitle>Running dotnet build -c Release</TraceTitle>
+                                                </TraceLine>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a3" data-ai-delay="800">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran dotnet build -c Release</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_build" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                            <template data-ai-step data-ai-key="a3" data-ai-delay="300">
+                                <MessageScrollerItem>
+                                    <RzMessage>
+                                        <MessageContent class="gap-3">
+                                            <RzTrace>
+                                                <TraceCollapsible>
+                                                    <TraceCollapsibleTrigger>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Terminal" /></TraceIcon>
+                                                            <TraceTitle>Ran dotnet build -c Release</TraceTitle>
+                                                        </TraceLine>
+                                                    </TraceCollapsibleTrigger>
+                                                    <TraceCollapsibleContent>
+                                                        <RzCodeBlock Size="CodeBlockSize.Small">
+                                                            <CodeBlockContent Wrap Code="@_build" class="max-h-64" />
+                                                        </RzCodeBlock>
+                                                    </TraceCollapsibleContent>
+                                                </TraceCollapsible>
+                                            </RzTrace>
+                                            <RzMarkdown Content="@_reply3" ProseWidth="ProseWidth.Full" class="prose-sm" />
+                                        </MessageContent>
+                                    </RzMessage>
+                                </MessageScrollerItem>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div class=&quot;flex h-[50rem] w-full flex-col gap-4&quot;&gt;
+                    &lt;div class=&quot;flex items-start justify-between gap-4 p-8 pb-4&quot;&gt;
+                        &lt;div class=&quot;flex flex-col gap-1&quot;&gt;
+                            &lt;div class=&quot;font-medium&quot;&gt;New Thread&lt;/div&gt;
+                            &lt;div class=&quot;text-sm text-muted-foreground&quot;&gt;Ask the agent to change your code.&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;RzTooltip&gt;
+                            &lt;TooltipTrigger AsChild&gt;
+                                &lt;RzButton Outline class=&quot;size-9 p-0&quot; aria-label=&quot;Reset conversation&quot; hx-post=&quot;/threads/new&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.RotateCw&quot; /&gt;&lt;/RzButton&gt;
+                            &lt;/TooltipTrigger&gt;
+                            &lt;TooltipContent&gt;Reset conversation&lt;/TooltipContent&gt;
+                        &lt;/RzTooltip&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;min-h-0 flex-1&quot;&gt;
+                        &lt;RzMessageScroller class=&quot;h-full&quot;&gt;
+                            &lt;MessageScrollerViewport&gt;
+                                &lt;MessageScrollerContent class=&quot;gap-6 px-8 py-0&quot;&gt;
+                                    &lt;MessageScrollerItem ScrollAnchor&gt;
+                                        &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                                            &lt;MessageContent&gt;
+                                                &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                                                    &lt;BubbleContent&gt;Add a dark mode toggle to the settings page.&lt;/BubbleContent&gt;
+                                                &lt;/RzBubble&gt;
+                                            &lt;/MessageContent&gt;
+                                        &lt;/RzMessage&gt;
+                                    &lt;/MessageScrollerItem&gt;
+                                    &lt;MessageScrollerItem&gt;
+                                        &lt;RzMessage&gt;
+                                            &lt;MessageContent class=&quot;gap-3&quot;&gt;
+                                                &lt;RzTrace&gt;
+                                                    &lt;TraceCollapsible&gt;
+                                                        &lt;TraceCollapsibleTrigger&gt;
+                                                            &lt;TraceLine&gt;
+                                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                                                &lt;TraceTitle&gt;Thought&lt;/TraceTitle&gt;
+                                                            &lt;/TraceLine&gt;
+                                                        &lt;/TraceCollapsibleTrigger&gt;
+                                                        &lt;TraceCollapsibleContent class=&quot;whitespace-pre-wrap&quot;&gt;
+                                                            The settings page has an Appearance section. RizzyUI ships a dark mode toggle, so I need to check the theme provider is set up in App.razor first.
+                                                        &lt;/TraceCollapsibleContent&gt;
+                                                    &lt;/TraceCollapsible&gt;
+                                                    &lt;TraceCollapsible&gt;
+                                                        &lt;TraceCollapsibleTrigger&gt;
+                                                            &lt;TraceLine&gt;
+                                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Terminal&quot; /&gt;&lt;/TraceIcon&gt;
+                                                                &lt;TraceTitle&gt;Ran grep -n RzThemeProvider Components/App.razor&lt;/TraceTitle&gt;
+                                                            &lt;/TraceLine&gt;
+                                                        &lt;/TraceCollapsibleTrigger&gt;
+                                                        &lt;TraceCollapsibleContent&gt;
+                                                            &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                                                &lt;CodeBlockContent Wrap Code=&quot;@@_grep&quot; class=&quot;max-h-64&quot; /&gt;
+                                                            &lt;/RzCodeBlock&gt;
+                                                        &lt;/TraceCollapsibleContent&gt;
+                                                    &lt;/TraceCollapsible&gt;
+                                                &lt;/RzTrace&gt;
+                                                &lt;RzMarkdown Content=&quot;@@_reply1&quot; ProseWidth=&quot;ProseWidth.Full&quot; class=&quot;prose-sm&quot; /&gt;
+                                            &lt;/MessageContent&gt;
+                                        &lt;/RzMessage&gt;
+                                    &lt;/MessageScrollerItem&gt;
+                                &lt;/MessageScrollerContent&gt;
+                            &lt;/MessageScrollerViewport&gt;
+                            &lt;MessageScrollerButton /&gt;
+                        &lt;/RzMessageScroller&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;p-8 pt-0&quot;&gt;
+                        &lt;EditForm Model=&quot;_model&quot; class=&quot;w-full&quot; hx-post=&quot;/chat&quot; hx-target=&quot;previous [data-slot=message-scroller-content]&quot; hx-swap=&quot;beforeend&quot;&gt;
+                            &lt;RzInputGroup&gt;
+                                &lt;InputGroupTextarea For=&quot;@@(() =&gt; _model.Message)&quot; Placeholder=&quot;Ask the agent...&quot; aria-label=&quot;Message&quot; class=&quot;min-h-14&quot; /&gt;
+                                &lt;InputGroupAddon Align=&quot;InputGroupAddonAlign.BlockEnd&quot; class=&quot;pt-1&quot;&gt;
+                                    &lt;RzDropdownMenu Anchor=&quot;AnchorPoint.TopStart&quot;&gt;
+                                        &lt;DropdownMenuTrigger AsChild&gt;
+                                            &lt;InputGroupButton Variant=&quot;ThemeVariant.Default&quot; Outline Size=&quot;InputGroupButtonSize.IconSmall&quot; type=&quot;button&quot; aria-label=&quot;Add context&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Plus&quot; /&gt;&lt;/InputGroupButton&gt;
+                                        &lt;/DropdownMenuTrigger&gt;
+                                        &lt;DropdownMenuContent class=&quot;w-44&quot;&gt;
+                                            &lt;DropdownMenuItem Icon=&quot;Lucide.Paperclip&quot;&gt;Add Photos &amp;amp; Files&lt;/DropdownMenuItem&gt;
+                                            &lt;DropdownMenuSeparator /&gt;
+                                            &lt;DropdownMenuItem Icon=&quot;Lucide.Telescope&quot;&gt;Deep Research&lt;/DropdownMenuItem&gt;
+                                            &lt;DropdownMenuItem Icon=&quot;Lucide.Globe&quot;&gt;Web Search&lt;/DropdownMenuItem&gt;
+                                        &lt;/DropdownMenuContent&gt;
+                                    &lt;/RzDropdownMenu&gt;
+                                    &lt;InputGroupButton Variant=&quot;ThemeVariant.Primary&quot; Size=&quot;InputGroupButtonSize.IconSmall&quot; class=&quot;ml-auto&quot; type=&quot;submit&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.ArrowUp&quot; /&gt;&lt;span class=&quot;sr-only&quot;&gt;Send&lt;/span&gt;&lt;/InputGroupButton&gt;
+                                &lt;/InputGroupAddon&gt;
+                            &lt;/RzInputGroup&gt;
+                        &lt;/EditForm&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                @@code {
+                    private sealed class PromptModel
+                    {
+                        public string Message { get; set; } = &quot;&quot;;
+                    }
+
+                    private readonly PromptModel _model = new();
+
+                    private const string _grep = &quot;&quot;&quot;
+                        14:    &lt;RzThemeProvider&gt;
+                        &quot;&quot;&quot;;
+
+                    private const string _reply1 = &quot;&quot;&quot;
+                        Added a dark mode toggle to the settings page.
+
+                        - Put `&lt;RzDarkModeToggle /&gt;` next to the Appearance heading in `Components/Pages/Settings.razor`.
+                        - The theme provider in `App.razor` already sets the class on `&lt;html&gt;`, so nothing else changed.
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Layout" class="scroll-mt-20">Layout</RzHeading>
+
+                <RzParagraph>
+                    The chat is a column with a fixed height: the header, the scroller taking the rest of the space with <code>min-h-0 flex-1</code>, and the form. <code>min-h-0</code> matters; without it the scroller grows with its content instead of scrolling.
+                </RzParagraph>
+                <RzParagraph>
+                    Wrap each user message in a <code>MessageScrollerItem</code> with <code>ScrollAnchor</code>. When a new question arrives, the scroller lines it up near the top and lets the reply grow below it, instead of chasing the bottom of the reply.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Empty state" class="scroll-mt-20">Empty State</RzHeading>
+
+                <RzParagraph>
+                    Before the first message, show an <code>RzEmpty</code> in place of the scroller. It's a good spot for <a href="/ai-elements/suggestion">Suggestions</a> too.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Post the form with htmx and append the new user turn to the scroller content with <code>hx-swap="beforeend"</code>. Return the start of the reply in the same response, and stream the rest into it with server-sent events, re-rendering the reply's trace and text as parts arrive.
+                </RzParagraph>
+                <RzParagraph>
+                    Render the reply's markdown on the server with <code>RzMarkdown</code>, which sanitizes it, so model output can't inject scripts into the page.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The message scroller announces new messages through a polite live region and leaves focus where the person put it. The text area has an <code>aria-label</code>, and every icon-only button has one too. <kbd>Enter</kbd> sends and <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a new line.
+                </RzParagraph>
+                <RzParagraph>
+                    Disable the reset button while a reply is still being written, so a half-finished turn isn't left behind.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/message-scroller">Message Scroller</a>, <a href="/components/message">Message</a>, <a href="/components/trace">Trace</a>, <a href="/components/markdown">Markdown</a>, <a href="/components/input">Input Group</a>, <a href="/components/dropdown">Dropdown Menu</a>, <a href="/components/empty">Empty</a>, <a href="/components/tooltip">Tooltip</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _grep = """
+        14:    <RzThemeProvider>
+        """;
+
+    private const string _reply1 = """
+        Added a dark mode toggle to the settings page.
+
+        - Put `<RzDarkModeToggle />` next to the Appearance heading in `Components/Pages/Settings.razor`.
+        - The theme provider in `App.razor` already sets the class on `<html>`, so nothing else changed.
+        """;
+
+    private const string _sed = """
+            <RzThemeProvider>
+        """;
+
+    private const string _reply2 = """
+        The toggle now starts from the system setting and follows it until someone picks a theme by hand.
+        """;
+
+    private const string _build = """
+          Restore complete (0.5s)
+          Shop succeeded (7.1s) → bin/Release/net10.0/Shop.dll
+
+        Build succeeded in 7.9s
+        """;
+
+    private const string _reply3 = """
+        The release build succeeded with no warnings.
+        """;
+
+    private sealed class PromptModel
+    {
+        public string Message { get; set; } = "";
+    }
+
+    private readonly PromptModel _model = new();
+}

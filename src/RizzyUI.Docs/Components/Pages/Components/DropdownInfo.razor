@@ -226,6 +226,70 @@
                 </RzCodeViewer>
             </section>
 
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Checkbox and Radio Items" class="scroll-mt-20">Checkbox and Radio Items</RzHeading>
+
+                <RzParagraph>
+                    Menus can hold settings as well as actions. A <code>DropdownMenuCheckboxItem</code> turns something on or off, and <code>DropdownMenuRadioItem</code>s inside a <code>DropdownMenuRadioGroup</code> pick one value out of several. Each shows its state with a check or a dot, and picking one updates it in place.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex min-h-80 w-full items-start justify-center p-8">
+                        <RzDropdownMenu>
+                            <DropdownMenuTrigger AsChild>
+                                <RzButton Outline>View</RzButton>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent class="w-56">
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                                    <DropdownMenuCheckboxItem Value="status-bar" Checked>Status Bar</DropdownMenuCheckboxItem>
+                                    <DropdownMenuCheckboxItem Value="activity-bar">Activity Bar</DropdownMenuCheckboxItem>
+                                    <DropdownMenuCheckboxItem Value="panel" Disabled>Panel</DropdownMenuCheckboxItem>
+                                </DropdownMenuGroup>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                                    <DropdownMenuRadioGroup Name="panel-position" Value="bottom">
+                                        <DropdownMenuRadioItem Value="top">Top</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem Value="bottom">Bottom</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem Value="right">Right</DropdownMenuRadioItem>
+                                    </DropdownMenuRadioGroup>
+                                </DropdownMenuGroup>
+                            </DropdownMenuContent>
+                        </RzDropdownMenu>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzDropdownMenu&gt;
+                    &lt;DropdownMenuTrigger AsChild&gt;
+                        &lt;RzButton Outline&gt;View&lt;/RzButton&gt;
+                    &lt;/DropdownMenuTrigger&gt;
+                    &lt;DropdownMenuContent class=&quot;w-56&quot;&gt;
+                        &lt;DropdownMenuGroup&gt;
+                            &lt;DropdownMenuLabel&gt;Appearance&lt;/DropdownMenuLabel&gt;
+                            &lt;DropdownMenuCheckboxItem Value=&quot;status-bar&quot; Checked&gt;Status Bar&lt;/DropdownMenuCheckboxItem&gt;
+                            &lt;DropdownMenuCheckboxItem Value=&quot;activity-bar&quot;&gt;Activity Bar&lt;/DropdownMenuCheckboxItem&gt;
+                            &lt;DropdownMenuCheckboxItem Value=&quot;panel&quot; Disabled&gt;Panel&lt;/DropdownMenuCheckboxItem&gt;
+                        &lt;/DropdownMenuGroup&gt;
+                        &lt;DropdownMenuSeparator /&gt;
+                        &lt;DropdownMenuGroup&gt;
+                            &lt;DropdownMenuLabel&gt;Panel Position&lt;/DropdownMenuLabel&gt;
+                            &lt;DropdownMenuRadioGroup Name=&quot;panel-position&quot; Value=&quot;bottom&quot;&gt;
+                                &lt;DropdownMenuRadioItem Value=&quot;top&quot;&gt;Top&lt;/DropdownMenuRadioItem&gt;
+                                &lt;DropdownMenuRadioItem Value=&quot;bottom&quot;&gt;Bottom&lt;/DropdownMenuRadioItem&gt;
+                                &lt;DropdownMenuRadioItem Value=&quot;right&quot;&gt;Right&lt;/DropdownMenuRadioItem&gt;
+                            &lt;/DropdownMenuRadioGroup&gt;
+                        &lt;/DropdownMenuGroup&gt;
+                    &lt;/DropdownMenuContent&gt;
+                &lt;/RzDropdownMenu&gt;
+                </RzCodeViewer>
+
+                <RzParagraph>
+                    The menu doesn't post anything by itself. Listen for <code>rz:dropdown-menu:checked-change</code> and <code>rz:dropdown-menu:value-change</code> (see Events below) and send the change to your server with htmx, or keep it in your own Alpine state.
+                </RzParagraph>
+            </section>
+
             <!-- RzDropdownMenu Parameters -->
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="RzDropdownMenu Parameters" class="scroll-mt-20">
@@ -424,6 +488,52 @@
                 </div>
             </section>
 
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Checkbox and Radio Parameters" class="scroll-mt-20">Checkbox and Radio Item Parameters</RzHeading>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="DropdownMenuCheckboxItem Parameters" class="scroll-mt-20">DropdownMenuCheckboxItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's label.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Checked</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the item starts checked. The menu toggles it when it's picked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">An identifier sent with <code>rz:dropdown-menu:checked-change</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Text used for typeahead when the label isn't plain text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shows the item but skips it during keyboard movement and ignores clicks.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="DropdownMenuRadioGroup Parameters" class="scroll-mt-20">DropdownMenuRadioGroup</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The radio items, along with any labels or separators between them.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Name</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Names the group in <code>rz:dropdown-menu:value-change</code>. Falls back to the group's <code>id</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value of the item that starts checked.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <RzHeading Level="HeadingLevel.H3" QuickReferenceTitle="DropdownMenuRadioItem Parameters" class="scroll-mt-20">DropdownMenuRadioItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's label.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code> <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">Required</span></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value this item stands for.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono"></code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Text used for typeahead when the label isn't plain text.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shows the item but skips it during keyboard movement and ignores clicks.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
             <!-- DropdownMenuSeparator Parameters -->
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="DropdownMenuSeparator Parameters" class="scroll-mt-20">
@@ -577,8 +687,8 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                            <tr class="align-top"><td class="px-4 py-4"><code>Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the trigger, opens the menu. On a standard menu item, activates the item and closes the menu.</td></tr>
-                            <tr class="align-top"><td class="px-4 py-4"><code>Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the trigger, opens the menu.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code>Enter</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the trigger, opens the menu. On a standard menu item, activates the item and closes the menu. On a checkbox item, toggles it; on a radio item, checks it. Either way the menu closes.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code>Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the trigger, opens the menu. On a checkbox or radio item, picks it, like <code>Enter</code>.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code>ArrowDown</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the next enabled menu item.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code>ArrowUp</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the previous enabled menu item.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code>Home</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus to the first enabled menu item.</td></tr>
@@ -632,6 +742,28 @@
                 </RzCodeViewer>
             </section>
 
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Events" class="scroll-mt-20">Events</RzHeading>
+                <RzParagraph>
+                    Both events bubble from the menu's root element and are composed, so you can listen on the menu or any ancestor, including with <code>hx-trigger</code>. Picking a checkbox or radio item also closes the menu, like any other item.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="w-1/4 px-4 py-3">Event</th>
+                <th scope="col" class="w-1/3 px-4 py-3">Detail</th>
+                <th scope="col" class="px-4 py-3">When it fires</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:dropdown-menu:checked-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ itemId, value, checked }</code>: the item's id, its <code>Value</code> and its new state.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">After a checkbox item is toggled.</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">rz:dropdown-menu:value-change</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>{ group, value, text }</code>: the group's <code>Name</code> (or id), the new value and the picked item's text.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">After a different radio item is picked. Picking the item that's already checked does nothing.</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
 
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>

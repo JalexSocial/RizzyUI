@@ -1,0 +1,546 @@
+@page "/ai-elements/task"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Task</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Task</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Task" class="scroll-mt-20">Task</RzHeading>
+
+            <RzParagraph class="lead">
+                A line for one piece of work the agent is doing. The title says what it's doing, like <em>Updating the page metadata</em>, and opens into the steps it has taken so far. When the work is done, the title says what it did and the line folds away.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Task is a recipe built from <a href="/components/trace">Trace</a>: a <code>TraceCollapsible</code> whose trigger is the task and whose content lists the steps. A reply can hold several tasks in the same <code>RzTrace</code>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Add Open Graph metadata to the home page.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Updated the page metadata</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Added Open Graph defaults to App.razor and a title, description and image for the home page in Home.razor.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Add Open Graph metadata to the home page.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="500">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Finding the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceTitle>Searching for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Finding the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceTitle>Reading Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Finding the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceTitle>Reading Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Updating the page metadata</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceTitle>Editing Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Updating the page metadata</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceTitle>Editing Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Updated the page metadata</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Found the project files</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Searched for PageTitle</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Read Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Updated the page metadata</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/App.razor</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceTitle>Edited Components/Pages/Home.razor</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Added Open Graph defaults to App.razor and a title, description and image for the home page in Home.razor.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Add Open Graph metadata to the home page.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Found the project files&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceTitle&gt;Searched for PageTitle&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceTitle&gt;Read Components/App.razor&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceTitle&gt;Read Components/Pages/Home.razor&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Updated the page metadata&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceTitle&gt;Edited Components/App.razor&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceTitle&gt;Edited Components/Pages/Home.razor&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Added Open Graph defaults to App.razor and a title, description and image for the home page in Home.razor.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Task or Plan" class="scroll-mt-20">Task or Plan</RzHeading>
+
+                <RzParagraph>
+                    Both show steps, but they answer different questions. A <a href="/ai-elements/plan">Plan</a> says where the agent is going; a task says what it has done.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3"></th>
+                <th scope="col" class="px-4 py-3">Plan</th>
+                <th scope="col" class="px-4 py-3">Task</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Steps</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">All of them, from the start</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Each one, once the agent takes it</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Pending steps</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Yes, waiting their turn</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">None</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Title</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The goal and its progress</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">What the agent is doing, then what it did</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Per reply</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">One plan</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">One or more tasks, each closing when it's done</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Status" class="scroll-mt-20">Status</RzHeading>
+
+                <RzParagraph>
+                    The task's status comes from its steps: running while any step runs, failed if any step failed, and done otherwise. Change the title's tense with it.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Steps</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                <th scope="col" class="px-4 py-3">Title</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">A step is still running</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Running</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Updating the page metadata</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">A step failed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Error</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Failed to update the page metadata</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Every step is done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Updated the page metadata</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Give each task a stable id and render it as its own block. As steps arrive, swap the task by id; when a new task starts, append it to the trace with <code>hx-swap="beforeend"</code>. Render a running task open and a finished one closed.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each task is a disclosure button with <code>aria-expanded</code>. The verb in the title carries the state, so screen reader users know whether a task is still going without opening it.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

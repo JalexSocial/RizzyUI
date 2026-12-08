@@ -42,6 +42,273 @@ document.addEventListener('alpine:init', () => {
         };
     });
 
+    // Examples render inside a preview iframe that sizes itself once, on load. The AI Elements
+    // examples grow afterwards (a replay, an opened step, an attached file), so they grow the frame
+    // to fit. They never shrink it, so the page below doesn't jump while an example plays.
+    const growPreviewFrame = (el) => {
+        const frame = window.frameElement;
+        if (!frame || typeof ResizeObserver === 'undefined') return null;
+        const observer = new ResizeObserver(() => {
+            const needed = document.body.scrollHeight + 15;
+            if (needed > frame.getBoundingClientRect().height) frame.style.height = `${needed}px`;
+        });
+        observer.observe(el);
+        return observer;
+    };
+
+    // Grows the preview frame for a static AI Elements example whose collapsibles open after load.
+    Alpine.data('previewFit', () => {
+        let observer = null;
+        return {
+            init() { observer = growPreviewFrame(this.$el); },
+            destroy() { observer?.disconnect(); },
+        };
+    });
+
+    // Replays a scripted conversation for the AI Elements examples. The page renders the finished
+    // conversation; each <template data-ai-step> is one frame of the replay. A frame whose
+    // data-ai-key matches a rendered turn replaces it, so a turn can go from running to done. A
+    // frame marked data-ai-wait stops the replay until the person continues or picks a choice,
+    // and data-ai-when keeps a frame for one choice only. Text in [data-ai-type] is typed in.
+    Alpine.data('aiScript', () => {
+        let root = null;
+        let steps = [];
+        let run = 0;
+        let observer = null;
+        const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        return {
+            cursor: 0,
+            playing: false,
+            choice: '',
+            custom: 0,
+            init() {
+                root = this.$el;
+                observer = growPreviewFrame(root);
+                steps = Array.from(root.querySelectorAll('template[data-ai-step]'));
+                const start = root.dataset.aiStart;
+                this.cursor = start === undefined ? steps.length : Number(start);
+                this.syncPrompt();
+            },
+            syncPrompt() {
+                const field = root.querySelector('[data-ai-prompt-field]');
+                if (field) field.value = this.nextPrompt;
+            },
+            get done() { return !this.playing && this.cursor >= steps.length; },
+            get waiting() { return !this.playing && this.cursor < steps.length; },
+            get nextPrompt() { return steps[this.cursor]?.dataset.aiPrompt ?? ''; },
+            get atUserTurn() { return !this.playing && !!steps[this.cursor]?.hasAttribute('data-ai-user'); },
+            get pristine() { return this.cursor === 0 && this.custom === 0 && !this.playing; },
+            get started() { return !this.pristine; },
+            stage() { return root.querySelector('[data-ai-stage]'); },
+            clear() {
+                const stage = this.stage();
+                stage?.querySelectorAll(':scope > [data-ai-key]').forEach((node) => node.remove());
+                stage?.querySelectorAll(':scope > [data-ai-initial]').forEach((node) => node.remove());
+            },
+            reset() {
+                run++;
+                this.clear();
+                this.choice = '';
+                this.custom = 0;
+                this.cursor = 0;
+                this.playing = false;
+                this.syncPrompt();
+                root.dispatchEvent(new CustomEvent('ai-script:reset', { bubbles: true }));
+            },
+            replay() {
+                this.reset();
+                this.play();
+            },
+            choose(event) {
+                this.choice = event.currentTarget.dataset.aiChoice ?? '';
+                this.play();
+            },
+            restore(event) {
+                const turn = event.currentTarget.closest('[data-ai-key]');
+                if (!turn) return;
+                run++;
+                let next = turn.nextElementSibling;
+                while (next) {
+                    const after = next.nextElementSibling;
+                    if (next.hasAttribute('data-ai-key')) next.remove();
+                    next = after;
+                }
+                let last = -1;
+                steps.forEach((step, index) => { if (step.dataset.aiKey === turn.dataset.aiKey) last = index; });
+                this.cursor = last + 1;
+                this.playing = false;
+                this.syncPrompt();
+            },
+            async play() {
+                const token = ++run;
+                this.playing = true;
+                let first = true;
+                while (this.cursor < steps.length) {
+                    const step = steps[this.cursor];
+                    if (!first && step.hasAttribute('data-ai-wait')) break;
+                    first = false;
+                    this.cursor++;
+                    if (step.dataset.aiWhen && step.dataset.aiWhen !== this.choice) continue;
+                    await sleep(Number(step.dataset.aiDelay ?? 0));
+                    if (token !== run) return;
+                    await this.render(step, token);
+                    if (token !== run) return;
+                }
+                this.playing = false;
+                this.syncPrompt();
+            },
+            async render(step, token) {
+                const stage = this.stage();
+                if (!stage) return;
+                const fragment = step.content.cloneNode(true);
+                const node = fragment.firstElementChild;
+                if (!node) return;
+                node.dataset.aiKey = step.dataset.aiKey ?? String(steps.indexOf(step));
+                const typed = Array.from(fragment.querySelectorAll('[data-ai-type]'))
+                    .map((el) => el.querySelector(':scope > code') ?? el)
+                    .map((el) => [el, el.textContent]);
+                if (!reduceMotion()) typed.forEach(([el]) => { el.textContent = ''; });
+                const existing = Array.from(stage.children).find((child) => child.dataset.aiKey === node.dataset.aiKey);
+                if (existing) existing.replaceWith(fragment);
+                else stage.insertBefore(fragment, stage.querySelector(':scope > [data-message-scroller-spacer]'));
+                if (reduceMotion()) return;
+                for (const [el, text] of typed) {
+                    for (let i = 1; i <= text.length; i += 3) {
+                        if (token !== run) return;
+                        el.textContent = text.slice(0, i);
+                        await sleep(16);
+                    }
+                    el.textContent = text;
+                }
+            },
+            send(event) {
+                event.preventDefault();
+                if (this.playing) return;
+                const field = event.target.querySelector('textarea');
+                const text = (field?.value ?? '').trim();
+                if (!text) return;
+                if (text === this.nextPrompt) {
+                    if (field) field.value = '';
+                    this.play();
+                    return;
+                }
+                const user = root.querySelector('template[data-ai-fallback-user]');
+                const reply = root.querySelector('template[data-ai-fallback-reply]');
+                if (!user || !reply) return;
+                const fill = (template) => {
+                    const clone = template.cloneNode(true);
+                    clone.content.querySelectorAll('[data-ai-text]').forEach((el) => { el.textContent = text; });
+                    clone.dataset.aiKey = `custom-${Date.now()}-${template.hasAttribute('data-ai-fallback-user') ? 'u' : 'a'}`;
+                    return clone;
+                };
+                if (field) field.value = '';
+                this.custom++;
+                const token = ++run;
+                this.playing = true;
+                this.render(fill(user), token)
+                    .then(() => sleep(600))
+                    .then(() => token === run && this.render(fill(reply), token))
+                    .then(() => { if (token === run) this.playing = false; });
+            },
+            onKeydown(event) {
+                if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+                event.preventDefault();
+                event.target.form?.requestSubmit();
+            },
+            destroy() { run++; observer?.disconnect(); },
+        };
+    });
+
+    // The Prompt Input, Model Selector and Suggestion examples. Attached files become chips in the
+    // block-start addon, the menus write their choice into the trigger, Send is enabled once there
+    // is text, and a sent message (or a picked suggestion) shows as one turn with a canned reply.
+    Alpine.data('promptInputDemo', () => {
+        let root = null;
+        let observer = null;
+        return {
+            canSend: false,
+            fileCount: 0,
+            init() {
+                root = this.$el;
+                observer = growPreviewFrame(root);
+                this.canSend = (root.querySelector('textarea')?.value ?? '').trim().length > 0;
+            },
+            get hasFiles() { return this.fileCount > 0; },
+            get cannotSend() { return !this.canSend; },
+            onInput(event) { this.canSend = event.target.value.trim().length > 0; },
+            onKeydown(event) {
+                if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+                event.preventDefault();
+                event.target.form?.requestSubmit();
+            },
+            openFiles() { root.querySelector('input[type=file]')?.click(); },
+            onFiles(event) {
+                const list = root.querySelector('[data-attachments]');
+                const template = root.querySelector('template[data-attachment-template]');
+                if (!list || !template) return;
+                Array.from(event.target.files ?? []).forEach((file) => {
+                    const chip = template.content.cloneNode(true);
+                    chip.querySelectorAll('[data-attachment-name]').forEach((el) => { el.textContent = file.name; });
+                    chip.querySelectorAll('[data-attachment-remove]').forEach((el) => el.setAttribute('aria-label', `Remove ${file.name}`));
+                    list.appendChild(chip);
+                });
+                event.target.value = '';
+                this.fileCount = list.children.length;
+            },
+            removeFile(event) {
+                event.currentTarget.closest('[data-slot=attachment]')?.remove();
+                this.fileCount = root.querySelector('[data-attachments]')?.children.length ?? 0;
+                root.querySelector('textarea')?.focus();
+            },
+            onMenuChange(event) {
+                const { group, text } = event.detail ?? {};
+                root.querySelectorAll(`[data-menu-label="${group}"]`).forEach((el) => { el.textContent = text; });
+                root.querySelectorAll(`[data-menu-trigger="${group}"]`).forEach((el) => {
+                    el.setAttribute('aria-label', `${el.dataset.menuName}: ${text}`);
+                });
+            },
+            suggest(event) { this.showTurn(event.currentTarget.textContent.trim()); },
+            destroy() { observer?.disconnect(); },
+            submit(event) {
+                event.preventDefault();
+                const field = root.querySelector('textarea');
+                const text = (field?.value ?? '').trim();
+                if (!text) return;
+                if (field) field.value = '';
+                this.canSend = false;
+                const list = root.querySelector('[data-attachments]');
+                if (list) list.replaceChildren();
+                this.fileCount = 0;
+                this.showTurn(text);
+            },
+            showTurn(prompt) {
+                const stage = root.querySelector('[data-turn]');
+                const template = root.querySelector('template[data-turn-template]');
+                if (!stage || !template) return;
+                const reply = Array.from(root.querySelectorAll('[data-reply]'))
+                    .find((el) => el.textContent.trim() === prompt)?.dataset.reply ?? root.dataset.fallback ?? '';
+                const turn = template.content.cloneNode(true);
+                turn.querySelectorAll('[data-turn-prompt]').forEach((el) => { el.textContent = prompt; });
+                turn.querySelectorAll('[data-turn-reply]').forEach((el) => { el.textContent = reply; });
+                stage.replaceChildren(turn);
+            },
+        };
+    });
+
+    // The File Tree example: a clicked file becomes the current one.
+    Alpine.data('fileTreeDemo', () => {
+        let observer = null;
+        return {
+            init() { observer = growPreviewFrame(this.$el); },
+            destroy() { observer?.disconnect(); },
+            select(event) {
+                this.$root.querySelectorAll('[data-file][aria-current]').forEach((el) => el.removeAttribute('aria-current'));
+                event.currentTarget.setAttribute('aria-current', 'true');
+            },
+        };
+    });
+
     // The Questionnaire example: shows the submitted answers instead of leaving the page.
     Alpine.data('questionnaireDemo', () => ({
         summary: '',

@@ -1,0 +1,200 @@
+@page "/ai-elements/suggestion"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Suggestion</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Suggestion</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Suggestion" class="scroll-mt-20">Suggestion</RzHeading>
+
+            <RzParagraph class="lead">
+                A row of short prompts above the message box. Picking one sends it, so people can start without having to think of what to type. The row scrolls sideways when the suggestions don't fit.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Suggestion is a recipe built from <a href="/components/buttons">Button</a>: small outline buttons in a row that scrolls horizontally, with the scrollbar hidden and the edges fading out.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Pick a suggestion, or type your own message.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="promptInputDemo" data-fallback="This example only knows the suggestions. Pick one." class="mx-auto flex w-full max-w-lg flex-col gap-6 py-6 text-sm">
+                            <div data-turn class="empty:hidden"></div>
+                            <template data-turn-template>
+                                <div class="flex flex-col gap-4">
+                                    <RzMessage Align="MessageAlign.End">
+                                        <MessageContent>
+                                            <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                                <BubbleContent><span data-turn-prompt></span></BubbleContent>
+                                            </RzBubble>
+                                        </MessageContent>
+                                    </RzMessage>
+                                    <RzMessage>
+                                        <MessageContent>
+                                            <p data-turn-reply></p>
+                                        </MessageContent>
+                                    </RzMessage>
+                                </div>
+                            </template>
+                            <div class="flex flex-col gap-2">
+                                <div class="flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain">
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="I&#x27;d put an RzDarkModeToggle next to the Appearance heading in Settings.razor. Want me to add it?" x-on:click="suggest">Add a dark mode toggle</RzButton>
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="The build fails in Checkout.razor because cart isn&#x27;t declared. I can add the missing field." x-on:click="suggest">Fix the failing build</RzButton>
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="I&#x27;ll add bUnit tests for the required fields, the validation messages and a successful submit." x-on:click="suggest">Write tests for the form</RzButton>
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="Changing TargetFramework to net10.0 and updating the ASP.NET Core packages should cover it. I&#x27;ll run the tests afterwards." x-on:click="suggest">Upgrade to .NET 10</RzButton>
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="I&#x27;ll show a skeleton while the orders load and swap in the table when they arrive." x-on:click="suggest">Add a loading state</RzButton>
+                                    <RzButton Outline Size="Size.Small" class="shrink-0" data-reply="Two packages look unused: Newtonsoft.Json and Polly. Nothing references either one." x-on:click="suggest">Find unused packages</RzButton>
+                                </div>
+                                <EditForm Model="_model" x-on:submit="submit">
+                                    <RzInputGroup>
+                                        <InputGroupTextarea For="@(() => _model.Message)" Placeholder="Ask the agent to change your code..." class="p-3" x-on:input="onInput" x-on:keydown="onKeydown" />
+                                        <InputGroupAddon Align="InputGroupAddonAlign.BlockEnd">
+                                            <InputGroupButton Variant="ThemeVariant.Default" Outline Size="InputGroupButtonSize.IconSmall" class="rounded-full" type="button" aria-label="Attach files"><Blazicon Svg="Lucide.Plus" /></InputGroupButton>
+                                            <InputGroupButton Variant="ThemeVariant.Primary" Size="InputGroupButtonSize.IconSmall" class="ml-auto rounded-full" type="submit" aria-label="Send" disabled x-bind:disabled="cannotSend"><Blazicon Svg="Lucide.ArrowUp" /></InputGroupButton>
+                                        </InputGroupAddon>
+                                    </RzInputGroup>
+                                </EditForm>
+                            </div>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div x-data=&quot;promptInput&quot; data-fallback=&quot;This example only knows the suggestions. Pick one.&quot; class=&quot;mx-auto flex w-full max-w-lg flex-col gap-6 py-6 text-sm&quot;&gt;
+                    &lt;div data-turn class=&quot;empty:hidden&quot;&gt;&lt;/div&gt;
+                    &lt;template data-turn-template&gt;
+                        &lt;div class=&quot;flex flex-col gap-4&quot;&gt;
+                            &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                                &lt;MessageContent&gt;
+                                    &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                                        &lt;BubbleContent&gt;&lt;span data-turn-prompt&gt;&lt;/span&gt;&lt;/BubbleContent&gt;
+                                    &lt;/RzBubble&gt;
+                                &lt;/MessageContent&gt;
+                            &lt;/RzMessage&gt;
+                            &lt;RzMessage&gt;
+                                &lt;MessageContent&gt;
+                                    &lt;p data-turn-reply&gt;&lt;/p&gt;
+                                &lt;/MessageContent&gt;
+                            &lt;/RzMessage&gt;
+                        &lt;/div&gt;
+                    &lt;/template&gt;
+                    &lt;div class=&quot;flex flex-col gap-2&quot;&gt;
+                        &lt;div class=&quot;flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain&quot;&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;I&amp;#x27;d put an RzDarkModeToggle next to the Appearance heading in Settings.razor. Want me to add it?&quot; x-on:click=&quot;suggest&quot;&gt;Add a dark mode toggle&lt;/RzButton&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;The build fails in Checkout.razor because cart isn&amp;#x27;t declared. I can add the missing field.&quot; x-on:click=&quot;suggest&quot;&gt;Fix the failing build&lt;/RzButton&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;I&amp;#x27;ll add bUnit tests for the required fields, the validation messages and a successful submit.&quot; x-on:click=&quot;suggest&quot;&gt;Write tests for the form&lt;/RzButton&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;Changing TargetFramework to net10.0 and updating the ASP.NET Core packages should cover it. I&amp;#x27;ll run the tests afterwards.&quot; x-on:click=&quot;suggest&quot;&gt;Upgrade to .NET 10&lt;/RzButton&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;I&amp;#x27;ll show a skeleton while the orders load and swap in the table when they arrive.&quot; x-on:click=&quot;suggest&quot;&gt;Add a loading state&lt;/RzButton&gt;
+                            &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; data-reply=&quot;Two packages look unused: Newtonsoft.Json and Polly. Nothing references either one.&quot; x-on:click=&quot;suggest&quot;&gt;Find unused packages&lt;/RzButton&gt;
+                        &lt;/div&gt;
+                        &lt;EditForm Model=&quot;_model&quot; x-on:submit=&quot;submit&quot;&gt;
+                            &lt;RzInputGroup&gt;
+                                &lt;InputGroupTextarea For=&quot;@@(() =&gt; _model.Message)&quot; Placeholder=&quot;Ask the agent to change your code...&quot; class=&quot;p-3&quot; x-on:input=&quot;onInput&quot; x-on:keydown=&quot;onKeydown&quot; /&gt;
+                                &lt;InputGroupAddon Align=&quot;InputGroupAddonAlign.BlockEnd&quot;&gt;
+                                    &lt;InputGroupButton Variant=&quot;ThemeVariant.Default&quot; Outline Size=&quot;InputGroupButtonSize.IconSmall&quot; class=&quot;rounded-full&quot; type=&quot;button&quot; aria-label=&quot;Attach files&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.Plus&quot; /&gt;&lt;/InputGroupButton&gt;
+                                    &lt;InputGroupButton Variant=&quot;ThemeVariant.Primary&quot; Size=&quot;InputGroupButtonSize.IconSmall&quot; class=&quot;ml-auto rounded-full&quot; type=&quot;submit&quot; aria-label=&quot;Send&quot; disabled x-bind:disabled=&quot;cannotSend&quot;&gt;&lt;Blazicon Svg=&quot;Lucide.ArrowUp&quot; /&gt;&lt;/InputGroupButton&gt;
+                                &lt;/InputGroupAddon&gt;
+                            &lt;/RzInputGroup&gt;
+                        &lt;/EditForm&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                @@code {
+                    private sealed class PromptModel
+                    {
+                        public string Message { get; set; } = &quot;&quot;;
+                    }
+
+                    private readonly PromptModel _model = new();
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Each suggestion is a button that sends its own text, here with <code>hx-post</code> and <code>hx-vals</code>. Keep them short enough to scan, and phrase them the way a person would type them.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Suggestions" class="mb-10">
+                &lt;div class=&quot;flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain&quot;&gt;
+                    &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; hx-post=&quot;/chat&quot; hx-vals='{&quot;message&quot;: &quot;Add a dark mode toggle&quot;}'&gt;Add a dark mode toggle&lt;/RzButton&gt;
+                    &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; hx-post=&quot;/chat&quot; hx-vals='{&quot;message&quot;: &quot;Fix the failing build&quot;}'&gt;Fix the failing build&lt;/RzButton&gt;
+                    &lt;RzButton Outline Size=&quot;Size.Small&quot; class=&quot;shrink-0&quot; hx-post=&quot;/chat&quot; hx-vals='{&quot;message&quot;: &quot;Write tests for the form&quot;}'&gt;Write tests for the form&lt;/RzButton&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Scrolling" class="scroll-mt-20">Scrolling</RzHeading>
+
+                <RzParagraph>
+                    The row is <code>overflow-x-auto</code> with <code>scrollbar-none</code> and <code>scroll-fade-x</code>, which fades the edges only when there's more to scroll to. Add <code>shrink-0</code> to the buttons so they keep their width instead of squeezing, and <code>overscroll-x-contain</code> so a sideways swipe doesn't navigate the browser back.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Suggestions work best when they fit the moment: a few starters for an empty conversation, and follow-ups after a reply. Render them with each turn and swap the row out of band, or leave the row out once the conversation is under way.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Suggestions are ordinary buttons in the tab order, so keyboard users can reach the ones scrolled out of view; the row scrolls to keep the focused one visible. Their text is the label, so it's also exactly what gets sent.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/buttons">Button</a>, <a href="/components/input">Input Group</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private sealed class PromptModel
+    {
+        public string Message { get; set; } = "";
+    }
+
+    private readonly PromptModel _model = new();
+}

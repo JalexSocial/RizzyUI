@@ -1,0 +1,152 @@
+@page "/ai-elements/context"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Context</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Context</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Context" class="scroll-mt-20">Context</RzHeading>
+
+            <RzParagraph class="lead">
+                A small button that says how much of the model's context window the conversation has used, like <em>8% context</em>. Hover it to see the total against the limit and how the tokens split between input, output and reasoning.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Context is a recipe built from <a href="/components/hover-card">Hover Card</a>, <a href="/components/buttons">Button</a> and <a href="/components/progress">Progress</a>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Hover or focus the button.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex min-h-80 w-full justify-center py-12">
+                        <div x-data="previewFit" class="flex w-full justify-center">
+                            <RzHoverCard OpenDelay="10" CloseDelay="100">
+                                <HoverCardTrigger AsChild>
+                                    <RzButton Outline Size="Size.Small">8% context</RzButton>
+                                </HoverCardTrigger>
+                                <HoverCardContent class="flex w-64 flex-col gap-3">
+                                    <div class="flex items-center justify-between gap-3 text-sm">
+                                        <span class="font-medium">Context</span>
+                                        <span class="text-muted-foreground">10.7k / 128k</span>
+                                    </div>
+                                    <RzProgress Value="8" AriaLabel="Context used" />
+                                    <div class="flex flex-col gap-1 text-sm">
+                                        <div class="flex justify-between gap-3">
+                                            <span class="text-muted-foreground">Input</span>
+                                            <span>8.4k</span>
+                                        </div>
+                                        <div class="flex justify-between gap-3">
+                                            <span class="text-muted-foreground">Output</span>
+                                            <span>1.3k</span>
+                                        </div>
+                                        <div class="flex justify-between gap-3">
+                                            <span class="text-muted-foreground">Reasoning</span>
+                                            <span>980</span>
+                                        </div>
+                                    </div>
+                                </HoverCardContent>
+                            </RzHoverCard>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzHoverCard OpenDelay=&quot;10&quot; CloseDelay=&quot;100&quot;&gt;
+                    &lt;HoverCardTrigger AsChild&gt;
+                        &lt;RzButton Outline Size=&quot;Size.Small&quot;&gt;8% context&lt;/RzButton&gt;
+                    &lt;/HoverCardTrigger&gt;
+                    &lt;HoverCardContent class=&quot;flex w-64 flex-col gap-3&quot;&gt;
+                        &lt;div class=&quot;flex items-center justify-between gap-3 text-sm&quot;&gt;
+                            &lt;span class=&quot;font-medium&quot;&gt;Context&lt;/span&gt;
+                            &lt;span class=&quot;text-muted-foreground&quot;&gt;10.7k / 128k&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;RzProgress Value=&quot;8&quot; AriaLabel=&quot;Context used&quot; /&gt;
+                        &lt;div class=&quot;flex flex-col gap-1 text-sm&quot;&gt;
+                            &lt;div class=&quot;flex justify-between gap-3&quot;&gt;
+                                &lt;span class=&quot;text-muted-foreground&quot;&gt;Input&lt;/span&gt;
+                                &lt;span&gt;8.4k&lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class=&quot;flex justify-between gap-3&quot;&gt;
+                                &lt;span class=&quot;text-muted-foreground&quot;&gt;Output&lt;/span&gt;
+                                &lt;span&gt;1.3k&lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class=&quot;flex justify-between gap-3&quot;&gt;
+                                &lt;span class=&quot;text-muted-foreground&quot;&gt;Reasoning&lt;/span&gt;
+                                &lt;span&gt;980&lt;/span&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/HoverCardContent&gt;
+                &lt;/RzHoverCard&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Add up the token counts on the server and do the arithmetic there. Round the percentage for the button, and shorten big numbers so they stay readable: <em>10.7k</em> rather than <em>10,660</em>.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.CSharp" ViewerTitle="Formatting token counts" class="mb-10">
+                static string FormatTokens(int value) =&gt;
+                    value &lt; 1000 ? value.ToString() : $&quot;{value / 1000.0:0.#}k&quot;;
+
+                var used = usage.Input + usage.Output + usage.Reasoning;
+                var percent = (int)Math.Round(used * 100.0 / usage.Limit);
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Usage changes after every turn, so render the button with the reply and swap it in out of band (<code>hx-swap-oob</code>) when the turn finishes. Most model APIs report token usage with the final response; reasoning tokens are reported separately by models that think.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The hover card opens on hover and on keyboard focus, and closes with <kbd>Escape</kbd>. The button's own text carries the headline number, so people who never open the card still get it. The progress bar has an <code>AriaLabel</code> so it is announced as <em>Context used</em>.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/hover-card">Hover Card</a>, <a href="/components/buttons">Button</a>, <a href="/components/progress">Progress</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

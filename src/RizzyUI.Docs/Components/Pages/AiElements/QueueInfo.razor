@@ -1,0 +1,575 @@
+@page "/ai-elements/queue"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Queue</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Queue</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Queue" class="scroll-mt-20">Queue</RzHeading>
+
+            <RzParagraph class="lead">
+                The agent's to-do list, split into what's left and what's done. Items move from <em>to do</em> to <em>completed</em> as the agent works, and each section can be folded away.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Queue is a recipe built from <a href="/components/trace">Trace</a>: two <code>TraceCollapsible</code> sections, one for open items and one for finished ones, with a <code>TraceLine</code> per item.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Add dark mode to the settings page.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                                        <TraceTitle>4 completed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Dark mode is in. The toggle is under Settings, Appearance.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Add dark mode to the settings page.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="500">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListTodo" /></TraceIcon>
+                                                        <TraceTitle>4 to do</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListTodo" /></TraceIcon>
+                                                        <TraceTitle>3 to do</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                                        <TraceTitle>1 completed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListTodo" /></TraceIcon>
+                                                        <TraceTitle>2 to do</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                                        <TraceTitle>2 completed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListTodo" /></TraceIcon>
+                                                        <TraceTitle>1 to do</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDot" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                                        <TraceTitle>3 completed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                                        <TraceTitle>4 completed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a dark variant to the theme tokens</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Read the theme from a cookie</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Add a toggle to the settings page</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                            <TraceTitle>Check contrast on the charts</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Dark mode is in. The toggle is under Settings, Appearance.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Add dark mode to the settings page.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible DefaultOpen&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.ListChecks&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;4 completed&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Add a dark variant to the theme tokens&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Read the theme from a cookie&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Add a toggle to the settings page&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Check contrast on the charts&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Dark mode is in. The toggle is under Settings, Appearance.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Split the items by status and render a section for each group that isn't empty. The current item stays in the to-do section with a running status while the agent works on it.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Item</th>
+                <th scope="col" class="px-4 py-3">Section</th>
+                <th scope="col" class="px-4 py-3">Icon</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Not started</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">To do</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Circle</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Done</code></td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">In progress</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">To do</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CircleDot</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Running</code> while the agent works</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Finished</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Completed</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CircleCheck</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Done</code></td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Descriptions" class="scroll-mt-20">Descriptions</RzHeading>
+
+                <RzParagraph>
+                    When an item has more to say, make it a collapsible of its own with the detail in its content. Items without one stay plain lines.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-sm p-8 text-sm">
+                        <div x-data="previewFit" class="w-full">
+                            <RzTrace class="max-w-sm">
+                                <TraceCollapsible DefaultOpen>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine>
+                                            <TraceIcon><Blazicon Svg="Lucide.ListTodo" /></TraceIcon>
+                                            <TraceTitle>3 to do</TraceTitle>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent>
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                        <TraceTitle>Fix the focus ring on the select trigger</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    The field's overflow-hidden clips it.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceLine>
+                                                <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                <TraceTitle>Update the API baseline</TraceTitle>
+                                            </TraceLine>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.Circle" /></TraceIcon>
+                                                        <TraceTitle>Add tests for the combobox</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    Typing, clearing and keyboard selection.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                                <TraceCollapsible>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine>
+                                            <TraceIcon><Blazicon Svg="Lucide.ListChecks" /></TraceIcon>
+                                            <TraceTitle>2 completed</TraceTitle>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent>
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Write the upgrade guide</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    Cover the renamed parameters and the new data attributes.
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceLine>
+                                                <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                <TraceTitle>Add a changelog entry</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                            </RzTrace>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace class=&quot;max-w-sm&quot;&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.ListTodo&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;3 to do&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzTrace&gt;
+                                &lt;TraceCollapsible&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Fix the focus ring on the select trigger&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        The field's overflow-hidden clips it.
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Update the API baseline&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceCollapsible&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Circle&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Add tests for the combobox&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        Typing, clearing and keyboard selection.
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                    &lt;TraceCollapsible&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.ListChecks&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;2 completed&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzTrace&gt;
+                                &lt;TraceCollapsible&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;Write the upgrade guide&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        Cover the renamed parameters and the new data attributes.
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Add a changelog entry&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Agents usually rewrite the whole list each time they update it, so treat the latest version as the truth: render the queue from it and swap the block in by id. Earlier versions in the same turn can be ignored.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Each section is a disclosure button, and its title includes the count, so screen reader users hear <em>3 to do</em> before they open it. The icons are decorative.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

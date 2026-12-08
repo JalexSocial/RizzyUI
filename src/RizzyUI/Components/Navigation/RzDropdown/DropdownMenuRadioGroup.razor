@@ -1,0 +1,14 @@
+@namespace RizzyUI
+@inherits RzComponent<DropdownMenuRadioGroup.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 role="group" data-slot="dropdown-menu-radio-group" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 data-dropdown-menu-radio-group
+                 data-name="@Name"
+                 data-value="@Value">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

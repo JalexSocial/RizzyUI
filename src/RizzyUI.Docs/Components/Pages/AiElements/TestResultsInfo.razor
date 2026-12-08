@@ -1,0 +1,701 @@
+@page "/ai-elements/test-results"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Test Results</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Test Results</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Test Results" class="scroll-mt-20">Test Results</RzHeading>
+
+            <RzParagraph class="lead">
+                The result of a test run the agent started. The title says how it went, like <em>Ran 5 tests, 1 failed</em>, and opens into a line for each test file. Files with failures open on their own, and each failure opens into its error.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Test Results is a recipe built from <a href="/components/trace">Trace</a> and <a href="/components/code-block">Code Block</a>: a <code>TraceCollapsible</code> for the run, one per test file inside it, and one per failed test with the error in a code block.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Run the checkout tests.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.FlaskConical" /></TraceIcon>
+                                                        <TraceTitle>Ran 5 tests, 1 failed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>CartTests.cs, 3 tests</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AddsAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>RemovesAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AppliesADiscountCode</TraceTitle>
+                                                                    </TraceLine>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine Status="TraceStatus.Error">
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>PaymentTests.cs, 2 tests, 1 failed</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>ChargesTheSavedCard</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceCollapsible DefaultOpen>
+                                                                        <TraceCollapsibleTrigger>
+                                                                            <TraceLine Status="TraceStatus.Error">
+                                                                                <TraceIcon><Blazicon Svg="Lucide.X" /></TraceIcon>
+                                                                                <TraceTitle>RetriesADeclinedCard</TraceTitle>
+                                                                            </TraceLine>
+                                                                        </TraceCollapsibleTrigger>
+                                                                        <TraceCollapsibleContent>
+                                                                            <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                                <CodeBlockContent Wrap Code="@_retry" class="max-h-64" />
+                                                                            </RzCodeBlock>
+                                                                        </TraceCollapsibleContent>
+                                                                    </TraceCollapsible>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>One test failed. The payment client doesn't retry a declined card, so the second charge attempt never happens.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Run the checkout tests.</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceLine Status="TraceStatus.Running">
+                                                <TraceIcon><Blazicon Svg="Lucide.FlaskConical" /></TraceIcon>
+                                                <TraceTitle>Running dotnet test --filter Checkout</TraceTitle>
+                                            </TraceLine>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="1500">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.FlaskConical" /></TraceIcon>
+                                                        <TraceTitle>Ran 5 tests, 1 failed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>CartTests.cs, 3 tests</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AddsAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>RemovesAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AppliesADiscountCode</TraceTitle>
+                                                                    </TraceLine>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine Status="TraceStatus.Error">
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>PaymentTests.cs, 2 tests, 1 failed</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>ChargesTheSavedCard</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceCollapsible DefaultOpen>
+                                                                        <TraceCollapsibleTrigger>
+                                                                            <TraceLine Status="TraceStatus.Error">
+                                                                                <TraceIcon><Blazicon Svg="Lucide.X" /></TraceIcon>
+                                                                                <TraceTitle>RetriesADeclinedCard</TraceTitle>
+                                                                            </TraceLine>
+                                                                        </TraceCollapsibleTrigger>
+                                                                        <TraceCollapsibleContent>
+                                                                            <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                                <CodeBlockContent Wrap Code="@_retry" class="max-h-64" />
+                                                                            </RzCodeBlock>
+                                                                        </TraceCollapsibleContent>
+                                                                    </TraceCollapsible>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.FlaskConical" /></TraceIcon>
+                                                        <TraceTitle>Ran 5 tests, 1 failed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>CartTests.cs, 3 tests</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AddsAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>RemovesAnItem</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>AppliesADiscountCode</TraceTitle>
+                                                                    </TraceLine>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine Status="TraceStatus.Error">
+                                                                    <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                                    <TraceTitle>PaymentTests.cs, 2 tests, 1 failed</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <TraceLine>
+                                                                        <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                                        <TraceTitle>ChargesTheSavedCard</TraceTitle>
+                                                                    </TraceLine>
+                                                                    <TraceCollapsible DefaultOpen>
+                                                                        <TraceCollapsibleTrigger>
+                                                                            <TraceLine Status="TraceStatus.Error">
+                                                                                <TraceIcon><Blazicon Svg="Lucide.X" /></TraceIcon>
+                                                                                <TraceTitle>RetriesADeclinedCard</TraceTitle>
+                                                                            </TraceLine>
+                                                                        </TraceCollapsibleTrigger>
+                                                                        <TraceCollapsibleContent>
+                                                                            <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                                <CodeBlockContent Wrap Code="@_retry" class="max-h-64" />
+                                                                            </RzCodeBlock>
+                                                                        </TraceCollapsibleContent>
+                                                                    </TraceCollapsible>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>One test failed. The payment client doesn't retry a declined card, so the second charge attempt never happens.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Run the checkout tests.&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible DefaultOpen&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FlaskConical&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Ran 5 tests, 1 failed&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceCollapsible&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;CartTests.cs, 3 tests&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;RzTrace&gt;
+                                                    &lt;TraceLine&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;AddsAnItem&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                    &lt;TraceLine&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;RemovesAnItem&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                    &lt;TraceLine&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;AppliesADiscountCode&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                &lt;/RzTrace&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                        &lt;TraceCollapsible DefaultOpen&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;PaymentTests.cs, 2 tests, 1 failed&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;RzTrace&gt;
+                                                    &lt;TraceLine&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;ChargesTheSavedCard&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                    &lt;TraceCollapsible DefaultOpen&gt;
+                                                        &lt;TraceCollapsibleTrigger&gt;
+                                                            &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.X&quot; /&gt;&lt;/TraceIcon&gt;
+                                                                &lt;TraceTitle&gt;RetriesADeclinedCard&lt;/TraceTitle&gt;
+                                                            &lt;/TraceLine&gt;
+                                                        &lt;/TraceCollapsibleTrigger&gt;
+                                                        &lt;TraceCollapsibleContent&gt;
+                                                            &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                                                &lt;CodeBlockContent Wrap Code=&quot;@@_retry&quot; class=&quot;max-h-64&quot; /&gt;
+                                                            &lt;/RzCodeBlock&gt;
+                                                        &lt;/TraceCollapsibleContent&gt;
+                                                    &lt;/TraceCollapsible&gt;
+                                                &lt;/RzTrace&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;One test failed. The payment client doesn't retry a declined card, so the second charge attempt never happens.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+
+                @@code {
+                    private const string _retry = &quot;&quot;&quot;
+                        Assert.Equal() Failure: Values differ
+                        Expected: 2
+                        Actual:   1
+                           at Shop.Tests.PaymentTests.RetriesADeclinedCard() in PaymentTests.cs:line 58
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Count the tests on the server and build the titles from the counts. Leave out the parts that are zero: <em>5 tests</em> when everything passed, <em>5 tests, 1 failed</em> when something didn't.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Test</th>
+                <th scope="col" class="px-4 py-3">Icon</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                <th scope="col" class="px-4 py-3">Title</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Passed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Check</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The test name</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Failed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>X</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Error</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The test name, opening into the error</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Skipped</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>CircleDashed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Skipped, then the test name</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Suites" class="scroll-mt-20">Suites</RzHeading>
+
+                <RzParagraph>
+                    With several files, a run tells its story at three levels: the total, each file, and the tests in it. Open the files that have failures and leave the rest closed, so the problems are what people see first.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex w-full max-w-sm p-8 text-sm">
+                        <div x-data="previewFit" class="w-full">
+                            <RzTrace class="max-w-sm">
+                                <TraceCollapsible DefaultOpen>
+                                    <TraceCollapsibleTrigger>
+                                        <TraceLine Status="TraceStatus.Error">
+                                            <TraceIcon><Blazicon Svg="Lucide.FlaskConical" /></TraceIcon>
+                                            <TraceTitle>Ran 8 tests, 2 failed, 1 skipped</TraceTitle>
+                                        </TraceLine>
+                                    </TraceCollapsibleTrigger>
+                                    <TraceCollapsibleContent>
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                        <TraceTitle>AuthTests.cs, 3 tests</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                            <TraceTitle>LogsInWithValidCredentials</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                            <TraceTitle>RejectsAnInvalidPassword</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                            <TraceTitle>RefreshesAnExpiredToken</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                        <TraceTitle>UserApiTests.cs, 3 tests, 1 failed, 1 skipped</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                            <TraceTitle>CreatesAUser</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine Status="TraceStatus.Error">
+                                                                    <TraceIcon><Blazicon Svg="Lucide.X" /></TraceIcon>
+                                                                    <TraceTitle>UpdatesAUserProfile</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_update" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.CircleDashed" /></TraceIcon>
+                                                            <TraceTitle>Skipped DeletesAUser</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Error">
+                                                        <TraceIcon><Blazicon Svg="Lucide.FileCode" /></TraceIcon>
+                                                        <TraceTitle>DbTests.cs, 2 tests, 1 failed</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine>
+                                                            <TraceIcon><Blazicon Svg="Lucide.Check" /></TraceIcon>
+                                                            <TraceTitle>ConnectsToTheDatabase</TraceTitle>
+                                                        </TraceLine>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine Status="TraceStatus.Error">
+                                                                    <TraceIcon><Blazicon Svg="Lucide.X" /></TraceIcon>
+                                                                    <TraceTitle>TimesOutASlowQuery</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_timeout" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </TraceCollapsibleContent>
+                                </TraceCollapsible>
+                            </RzTrace>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzTrace class=&quot;max-w-sm&quot;&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FlaskConical&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Ran 8 tests, 2 failed, 1 skipped&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzTrace&gt;
+                                &lt;TraceCollapsible&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;AuthTests.cs, 3 tests&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        &lt;RzTrace&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;LogsInWithValidCredentials&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;RejectsAnInvalidPassword&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;RefreshesAnExpiredToken&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                        &lt;/RzTrace&gt;
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                                &lt;TraceCollapsible DefaultOpen&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;UserApiTests.cs, 3 tests, 1 failed, 1 skipped&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        &lt;RzTrace&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;CreatesAUser&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                            &lt;TraceCollapsible&gt;
+                                                &lt;TraceCollapsibleTrigger&gt;
+                                                    &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.X&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;UpdatesAUserProfile&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                &lt;/TraceCollapsibleTrigger&gt;
+                                                &lt;TraceCollapsibleContent&gt;
+                                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                                        &lt;CodeBlockContent Wrap Code=&quot;@@_update&quot; class=&quot;max-h-64&quot; /&gt;
+                                                    &lt;/RzCodeBlock&gt;
+                                                &lt;/TraceCollapsibleContent&gt;
+                                            &lt;/TraceCollapsible&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleDashed&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;Skipped DeletesAUser&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                        &lt;/RzTrace&gt;
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                                &lt;TraceCollapsible DefaultOpen&gt;
+                                    &lt;TraceCollapsibleTrigger&gt;
+                                        &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.FileCode&quot; /&gt;&lt;/TraceIcon&gt;
+                                            &lt;TraceTitle&gt;DbTests.cs, 2 tests, 1 failed&lt;/TraceTitle&gt;
+                                        &lt;/TraceLine&gt;
+                                    &lt;/TraceCollapsibleTrigger&gt;
+                                    &lt;TraceCollapsibleContent&gt;
+                                        &lt;RzTrace&gt;
+                                            &lt;TraceLine&gt;
+                                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Check&quot; /&gt;&lt;/TraceIcon&gt;
+                                                &lt;TraceTitle&gt;ConnectsToTheDatabase&lt;/TraceTitle&gt;
+                                            &lt;/TraceLine&gt;
+                                            &lt;TraceCollapsible&gt;
+                                                &lt;TraceCollapsibleTrigger&gt;
+                                                    &lt;TraceLine Status=&quot;TraceStatus.Error&quot;&gt;
+                                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.X&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;TraceTitle&gt;TimesOutASlowQuery&lt;/TraceTitle&gt;
+                                                    &lt;/TraceLine&gt;
+                                                &lt;/TraceCollapsibleTrigger&gt;
+                                                &lt;TraceCollapsibleContent&gt;
+                                                    &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                                        &lt;CodeBlockContent Wrap Code=&quot;@@_timeout&quot; class=&quot;max-h-64&quot; /&gt;
+                                                    &lt;/RzCodeBlock&gt;
+                                                &lt;/TraceCollapsibleContent&gt;
+                                            &lt;/TraceCollapsible&gt;
+                                        &lt;/RzTrace&gt;
+                                    &lt;/TraceCollapsibleContent&gt;
+                                &lt;/TraceCollapsible&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+
+                @@code {
+                    private const string _update = &quot;&quot;&quot;
+                        Assert.Equal() Failure: Values differ
+                        Expected: 200
+                        Actual:   500
+                           at Shop.Tests.UserApiTests.UpdatesAUserProfile() in UserApiTests.cs:line 45
+                        &quot;&quot;&quot;;
+
+                    private const string _timeout = &quot;&quot;&quot;
+                        Test exceeded the 5000 ms timeout.
+                           at Shop.Tests.DbTests.TimesOutASlowQuery() in DbTests.cs:line 22
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Have the agent's test tool run <code>dotnet test</code> with a TRX or JUnit logger and parse the file it writes, rather than scraping console output. That gives you each test's name, outcome and error message as data, ready to group by file and render.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The run, each file and each failure are disclosure buttons with <code>aria-expanded</code>. The counts are in the titles, and failed lines use <code>TraceStatus.Error</code> as well as an icon, so the result doesn't depend on color or icons alone.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>, <a href="/components/code-block">Code Block</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _retry = """
+        Assert.Equal() Failure: Values differ
+        Expected: 2
+        Actual:   1
+           at Shop.Tests.PaymentTests.RetriesADeclinedCard() in PaymentTests.cs:line 58
+        """;
+
+    private const string _update = """
+        Assert.Equal() Failure: Values differ
+        Expected: 200
+        Actual:   500
+           at Shop.Tests.UserApiTests.UpdatesAUserProfile() in UserApiTests.cs:line 45
+        """;
+
+    private const string _timeout = """
+        Test exceeded the 5000 ms timeout.
+           at Shop.Tests.DbTests.TimesOutASlowQuery() in DbTests.cs:line 22
+        """;
+}

@@ -1,0 +1,710 @@
+@page "/ai-elements/chain-of-thought"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>Chain of Thought</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Chain of Thought</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Chain of Thought" class="scroll-mt-20">Chain of Thought</RzHeading>
+
+            <RzParagraph class="lead">
+                A single summary line, such as <em>Researched in 3 steps</em>, that opens into the steps the agent took to get there. Each step is a line of its own, and a step can open again to show what it found: a log excerpt, a list of links, the files it matched.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>Chain of Thought is a recipe, not a component of its own. It is an <a href="/components/trace">Trace</a> whose only child is a <code>TraceCollapsible</code>; the steps are a second <code>RzTrace</code> inside its content. The details use <a href="/components/code-block">Code Block</a> and <a href="/components/badge">Badge</a>.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    The example replays a short conversation. The page renders the finished conversation on the server, and <em>Replay</em> steps through it again in the browser. The code shows the finished markup: what your server sends once the turn is done.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="aiScript" class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+                            <div data-ai-stage class="flex flex-col gap-4">
+                                <RzMessage data-ai-key="u" Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Why is the checkout deploy so slow?</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                                <RzMessage data-ai-key="a">
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Researched in 3 steps</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the web for image cache key</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <a href="https://learn.microsoft.com/aspnet/core/performance/caching/output" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Output caching | learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                    <a href="https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Caching dependencies | docs.github.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the code for CacheKey</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <div class="flex flex-wrap gap-1.5">
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Program.cs</RzBadge>
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Tools/OptimizeImages.cs</RzBadge>
+                                                                </div>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </div>
+                            <RzButton Outline Size="Size.Small" class="mt-auto self-start" x-show="done" x-on:click="replay">Replay</RzButton>
+                            <template data-ai-step data-ai-key="u">
+                                <RzMessage Align="MessageAlign.End">
+                                    <MessageContent>
+                                        <RzBubble Align="MessageAlign.End" Variant="BubbleVariant.Muted">
+                                            <BubbleContent>Why is the checkout deploy so slow?</BubbleContent>
+                                        </RzBubble>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                            <TraceTitle>Reading the build log for build #4821</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                            <TraceTitle>Searching the web for image cache key</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the web for image cache key</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <a href="https://learn.microsoft.com/aspnet/core/performance/caching/output" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Output caching | learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                    <a href="https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Caching dependencies | docs.github.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="400">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the web for image cache key</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <a href="https://learn.microsoft.com/aspnet/core/performance/caching/output" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Output caching | learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                    <a href="https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Caching dependencies | docs.github.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceLine Status="TraceStatus.Running">
+                                                            <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                            <TraceTitle>Searching the code for CacheKey</TraceTitle>
+                                                        </TraceLine>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="900">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible DefaultOpen>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine Status="TraceStatus.Running">
+                                                        <TraceIcon><Blazicon Svg="Lucide.LoaderCircle" class="animate-spin" /></TraceIcon>
+                                                        <TraceTitle>Researching</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the web for image cache key</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <a href="https://learn.microsoft.com/aspnet/core/performance/caching/output" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Output caching | learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                    <a href="https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Caching dependencies | docs.github.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the code for CacheKey</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <div class="flex flex-wrap gap-1.5">
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Program.cs</RzBadge>
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Tools/OptimizeImages.cs</RzBadge>
+                                                                </div>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                            <template data-ai-step data-ai-key="a" data-ai-delay="300">
+                                <RzMessage>
+                                    <MessageContent class="gap-4">
+                                        <RzTrace>
+                                            <TraceCollapsible>
+                                                <TraceCollapsibleTrigger>
+                                                    <TraceLine>
+                                                        <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                        <TraceTitle>Researched in 3 steps</TraceTitle>
+                                                    </TraceLine>
+                                                </TraceCollapsibleTrigger>
+                                                <TraceCollapsibleContent>
+                                                    <RzTrace>
+                                                        <TraceCollapsible DefaultOpen>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Read the build log for build #4821</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzCodeBlock Size="CodeBlockSize.Small">
+                                                                    <CodeBlockContent Wrap Code="@_buildLog" class="max-h-64" />
+                                                                </RzCodeBlock>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the web for image cache key</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <RzTrace>
+                                                                    <a href="https://learn.microsoft.com/aspnet/core/performance/caching/output" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Output caching | learn.microsoft.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                    <a href="https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows" target="_blank" rel="noreferrer">
+                                                                        <TraceLine>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.Globe" /></TraceIcon>
+                                                                            <TraceTitle>Caching dependencies | docs.github.com<span class="sr-only"> (opens in a new tab)</span></TraceTitle>
+                                                                            <TraceIcon><Blazicon Svg="Lucide.ArrowUpRight" /></TraceIcon>
+                                                                        </TraceLine>
+                                                                    </a>
+                                                                </RzTrace>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                        <TraceCollapsible>
+                                                            <TraceCollapsibleTrigger>
+                                                                <TraceLine>
+                                                                    <TraceIcon><Blazicon Svg="Lucide.CircleCheck" /></TraceIcon>
+                                                                    <TraceTitle>Searched the code for CacheKey</TraceTitle>
+                                                                </TraceLine>
+                                                            </TraceCollapsibleTrigger>
+                                                            <TraceCollapsibleContent>
+                                                                <div class="flex flex-wrap gap-1.5">
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Program.cs</RzBadge>
+                                                                    <RzBadge Variant="ThemeVariant.Secondary" class="font-mono">Tools/OptimizeImages.cs</RzBadge>
+                                                                </div>
+                                                            </TraceCollapsibleContent>
+                                                        </TraceCollapsible>
+                                                    </RzTrace>
+                                                </TraceCollapsibleContent>
+                                            </TraceCollapsible>
+                                        </RzTrace>
+                                        <p data-ai-type>Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.</p>
+                                    </MessageContent>
+                                </RzMessage>
+                            </template>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;RzMessage Align=&quot;MessageAlign.End&quot;&gt;
+                    &lt;MessageContent&gt;
+                        &lt;RzBubble Align=&quot;MessageAlign.End&quot; Variant=&quot;BubbleVariant.Muted&quot;&gt;
+                            &lt;BubbleContent&gt;Why is the checkout deploy so slow?&lt;/BubbleContent&gt;
+                        &lt;/RzBubble&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+                &lt;RzMessage&gt;
+                    &lt;MessageContent class=&quot;gap-4&quot;&gt;
+                        &lt;RzTrace&gt;
+                            &lt;TraceCollapsible&gt;
+                                &lt;TraceCollapsibleTrigger&gt;
+                                    &lt;TraceLine&gt;
+                                        &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                        &lt;TraceTitle&gt;Researched in 3 steps&lt;/TraceTitle&gt;
+                                    &lt;/TraceLine&gt;
+                                &lt;/TraceCollapsibleTrigger&gt;
+                                &lt;TraceCollapsibleContent&gt;
+                                    &lt;RzTrace&gt;
+                                        &lt;TraceCollapsible DefaultOpen&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;Read the build log for build #4821&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;RzCodeBlock Size=&quot;CodeBlockSize.Small&quot;&gt;
+                                                    &lt;CodeBlockContent Wrap Code=&quot;@@_buildLog&quot; class=&quot;max-h-64&quot; /&gt;
+                                                &lt;/RzCodeBlock&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                        &lt;TraceCollapsible&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;Searched the web for image cache key&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;RzTrace&gt;
+                                                    &lt;a href=&quot;https://learn.microsoft.com/aspnet/core/performance/caching/output&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+                                                        &lt;TraceLine&gt;
+                                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Globe&quot; /&gt;&lt;/TraceIcon&gt;
+                                                            &lt;TraceTitle&gt;Output caching | learn.microsoft.com&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/TraceTitle&gt;
+                                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.ArrowUpRight&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;/TraceLine&gt;
+                                                    &lt;/a&gt;
+                                                    &lt;a href=&quot;https://docs.github.com/actions/using-workflows/caching-dependencies-to-speed-up-workflows&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+                                                        &lt;TraceLine&gt;
+                                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.Globe&quot; /&gt;&lt;/TraceIcon&gt;
+                                                            &lt;TraceTitle&gt;Caching dependencies | docs.github.com&lt;span class=&quot;sr-only&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/TraceTitle&gt;
+                                                            &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.ArrowUpRight&quot; /&gt;&lt;/TraceIcon&gt;
+                                                        &lt;/TraceLine&gt;
+                                                    &lt;/a&gt;
+                                                &lt;/RzTrace&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                        &lt;TraceCollapsible&gt;
+                                            &lt;TraceCollapsibleTrigger&gt;
+                                                &lt;TraceLine&gt;
+                                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                                    &lt;TraceTitle&gt;Searched the code for CacheKey&lt;/TraceTitle&gt;
+                                                &lt;/TraceLine&gt;
+                                            &lt;/TraceCollapsibleTrigger&gt;
+                                            &lt;TraceCollapsibleContent&gt;
+                                                &lt;div class=&quot;flex flex-wrap gap-1.5&quot;&gt;
+                                                    &lt;RzBadge Variant=&quot;ThemeVariant.Secondary&quot; class=&quot;font-mono&quot;&gt;Program.cs&lt;/RzBadge&gt;
+                                                    &lt;RzBadge Variant=&quot;ThemeVariant.Secondary&quot; class=&quot;font-mono&quot;&gt;Tools/OptimizeImages.cs&lt;/RzBadge&gt;
+                                                &lt;/div&gt;
+                                            &lt;/TraceCollapsibleContent&gt;
+                                        &lt;/TraceCollapsible&gt;
+                                    &lt;/RzTrace&gt;
+                                &lt;/TraceCollapsibleContent&gt;
+                            &lt;/TraceCollapsible&gt;
+                        &lt;/RzTrace&gt;
+                        &lt;p data-ai-type&gt;Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.&lt;/p&gt;
+                    &lt;/MessageContent&gt;
+                &lt;/RzMessage&gt;
+
+                @@code {
+                    private const string _buildLog = &quot;&quot;&quot;
+                        restore     41s
+                        compile     38s
+                        images   3m 52s
+                        &quot;&quot;&quot;;
+                }
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Start with the summary. The trigger holds the line people see when it's closed, and the content holds one <code>TraceLine</code> per step.
+                </RzParagraph>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" ViewerTitle="Summary and steps" class="mb-10">
+                &lt;RzTrace&gt;
+                    &lt;TraceCollapsible DefaultOpen&gt;
+                        &lt;TraceCollapsibleTrigger&gt;
+                            &lt;TraceLine&gt;
+                                &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                &lt;TraceTitle&gt;Researched in 3 steps&lt;/TraceTitle&gt;
+                            &lt;/TraceLine&gt;
+                        &lt;/TraceCollapsibleTrigger&gt;
+                        &lt;TraceCollapsibleContent&gt;
+                            &lt;RzTrace&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Read the build log for build #4821&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Searched the web for image cache key&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                                &lt;TraceLine&gt;
+                                    &lt;TraceIcon&gt;&lt;Blazicon Svg=&quot;Lucide.CircleCheck&quot; /&gt;&lt;/TraceIcon&gt;
+                                    &lt;TraceTitle&gt;Searched the code for CacheKey&lt;/TraceTitle&gt;
+                                &lt;/TraceLine&gt;
+                            &lt;/RzTrace&gt;
+                        &lt;/TraceCollapsibleContent&gt;
+                    &lt;/TraceCollapsible&gt;
+                &lt;/RzTrace&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Steps" class="scroll-mt-20">Steps</RzHeading>
+
+                <RzParagraph>
+                    Give every step a status and write its title in the tense that matches. While a step runs it reads <em>Searching for…</em>; once it's done, <em>Searched for…</em>. The status sets the shimmer on a running line and the color of a failed one; you pick the icon to match.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                <tr>
+                <th scope="col" class="px-4 py-3">Step</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                <th scope="col" class="px-4 py-3">Title</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Running</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Running</code> with a spinning <code>LoaderCircle</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Searching for…</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code>, the default</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Searched for…</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Done, links out</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Done</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Read the output caching docs</td></tr>
+                <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Failed</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>TraceStatus.Error</code> with <code>CircleAlert</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Failed to search for…</td></tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Search Results" class="scroll-mt-20">Search Results</RzHeading>
+
+                <RzParagraph>
+                    When a step searched the web, list each result as a link wrapping a <code>TraceLine</code>, with the page title and an arrow at the end. For something lighter, show only the hostnames as secondary badges in a wrapping row, the way the third step lists the files it matched.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Server rendering" class="scroll-mt-20">Rendering From the Server</RzHeading>
+
+                <RzParagraph>
+                    Everything here is plain server-rendered markup, so you can produce it however your app streams agent output. A tidy way is a small Razor component that takes your step model and renders one <code>TraceLine</code>, choosing the status, icon and verb from the step's state.
+                </RzParagraph>
+                <RzParagraph>
+                    While the agent works, re-render the summary and swap it in with htmx, from a server-sent event or a short poll, using <code>hx-swap="outerHTML"</code> on the <code>RzTrace</code>. Render it with <code>DefaultOpen</code> while the steps run so people can follow along, and closed once the reply starts. A swap replaces the markup, open state included, so stop swapping the summary once its steps are finished; after that, whatever the person opens or closes stays that way.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    The summary and every step with details are disclosure buttons that keep <code>aria-expanded</code> in sync. <kbd>Tab</kbd> moves between them and <kbd>Enter</kbd> or <kbd>Space</kbd> opens and closes one.
+                </RzParagraph>
+                <RzParagraph>
+                    Status icons are decorative, so the title has to carry the state; that's why its tense changes with the status. Links to other sites open in a new tab and say so in visually hidden text.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/trace">Trace</a>, <a href="/components/code-block">Code Block</a>, <a href="/components/badge">Badge</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private const string _buildLog = """
+        restore     41s
+        compile     38s
+        images   3m 52s
+        """;
+}

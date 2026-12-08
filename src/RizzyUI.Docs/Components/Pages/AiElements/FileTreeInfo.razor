@@ -1,0 +1,228 @@
+@page "/ai-elements/file-tree"
+@namespace RizzyUI.Docs.Components.Pages.AiElements
+@using RizzyUI
+@using Blazicons
+
+<PageTitle>File Tree</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span>AI Elements</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>File Tree</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="File Tree" class="scroll-mt-20">File Tree</RzHeading>
+
+            <RzParagraph class="lead">
+                The files an agent is working with, as a tree. Folders open and close, and the file in view is marked as the current one.
+            </RzParagraph>
+
+            <RzAlert Variant="ThemeVariant.Information" class="my-5">
+                <AlertTitle>Under the Hood</AlertTitle>
+                <AlertDescription>File Tree is a recipe built from <a href="/components/collapsible">Collapsible</a> and <a href="/components/buttons">Button</a>. Each folder is a collapsible whose trigger is a ghost button with a turning chevron; each file is a ghost button too.</AlertDescription>
+            </RzAlert>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
+
+                <RzParagraph>
+                    Open and close the folders, and pick a file.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="flex w-full justify-center px-6">
+                        <div x-data="fileTreeDemo" class="flex w-full max-w-xs flex-col py-6 text-sm">
+                            <RzCollapsible DefaultOpen>
+                                <CollapsibleTrigger AsChild>
+                                    <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="group/button w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0">
+                                        <Blazicon Svg="Lucide.ChevronRight" class="transition-transform group-data-[state=open]/button:rotate-90" />
+                                        <Blazicon Svg="Lucide.Folder" />
+                                        Components
+                                    </RzButton>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent>
+                                    <div class="ml-4 flex flex-col">
+                                        <RzCollapsible DefaultOpen>
+                                            <CollapsibleTrigger AsChild>
+                                                <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="group/button w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0">
+                                                    <Blazicon Svg="Lucide.ChevronRight" class="transition-transform group-data-[state=open]/button:rotate-90" />
+                                                    <Blazicon Svg="Lucide.Folder" />
+                                                    Pages
+                                                </RzButton>
+                                            </CollapsibleTrigger>
+                                            <CollapsibleContent>
+                                                <div class="ml-4 flex flex-col">
+                                                    <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground" data-file x-on:click="select">
+                                                        <Blazicon Svg="Lucide.File" />
+                                                        Home.razor
+                                                    </RzButton>
+                                                    <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground" data-file x-on:click="select" aria-current="true">
+                                                        <Blazicon Svg="Lucide.File" />
+                                                        Settings.razor
+                                                    </RzButton>
+                                                </div>
+                                            </CollapsibleContent>
+                                        </RzCollapsible>
+                                        <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground" data-file x-on:click="select">
+                                            <Blazicon Svg="Lucide.File" />
+                                            App.razor
+                                        </RzButton>
+                                    </div>
+                                </CollapsibleContent>
+                            </RzCollapsible>
+                            <RzCollapsible DefaultOpen>
+                                <CollapsibleTrigger AsChild>
+                                    <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="group/button w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0">
+                                        <Blazicon Svg="Lucide.ChevronRight" class="transition-transform group-data-[state=open]/button:rotate-90" />
+                                        <Blazicon Svg="Lucide.Folder" />
+                                        wwwroot
+                                    </RzButton>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent>
+                                    <div class="ml-4 flex flex-col">
+                                        <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground" data-file x-on:click="select">
+                                            <Blazicon Svg="Lucide.File" />
+                                            app.css
+                                        </RzButton>
+                                    </div>
+                                </CollapsibleContent>
+                            </RzCollapsible>
+                            <RzButton Variant="ThemeVariant.Ghost" Size="Size.Small" class="w-full justify-start font-normal [&_svg]:size-4 [&_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground" data-file x-on:click="select">
+                                <Blazicon Svg="Lucide.File" />
+                                Program.cs
+                            </RzButton>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+                &lt;div x-data=&quot;fileTree&quot; class=&quot;flex w-full max-w-xs flex-col py-6 text-sm&quot;&gt;
+                    &lt;RzCollapsible DefaultOpen&gt;
+                        &lt;CollapsibleTrigger AsChild&gt;
+                            &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;group/button w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0&quot;&gt;
+                                &lt;Blazicon Svg=&quot;Lucide.ChevronRight&quot; class=&quot;transition-transform group-data-[state=open]/button:rotate-90&quot; /&gt;
+                                &lt;Blazicon Svg=&quot;Lucide.Folder&quot; /&gt;
+                                Components
+                            &lt;/RzButton&gt;
+                        &lt;/CollapsibleTrigger&gt;
+                        &lt;CollapsibleContent&gt;
+                            &lt;div class=&quot;ml-4 flex flex-col&quot;&gt;
+                                &lt;RzCollapsible DefaultOpen&gt;
+                                    &lt;CollapsibleTrigger AsChild&gt;
+                                        &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;group/button w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0&quot;&gt;
+                                            &lt;Blazicon Svg=&quot;Lucide.ChevronRight&quot; class=&quot;transition-transform group-data-[state=open]/button:rotate-90&quot; /&gt;
+                                            &lt;Blazicon Svg=&quot;Lucide.Folder&quot; /&gt;
+                                            Pages
+                                        &lt;/RzButton&gt;
+                                    &lt;/CollapsibleTrigger&gt;
+                                    &lt;CollapsibleContent&gt;
+                                        &lt;div class=&quot;ml-4 flex flex-col&quot;&gt;
+                                            &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground&quot; data-file x-on:click=&quot;select&quot;&gt;
+                                                &lt;Blazicon Svg=&quot;Lucide.File&quot; /&gt;
+                                                Home.razor
+                                            &lt;/RzButton&gt;
+                                            &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground&quot; data-file x-on:click=&quot;select&quot; aria-current=&quot;true&quot;&gt;
+                                                &lt;Blazicon Svg=&quot;Lucide.File&quot; /&gt;
+                                                Settings.razor
+                                            &lt;/RzButton&gt;
+                                        &lt;/div&gt;
+                                    &lt;/CollapsibleContent&gt;
+                                &lt;/RzCollapsible&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground&quot; data-file x-on:click=&quot;select&quot;&gt;
+                                    &lt;Blazicon Svg=&quot;Lucide.File&quot; /&gt;
+                                    App.razor
+                                &lt;/RzButton&gt;
+                            &lt;/div&gt;
+                        &lt;/CollapsibleContent&gt;
+                    &lt;/RzCollapsible&gt;
+                    &lt;RzCollapsible DefaultOpen&gt;
+                        &lt;CollapsibleTrigger AsChild&gt;
+                            &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;group/button w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0&quot;&gt;
+                                &lt;Blazicon Svg=&quot;Lucide.ChevronRight&quot; class=&quot;transition-transform group-data-[state=open]/button:rotate-90&quot; /&gt;
+                                &lt;Blazicon Svg=&quot;Lucide.Folder&quot; /&gt;
+                                wwwroot
+                            &lt;/RzButton&gt;
+                        &lt;/CollapsibleTrigger&gt;
+                        &lt;CollapsibleContent&gt;
+                            &lt;div class=&quot;ml-4 flex flex-col&quot;&gt;
+                                &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground&quot; data-file x-on:click=&quot;select&quot;&gt;
+                                    &lt;Blazicon Svg=&quot;Lucide.File&quot; /&gt;
+                                    app.css
+                                &lt;/RzButton&gt;
+                            &lt;/div&gt;
+                        &lt;/CollapsibleContent&gt;
+                    &lt;/RzCollapsible&gt;
+                    &lt;RzButton Variant=&quot;ThemeVariant.Ghost&quot; Size=&quot;Size.Small&quot; class=&quot;w-full justify-start font-normal [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground&quot; data-file x-on:click=&quot;select&quot;&gt;
+                        &lt;Blazicon Svg=&quot;Lucide.File&quot; /&gt;
+                        Program.cs
+                    &lt;/RzButton&gt;
+                &lt;/div&gt;
+                </RzCodeViewer>
+
+                <RzCodeViewer Language="@CodeLanguage.JavaScript" ViewerTitle="fileTree.js" class="mb-10">
+                Alpine.data('fileTree', () =&gt; ({
+                    select(event) {
+                        this.$root.querySelectorAll('[data-file][aria-current]')
+                            .forEach((el) =&gt; el.removeAttribute('aria-current'));
+                        event.currentTarget.setAttribute('aria-current', 'true');
+                    },
+                }));
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">Usage</RzHeading>
+
+                <RzParagraph>
+                    Render the tree recursively from your own folder model: a collapsible for each folder, a button for each file, and an indented column for a folder's children. The chevron turns because the trigger button carries <code>group/button</code> and the collapsible puts <code>data-state="open"</code> on it.
+                </RzParagraph>
+                <RzParagraph>
+                    Mark the current file with <code>aria-current="true"</code> and style it from the attribute, so the visual state and the accessible state can't drift apart.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Opening files" class="scroll-mt-20">Opening a File</RzHeading>
+
+                <RzParagraph>
+                    To show a file when it's picked, give each file button an <code>hx-get</code> for its contents and an <code>hx-target</code> for the panel that shows them. Set <code>aria-current</code> on the server in the response, or in a small handler as the example does.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">Accessibility</RzHeading>
+
+                <RzParagraph>
+                    Folders are disclosure buttons with <code>aria-expanded</code>; files are buttons. <kbd>Tab</kbd> moves through them in order and <kbd>Enter</kbd> or <kbd>Space</kbd> opens a folder or picks a file.
+                </RzParagraph>
+                <RzParagraph>
+                    This is deliberately a list of buttons, not an ARIA <code>tree</code>. A tree widget promises arrow-key navigation, type-ahead and selection semantics; if you need those, for example in a large project explorer, build the full tree pattern instead.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="API Reference" class="scroll-mt-20">API Reference</RzHeading>
+
+                <RzParagraph>
+                    This is a recipe, so there's nothing new to configure. The parameters live on the parts it is made of: <a href="/components/collapsible">Collapsible</a>, <a href="/components/buttons">Button</a>.
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

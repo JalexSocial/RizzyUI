@@ -5,6 +5,40 @@ import { computePosition, offset, flip, shift } from '@floating-ui/dom';
 import { registerDismissableLayer } from '../../runtime/a11y/dismissableLayer.js';
 import { createRovingFocusGroup } from '../../runtime/a11y/rovingFocusGroup.js';
 
+/**
+ * Applies the checked state of a checkbox or radio item before the menu closes, and reports the
+ * change from the menu's root element, which stays in place in the page while the content is
+ * teleported. A radio item that is already checked changes nothing.
+ * @param {HTMLElement} item The chosen item.
+ * @param {HTMLElement | null | undefined} source The element the change events are dispatched from.
+ */
+function applyItemChoice(item, source) {
+    const role = item.getAttribute('role');
+    const dispatch = (name, detail) => source?.dispatchEvent(new CustomEvent(`rz:dropdown-menu:${name}`, { bubbles: true, composed: true, detail }));
+    const setChecked = (element, checked) => {
+        element.setAttribute('aria-checked', String(checked));
+        element.dataset.state = checked ? 'checked' : 'unchecked';
+    };
+
+    if (role === 'menuitemcheckbox') {
+        const checked = item.getAttribute('aria-checked') !== 'true';
+        setChecked(item, checked);
+        dispatch('checked-change', { itemId: item.id || null, value: item.dataset.value ?? null, checked });
+    } else if (role === 'menuitemradio') {
+        if (item.getAttribute('aria-checked') === 'true') return;
+        const group = item.closest('[data-dropdown-menu-radio-group]');
+        group?.querySelectorAll('[role="menuitemradio"]').forEach((radio) => {
+            if (radio.closest('[data-dropdown-menu-radio-group]') === group) setChecked(radio, radio === item);
+        });
+        if (group) group.dataset.value = item.dataset.value ?? '';
+        dispatch('value-change', {
+            group: group?.dataset.name || group?.id || null,
+            value: item.dataset.value ?? null,
+            text: (item.dataset.textValue || item.textContent || '').replace(/\s+/g, ' ').trim(),
+        });
+    }
+}
+
 export default function rzDropdownMenu() {
     /**
      * Manages the state and behavior of the root dropdown menu.
@@ -262,6 +296,7 @@ export default function rzDropdownMenu() {
                 window.Alpine.$data(item.closest('[x-data^="rzDropdownSubmenu"]'))?.toggleSubmenu();
                 return;
             }
+            applyItemChoice(item, this.parentEl);
             this.open = false;
             let self = this;
             this.$nextTick(() => self.triggerEl?.focus());
@@ -652,6 +687,7 @@ export function rzDropdownSubmenu() {
                 return;
             }
 
+            applyItemChoice(item, this.parentDropdown?.parentEl);
             clearTimeout(this.closeTimeout);
             this.closeSubmenu();              // close self + descendants immediately
             this.parentDropdown.open = false; // closes root (and triggers root closeAllSubmenus too)
