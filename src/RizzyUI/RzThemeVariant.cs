@@ -175,5 +175,24 @@ public class RzThemeVariant
     /// <summary>
     /// Any additional variables that should be applied to elements using this theme variant.
     /// </summary>
-    public Dictionary<string, string>? AdditionalProperties { get; init; }
+    public Dictionary<string, string>? AdditionalProperties
+    {
+        get => _additionalProperties;
+        init => _additionalProperties = value;
+    }
+
+    private Dictionary<string, string>? _additionalProperties;
+
+    /// <summary>
+    ///     Returns a copy of this variant. Colors, the code theme and the other values are immutable, so they are
+    ///     shared; <see cref="AdditionalProperties" /> is copied so changing it on the copy never changes this variant.
+    /// </summary>
+    internal RzThemeVariant Copy()
+    {
+        var copy = (RzThemeVariant)MemberwiseClone();
+        copy._additionalProperties = _additionalProperties is null
+            ? null
+            : new Dictionary<string, string>(_additionalProperties, _additionalProperties.Comparer);
+        return copy;
+    }
 }

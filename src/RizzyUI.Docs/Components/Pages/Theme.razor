@@ -349,6 +349,54 @@ builder.Services.AddRizzyUI(config => {
 });
 ```
 
+## Copying a Theme
+
+Some themes are shared. `RzTheme.VercelTheme` is one instance for the whole app, and a theme you load with
+`ThemeLoader` is usually created once at startup and reused. Changing a property on one of those changes it for every
+page that uses it. To adjust a shared theme, copy it first.
+
+`With` returns a copy with your changes applied and leaves the original alone:
+
+```csharp
+var pillButton = new TvDescriptor&lt;RzComponent&lt;RzButton.Slots&gt;, RzButton.Slots&gt;(
+    @@base: RzButton.DefaultDescriptor.Base + " rounded-full",
+    variants: RzButton.DefaultDescriptor.Variants,
+    slots: RzButton.DefaultDescriptor.Slots);
+
+builder.Services.AddRizzyUI(config =&gt;
+{
+    config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
+    {
+        theme.Radius = "1rem";
+        theme.RzButton = pillButton;
+    });
+});
+```
+
+The copy shares nothing you can change: every component style definition comes across, and `Light`, `Dark` and
+`AdditionalProperties` are copied rather than shared. `With` returns a plain `RzTheme`.
+
+The copy keeps the original's `Name` and `ThemeCode`. That's fine when it replaces the original, but `ThemeCode` is
+how `AvailableThemes` tells themes apart, so a copy that sits next to the original needs its own. Those two are set
+when a theme is created, so derive a theme from the original and name it in the constructor:
+
+```csharp
+public class RoundedTheme : RzTheme
+{
+    public RoundedTheme() : base(RzTheme.VercelTheme)
+    {
+        Name = "Vercel Rounded";
+        ThemeCode = "vercelrounded";
+        Radius = "1rem";
+    }
+}
+
+builder.Services.AddRizzyUI(config =&gt; config.AvailableThemes.Add(new RoundedTheme()));
+```
+
+`base(RzTheme.VercelTheme)` is the protected copy constructor. It copies the same way `With` does, so the derived
+theme starts with everything the original has and changing it never touches the original.
+
 ## Runtime Theme Switching &amp; Dark Mode
 
 RizzyUI handles dark mode toggling automatically, but switching entire theme definitions (e.g. Blue vs Red) requires explicit state management in SSR.
