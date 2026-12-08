@@ -18,6 +18,8 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+## [1.0.0-preview.6] - 2026-12-07
+
 ### Added
 
 - **Dropdown Menu checkbox and radio items:** `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` and `DropdownMenuRadioItem`. Picking one updates its checked state in place and dispatches `rz:dropdown-menu:checked-change` (`{ itemId, value, checked }`) or `rz:dropdown-menu:value-change` (`{ group, value, text }`), from submenus too.
