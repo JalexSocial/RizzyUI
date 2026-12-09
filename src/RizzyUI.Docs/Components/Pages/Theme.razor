@@ -308,39 +308,38 @@ so set these in the theme rather than overriding the CSS variables.
 }
 ```
 
-## Component Customization (TailwindVariants)
+## Component Customization
 
-Sometimes you don't just want to change colors; you want to change the **structure** or **default behavior** of a component across the entire app. 
+Sometimes you don't just want to change colors; you want to change the **structure** or **default behavior** of a component across the entire app.
 
-RizzyUI uses [TailwindVariants.NET](https://github.com/Denny09310/tailwind-variants-dotnet) to define component styles. This allows you to define "slots" (different parts of a component) and "variants" (different states).
+RizzyUI's [styling engine](/docs/styling-engine/introduction) (`RizzyUI.Variants`) defines each component's styles in a descriptor: its "slots" (the different parts of a component) and its "variants" (the classes for each state). The theme holds one descriptor per component.
 
 ### The Problem
 You want all buttons in your application to be "pill" shaped (fully rounded) and uppercase, but `RzButton` defaults to slightly rounded corners (`rounded-md`) and normal casing.
 
-### The Solution: Override the Descriptor
-You can override the `TvDescriptor` for any component within your theme configuration.
+### The Solution: Extend the Descriptor
+You can replace the `TvDescriptor` for any component within your theme configuration. Extending the default descriptor keeps all of its variants and compound variants and adds your classes.
 
 ```csharp
+using RizzyUI.Variants;
+
 // 1. Create a custom theme class
 public class MyCustomTheme : ArcticTheme
 {
     public MyCustomTheme()
     {
-        // 2. Get the default button definition to copy existing logic
-        var defaultBtn = RizzyUI.RzButton.DefaultDescriptor;
-
-        // 3. Create a new descriptor
-        // We modify the 'Base' slot to add our new classes.
-        // TailwindMerge (built-in) will automatically resolve conflicts 
-        // (e.g., 'rounded-full' will overwrite 'rounded-md').
-        this.RzButton = new TvDescriptor&lt;RzComponent&lt;RzButton.Slots&gt;, RzButton.Slots&gt;(
-            @@base: defaultBtn.Base + " rounded-full uppercase tracking-widest",
-            variants: defaultBtn.Variants,
-            slots: defaultBtn.Slots
-        );
+        // 2. Extend the default button descriptor. Inside a theme, RzButton means the theme's
+        //    property, so the component class needs its full name.
+        //    Your base classes come after the default ones, and Tailwind Merge resolves the
+        //    conflicts (e.g., 'rounded-full' replaces 'rounded-md').
+        RzButton = new(
+            extends: RizzyUI.RzButton.DefaultDescriptor,
+            @@base: "rounded-full uppercase tracking-widest");
     }
 }
 ```
+
+[Extending Descriptors](/docs/styling-engine/extending) explains what a child descriptor inherits, and how to change a variant's classes.
 
 **To activate this:**
 ```csharp

@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Components;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 
 /// <summary>
-/// A generic base class for RizzyUI components that implement the "asChild" pattern and utilize the TailwindVariants.NET system.
+/// A generic base class for RizzyUI components that implement the "asChild" pattern and use the variants engine (<c>RizzyUI.Variants</c>).
 /// </summary>
 /// <typeparam name="TSlots">The component-specific class that implements ISlots.</typeparam>
 public abstract class RzAsChildComponent<TSlots> : RzAsChildComponent, ISlottable<TSlots>
@@ -48,7 +48,7 @@ public abstract class RzAsChildComponent<TSlots> : RzAsChildComponent, ISlottabl
     protected abstract TvDescriptor<RzAsChildComponent<TSlots>, TSlots> GetDescriptor();
 
     /// <summary>
-    /// Invokes the TailwindVariants function to compute the final slot classes.
+    /// Invokes the variants engine (<see cref="TwVariants"/>) to compute the final slot classes.
     /// </summary>
     protected override void OnParametersSet()
     {

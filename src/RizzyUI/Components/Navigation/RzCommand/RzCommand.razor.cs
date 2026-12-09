@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Components;
 using System.Text.Json;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

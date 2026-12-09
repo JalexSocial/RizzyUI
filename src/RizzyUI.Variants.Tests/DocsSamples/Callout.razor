@@ -1,0 +1,7 @@
+@namespace RizzyUI.Variants.Tests.DocsSamples
+@inherits RzComponent<Callout.Slots>
+
+<div @attributes="AdditionalAttributes" data-slot="callout" class="@SlotClasses.GetBase()">
+    <p data-slot="callout-title" class="@SlotClasses.GetTitle()">@Title</p>
+    <div data-slot="callout-body" class="@SlotClasses.GetBody()">@ChildContent</div>
+</div>

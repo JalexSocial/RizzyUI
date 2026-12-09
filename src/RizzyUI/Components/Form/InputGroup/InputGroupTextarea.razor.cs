@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Components;
 using System.Linq.Expressions;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

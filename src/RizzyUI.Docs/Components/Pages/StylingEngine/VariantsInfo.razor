@@ -1,0 +1,135 @@
+﻿@page "/docs/styling-engine/variants"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>Variants and Compound Variants</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Variants and Compound Variants</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# Variants and Compound Variants
+
+Variants choose classes from a component's parameters. Compound variants add classes when a condition over several parameters is true. Together they replace the `if` statements and string concatenation that conditional classes usually need.
+
+## Variants
+
+A variant maps the values of one parameter to classes. The key is an expression that reads the parameter. The value is a `Variant&lt;TValue, TSlots&gt;` with an entry per value.
+
+```csharp
+variants: new()
+{
+    [b =&gt; ((MyButton)b).Size] = new Variant&lt;Size, Slots&gt;
+    {
+        [Size.Small] = "h-8 px-3",
+        [Size.Medium] = "h-9 px-4",
+        [Size.Large] = "h-10 px-6"
+    },
+    [b =&gt; ((MyButton)b).Loading] = new Variant&lt;bool, Slots&gt;
+    {
+        [true] = "pointer-events-none opacity-70"
+    }
+}
+```
+
+- **Keys** can be any non-null type: enums, `bool`, strings, numbers.
+- **The accessor** can be any expression over the owner. RizzyUI descriptors are typed on `RzComponent&lt;Slots&gt;`, so accessors cast to the concrete component, as above.
+- **A missing entry** adds nothing. A `bool` variant usually has only a `true` entry.
+- **A `null` value** skips the variant. This suits nullable parameters.
+
+### Styling several slots
+
+A string styles the base slot. To style other slots, give a slot collection instead:
+
+```csharp
+[b =&gt; ((MyButton)b).IconOnly] = new Variant&lt;bool, Slots&gt;
+{
+    [true] = new()
+    {
+        [s =&gt; s.Base] = "aspect-square p-0",
+        [s =&gt; s.Icon] = "m-0"
+    }
+}
+```
+
+## Compound variants
+
+A compound variant is a condition plus classes. `Class` styles the base slot, and the indexer styles any slot.
+
+```csharp
+compoundVariants:
+[
+    new(b =&gt; ((MyButton)b).Size == Size.Small &amp;&amp; ((MyButton)b).Variant == ThemeVariant.Ghost)
+    {
+        Class = "px-2"
+    },
+    new(b =&gt; ((MyButton)b).Loading &amp;&amp; ((MyButton)b).IconOnly)
+    {
+        [s =&gt; s.Icon] = "animate-spin"
+    }
+]
+```
+
+`compoundVariants: new() { ... }` works as well as the collection expression. Every compound variant whose condition is true applies, in order.
+
+## Class values
+
+Wherever a descriptor takes classes, it takes a `ClassValue`. A string converts to one implicitly. A collection expression or initializer combines fragments, which helps keep long lists readable:
+
+```csharp
+@@base:
+[
+    "inline-flex items-center justify-center",
+    "rounded-md text-sm font-medium",
+    "focus-visible:ring-2 focus-visible:ring-ring"
+]
+```
+
+The fragments are joined with spaces, and empty fragments are skipped.
+
+## The merge order
+
+For each render, `TwVariants.Invoke` builds every slot's class string in this order, then runs it through Tailwind Merge. When two classes conflict, such as `p-4` and `p-2`, **the later one wins**.
+
+| Step | Classes added | Applies to |
+|---|---|---|
+| 1 | Base and `slots` classes. With `extends`, the ancestors' classes come first. | every slot |
+| 2 | Variants: the descriptor's own, then inherited ones | the slots each entry names |
+| 3 | Compound variants: the descriptor's own, then inherited ones | the slots each entry names |
+| 4 | The instance's `Classes` (and `ConfigureClasses`) | the slots they set |
+| 5 | The instance's `class` attribute | the base slot |
+
+In practice:
+
+- A variant beats the base, so `Size.Small`'s `px-3` replaces a base `px-4`.
+- A compound variant beats a variant. Use one to adjust a single combination.
+- Whatever the caller passes beats the descriptor.
+
+With [extends](/docs/styling-engine/extending), inherited variants are applied after the descriptor's own. That ordering has a consequence covered on that page.
+
+## Errors
+
+If a variant accessor or a compound condition throws, the engine logs the exception through `ILogger` and skips that variant or compound variant. The component still renders with the rest of its classes.
+
+## Performance
+
+A descriptor compiles its expressions once, when it is constructed. Keep descriptors in `static readonly` fields or on the theme, never build them per render. Each render then evaluates the accessors and runs Tailwind Merge once per slot.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

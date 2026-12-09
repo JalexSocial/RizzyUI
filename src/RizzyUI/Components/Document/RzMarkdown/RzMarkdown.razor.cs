@@ -12,7 +12,7 @@ using RizzyUI.Extensions;
 using System.Text;
 using System.Text.Json;
 using System.Web;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

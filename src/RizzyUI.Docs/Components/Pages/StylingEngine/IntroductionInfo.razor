@@ -1,0 +1,84 @@
+﻿@page "/docs/styling-engine/introduction"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>The Styling Engine</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Introduction</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# The Styling Engine
+
+Every RizzyUI component gets its classes from the styling engine in the `RizzyUI.Variants` namespace. A component describes its look once, in a **descriptor**: base classes, the classes for each part of the component (its **slots**), and the classes that depend on its parameters (its **variants**). When the component renders, the engine picks the classes that apply, adds anything you passed in, and merges the result with Tailwind Merge so that conflicting utilities resolve cleanly.
+
+You use the same engine to restyle RizzyUI components in a theme and to build components of your own.
+
+## Where it comes from
+
+The engine started as [TailwindVariants.NET](https://github.com/Denny09310/tailwind-variants-dotnet) by Denny09310, an MIT-licensed library that RizzyUI depended on. Since 1.0.0-preview.7 its code, including its source generator, is part of RizzyUI and maintained here. There is no separate package to install: the RizzyUI package contains the engine and the generator.
+
+## Setup
+
+None. `AddRizzyUI()` registers the engine (`TwVariants`) and Tailwind Merge.
+
+```csharp
+builder.Services.AddRizzyUI();
+```
+
+Your Tailwind build has to see the classes you write in C#, so keep `.cs` files in your `@@source` globs, as the [Themes](/themes) guide shows.
+
+## Concepts
+
+| Concept | Type | What it is |
+|---|---|---|
+| Descriptor | `TvDescriptor&lt;TOwner, TSlots&gt;` | A component's complete styling: base classes, slots, variants and compound variants. Build it once, usually as a `static readonly` field. |
+| Slots | a class implementing `ISlots` | The named parts of a component, such as `Base`, `Title` and `Icon`. Each slot gets its own class string. |
+| Variants | `Variant&lt;TValue, TSlots&gt;` | Classes chosen by a parameter's value, such as a `Size` or a `bool`. |
+| Compound variants | `CompoundVariant&lt;TOwner, TSlots&gt;` | Classes that apply when a condition over several parameters is true. |
+| Class values | `ClassValue` | One or more class fragments. A plain string converts to it. |
+| Results | `SlotsMap&lt;TSlots&gt;` | The final class string for every slot, which the component's markup reads. |
+| Source generator | — | Generates `GetBase()`, `GetTitle()` and the other slot accessors, plus slot-name helpers, for every `partial` slots class. |
+
+## Where you meet it
+
+- **Restyling RizzyUI components.** Each component's descriptor is a property on `RzTheme`, such as `RzTheme.RzButton`. Replace it, or [extend it](/docs/styling-engine/extending), in your theme.
+- **Building your own components.** Inherit `RzComponent&lt;TSlots&gt;`, write a descriptor and read the classes in your markup. See [Your First Styled Component](/docs/styling-engine/first-component).
+- **Adjusting one instance.** Every RizzyUI component accepts a `class` attribute (merged into the base slot), a `Classes` parameter (classes for any slot) and `ConfigureClasses` (a callback that edits a copy of `Classes`).
+
+## Moving from TailwindVariants.NET
+
+If your own code used the TailwindVariants.NET types that RizzyUI exposed:
+
+1. Replace `using TailwindVariants.NET;` with `using RizzyUI.Variants;`. The type names are the same.
+2. Remove any `TailwindVariants.NET` package reference you added yourself. RizzyUI no longer depends on it.
+3. Remove any call to `AddTailwindVariants()`. `AddRizzyUI()` registers the engine.
+
+The two libraries use different namespaces, so they can sit side by side if another dependency still uses TailwindVariants.NET. A slots class belongs to whichever `ISlots` it implements, and only that library's generator processes it.
+
+## In this section
+
+- [Your First Styled Component](/docs/styling-engine/first-component): build a component with slots and variants, step by step.
+- [Slots and the Source Generator](/docs/styling-engine/slots): slot names, generated accessors and per-instance overrides.
+- [Variants and Compound Variants](/docs/styling-engine/variants): variant values, conditions and the order in which classes are merged.
+- [Extending Descriptors](/docs/styling-engine/extending): build on an existing descriptor instead of copying it.
+- [API Reference](/docs/styling-engine/api-reference): every public type in `RizzyUI.Variants`.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

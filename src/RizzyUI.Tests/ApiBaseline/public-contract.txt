@@ -4130,5 +4130,5 @@ RizzyUI.TypingAnimationCursorStyle: Line=0, Block=1, Underscore=2
   RizzyUI.RzThemeHeadState (Scoped) -> RizzyUI.RzThemeHeadState
   RizzyUI.Services.RzToast.IRzToastService (Scoped) -> RizzyUI.Services.RzToast.RzToastService
   RizzyUI.Services.RzToast.Internal.RzToastCommandQueue (Scoped) -> RizzyUI.Services.RzToast.Internal.RzToastCommandQueue
+  RizzyUI.Variants.TwVariants (Singleton) -> RizzyUI.Variants.TwVariants
   TailwindMerge.TwMerge (Singleton) -> TailwindMerge.TwMerge
-  TailwindVariants.NET.TwVariants (Singleton) -> TailwindVariants.NET.TwVariants

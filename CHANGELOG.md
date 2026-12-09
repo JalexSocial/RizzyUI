@@ -21,10 +21,16 @@ Finding IDs (RZUI-0xx) refer to the
 ### Breaking
 
 - **`RzTheme.Radius` has a setter instead of an `init` accessor,** so it can be changed on a copied theme (`theme.With(t => t.Radius = "1rem")`). Source code does not change: object initializers and constructors still set it. Code compiled against an earlier version that sets `Radius` in an object initializer must be recompiled, because the `init` accessor no longer exists. The break is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
+- **The styling engine is part of RizzyUI, in the `RizzyUI.Variants` namespace.** RizzyUI no longer depends on the TailwindVariants.NET package. Its upstream has had no release since 0.2.9 (January 2026) and its documentation site is offline, so its code, source generator and tests now live in this repository (MIT; see `THIRD-PARTY-NOTICES.md`). The type names are unchanged (`TvDescriptor`, `TwVariants`, `ISlots`, `ISlottable`, `SlotsMap`, `SlotCollection`, `ClassValue`, `Variant`, `CompoundVariant`, `[Slot]`), but they moved from the `TailwindVariants.NET` namespace and assembly to `RizzyUI.Variants` in `RizzyUI.dll`. The RizzyUI package now ships the slots source generator itself, under `analyzers/dotnet/cs`. Migration: replace `using TailwindVariants.NET;` with `using RizzyUI.Variants;` in custom themes and components, remove any `TailwindVariants.NET` package reference you added yourself, and drop any `AddTailwindVariants()` call, since `AddRizzyUI()` registers the engine. Code compiled against an earlier RizzyUI must be recompiled. The moved types change every `DefaultDescriptor`, every `RzTheme` descriptor property and the `ISlots`/`ISlottable` interfaces on components. Those breaks are suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
 
 ### Added
 
 - **Copying a theme.** `RzTheme.With(Action<RzTheme>)` returns a changed copy and leaves the original alone, so a shared instance such as `RzTheme.VercelTheme` or a theme from `ThemeLoader` can be adjusted safely. A protected copy constructor, `RzTheme(RzTheme source)`, lets a derived theme start from an existing one and set its own `Name` and `ThemeCode`. Every component style definition is copied; `Light`, `Dark` and `AdditionalProperties` are copied rather than shared.
+- **Styling Engine docs:** a new sidebar section replaces the offline TailwindVariants.NET site, with six pages: Introduction, Your First Styled Component, Slots and the Source Generator, Variants and Compound Variants, Extending Descriptors, and API Reference. The examples are compiled and run by tests in `RizzyUI.Variants.Tests`, which also documents the order in which classes are merged.
+
+### Changed
+
+- **The Themes page's component customization example extends `RzButton.DefaultDescriptor`** instead of copying its base, variants and slots. The old example dropped the button's compound variants, so outline buttons lost their styling.
 
 ## [1.0.0-preview.6] - 2026-12-07
 

@@ -1,13 +1,13 @@
 
 using Microsoft.AspNetCore.Components;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 
 /// <xmldoc>
 ///     Base class for typography components like <see cref="RzHeading" /> and <see cref="RzParagraph" />.
 ///     Provides common parameters for text styling (color, weight, size, etc.) and access to the theme's typography
-///     styles. This version is generic to support TailwindVariants.NET.
+///     styles. This version is generic to support the variants engine (RizzyUI.Variants).
 /// </xmldoc>
 public abstract partial class RzTypographyBase<TSlots> : RzComponent<TSlots>
     where TSlots : class, ISlots, new()

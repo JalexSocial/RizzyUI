@@ -1,6 +1,6 @@
 using System.Reflection;
 using Bunit;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI.Tests.Components;
 

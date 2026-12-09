@@ -48,8 +48,20 @@
         <PackageReference Include="Rizzy" Version="6.0.0-preview.4" />
         <PackageReference Include="Blazicons" Version="3.0.12" />
         <PackageReference Include="Blazicons.MaterialDesignIcons" Version="2.2.26" />
-        <PackageReference Include="TailwindVariants.NET" Version="0.2.9" />
+        <PackageReference Include="TailwindMerge.NET" Version="1.2.0" />
         <PackageReference Include="RizzyUI.Tasks" Version="$(RizzyUITasksVersion)" />
+    </ItemGroup>
+
+    <!--
+      The slots source generator (RizzyUI.Variants, derived from TailwindVariants.NET). It runs on this
+      project, and its assembly ships inside the RizzyUI package under analyzers/dotnet/cs so that it also
+      runs on apps that reference RizzyUI and write their own ISlots classes.
+    -->
+    <ItemGroup>
+        <ProjectReference Include="..\RizzyUI.Variants.SourceGenerators\RizzyUI.Variants.SourceGenerators.csproj"
+                          OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+        <None Include="..\RizzyUI.Variants.SourceGenerators\bin\$(Configuration)\netstandard2.0\RizzyUI.Variants.SourceGenerators.dll"
+              Pack="true" PackagePath="analyzers\dotnet\cs" Visible="false" />
     </ItemGroup>
 
     <ItemGroup>
@@ -58,6 +70,7 @@
 
     <ItemGroup>
         <None Include="..\..\LICENSE.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
         <None Include="..\..\README.md" Pack="true" PackagePath="\" />
         <None Include="..\..\docs\media\rizzy.png" Pack="true" PackagePath="\" />
         <None Include="build\RizzyUI.targets" Pack="true" PackagePath="build\RizzyUI.targets" />
@@ -67,6 +80,7 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+        <InternalsVisibleTo Include="$(AssemblyName).Variants.Tests" />
         <Using Include="System.Diagnostics.CodeAnalysis" />
     </ItemGroup>
 

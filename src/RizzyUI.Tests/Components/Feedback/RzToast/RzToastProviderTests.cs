@@ -3,7 +3,7 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using System.Text.Json;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI.Tests.Components.Feedback.RzToast;
 

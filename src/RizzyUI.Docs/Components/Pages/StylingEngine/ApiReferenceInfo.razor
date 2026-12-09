@@ -1,0 +1,170 @@
+﻿@page "/docs/styling-engine/api-reference"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>Styling Engine API Reference</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>API Reference</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# API Reference
+
+Every public type in the `RizzyUI.Variants` namespace. The [Introduction](/docs/styling-engine/introduction) explains how they fit together.
+
+## TvDescriptor&lt;TOwner, TSlots&gt;
+
+A component's complete styling. Constraints: `TSlots : ISlots, new()` and `TOwner : ISlottable&lt;TSlots&gt;`. RizzyUI components use `TvDescriptor&lt;RzComponent&lt;Slots&gt;, Slots&gt;`.
+
+```csharp
+public TvDescriptor(
+    ITvDescriptor? extends = null,
+    ClassValue? @@base = null,
+    SlotCollection&lt;TSlots&gt;? slots = null,
+    VariantCollection&lt;TOwner, TSlots&gt;? variants = null,
+    CompoundVariantCollection&lt;TOwner, TSlots&gt;? compoundVariants = null)
+```
+
+| Member | Description |
+|---|---|
+| `Extends` | The parent descriptor, or `null`. See [Extending Descriptors](/docs/styling-engine/extending). |
+| `Base` | The base slot's classes, as passed to the constructor. |
+| `Slots` | The other slots' classes, as passed to the constructor. |
+| `Variants` | The variants, as passed to the constructor. |
+| `CompoundVariants` | The compound variants, as passed to the constructor. |
+
+The constructor compiles the expressions and combines the parent chain once, so build descriptors once and reuse them. A descriptor is not changed by rendering.
+
+`ITvDescriptor` is its non-generic interface. It exposes `Extends` and the combined `Slots`, `Variants` and `CompoundVariants` that the engine uses.
+
+## TwVariants
+
+The engine. `AddRizzyUI()` registers it as a singleton, and `RzComponent&lt;TSlots&gt;` injects it.
+
+| Member | Description |
+|---|---|
+| `SlotsMap&lt;TSlots&gt; Invoke&lt;TOwner, TSlots&gt;(TOwner owner, TvDescriptor&lt;TOwner, TSlots&gt; descriptor)` | Computes the final classes for every slot of `owner`, in the [merge order](/docs/styling-engine/variants). |
+
+## SlotsMap&lt;TSlots&gt;
+
+The result of `Invoke`: the final class string for each slot. `RzComponent&lt;TSlots&gt;.SlotClasses` is one.
+
+| Member | Description |
+|---|---|
+| `this[Expression&lt;SlotAccessor&lt;TSlots&gt;&gt; slot]` | The classes for a slot, for example `map[s =&gt; s.Title]`, or `null`. |
+| `this[string name]` | The classes for a slot name, for example `map["card-title"]`, or `null`. |
+| `Get{Slot}()`, `Get(SlotTypes)` | Generated extension methods. See [Slots and the Source Generator](/docs/styling-engine/slots). |
+
+## ISlots
+
+Implemented by a slots class.
+
+| Member | Description |
+|---|---|
+| `string? Base { get; }` | The root element's slot. |
+| `static abstract string GetName(string slot)` | Maps a property name to its slot name. Generated. |
+| `IEnumerable&lt;(string Slot, string Value)&gt; EnumerateOverrides()` | The slots that have a value. Generated. |
+
+## ISlottable&lt;TSlots&gt;
+
+Implemented by a descriptor's owner. `RzComponent&lt;TSlots&gt;` implements it.
+
+| Member | Description |
+|---|---|
+| `string? Class { get; }` | Classes for the base slot, applied last. On RizzyUI components this is the `class` attribute. |
+| `TSlots? Classes { get; }` | Per-instance classes for any slot, applied after the descriptor. |
+
+## SlotAttribute
+
+`[Slot("name")]` on a slots property sets the slot's name. Without it, the name is the property name.
+
+## SlotCollection&lt;TSlots&gt;
+
+Classes keyed by slot, used for `slots:`, variant entries and compound variants.
+
+| Member | Description |
+|---|---|
+| `this[Expression&lt;SlotAccessor&lt;TSlots&gt;&gt; slot]` | Gets or sets a slot's classes. |
+| `Add(Expression&lt;SlotAccessor&lt;TSlots&gt;&gt; slot, ClassValue value)` | Adds a slot's classes. |
+| `Add(string value)` | Adds classes to the base slot. |
+| `TryGetValue(...)` | Looks up a slot's classes. |
+| implicit from `string` | A string becomes the base slot's classes. |
+| implicit from `string[]` | Each string is added to the base slot. |
+
+## ClassValue
+
+One or more class fragments.
+
+| Member | Description |
+|---|---|
+| `ClassValue()`, `ClassValue(string? value)` | Creates an empty value, or one with a fragment. |
+| implicit from `string` | `ClassValue value = "px-4 py-2";` |
+| `Add(string? value)` | Appends a fragment. Empty fragments are ignored. |
+| `Insert(int index, string? value)` | Inserts a fragment. |
+| `ToString()` | The fragments joined with spaces. |
+
+It also supports collection expressions, for example `@@base: ["px-4 py-2", "rounded-md"]`.
+
+## Variant&lt;TVariant, TSlots&gt;
+
+The classes for each value of one parameter. `TVariant` must be non-null.
+
+| Member | Description |
+|---|---|
+| `this[TVariant key]` | Gets or sets the classes for a value. |
+| `Add(TVariant key, SlotCollection&lt;TSlots&gt; value)` | Adds the classes for a value. |
+| `TryGetSlots&lt;TKey&gt;(TKey key, out SlotCollection&lt;TSlots&gt; slots)` | Looks up the classes for a value. |
+
+`IVariant&lt;TSlots&gt;` is the interface it implements.
+
+## VariantCollection&lt;TOwner, TSlots&gt;
+
+The `variants:` argument: variants keyed by an accessor expression.
+
+| Member | Description |
+|---|---|
+| `this[Expression&lt;VariantAccessor&lt;TOwner&gt;&gt; accessor]` | Gets or sets the variant for a parameter. |
+| `Add(...)`, `TryGetValue(...)` | Adds or looks up a variant. |
+
+## CompoundVariant&lt;TOwner, TSlots&gt;
+
+Classes that apply when a condition is true.
+
+| Member | Description |
+|---|---|
+| `CompoundVariant(Predicate&lt;TOwner&gt; predicate)` | Creates a compound variant with its condition. |
+| `Class` | Classes for the base slot. |
+| `this[Expression&lt;SlotAccessor&lt;TSlots&gt;&gt; slot]` | Gets or sets classes for a slot. |
+| `Add(Expression&lt;SlotAccessor&lt;TSlots&gt;&gt; slot, ClassValue value)` | Adds classes for a slot. |
+
+`CompoundVariantCollection&lt;TOwner, TSlots&gt;` is the `compoundVariants:` argument and has an `Add` method.
+
+## Delegates
+
+| Delegate | Description |
+|---|---|
+| `SlotAccessor&lt;TSlots&gt;` | `string? (TSlots slots)`. Selects a slot, as in `s =&gt; s.Title`. It must be a plain property access. |
+| `VariantAccessor&lt;TOwner&gt;` | `object? (TOwner owner)`. Reads the parameter a variant depends on. Any expression works. |
+
+## Engine internals
+
+`IApplicableVariant`, `ICompiledVariant` and `RizzyUI.Variants.Models.ICompiledCompoundVariant` are the compiled forms that `ITvDescriptor` exposes to the engine. You don't need them to write or extend descriptors.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
