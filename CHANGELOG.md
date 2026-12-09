@@ -26,6 +26,10 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Copying a theme.** `RzTheme.With(Action<RzTheme>)` returns a changed copy and leaves the original alone, so a shared instance such as `RzTheme.VercelTheme` or a theme from `ThemeLoader` can be adjusted safely. A protected copy constructor, `RzTheme(RzTheme source)`, lets a derived theme start from an existing one and set its own `Name` and `ThemeCode`. Every component style definition is copied; `Light`, `Dark` and `AdditionalProperties` are copied rather than shared.
 
+### Fixed
+
+- **Builds of projects without `.razor` files:** a project that references RizzyUI but has no `.razor` files (a class library of plain C# helpers, for example) no longer fails with `MSB4184: The expression "[System.IO.File]::ReadAllText('')" cannot be evaluated` from `RizzyUI.targets`. The `[RzAlpineCodeBehind]` module check now skips an empty set of `.razor` files, as it already did for `.razor.cs` files.
+
 ## [1.0.0-preview.6] - 2026-12-07
 
 ### Added
