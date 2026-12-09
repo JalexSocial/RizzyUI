@@ -1,6 +1,9 @@
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
+using System.Reflection;
+using TailwindVariants.NET;
+
 namespace RizzyUI;
 
 /// <summary>
@@ -529,6 +532,67 @@ public partial class RzTheme
     }
 
     /// <summary>
+    ///     Initializes a new instance of the <see cref="RzTheme" /> class as a copy of <paramref name="source" />.
+    ///     Every component style definition is copied, and <see cref="Light" />, <see cref="Dark" /> and
+    ///     <see cref="AdditionalProperties" /> are copied rather than shared, so changing the copy never changes
+    ///     <paramref name="source" />. A derived theme can call it to start from an existing theme, then set
+    ///     <see cref="Name" />, <see cref="ThemeCode" /> or any other property in its own constructor.
+    /// </summary>
+    /// <param name="source">The theme to copy.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="source" /> is <see langword="null" />.</exception>
+    protected RzTheme(RzTheme source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        Name = source.Name;
+        ThemeCode = source.ThemeCode;
+        Radius = source.Radius;
+        Light = source.Light?.Copy()!;
+        Dark = source.Dark?.Copy()!;
+        AdditionalProperties = source.AdditionalProperties is null
+            ? null
+            : new Dictionary<string, string>(source.AdditionalProperties, source.AdditionalProperties.Comparer);
+
+        foreach (var property in StyleProviderProperties)
+        {
+            property.SetValue(this, property.GetValue(source));
+        }
+    }
+
+    /// <summary>
+    ///     Returns a copy of this theme with <paramref name="configure" /> applied to it. The original theme is not
+    ///     changed, so this is the safe way to adjust a shared instance such as <see cref="VercelTheme" /> or a theme
+    ///     loaded with <see cref="ThemeLoader" />.
+    /// </summary>
+    /// <param name="configure">Changes to make to the copy, for example replacing a component's style definition.</param>
+    /// <returns>A new <see cref="RzTheme" /> with the changes applied.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="configure" /> is <see langword="null" />.</exception>
+    /// <example>
+    ///     <code>
+    ///     config.DefaultTheme = RzTheme.VercelTheme.With(theme =>
+    ///     {
+    ///         theme.Radius = "1rem";
+    ///         theme.RzButton = pillButton;
+    ///     });
+    ///     </code>
+    /// </example>
+    public RzTheme With(Action<RzTheme> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+
+        var copy = new RzTheme(this);
+        configure(copy);
+        return copy;
+    }
+
+    // Every component style definition, found once so the copy constructor never misses one that is added later.
+    private static readonly PropertyInfo[] StyleProviderProperties = typeof(RzTheme)
+        .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+        .Where(property => property is { CanRead: true, CanWrite: true, PropertyType.IsGenericType: true }
+                           && property.PropertyType.GetGenericTypeDefinition() == typeof(TvDescriptor<,>))
+        .ToArray();
+
+    /// <summary>
     ///     Gets the full, human-readable name of the theme (e.g., "Arctic", "High Contrast").
     /// </summary>
     public string Name { get; init; }
@@ -550,9 +614,9 @@ public partial class RzTheme
     public RzThemeVariant Dark { get; set; } = new();
 
     /// <summary>
-    ///     Gets the default border radius value used across components (e.g., "6px", "0.5rem").
+    ///     Gets or sets the default border radius value used across components (e.g., "6px", "0.5rem").
     /// </summary>
-    public string Radius { get; init; }
+    public string Radius { get; set; }
 
     /// <summary>
     /// Any additional variables that should be applied to elements using this theme

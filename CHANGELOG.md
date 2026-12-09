@@ -18,6 +18,14 @@ Finding IDs (RZUI-0xx) refer to the
 
 ## [Unreleased]
 
+### Breaking
+
+- **`RzTheme.Radius` has a setter instead of an `init` accessor,** so it can be changed on a copied theme (`theme.With(t => t.Radius = "1rem")`). Source code does not change: object initializers and constructors still set it. Code compiled against an earlier version that sets `Radius` in an object initializer must be recompiled, because the `init` accessor no longer exists. The break is suppressed in `src/RizzyUI/CompatibilitySuppressions.xml`.
+
+### Added
+
+- **Copying a theme.** `RzTheme.With(Action<RzTheme>)` returns a changed copy and leaves the original alone, so a shared instance such as `RzTheme.VercelTheme` or a theme from `ThemeLoader` can be adjusted safely. A protected copy constructor, `RzTheme(RzTheme source)`, lets a derived theme start from an existing one and set its own `Name` and `ThemeCode`. Every component style definition is copied; `Light`, `Dark` and `AdditionalProperties` are copied rather than shared.
+
 ## [1.0.0-preview.6] - 2026-12-07
 
 ### Added
