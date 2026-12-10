@@ -11,21 +11,6 @@ cn-calendar-dropdown-root
 [chart]
 cn-chart-tooltip
 
-[code-block]
-cn-code-block
-cn-code-block-actions
-cn-code-block-content
-cn-code-block-copy-button
-cn-code-block-footer
-cn-code-block-header
-cn-code-block-line
-cn-code-block-line-variant-added
-cn-code-block-line-variant-highlighted
-cn-code-block-line-variant-removed
-cn-code-block-title
-cn-code-block-variant-default
-cn-code-block-variant-destructive
-
 [combobox]
 cn-combobox-chip
 cn-combobox-chip-remove

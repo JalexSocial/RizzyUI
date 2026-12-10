@@ -191,8 +191,7 @@
   },
   "code-block": {
     "hooks": 13,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-code-block",
       "cn-code-block-actions",
       "cn-code-block-content",
@@ -206,7 +205,8 @@
       "cn-code-block-title",
       "cn-code-block-variant-default",
       "cn-code-block-variant-destructive"
-    ]
+    ],
+    "unmapped": []
   },
   "combobox": {
     "hooks": 13,

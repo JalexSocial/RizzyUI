@@ -1403,6 +1403,55 @@ public static partial class RzStyles
                 [s => s.Content] = "duration-200"
             });
 
+        theme.RzCodeBlock = new(
+            extends: RzCodeBlock.StructureDescriptor,
+            @base: "rounded-md text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/30",
+            variants: new()
+            {
+                [c => ((RzCodeBlock)c).Variant] = new Variant<CodeBlockVariant, RzCodeBlock.Slots>
+                {
+                    [CodeBlockVariant.Default] = "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
+                    [CodeBlockVariant.Destructive] = "border border-destructive/30 text-destructive dark:border-destructive/40"
+                }
+            });
+
+        theme.CodeBlockHeader = new(
+            extends: CodeBlockHeader.StructureDescriptor,
+            @base: "gap-2 px-3 pt-3 text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive group-data-[size=sm]/code-block:px-2 group-data-[size=sm]/code-block:pt-2");
+
+        theme.CodeBlockTitle = new(
+            extends: CodeBlockTitle.StructureDescriptor,
+            @base: "font-sans text-xs font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive *:[svg]:me-1.5 [&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.CodeBlockFooter = new(
+            extends: CodeBlockFooter.StructureDescriptor,
+            @base: "gap-2 px-3 pb-3 text-muted-foreground group-data-[size=sm]/code-block:px-2 group-data-[size=sm]/code-block:pb-2");
+
+        theme.CodeBlockActions = new(
+            extends: CodeBlockActions.StructureDescriptor,
+            @base: "-my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10");
+
+        theme.CodeBlockContent = new(
+            extends: CodeBlockContent.StructureDescriptor,
+            @base: "px-3 py-3 leading-relaxed group-has-data-[slot=code-block-header]/code-block:pt-2 group-has-data-[slot=code-block-footer]/code-block:pb-2 group-data-[size=sm]/code-block:px-2 group-data-[size=sm]/code-block:py-2 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5");
+
+        theme.CodeBlockLine = new(
+            extends: CodeBlockLine.StructureDescriptor,
+            @base: "-mx-3 px-3 in-data-numbered:gap-x-3 before:min-w-6 before:text-end before:text-muted-foreground after:start-1 after:text-muted-foreground group-data-[size=sm]/code-block:-mx-2 group-data-[size=sm]/code-block:px-2",
+            variants: new()
+            {
+                [c => ((CodeBlockLine)c).Variant] = new Variant<CodeBlockLineVariant, CodeBlockLine.Slots>
+                {
+                    [CodeBlockLineVariant.Added] = "bg-muted after:content-['+']",
+                    [CodeBlockLineVariant.Removed] = "bg-destructive/10 after:text-destructive after:content-['−']",
+                    [CodeBlockLineVariant.Highlighted] = "bg-muted"
+                }
+            });
+
+        theme.CodeBlockCopyButton = new(
+            extends: CodeBlockCopyButton.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-5 rounded-sm [&_svg:not([class*='size-'])]:size-2.5");
+
         MiraExtras(theme);
     }
 

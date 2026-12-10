@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Code block** generated from shadcn/ui in every style; its copy button is shadcn's extra-small ghost icon button.
 - **Attachment** and **Trace** generated from shadcn/ui in every style.
 - **Bubble**, **Message**, **Marker** and the message scroller's content generated from shadcn/ui, so each style gives them its own radius, spacing and type.
 - **Sidebar** generated from shadcn/ui in every style. A floating sidebar is ringed rather than bordered, the plain sidebar's edge border is drawn only for the `Sidebar` variant (as in shadcn), and `SidebarTrigger` is shadcn's small ghost icon button.

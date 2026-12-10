@@ -6154,5 +6154,248 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzCodeBlock",
+    "type": "RizzyUI.RzCodeBlock",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCodeBlock+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "CodeBlockHeader",
+    "type": "RizzyUI.CodeBlockHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockTitle",
+    "type": "RizzyUI.CodeBlockTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockFooter",
+    "type": "RizzyUI.CodeBlockFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockActions",
+    "type": "RizzyUI.CodeBlockActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockContent",
+    "type": "RizzyUI.CodeBlockContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-content"
+        ],
+        "extra": "[counter-reset:line]"
+      },
+      "Code": {
+        "keys": [
+          "cn-code-block-code"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockLine",
+    "type": "RizzyUI.CodeBlockLine",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockLine+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-line"
+        ],
+        "extra": ""
+      },
+      "Content": {
+        "keys": [],
+        "extra": "min-w-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Added": {
+            "set": {
+              "Variant": "Added"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-added"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Removed": {
+            "set": {
+              "Variant": "Removed"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-removed"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Highlighted": {
+            "set": {
+              "Variant": "Highlighted"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-highlighted"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "CodeBlockCopyButton",
+    "type": "RizzyUI.CodeBlockCopyButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockCopyButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-xs",
+          "cn-code-block-copy-button"
+        ],
+        "extra": ""
+      },
+      "CopyIcon": {
+        "keys": [],
+        "extra": "in-data-copied:hidden"
+      },
+      "CopiedIcon": {
+        "keys": [],
+        "extra": "hidden in-data-copied:block"
+      },
+      "Status": {
+        "keys": [],
+        "extra": "sr-only"
+      }
+    },
+    "variants": []
   }
 ]

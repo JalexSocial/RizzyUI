@@ -1402,6 +1402,55 @@ public static partial class RzStyles
                 [s => s.Content] = "duration-200"
             });
 
+        theme.RzCodeBlock = new(
+            extends: RzCodeBlock.StructureDescriptor,
+            @base: "rounded-2xl text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/30 data-[size=sm]:rounded-xl",
+            variants: new()
+            {
+                [c => ((RzCodeBlock)c).Variant] = new Variant<CodeBlockVariant, RzCodeBlock.Slots>
+                {
+                    [CodeBlockVariant.Default] = "bg-muted text-foreground ring-1 ring-foreground/5 dark:ring-foreground/10",
+                    [CodeBlockVariant.Destructive] = "bg-destructive/5 text-destructive ring-1 ring-destructive/15 dark:bg-destructive/10 dark:ring-destructive/20"
+                }
+            });
+
+        theme.CodeBlockHeader = new(
+            extends: CodeBlockHeader.StructureDescriptor,
+            @base: "gap-2 px-5 pt-5 text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pt-3");
+
+        theme.CodeBlockTitle = new(
+            extends: CodeBlockTitle.StructureDescriptor,
+            @base: "font-sans text-sm font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive *:[svg]:me-1.5 [&_svg:not([class*='size-'])]:size-4 group-data-[size=sm]/code-block:text-xs group-data-[size=sm]/code-block:[&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.CodeBlockFooter = new(
+            extends: CodeBlockFooter.StructureDescriptor,
+            @base: "gap-2 px-5 pb-5 text-muted-foreground group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pb-3");
+
+        theme.CodeBlockActions = new(
+            extends: CodeBlockActions.StructureDescriptor,
+            @base: "-my-1 -me-1.5 gap-1 *:data-[slot=button]:hover:bg-foreground/5 dark:*:data-[slot=button]:hover:bg-foreground/10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-4 [[data-slot=code-block]>&]:end-4 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10");
+
+        theme.CodeBlockContent = new(
+            extends: CodeBlockContent.StructureDescriptor,
+            @base: "px-5 py-5 leading-relaxed group-has-data-[slot=code-block-header]/code-block:pt-2 group-has-data-[slot=code-block-footer]/code-block:pb-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5");
+
+        theme.CodeBlockLine = new(
+            extends: CodeBlockLine.StructureDescriptor,
+            @base: "-mx-5 px-5 in-data-numbered:gap-x-3 before:min-w-6 before:text-end before:text-muted-foreground after:start-1 after:text-muted-foreground group-data-[size=sm]/code-block:-mx-3 group-data-[size=sm]/code-block:px-3",
+            variants: new()
+            {
+                [c => ((CodeBlockLine)c).Variant] = new Variant<CodeBlockLineVariant, CodeBlockLine.Slots>
+                {
+                    [CodeBlockLineVariant.Added] = "bg-foreground/5 after:content-['+']",
+                    [CodeBlockLineVariant.Removed] = "bg-destructive/10 after:text-destructive after:content-['−']",
+                    [CodeBlockLineVariant.Highlighted] = "bg-foreground/5"
+                }
+            });
+
+        theme.CodeBlockCopyButton = new(
+            extends: CodeBlockCopyButton.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-6 [&_svg:not([class*='size-'])]:size-3 hover:bg-foreground/5 dark:hover:bg-foreground/10");
+
         LumaExtras(theme);
     }
 

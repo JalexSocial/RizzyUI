@@ -251,6 +251,14 @@ public static partial class RzStyles
         theme.TraceCollapsible = TraceCollapsible.DefaultDescriptor;
         theme.TraceCollapsibleTrigger = TraceCollapsibleTrigger.DefaultDescriptor;
         theme.TraceCollapsibleContent = TraceCollapsibleContent.DefaultDescriptor;
+        theme.RzCodeBlock = RzCodeBlock.DefaultDescriptor;
+        theme.CodeBlockHeader = CodeBlockHeader.DefaultDescriptor;
+        theme.CodeBlockTitle = CodeBlockTitle.DefaultDescriptor;
+        theme.CodeBlockFooter = CodeBlockFooter.DefaultDescriptor;
+        theme.CodeBlockActions = CodeBlockActions.DefaultDescriptor;
+        theme.CodeBlockContent = CodeBlockContent.DefaultDescriptor;
+        theme.CodeBlockLine = CodeBlockLine.DefaultDescriptor;
+        theme.CodeBlockCopyButton = CodeBlockCopyButton.DefaultDescriptor;
 
         VegaExtras(theme);
     }

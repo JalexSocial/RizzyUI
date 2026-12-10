@@ -55,3 +55,53 @@ export default [
     carouselButton('CarouselPrevious', 'cn-carousel-previous', `top-1/2 -left-12 -translate-y-1/2 group-data-[orientation=vertical]/carousel:-top-12 ${vertical}`),
     carouselButton('CarouselNext', 'cn-carousel-next', `top-1/2 -right-12 -translate-y-1/2 group-data-[orientation=vertical]/carousel:top-auto group-data-[orientation=vertical]/carousel:-bottom-12 group-data-[orientation=vertical]/carousel:right-auto ${vertical}`),
 ];
+
+const codeBlock = 'Display/RzCodeBlock';
+
+export const codeBlockMappings = [
+    simple(codeBlock, 'RzCodeBlock', { literal: 'cn-code-block' }, {
+        description: 'a code block',
+        variants: [
+            {
+                accessor: 'c => ((RzCodeBlock)c).Variant',
+                type: 'CodeBlockVariant',
+                param: 'Variant',
+                values: { Default: 'cn-code-block-variant-default', Destructive: 'cn-code-block-variant-destructive' },
+            },
+        ],
+    }),
+    simple(codeBlock, 'CodeBlockHeader', { literal: 'cn-code-block-header' }, { description: 'a code block\'s header' }),
+    simple(codeBlock, 'CodeBlockTitle', { literal: 'cn-code-block-title' }, { description: 'a code block\'s title' }),
+    simple(codeBlock, 'CodeBlockFooter', { literal: 'cn-code-block-footer' }, { description: 'a code block\'s footer' }),
+    simple(codeBlock, 'CodeBlockActions', { literal: 'cn-code-block-actions' }, { description: 'a code block\'s actions' }),
+    simple(codeBlock, 'CodeBlockContent', { literal: 'cn-code-block-content', add: '[counter-reset:line]' }, {
+        description: 'a code block\'s content',
+        slotSpecs: { Code: { literal: 'cn-code-block-code' } },
+    }),
+    simple(codeBlock, 'CodeBlockLine', { literal: 'cn-code-block-line' }, {
+        description: 'a code block line',
+        slotSpecs: { Content: { structure: 'min-w-0' } },
+        variants: [
+            {
+                accessor: 'c => ((CodeBlockLine)c).Variant',
+                type: 'CodeBlockLineVariant',
+                param: 'Variant',
+                values: {
+                    Default: 'cn-code-block-line-variant-default',
+                    Added: 'cn-code-block-line-variant-added',
+                    Removed: 'cn-code-block-line-variant-removed',
+                    Highlighted: 'cn-code-block-line-variant-highlighted',
+                },
+            },
+        ],
+    }),
+    // shadcn's copy button is an extra-small ghost icon button.
+    simple(codeBlock, 'CodeBlockCopyButton', [{ literal: 'cn-button' }, { literal: 'cn-button-variant-ghost' }, { literal: 'cn-button-size-icon-xs' }, { literal: 'cn-code-block-copy-button' }], {
+        description: 'a code block\'s copy button',
+        slotSpecs: {
+            CopyIcon: { structure: 'in-data-copied:hidden' },
+            CopiedIcon: { structure: 'hidden in-data-copied:block' },
+            Status: { structure: 'sr-only' },
+        },
+    }),
+];
