@@ -87,7 +87,7 @@ public partial class RzAlert : RzComponent<RzAlert.Slots>
             {
                 ThemeVariant.Information => Lucide.Info,
                 ThemeVariant.Success => Lucide.CircleCheck,
-                ThemeVariant.Warning => Lucide.CircleAlert,
+                ThemeVariant.Warning => Lucide.CircleExclamationPoint,
                 ThemeVariant.Destructive => Lucide.CircleX,
                 // Default icons for other variants if desired
                 ThemeVariant.Default => Lucide.Info,

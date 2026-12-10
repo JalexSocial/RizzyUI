@@ -19,10 +19,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AspNetStatic" Version="0.27.2" />
-    <PackageReference Include="Blazicons.FluentUI" Version="2.21.119" />
+    <PackageReference Include="AspNetStatic" Version="0.27.8" />
+    <PackageReference Include="Blazicons.FluentUI" Version="4.2.18" />
     <PackageReference Include="Rizzy" Version="6.0.0-preview.4" />
-    <PackageReference Include="Blazicons.MaterialDesignIcons" Version="2.2.26" />
+    <PackageReference Include="Blazicons.MaterialDesignIcons" Version="4.0.3" />
     <PackageReference Include="RizzyUI.Tasks" Version="$(RizzyUITasksVersion)" PrivateAssets="all" />
   </ItemGroup>
 

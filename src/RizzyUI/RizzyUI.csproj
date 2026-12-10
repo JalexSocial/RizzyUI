@@ -42,13 +42,13 @@
 
     <ItemGroup>
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
-        <PackageReference Include="Blazicons.Ionicons" Version="3.1.22" />
-        <PackageReference Include="Blazicons.Lucide" Version="1.14.37" />
-        <PackageReference Include="Markdig" Version="0.45.0" />
+        <PackageReference Include="Blazicons.Ionicons" Version="5.0.4" />
+        <PackageReference Include="Blazicons.Lucide" Version="3.2.13" />
+        <PackageReference Include="Markdig" Version="1.6.0" />
         <PackageReference Include="Rizzy" Version="6.0.0-preview.4" />
-        <PackageReference Include="Blazicons" Version="3.0.12" />
-        <PackageReference Include="Blazicons.MaterialDesignIcons" Version="2.2.26" />
-        <PackageReference Include="TailwindMerge.NET" Version="1.2.0" />
+        <PackageReference Include="Blazicons" Version="4.0.21" />
+        <PackageReference Include="Blazicons.MaterialDesignIcons" Version="4.0.3" />
+        <PackageReference Include="TailwindMerge.NET" Version="1.5.0" />
         <PackageReference Include="RizzyUI.Tasks" Version="$(RizzyUITasksVersion)" />
     </ItemGroup>
 
