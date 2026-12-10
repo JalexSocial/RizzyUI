@@ -1548,6 +1548,13 @@ public static partial class RzStyles
                 [s => s.Option] = "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-xs/relaxed [&_svg:not([class*='size-'])]:size-3.5"
             });
 
+        theme.RzToastProvider = new(
+            extends: RzToastProviderStyles.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Toast] = "rounded-md"
+            });
+
         MiraExtras(theme);
     }
 

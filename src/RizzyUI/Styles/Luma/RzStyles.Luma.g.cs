@@ -1547,6 +1547,13 @@ public static partial class RzStyles
                 [s => s.Option] = "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2.5 rounded-2xl py-2 pr-8 pl-3 text-sm font-medium [&_svg:not([class*='size-'])]:size-4"
             });
 
+        theme.RzToastProvider = new(
+            extends: RzToastProviderStyles.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Toast] = "rounded-2xl"
+            });
+
         LumaExtras(theme);
     }
 

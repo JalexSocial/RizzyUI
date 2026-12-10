@@ -1538,6 +1538,13 @@ public static partial class RzStyles
                 [s => s.Option] = "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2 rounded-none py-2 pr-8 pl-2 text-xs [&_svg:not([class*='size-'])]:size-4"
             });
 
+        theme.RzToastProvider = new(
+            extends: RzToastProviderStyles.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Toast] = "rounded-none"
+            });
+
         LyraExtras(theme);
     }
 

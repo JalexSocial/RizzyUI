@@ -51,7 +51,7 @@ public static class StyleCoverage
         new("message-scroller", 1, 1),
         new("native-select", 2, 2),
         new("navigation-menu", 9, 6),
-        new("other", 1, 0),
+        new("other", 1, 1),
         new("pagination", 4, 4),
         new("popover", 4, 4),
         new("progress", 2, 2),

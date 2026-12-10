@@ -496,10 +496,10 @@
   },
   "other": {
     "hooks": 1,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-toast"
-    ]
+    ],
+    "unmapped": []
   },
   "pagination": {
     "hooks": 4,

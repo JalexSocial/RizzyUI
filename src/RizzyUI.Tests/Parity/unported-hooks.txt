@@ -32,9 +32,6 @@ cn-navigation-menu-indicator
 cn-navigation-menu-indicator-arrow
 cn-navigation-menu-viewport
 
-[other]
-cn-toast
-
 [radio-group]
 cn-radio-group-indicator
 

@@ -104,18 +104,20 @@ public sealed partial class RzToastProviderSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for <see cref="RzToastProvider"/> and JavaScript-rendered toast items.
 /// </summary>
-public static class RzToastProviderStyles
+public static partial class RzToastProviderStyles
 {
     /// <summary>
-    /// Gets the default Tailwind Variants descriptor for toast providers and toast items.
+    /// The structure of toast providers and toast items: the layout, status tints and motion every style shares.
+    /// A theme style extends it with its own toast radius (shadcn/ui's <c>cn-toast</c>), as
+    /// <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
-    public static readonly TvDescriptor<RzComponent<RzToastProviderSlots>, RzToastProviderSlots> DefaultDescriptor = new(
+    public static readonly TvDescriptor<RzComponent<RzToastProviderSlots>, RzToastProviderSlots> StructureDescriptor = new(
         @base: "pointer-events-none fixed inset-0 z-50",
         slots: new()
         {
             [s => s.Viewport] = "pointer-events-none fixed inset-0 flex max-h-screen w-full p-4 sm:p-6",
             [s => s.Stack] = "flex w-full max-w-sm flex-col gap-3",
-            [s => s.Toast] = "not-prose pointer-events-auto relative w-full overflow-hidden rounded-lg border text-sm shadow-lg duration-200 ease-out motion-reduce:transition-none",
+            [s => s.Toast] = "not-prose pointer-events-auto relative w-full overflow-hidden border text-sm shadow-lg duration-200 ease-out motion-reduce:transition-none",
             [s => s.InnerContainer] = "flex w-full items-start gap-x-3 px-4 py-3",
             [s => s.IconContainer] = "relative flex size-6 shrink-0 items-center justify-center text-2xl translate-y-0.5",
             [s => s.IconPulse] = "absolute size-6 aspect-square rounded-full animate-ping motion-reduce:animate-none",

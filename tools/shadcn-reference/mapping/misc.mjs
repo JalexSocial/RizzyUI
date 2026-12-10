@@ -1,5 +1,5 @@
 // Scroll area, resizable handle and carousel buttons <- shadcn scroll-area, resizable and carousel.
-import { simple } from './helpers.mjs';
+import { simple, styled } from './helpers.mjs';
 
 // RzScrollArea draws its own scrollbars, absolute over the viewport, which rzScrollArea shows and hides.
 const scrollArea = simple('Navigation/RzScrollArea', 'RzScrollArea', { structure: 'relative overflow-hidden' }, {
@@ -159,5 +159,17 @@ export const calendarMappings = [
             TimeRanges: { structure: 'w-full space-y-2' },
             TimeRange: { structure: 'w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer' },
         },
+    }),
+];
+
+// Toast: RzToastProvider keeps its own (hand-written) structure, with status tints shadcn's sonner toasts don't
+// have; each style gives the toast shadcn's radius.
+export const toast = [
+    styled('Feedback/RzToast', 'RzToastProvider', null, {
+        description: 'toast providers and toast items',
+        handWrittenStructure: true,
+        slotSpecs: { Toast: 'cn-toast' },
+        // The parity test compares whole slots, and this structure is not shadcn's.
+        skipParity: true,
     }),
 ];
