@@ -125,22 +125,6 @@ cn-drawer-header
 cn-drawer-overlay
 cn-drawer-title
 
-[input-group]
-cn-input-group
-cn-input-group-addon
-cn-input-group-addon-align-block-end
-cn-input-group-addon-align-block-start
-cn-input-group-addon-align-inline-end
-cn-input-group-addon-align-inline-start
-cn-input-group-button
-cn-input-group-button-size-icon-sm
-cn-input-group-button-size-icon-xs
-cn-input-group-button-size-sm
-cn-input-group-button-size-xs
-cn-input-group-input
-cn-input-group-text
-cn-input-group-textarea
-
 [input-otp]
 cn-input-otp
 cn-input-otp-caret-line

@@ -144,6 +144,12 @@ public static partial class RzStyles
         theme.PaginationPrevious = PaginationPrevious.DefaultDescriptor;
         theme.PaginationNext = PaginationNext.DefaultDescriptor;
         theme.PaginationEllipsis = PaginationEllipsis.DefaultDescriptor;
+        theme.RzInputGroup = RzInputGroup.DefaultDescriptor;
+        theme.InputGroupAddon = InputGroupAddonStyles.DefaultDescriptor;
+        theme.InputGroupButton = InputGroupButtonStyles.DefaultDescriptor;
+        theme.InputGroupText = InputGroupText.DefaultDescriptor;
+        theme.InputGroupInput = InputGroupInput.DefaultDescriptor;
+        theme.InputGroupTextarea = InputGroupTextarea.DefaultDescriptor;
 
         VegaExtras(theme);
     }

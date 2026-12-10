@@ -354,8 +354,7 @@
   },
   "input-group": {
     "hooks": 14,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-input-group",
       "cn-input-group-addon",
       "cn-input-group-addon-align-block-end",
@@ -370,7 +369,8 @@
       "cn-input-group-input",
       "cn-input-group-text",
       "cn-input-group-textarea"
-    ]
+    ],
+    "unmapped": []
   },
   "input-otp": {
     "hooks": 5,

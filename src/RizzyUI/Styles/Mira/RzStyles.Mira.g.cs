@@ -828,6 +828,50 @@ public static partial class RzStyles
             extends: PaginationEllipsis.StructureDescriptor,
             @base: "size-7 items-center justify-center [&_svg:not([class*='size-'])]:size-3.5");
 
+        theme.RzInputGroup = new(
+            extends: RzInputGroup.StructureDescriptor,
+            @base: "border-input bg-input/20 dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:border-ring has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-ring/30 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/40 h-7 rounded-md border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-data-[align=block-end]:rounded-md has-data-[align=block-start]:rounded-md has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-2 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-2 has-[textarea]:rounded-md has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5");
+
+        theme.InputGroupAddon = new(
+            extends: InputGroupAddonStyles.StructureDescriptor,
+            @base: "text-muted-foreground **:data-[slot=kbd]:bg-muted-foreground/10 h-auto gap-1 py-2 text-xs/relaxed font-medium group-data-[disabled=true]/input-group:opacity-50 **:data-[slot=kbd]:rounded-[calc(var(--radius-sm)-2px)] **:data-[slot=kbd]:px-1 **:data-[slot=kbd]:text-[0.625rem] [&>svg:not([class*='size-'])]:size-3.5",
+            variants: new()
+            {
+                [c => ((IHasInputGroupAddonStylingProperties)c).Align] = new Variant<InputGroupAddonAlign, InputGroupAddonSlots>
+                {
+                    [InputGroupAddonAlign.InlineStart] = "pl-2 has-[>button]:ml-[-0.275rem] has-[>kbd]:ml-[-0.275rem]",
+                    [InputGroupAddonAlign.InlineEnd] = "pr-2 has-[>button]:mr-[-0.275rem] has-[>kbd]:mr-[-0.275rem]",
+                    [InputGroupAddonAlign.BlockStart] = "px-2 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
+                    [InputGroupAddonAlign.BlockEnd] = "px-2 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2"
+                }
+            });
+
+        theme.InputGroupButton = new(
+            extends: InputGroupButtonStyles.StructureDescriptor,
+            @base: "gap-2 rounded-md text-xs/relaxed",
+            variants: new()
+            {
+                [c => ((IHasInputGroupButtonStylingProperties)c).Size] = new Variant<InputGroupButtonSize, InputGroupButtonSlots>
+                {
+                    [InputGroupButtonSize.ExtraSmall] = "h-5 gap-1 rounded-[calc(var(--radius-sm)-2px)] px-1 [&>svg:not([class*='size-'])]:size-3",
+                    [InputGroupButtonSize.Small] = "gap-1",
+                    [InputGroupButtonSize.IconExtraSmall] = "size-6 p-0 has-[>svg]:p-0",
+                    [InputGroupButtonSize.IconSmall] = "size-7 p-0 has-[>svg]:p-0"
+                }
+            });
+
+        theme.InputGroupText = new(
+            extends: InputGroupText.StructureDescriptor,
+            @base: "text-muted-foreground gap-2 text-xs/relaxed [&_svg:not([class*='size-'])]:size-4");
+
+        theme.InputGroupInput = new(
+            extends: InputGroupInput.StructureDescriptor,
+            @base: "rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent");
+
+        theme.InputGroupTextarea = new(
+            extends: InputGroupTextarea.StructureDescriptor,
+            @base: "rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent");
+
         MiraExtras(theme);
     }
 

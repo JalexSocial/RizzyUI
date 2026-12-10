@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Input group** generated from shadcn/ui in every style: addon padding, button sizes and the group's focus ring follow shadcn.
 - **Empty, item and pagination** generated from shadcn/ui in every style. `RzItem` sizes follow shadcn (`Size.ExtraSmall` renders `data-size="xs"`), item separators use `my-2`, and pagination links are ghost buttons with the current page outlined.
 - **Toggle, toggle group and button group** generated from shadcn/ui in every style. A pressed toggle is `bg-muted` (was `bg-accent`), joined toggle-group items use `px-2`, and button-group items keep their own shadow.
 - **Field family** (`Field`, `FieldLabel`, `FieldContent`, `FieldDescription`, `FieldError`, `FieldLegend`, `FieldTitle`, `FieldSeparator`, `RzFieldGroup`, `RzFieldSet`) generated from shadcn/ui in every style. `FieldLabel` takes shadcn's label classes too, and highlights a checked control inside it; `FieldDescription` no longer adjusts its margins by position.

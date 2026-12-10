@@ -827,6 +827,47 @@ public static partial class RzStyles
             extends: PaginationEllipsis.StructureDescriptor,
             @base: "size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzInputGroup = new(
+            extends: RzInputGroup.StructureDescriptor,
+            @base: "border-transparent border-b-input bg-transparent has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:border-b-ring has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:border-b-destructive dark:has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:border-b-destructive/50 h-10 rounded-none border transition-[color,border-color] in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-data-[align=block-end]:rounded-none has-data-[align=block-start]:rounded-none has-[textarea]:rounded-none has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3");
+
+        theme.InputGroupAddon = new(
+            extends: InputGroupAddonStyles.StructureDescriptor,
+            @base: "text-muted-foreground **:data-[slot=kbd]:bg-muted-foreground/10 h-auto gap-2 py-2 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 **:data-[slot=kbd]:rounded-none **:data-[slot=kbd]:px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+            variants: new()
+            {
+                [c => ((IHasInputGroupAddonStylingProperties)c).Align] = new Variant<InputGroupAddonAlign, InputGroupAddonSlots>
+                {
+                    [InputGroupAddonAlign.BlockStart] = "pt-3 group-has-[>input]/input-group:pt-3.5 [.border-b]:pb-3.5",
+                    [InputGroupAddonAlign.BlockEnd] = "pb-3 group-has-[>input]/input-group:pb-3.5 [.border-t]:pt-3.5"
+                }
+            });
+
+        theme.InputGroupButton = new(
+            extends: InputGroupButtonStyles.StructureDescriptor,
+            @base: "gap-2 rounded-none text-sm",
+            variants: new()
+            {
+                [c => ((IHasInputGroupButtonStylingProperties)c).Size] = new Variant<InputGroupButtonSize, InputGroupButtonSlots>
+                {
+                    [InputGroupButtonSize.ExtraSmall] = "h-6 gap-1 rounded-none px-1.5 [&>svg:not([class*='size-'])]:size-3.5 text-xs",
+                    [InputGroupButtonSize.IconExtraSmall] = "size-6 p-0 has-[>svg]:p-0 text-xs",
+                    [InputGroupButtonSize.IconSmall] = "size-8 p-0 has-[>svg]:p-0"
+                }
+            });
+
+        theme.InputGroupText = new(
+            extends: InputGroupText.StructureDescriptor,
+            @base: "text-muted-foreground gap-2 text-sm [&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.InputGroupInput = new(
+            extends: InputGroupInput.StructureDescriptor,
+            @base: "border-0 bg-transparent ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent group-has-[>[data-align=inline-start]]/input-group:pl-2 group-has-[>[data-align=inline-end]]/input-group:pr-2");
+
+        theme.InputGroupTextarea = new(
+            extends: InputGroupTextarea.StructureDescriptor,
+            @base: "border-0 bg-transparent py-2.5 ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent");
+
         SeraExtras(theme);
     }
 

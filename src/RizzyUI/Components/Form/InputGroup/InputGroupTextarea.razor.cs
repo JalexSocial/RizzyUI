@@ -14,13 +14,6 @@ public partial class InputGroupTextarea : RzComponent<InputGroupTextarea.Slots>
     protected internal override bool AcceptsXModel => true;
 
     /// <summary>
-    /// Defines the default styling for the InputGroupTextarea component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex-1 w-full resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 dark:bg-transparent"
-    );
-
-    /// <summary>
     /// Gets or sets the expression that identifies the bound value. This is a required parameter.
     /// </summary>
     [Parameter, EditorRequired]

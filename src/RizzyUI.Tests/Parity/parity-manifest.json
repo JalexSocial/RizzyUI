@@ -3532,5 +3532,217 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzInputGroup",
+    "type": "RizzyUI.RzInputGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupAddon",
+    "type": "RizzyUI.InputGroupAddon",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupAddonSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-addon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Align",
+        "values": {
+          "InlineStart": {
+            "set": {
+              "Align": "InlineStart"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-inline-start"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "InlineEnd": {
+            "set": {
+              "Align": "InlineEnd"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-inline-end"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "BlockStart": {
+            "set": {
+              "Align": "BlockStart"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-block-start"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "BlockEnd": {
+            "set": {
+              "Align": "BlockEnd"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-block-end"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "InputGroupButton",
+    "type": "RizzyUI.InputGroupButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupButtonSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-button"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "IconExtraSmall": {
+            "set": {
+              "Size": "IconExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-icon-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "IconSmall": {
+            "set": {
+              "Size": "IconSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-icon-sm"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "InputGroupText",
+    "type": "RizzyUI.InputGroupText",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupText+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupInput",
+    "type": "RizzyUI.InputGroupInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-input"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupTextarea",
+    "type": "RizzyUI.InputGroupTextarea",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupTextarea+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-textarea"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]
