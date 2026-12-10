@@ -197,6 +197,11 @@ public static partial class RzStyles
         theme.NavigationMenuTrigger = NavigationMenuTrigger.DefaultDescriptor;
         theme.NavigationMenuContent = NavigationMenuContent.DefaultDescriptor;
         theme.NavigationMenuLink = NavigationMenuLink.DefaultDescriptor;
+        theme.RzScrollArea = RzScrollArea.DefaultDescriptor;
+        theme.ScrollBar = ScrollBar.DefaultDescriptor;
+        theme.ResizableHandle = ResizableHandle.DefaultDescriptor;
+        theme.CarouselPrevious = CarouselPrevious.DefaultDescriptor;
+        theme.CarouselNext = CarouselNext.DefaultDescriptor;
 
         VegaExtras(theme);
     }

@@ -41,10 +41,6 @@ cn-calendar-caption
 cn-calendar-caption-label
 cn-calendar-dropdown-root
 
-[carousel]
-cn-carousel-next
-cn-carousel-previous
-
 [chart]
 cn-chart-tooltip
 
@@ -134,13 +130,6 @@ cn-questionnaire-title
 
 [radio-group]
 cn-radio-group-indicator
-
-[resizable]
-cn-resizable-handle-icon
-
-[scroll-area]
-cn-scroll-area-scrollbar
-cn-scroll-area-thumb
 
 [select]
 cn-select-content

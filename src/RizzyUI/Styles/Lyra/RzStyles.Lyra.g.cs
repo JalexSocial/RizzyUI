@@ -1087,6 +1087,37 @@ public static partial class RzStyles
             extends: NavigationMenuLink.StructureDescriptor,
             @base: "data-active:focus:bg-muted data-active:hover:bg-muted data-active:bg-muted/50 focus-visible:ring-ring/50 hover:bg-muted focus:bg-muted flex items-center gap-2 rounded-none p-2 text-xs transition-all outline-none focus-visible:ring-1 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-none [&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzScrollArea = new(
+            extends: RzScrollArea.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Scrollbar] = "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+                [s => s.Thumb] = "rounded-none"
+            });
+
+        theme.ScrollBar = new(
+            extends: ScrollBar.StructureDescriptor,
+            @base: "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+            slots: new()
+            {
+                [s => s.Thumb] = "rounded-none"
+            });
+
+        theme.ResizableHandle = new(
+            extends: ResizableHandle.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Grip] = "bg-border h-6 w-1 rounded-none"
+            });
+
+        theme.CarouselPrevious = new(
+            extends: CarouselPrevious.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-none");
+
+        theme.CarouselNext = new(
+            extends: CarouselNext.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-none");
+
         LyraExtras(theme);
     }
 

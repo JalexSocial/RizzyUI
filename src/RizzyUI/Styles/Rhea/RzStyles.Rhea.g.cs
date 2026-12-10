@@ -1096,6 +1096,37 @@ public static partial class RzStyles
             extends: NavigationMenuLink.StructureDescriptor,
             @base: "data-[active=true]:focus:bg-muted data-[active=true]:hover:bg-muted data-[active=true]:bg-muted/50 focus-visible:ring-ring/30 hover:bg-muted focus:bg-muted flex items-center gap-2 rounded-2xl px-2.5 py-1.5 text-sm transition-all outline-none focus-visible:ring-3 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 in-data-[slot=navigation-menu-content]:rounded-xl font-medium in-data-[slot=navigation-menu-content]:font-normal in-data-[slot=navigation-menu-content]:p-2 in-data-[slot=navigation-menu-content]:w-full");
 
+        theme.RzScrollArea = new(
+            extends: RzScrollArea.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Scrollbar] = "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+                [s => s.Thumb] = "rounded-full"
+            });
+
+        theme.ScrollBar = new(
+            extends: ScrollBar.StructureDescriptor,
+            @base: "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+            slots: new()
+            {
+                [s => s.Thumb] = "rounded-full"
+            });
+
+        theme.ResizableHandle = new(
+            extends: ResizableHandle.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Grip] = "bg-border h-6 w-1 rounded-lg"
+            });
+
+        theme.CarouselPrevious = new(
+            extends: CarouselPrevious.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-2xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-2xl");
+
+        theme.CarouselNext = new(
+            extends: CarouselNext.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-2xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-2xl");
+
         RheaExtras(theme);
     }
 
