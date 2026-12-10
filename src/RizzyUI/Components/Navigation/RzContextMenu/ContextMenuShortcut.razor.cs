@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class ContextMenuShortcut : RzComponent<ContextMenuShortcut.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ContextMenuShortcut component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "ml-auto text-xs tracking-widest text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

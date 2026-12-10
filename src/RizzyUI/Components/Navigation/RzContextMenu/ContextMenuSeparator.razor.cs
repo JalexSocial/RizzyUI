@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class ContextMenuSeparator : RzComponent<ContextMenuSeparator.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ContextMenuSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "-mx-1 my-1 h-px bg-border"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

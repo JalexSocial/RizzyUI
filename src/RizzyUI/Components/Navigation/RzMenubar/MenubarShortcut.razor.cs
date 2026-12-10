@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class MenubarShortcut : RzComponent<MenubarShortcut.Slots>
 {
     /// <summary>
-    /// Defines the default styling for <see cref="MenubarShortcut"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "ml-auto text-xs tracking-widest text-muted-foreground");
-
-    /// <summary>
     /// Gets or sets the shortcut content.
     /// </summary>
     [Parameter, EditorRequired]

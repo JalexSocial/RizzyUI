@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Context menu** and **Menubar** generated from shadcn/ui in every style. Context menu check and radio indicators sit on the right, as in shadcn v4 and the dropdown menu; menubar indicators stay on the left. An unchecked menubar item hides its indicator rather than making it transparent.
 - **Slider** generated from shadcn/ui in every style; its track, range and thumbs carry `data-orientation`, as Radix's do.
 - **Input OTP** generated from shadcn/ui in every style. A selected slot shows the focus ring while the input has focus, as in shadcn; the element that holds the slot groups is a new `Control` slot (`contents`), so the style's gap spaces the groups.
 - **Input group** generated from shadcn/ui in every style: addon padding, button sizes and the group's focus ring follow shadcn.

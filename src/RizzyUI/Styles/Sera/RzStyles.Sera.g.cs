@@ -898,6 +898,105 @@ public static partial class RzStyles
                 [s => s.Thumb] = "size-3 border-none bg-primary transition-colors hover:ring-2 hover:ring-ring/30 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-hidden"
             });
 
+        theme.ContextMenuTrigger = new(
+            extends: ContextMenuTrigger.StructureDescriptor);
+
+        theme.ContextMenuContent = new(
+            extends: ContextMenuContent.StructureDescriptor,
+            @base: "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-48 rounded-none p-1.5 shadow-md ring-1 duration-100");
+
+        theme.ContextMenuSubContent = new(
+            extends: ContextMenuSubContent.StructureDescriptor,
+            @base: "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-32 rounded-none p-1.5 shadow-md ring-1 duration-100");
+
+        theme.ContextMenuItem = new(
+            extends: ContextMenuItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive focus:*:[svg]:text-accent-foreground gap-2.5 rounded-none px-3 py-2 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.ContextMenuCheckboxItem = new(
+            extends: ContextMenuCheckboxItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground gap-2.5 rounded-none py-2 pr-8 pl-3 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5",
+            slots: new()
+            {
+                [s => s.Indicator] = "absolute right-2"
+            });
+
+        theme.ContextMenuRadioItem = new(
+            extends: ContextMenuRadioItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground gap-2.5 rounded-none py-2 pr-8 pl-3 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5",
+            slots: new()
+            {
+                [s => s.Indicator] = "absolute right-2"
+            });
+
+        theme.ContextMenuLabel = new(
+            extends: ContextMenuLabel.StructureDescriptor,
+            @base: "px-3 py-2 text-xs uppercase tracking-wider data-inset:pl-9.5 font-semibold text-muted-foreground");
+
+        theme.ContextMenuSeparator = new(
+            extends: ContextMenuSeparator.StructureDescriptor,
+            @base: "bg-border/50 -mx-1.5 my-1.5 h-px");
+
+        theme.ContextMenuShortcut = new(
+            extends: ContextMenuShortcut.StructureDescriptor,
+            @base: "text-muted-foreground group-focus/context-menu-item:text-accent-foreground ml-auto text-xs tracking-widest");
+
+        theme.ContextMenuSubTrigger = new(
+            extends: ContextMenuSubTrigger.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground rounded-none px-3 py-2 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.RzMenubar = new(
+            extends: RzMenubar.StructureDescriptor,
+            @base: "h-10 rounded-none border p-1");
+
+        theme.MenubarTrigger = new(
+            extends: MenubarTrigger.StructureDescriptor,
+            @base: "hover:bg-muted aria-expanded:bg-muted rounded-none px-2 py-0.75 text-sm font-medium");
+
+        theme.MenubarContent = new(
+            extends: MenubarContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-48 rounded-none p-1.5 shadow-md ring-1 duration-100");
+
+        theme.MenubarSubContent = new(
+            extends: MenubarSubContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-32 rounded-none p-1.5 shadow-md ring-1 duration-100");
+
+        theme.MenubarItem = new(
+            extends: MenubarItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive! not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2.5 rounded-none px-3 py-2 text-sm data-disabled:opacity-50 data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5");
+
+        theme.MenubarCheckboxItem = new(
+            extends: MenubarCheckboxItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-none py-2 pr-3 pl-9.5 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5",
+            slots: new()
+            {
+                [s => s.Indicator] = "left-3 size-4 [&_svg:not([class*='size-'])]:size-4"
+            });
+
+        theme.MenubarRadioItem = new(
+            extends: MenubarRadioItem.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-none py-2 pr-3 pl-9.5 text-xs font-medium uppercase tracking-wider data-disabled:opacity-50 data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5",
+            slots: new()
+            {
+                [s => s.Indicator] = "left-3 size-4 [&_svg:not([class*='size-'])]:size-4"
+            });
+
+        theme.MenubarLabel = new(
+            extends: MenubarLabel.StructureDescriptor,
+            @base: "px-3.5 py-2 text-xs uppercase tracking-wider data-inset:pl-9.5 font-semibold text-muted-foreground");
+
+        theme.MenubarSeparator = new(
+            extends: MenubarSeparator.StructureDescriptor,
+            @base: "bg-border/50 -mx-1.5 my-1.5 h-px bg-border/50 -mx-1.5 my-1.5 h-px -mx-1 my-1");
+
+        theme.MenubarShortcut = new(
+            extends: MenubarShortcut.StructureDescriptor,
+            @base: "text-muted-foreground group-focus/menubar-item:text-accent-foreground text-xs tracking-widest");
+
+        theme.MenubarSubTrigger = new(
+            extends: MenubarSubTrigger.StructureDescriptor,
+            @base: "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-none px-3 py-2 text-xs font-medium uppercase tracking-wider data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-3.5");
+
         SeraExtras(theme);
     }
 

@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class ContextMenuLabel : RzComponent<ContextMenuLabel.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ContextMenuLabel component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "px-2 py-1.5 text-sm font-medium text-foreground data-[inset]:pl-8"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

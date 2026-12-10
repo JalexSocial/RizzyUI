@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class ContextMenuTrigger : RzAsChildComponent<ContextMenuTrigger.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the ContextMenuTrigger component.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: ""
-    );
-
     [CascadingParameter]
     private RzContextMenu? ParentContextMenu { get; set; }
 

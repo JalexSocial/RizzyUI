@@ -10,17 +10,6 @@ namespace RizzyUI;
 public partial class MenubarItem : RzComponent<MenubarItem.Slots>
 {
     /// <summary>
-    /// Default styling for <see cref="MenubarItem"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive",
-        slots: new()
-        {
-            [s => s.Icon] = "mr-2 size-4"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter, EditorRequired]

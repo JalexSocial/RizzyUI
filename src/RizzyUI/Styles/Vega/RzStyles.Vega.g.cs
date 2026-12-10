@@ -155,6 +155,27 @@ public static partial class RzStyles
         theme.InputOTPSlot = InputOTPSlot.DefaultDescriptor;
         theme.InputOTPSeparator = InputOTPSeparator.DefaultDescriptor;
         theme.RzSlider = RzSlider.DefaultDescriptor;
+        theme.ContextMenuTrigger = ContextMenuTrigger.DefaultDescriptor;
+        theme.ContextMenuContent = ContextMenuContent.DefaultDescriptor;
+        theme.ContextMenuSubContent = ContextMenuSubContent.DefaultDescriptor;
+        theme.ContextMenuItem = ContextMenuItem.DefaultDescriptor;
+        theme.ContextMenuCheckboxItem = ContextMenuCheckboxItem.DefaultDescriptor;
+        theme.ContextMenuRadioItem = ContextMenuRadioItem.DefaultDescriptor;
+        theme.ContextMenuLabel = ContextMenuLabel.DefaultDescriptor;
+        theme.ContextMenuSeparator = ContextMenuSeparator.DefaultDescriptor;
+        theme.ContextMenuShortcut = ContextMenuShortcut.DefaultDescriptor;
+        theme.ContextMenuSubTrigger = ContextMenuSubTrigger.DefaultDescriptor;
+        theme.RzMenubar = RzMenubar.DefaultDescriptor;
+        theme.MenubarTrigger = MenubarTrigger.DefaultDescriptor;
+        theme.MenubarContent = MenubarContent.DefaultDescriptor;
+        theme.MenubarSubContent = MenubarSubContent.DefaultDescriptor;
+        theme.MenubarItem = MenubarItem.DefaultDescriptor;
+        theme.MenubarCheckboxItem = MenubarCheckboxItem.DefaultDescriptor;
+        theme.MenubarRadioItem = MenubarRadioItem.DefaultDescriptor;
+        theme.MenubarLabel = MenubarLabel.DefaultDescriptor;
+        theme.MenubarSeparator = MenubarSeparator.DefaultDescriptor;
+        theme.MenubarShortcut = MenubarShortcut.DefaultDescriptor;
+        theme.MenubarSubTrigger = MenubarSubTrigger.DefaultDescriptor;
 
         VegaExtras(theme);
     }

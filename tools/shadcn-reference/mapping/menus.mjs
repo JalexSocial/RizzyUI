@@ -39,3 +39,66 @@ export default [
         slotSpecs: { InnerContainer: { structure: '' } },
     }),
 ];
+
+// Context menu <- shadcn context-menu. rzContextMenu focuses an item under the pointer, as Radix does, and sets its own
+// --rz-context-menu-content-* variables on the fixed panels.
+const cm = 'Navigation/RzContextMenu';
+const cmPanel = 'fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden';
+const cmIndicator = { literal: 'cn-context-menu-item-indicator', add: 'flex items-center justify-center [[data-state=unchecked]>&]:hidden' };
+
+export const contextMenu = [
+    simple(cm, 'ContextMenuTrigger', { literal: 'cn-context-menu-trigger' }, { description: 'the context menu trigger area', owner: 'RzAsChildComponent<ContextMenuTrigger.Slots>' }),
+    simple(cm, 'ContextMenuContent', { literal: 'cn-context-menu-content', add: cmPanel }, { description: 'the context menu panel' }),
+    simple(cm, 'ContextMenuSubContent', { literal: 'cn-context-menu-sub-content', add: cmPanel }, { description: 'a context submenu panel' }),
+    simple(cm, 'ContextMenuItem', { literal: 'cn-context-menu-item' }, { description: 'a context menu item' }),
+    simple(cm, 'ContextMenuCheckboxItem', { literal: 'cn-context-menu-checkbox-item' }, {
+        description: 'a context menu checkbox item',
+        slotSpecs: { Indicator: cmIndicator, Icon: { structure: '' } },
+    }),
+    simple(cm, 'ContextMenuRadioItem', { literal: 'cn-context-menu-radio-item' }, {
+        description: 'a context menu radio item',
+        slotSpecs: { Indicator: cmIndicator, Icon: { structure: 'size-2 fill-current' } },
+    }),
+    simple(cm, 'ContextMenuLabel', { literal: 'cn-context-menu-label' }, { description: 'a context menu label' }),
+    simple(cm, 'ContextMenuSeparator', { literal: 'cn-context-menu-separator' }, { description: 'a context menu separator' }),
+    simple(cm, 'ContextMenuShortcut', { literal: 'cn-context-menu-shortcut' }, { description: 'a context menu shortcut' }),
+    simple(cm, 'ContextMenuSubTrigger', { literal: 'cn-context-menu-sub-trigger', add: 'data-disabled:pointer-events-none data-disabled:opacity-50' }, {
+        description: 'a context submenu trigger',
+        slotSpecs: { Chevron: { structure: 'ml-auto' } },
+    }),
+];
+
+// Menubar <- shadcn menubar. rzMenubar focuses an item under the pointer, and Floating UI positions the panels, which
+// keep RizzyUI's absolute positioning; a panel shows its submenus, so it does not clip them.
+const mb = 'Navigation/RzMenubar';
+const mbIndicator = hook => ({ literal: hook, add: '[[data-state=unchecked]>&]:hidden' });
+
+export const menubar = [
+    simple(mb, 'RzMenubar', { literal: 'cn-menubar' }, { description: 'a menubar' }),
+    simple(mb, 'MenubarTrigger', { literal: 'cn-menubar-trigger' }, { description: 'a menubar trigger', owner: 'RzAsChildComponent<MenubarTrigger.Slots>' }),
+    simple(mb, 'MenubarContent', { literal: 'cn-menubar-content', add: 'absolute overflow-visible' }, {
+        description: 'a menubar panel',
+        slotSpecs: { InnerContainer: { structure: '' } },
+    }),
+    simple(mb, 'MenubarSubContent', { literal: 'cn-menubar-sub-content', add: 'absolute top-0 left-full' }, { description: 'a menubar submenu panel' }),
+    simple(mb, 'MenubarItem', { literal: 'cn-menubar-item', add: 'w-full' }, {
+        description: 'a menubar item',
+        slotSpecs: { Icon: { structure: '' } },
+    }),
+    simple(mb, 'MenubarCheckboxItem', { literal: 'cn-menubar-checkbox-item', add: 'w-full data-disabled:opacity-50' }, {
+        description: 'a menubar checkbox item',
+        slotSpecs: { Indicator: mbIndicator('cn-menubar-checkbox-item-indicator') },
+    }),
+    simple(mb, 'MenubarRadioItem', { literal: 'cn-menubar-radio-item', add: 'w-full' }, {
+        description: 'a menubar radio item',
+        slotSpecs: { Indicator: mbIndicator('cn-menubar-radio-item-indicator') },
+    }),
+    simple(mb, 'MenubarLabel', { literal: 'cn-menubar-label' }, { description: 'a menubar label' }),
+    // The literal's margins follow the hook, so they win over a style's own, as in shadcn.
+    simple(mb, 'MenubarSeparator', [{ literal: 'cn-menubar-separator' }, { from: 'cn-menubar-separator', add: '-mx-1 my-1' }], { description: 'a menubar separator' }),
+    simple(mb, 'MenubarShortcut', { literal: 'cn-menubar-shortcut' }, { description: 'a menubar shortcut' }),
+    simple(mb, 'MenubarSubTrigger', { literal: 'cn-menubar-sub-trigger', add: 'w-full' }, {
+        description: 'a menubar submenu trigger',
+        slotSpecs: { Icon: { structure: '' }, Chevron: { structure: 'ml-auto' } },
+    }),
+];

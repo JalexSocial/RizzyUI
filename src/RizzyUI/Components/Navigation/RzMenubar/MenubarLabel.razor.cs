@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class MenubarLabel : RzComponent<MenubarLabel.Slots>
 {
     /// <summary>
-    /// Default styling for <see cref="MenubarLabel"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "px-2 py-1.5 text-sm font-semibold");
-
-    /// <summary>
     /// Gets or sets label content.
     /// </summary>
     [Parameter, EditorRequired]

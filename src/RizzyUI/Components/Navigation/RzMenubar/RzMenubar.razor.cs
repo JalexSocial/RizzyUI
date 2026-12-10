@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class RzMenubar : RzComponent<RzMenubar.Slots>
 {
     /// <summary>
-    /// Defines the default styling for <see cref="RzMenubar"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex h-10 items-center space-x-1 rounded-md border bg-background p-1"
-    );
-
-    /// <summary>
     /// Gets or sets the menubar content.
     /// </summary>
     [Parameter, EditorRequired]

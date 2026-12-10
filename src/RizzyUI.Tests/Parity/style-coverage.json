@@ -251,8 +251,7 @@
   },
   "context-menu": {
     "hooks": 10,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-context-menu-checkbox-item",
       "cn-context-menu-content",
       "cn-context-menu-item",
@@ -263,7 +262,8 @@
       "cn-context-menu-shortcut",
       "cn-context-menu-sub-content",
       "cn-context-menu-sub-trigger"
-    ]
+    ],
+    "unmapped": []
   },
   "dialog": {
     "hooks": 7,
@@ -436,8 +436,7 @@
   },
   "menubar": {
     "hooks": 13,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-menubar",
       "cn-menubar-checkbox-item",
       "cn-menubar-checkbox-item-indicator",
@@ -451,7 +450,8 @@
       "cn-menubar-sub-content",
       "cn-menubar-sub-trigger",
       "cn-menubar-trigger"
-    ]
+    ],
+    "unmapped": []
   },
   "message": {
     "hooks": 6,

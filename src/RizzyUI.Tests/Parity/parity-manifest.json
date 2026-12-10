@@ -3876,5 +3876,388 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "ContextMenuTrigger",
+    "type": "RizzyUI.ContextMenuTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuContent",
+    "type": "RizzyUI.ContextMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-content"
+        ],
+        "extra": "fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSubContent",
+    "type": "RizzyUI.ContextMenuSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-sub-content"
+        ],
+        "extra": "fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuItem",
+    "type": "RizzyUI.ContextMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuCheckboxItem",
+    "type": "RizzyUI.ContextMenuCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-checkbox-item"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-context-menu-item-indicator"
+        ],
+        "extra": "flex items-center justify-center [[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuRadioItem",
+    "type": "RizzyUI.ContextMenuRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-radio-item"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-context-menu-item-indicator"
+        ],
+        "extra": "flex items-center justify-center [[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "size-2 fill-current"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuLabel",
+    "type": "RizzyUI.ContextMenuLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSeparator",
+    "type": "RizzyUI.ContextMenuSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuShortcut",
+    "type": "RizzyUI.ContextMenuShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSubTrigger",
+    "type": "RizzyUI.ContextMenuSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-sub-trigger"
+        ],
+        "extra": "data-disabled:pointer-events-none data-disabled:opacity-50"
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzMenubar",
+    "type": "RizzyUI.RzMenubar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMenubar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarTrigger",
+    "type": "RizzyUI.MenubarTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarContent",
+    "type": "RizzyUI.MenubarContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-content"
+        ],
+        "extra": "absolute overflow-visible"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSubContent",
+    "type": "RizzyUI.MenubarSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-sub-content"
+        ],
+        "extra": "absolute top-0 left-full"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarItem",
+    "type": "RizzyUI.MenubarItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-item"
+        ],
+        "extra": "w-full"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarCheckboxItem",
+    "type": "RizzyUI.MenubarCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-checkbox-item"
+        ],
+        "extra": "w-full data-disabled:opacity-50"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-menubar-checkbox-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarRadioItem",
+    "type": "RizzyUI.MenubarRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-radio-item"
+        ],
+        "extra": "w-full"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-menubar-radio-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarLabel",
+    "type": "RizzyUI.MenubarLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSeparator",
+    "type": "RizzyUI.MenubarSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarShortcut",
+    "type": "RizzyUI.MenubarShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSubTrigger",
+    "type": "RizzyUI.MenubarSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-sub-trigger"
+        ],
+        "extra": "w-full"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
   }
 ]

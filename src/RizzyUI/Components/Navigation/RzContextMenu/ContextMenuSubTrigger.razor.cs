@@ -9,17 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class ContextMenuSubTrigger : RzComponent<ContextMenuSubTrigger.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the ContextMenuSubTrigger component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex cursor-default items-center rounded-sm px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
-        slots: new()
-        {
-            [s => s.Chevron] = "ml-auto"
-        }
-    );
-
     [CascadingParameter]
     internal ContextMenuSub? Sub { get; set; }
 

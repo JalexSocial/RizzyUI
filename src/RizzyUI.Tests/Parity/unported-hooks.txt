@@ -104,18 +104,6 @@ cn-command-list
 cn-command-separator
 cn-command-shortcut
 
-[context-menu]
-cn-context-menu-checkbox-item
-cn-context-menu-content
-cn-context-menu-item
-cn-context-menu-item-indicator
-cn-context-menu-label
-cn-context-menu-radio-item
-cn-context-menu-separator
-cn-context-menu-shortcut
-cn-context-menu-sub-content
-cn-context-menu-sub-trigger
-
 [drawer]
 cn-drawer-content
 cn-drawer-description
@@ -131,21 +119,6 @@ cn-marker-content
 cn-marker-icon
 cn-marker-variant-border
 cn-marker-variant-separator
-
-[menubar]
-cn-menubar
-cn-menubar-checkbox-item
-cn-menubar-checkbox-item-indicator
-cn-menubar-content
-cn-menubar-item
-cn-menubar-label
-cn-menubar-radio-item
-cn-menubar-radio-item-indicator
-cn-menubar-separator
-cn-menubar-shortcut
-cn-menubar-sub-content
-cn-menubar-sub-trigger
-cn-menubar-trigger
 
 [message]
 cn-message
