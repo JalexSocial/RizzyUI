@@ -1,10 +1,14 @@
 // RzButton <- shadcn button (bases/radix/ui/button.tsx).
 const colors = ['Information:info', 'Warning:warning', 'Success:success'];
 
+// shadcn hovers a solid button at /80 opacity, which assumes a near-black primary: on a mid-tone theme color
+// (Summit's violet) the light text falls to 4.37:1. RizzyUI hovers at /90, as it did before (5.4:1 there).
+const hover = { 'bg-primary/80': 'bg-primary/90' };
+
 // RizzyUI's extra colors look like shadcn's default (primary) button in their own color.
 const solid = Object.fromEntries(colors.map(entry => {
     const [variant, color] = entry.split(':');
-    return [variant, { from: 'cn-button-variant-default', replace: { primary: color } }];
+    return [variant, { from: 'cn-button-variant-default', replace: { 'bg-primary/80': `bg-${color}/90`, primary: color } }];
 }));
 
 // An outlined color button: shadcn's outline button, bordered and lettered in the color.
@@ -36,7 +40,7 @@ export default [
                 param: 'Variant',
                 values: {
                     Default: 'cn-button-variant-outline',
-                    Primary: 'cn-button-variant-default',
+                    Primary: { from: 'cn-button-variant-default', replace: hover },
                     Secondary: 'cn-button-variant-secondary',
                     Ghost: 'cn-button-variant-ghost',
                     // shadcn's text-destructive on bg-destructive/10 is 3.98:1; a darker mix of the same token reaches 4.5:1.

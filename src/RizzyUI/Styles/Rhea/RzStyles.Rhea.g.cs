@@ -67,16 +67,16 @@ public static partial class RzStyles
                 [b => ((RzButton)b).EffectiveVariant] = new Variant<ThemeVariant, RzButton.Slots>
                 {
                     [ThemeVariant.Default] = "border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground",
-                    [ThemeVariant.Primary] = "bg-primary text-primary-foreground hover:bg-primary/80",
+                    [ThemeVariant.Primary] = "bg-primary text-primary-foreground hover:bg-primary/90",
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
                     [ThemeVariant.Destructive] = "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                     [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
                     [ThemeVariant.Inverse] = "bg-foreground text-background hover:bg-foreground/80",
-                    [ThemeVariant.Information] = "bg-info text-info-foreground hover:bg-info/80",
-                    [ThemeVariant.Warning] = "bg-warning text-warning-foreground hover:bg-warning/80",
-                    [ThemeVariant.Success] = "bg-success text-success-foreground hover:bg-success/80"
+                    [ThemeVariant.Information] = "bg-info text-info-foreground hover:bg-info/90",
+                    [ThemeVariant.Warning] = "bg-warning text-warning-foreground hover:bg-warning/90",
+                    [ThemeVariant.Success] = "bg-success text-success-foreground hover:bg-success/90"
                 },
                 [b => ((RzButton)b).DataSize] = new Variant<string, RzButton.Slots>
                 {
@@ -112,16 +112,16 @@ public static partial class RzStyles
                 [b => ((RzBadge)b).Variant] = new Variant<ThemeVariant, RzBadge.Slots>
                 {
                     [ThemeVariant.Default] = "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-                    [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+                    [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/90",
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
                     [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
                     [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
                     [ThemeVariant.Inverse] = "bg-foreground text-background [a]:hover:bg-foreground/80",
-                    [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/80",
-                    [ThemeVariant.Warning] = "bg-warning text-warning-foreground [a]:hover:bg-warning/80",
-                    [ThemeVariant.Success] = "bg-success text-success-foreground [a]:hover:bg-success/80"
+                    [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/90",
+                    [ThemeVariant.Warning] = "bg-warning text-warning-foreground [a]:hover:bg-warning/90",
+                    [ThemeVariant.Success] = "bg-success text-success-foreground [a]:hover:bg-success/90"
                 }
             },
             compoundVariants:

@@ -35,16 +35,16 @@ public partial class RzButton
             [b => ((RzButton)b).EffectiveVariant] = new Variant<ThemeVariant, RzButton.Slots>
             {
                 [ThemeVariant.Default] = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground shadow-xs",
-                [ThemeVariant.Primary] = "bg-primary text-primary-foreground hover:bg-primary/80",
+                [ThemeVariant.Primary] = "bg-primary text-primary-foreground hover:bg-primary/90",
                 [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
                 [ThemeVariant.Ghost] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
                 [ThemeVariant.Destructive] = "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                 [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                 [ThemeVariant.Accent] = "bg-accent text-accent-foreground hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
                 [ThemeVariant.Inverse] = "bg-foreground text-background hover:bg-foreground/80",
-                [ThemeVariant.Information] = "bg-info text-info-foreground hover:bg-info/80",
-                [ThemeVariant.Warning] = "bg-warning text-warning-foreground hover:bg-warning/80",
-                [ThemeVariant.Success] = "bg-success text-success-foreground hover:bg-success/80"
+                [ThemeVariant.Information] = "bg-info text-info-foreground hover:bg-info/90",
+                [ThemeVariant.Warning] = "bg-warning text-warning-foreground hover:bg-warning/90",
+                [ThemeVariant.Success] = "bg-success text-success-foreground hover:bg-success/90"
             },
             [b => ((RzButton)b).DataSize] = new Variant<string, RzButton.Slots>
             {

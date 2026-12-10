@@ -12432,13 +12432,13 @@
       }
     }
   }
-  .\[a\]\:hover\:bg-info\/80 {
+  .\[a\]\:hover\:bg-info\/90 {
     &:is(a) {
       &:hover {
         @media (hover: hover) {
-          background-color: color-mix(in srgb, oklch(58.8% 0.158 241.966) 80%, transparent);
+          background-color: color-mix(in srgb, oklch(58.8% 0.158 241.966) 90%, transparent);
           @supports (color: color-mix(in lab, red, red)) {
-            background-color: color-mix(in oklab, var(--info) 80%, transparent);
+            background-color: color-mix(in oklab, var(--info) 90%, transparent);
           }
         }
       }
@@ -12453,13 +12453,13 @@
       }
     }
   }
-  .\[a\]\:hover\:bg-primary\/80 {
+  .\[a\]\:hover\:bg-primary\/90 {
     &:is(a) {
       &:hover {
         @media (hover: hover) {
           background-color: var(--primary);
           @supports (color: color-mix(in lab, red, red)) {
-            background-color: color-mix(in oklab, var(--primary) 80%, transparent);
+            background-color: color-mix(in oklab, var(--primary) 90%, transparent);
           }
         }
       }
@@ -12477,25 +12477,25 @@
       }
     }
   }
-  .\[a\]\:hover\:bg-success\/80 {
+  .\[a\]\:hover\:bg-success\/90 {
     &:is(a) {
       &:hover {
         @media (hover: hover) {
-          background-color: color-mix(in srgb, oklch(62.7% 0.194 149.214) 80%, transparent);
+          background-color: color-mix(in srgb, oklch(62.7% 0.194 149.214) 90%, transparent);
           @supports (color: color-mix(in lab, red, red)) {
-            background-color: color-mix(in oklab, var(--success) 80%, transparent);
+            background-color: color-mix(in oklab, var(--success) 90%, transparent);
           }
         }
       }
     }
   }
-  .\[a\]\:hover\:bg-warning\/80 {
+  .\[a\]\:hover\:bg-warning\/90 {
     &:is(a) {
       &:hover {
         @media (hover: hover) {
-          background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 80%, transparent);
+          background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 90%, transparent);
           @supports (color: color-mix(in lab, red, red)) {
-            background-color: color-mix(in oklab, var(--warning) 80%, transparent);
+            background-color: color-mix(in oklab, var(--warning) 90%, transparent);
           }
         }
       }

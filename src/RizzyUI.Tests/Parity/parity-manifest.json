@@ -227,12 +227,7 @@
               "Variant": "Primary"
             },
             "slots": {
-              "Base": {
-                "keys": [
-                  "hook:cn-button-variant-default"
-                ],
-                "extra": ""
-              }
+              "Base": null
             }
           },
           "Secondary": {
@@ -492,12 +487,7 @@
               "Variant": "Primary"
             },
             "slots": {
-              "Base": {
-                "keys": [
-                  "hook:cn-badge-variant-default"
-                ],
-                "extra": ""
-              }
+              "Base": null
             }
           },
           "Secondary": {

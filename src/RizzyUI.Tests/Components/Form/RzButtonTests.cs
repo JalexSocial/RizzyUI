@@ -53,6 +53,21 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     }
 
     [Theory]
+    [InlineData(ThemeVariant.Primary, "primary")]
+    [InlineData(ThemeVariant.Information, "info")]
+    [InlineData(ThemeVariant.Success, "success")]
+    [InlineData(ThemeVariant.Warning, "warning")]
+    public void SolidVariants_HoverAtNinetyPercentForContrast(ThemeVariant variant, string color)
+    {
+        // shadcn's hover:bg-primary/80 left light text at 4.37:1 on a mid-tone primary (Summit's violet).
+        var cut = Render<RzButton>(parameters => parameters.Add(p => p.Variant, variant));
+
+        var classes = cut.Find("button").ClassList;
+        Assert.Contains($"hover:bg-{color}/90", classes);
+        Assert.DoesNotContain($"hover:bg-{color}/80", classes);
+    }
+
+    [Theory]
     [InlineData(Size.Small, "h-8")]
     [InlineData(Size.Large, "h-10")]
     public void SizeParameter_AppliesCorrectClasses(Size size, string expectedClass)

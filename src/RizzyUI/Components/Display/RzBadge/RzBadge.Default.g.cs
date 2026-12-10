@@ -28,16 +28,16 @@ public partial class RzBadge
             [b => ((RzBadge)b).Variant] = new Variant<ThemeVariant, RzBadge.Slots>
             {
                 [ThemeVariant.Default] = "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-                [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+                [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/90",
                 [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
                 [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                 [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
                 [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                 [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
                 [ThemeVariant.Inverse] = "bg-foreground text-background [a]:hover:bg-foreground/80",
-                [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/80",
-                [ThemeVariant.Warning] = "bg-warning text-warning-foreground [a]:hover:bg-warning/80",
-                [ThemeVariant.Success] = "bg-success text-success-foreground [a]:hover:bg-success/80"
+                [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/90",
+                [ThemeVariant.Warning] = "bg-warning text-warning-foreground [a]:hover:bg-warning/90",
+                [ThemeVariant.Success] = "bg-success text-success-foreground [a]:hover:bg-success/90"
             }
         },
         compoundVariants:

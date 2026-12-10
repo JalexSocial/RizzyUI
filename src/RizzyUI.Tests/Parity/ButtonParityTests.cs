@@ -69,6 +69,12 @@ public class ButtonParityTests : BunitAlbaContext, IClassFixture<WebAppFixture>
             allowedExtra = [.. allowedExtra, "dark:text-destructive"];
         }
 
+        if (variant == ThemeVariant.Primary)
+        {
+            // RizzyUI hovers at /90 for 4.5:1 on mid-tone primaries (mapping/button.mjs).
+            expected = expected.Replace("hover:bg-primary/80", "hover:bg-primary/90");
+        }
+
         var difference = ShadcnReference.Difference(expected, actual, allowedExtra);
         Assert.True(difference is null, $"{style} {variant} {size}{(iconOnly ? " icon" : "")}:\n  {difference}");
     }

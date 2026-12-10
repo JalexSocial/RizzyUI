@@ -1,7 +1,8 @@
 // RzBadge <- shadcn badge (bases/radix/ui/badge.tsx).
 import { simple } from './helpers.mjs';
 
-const solid = color => ({ from: 'cn-badge-variant-default', replace: { primary: color } });
+// A linked solid badge hovers at /90, not shadcn's /80, for the same contrast as the button (mapping/button.mjs).
+const solid = color => ({ from: 'cn-badge-variant-default', replace: { 'bg-primary/80': `bg-${color}/90`, primary: color } });
 
 // Soft badges: a tint of the color. RizzyUI's own, the same in every style.
 const soft = {
@@ -26,7 +27,7 @@ export default [
                 param: 'Variant',
                 values: {
                     Default: 'cn-badge-variant-outline',
-                    Primary: 'cn-badge-variant-default',
+                    Primary: { from: 'cn-badge-variant-default', replace: { 'bg-primary/80': 'bg-primary/90' } },
                     Secondary: 'cn-badge-variant-secondary',
                     // shadcn's text-destructive on bg-destructive/10 is 3.98:1; a darker mix of the same token reaches 4.5:1.
                     Destructive: { from: 'cn-badge-variant-destructive', add: 'text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive' },
