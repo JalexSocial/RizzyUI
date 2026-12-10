@@ -365,6 +365,8 @@ test('Without a viewport, opening a panel hides one that is still closing, so tw
   globalThis.document = doc;
   contentOne.style.display = 'block';
   contentOne.setAttribute('data-motion', 'fade-out');
+  // Called from a trigger's event, Alpine's $el is that trigger, not the menu root.
+  menu.$el = { querySelectorAll: () => [] };
 
   menu.openMenu('item-two');
 

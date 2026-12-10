@@ -400,7 +400,8 @@ export default function rzNavigationMenu() {
       } else {
         // Each panel sits under its own trigger, so a panel still closing (one left a moment ago, or closed by
         // moving onto a plain link) would overlap the new one: hide it now.
-        this.$el.querySelectorAll?.('[data-slot="navigation-menu-content"]').forEach(panel => {
+        // Search from the list: inside a method called from an event, this.$el is the element that fired it.
+        this.list?.querySelectorAll?.('[data-slot="navigation-menu-content"]').forEach(panel => {
           if (panel !== newContentEl && panel.style.display !== 'none') panel.style.display = 'none';
         });
 
