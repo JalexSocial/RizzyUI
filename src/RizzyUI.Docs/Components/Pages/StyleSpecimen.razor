@@ -68,6 +68,57 @@
         <AlertTitle>Heads up</AlertTitle>
         <AlertDescription>The preview build passed all checks.</AlertDescription>
     </RzAlert>
+
+    <div class="flex flex-wrap items-center gap-4">
+        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" AriaLabel="Text formatting">
+            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.Bold" /></ToggleGroupItem>
+            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic"><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+        </RzToggleGroup>
+        <RzSlider Name="@($"specimen-{Name}-volume")" DefaultValue="@(new double[] { 35 })" Min="0" Max="100" Step="1" aria-label="Volume" class="w-40" />
+    </div>
+
+    <RzItem Variant="ItemVariant.Outline">
+        <ItemContent>
+            <ItemTitle>Two-factor authentication</ItemTitle>
+            <ItemDescription>Verify via email or phone number.</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+            <RzButton Outline="true" Size="Size.Small">Enable</RzButton>
+        </ItemActions>
+    </RzItem>
+
+    <RzPagination>
+        <PaginationList>
+            <PaginationItem><PaginationPrevious Href="#" /></PaginationItem>
+            <PaginationItem><PaginationLink Href="#">1</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationLink Href="#" IsActive="true">2</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationEllipsis /></PaginationItem>
+            <PaginationItem><PaginationNext Href="#" /></PaginationItem>
+        </PaginationList>
+    </RzPagination>
+
+    <MessageGroup>
+        <RzMessage>
+            <MessageAvatar>
+                <RzAvatar Size="Size.Small"><AvatarFallback>AI</AvatarFallback></RzAvatar>
+            </MessageAvatar>
+            <MessageContent>
+                <RzBubble Variant="BubbleVariant.Muted">
+                    <BubbleContent>Want a summary of yesterday's deploy?</BubbleContent>
+                </RzBubble>
+            </MessageContent>
+        </RzMessage>
+        <RzMessage Align="MessageAlign.End">
+            <MessageContent>
+                <RzBubble>
+                    <BubbleContent>Yes, just the API changes.</BubbleContent>
+                </RzBubble>
+            </MessageContent>
+        </RzMessage>
+    </MessageGroup>
+
+    <RzCalendar Mode="SelectionDatesMode.MultipleRanged" Range="_range" />
 </div>
 
 @code {
@@ -75,6 +126,12 @@
     [Parameter, EditorRequired] public string Name { get; set; } = string.Empty;
 
     private readonly SpecimenModel _model = new();
+
+    private readonly CalendarDateRange _range = new()
+    {
+        From = DateTime.Today.AddDays(-2),
+        To = DateTime.Today.AddDays(3)
+    };
 
     private sealed class SpecimenModel
     {

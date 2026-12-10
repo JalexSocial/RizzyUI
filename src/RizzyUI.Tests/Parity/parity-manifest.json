@@ -6723,13 +6723,13 @@
         "keys": [
           "cn-calendar-caption-label"
         ],
-        "extra": "rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        "extra": "rounded-(--cell-radius) px-1 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       },
       "Year": {
         "keys": [
           "cn-calendar-caption-label"
         ],
-        "extra": "rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        "extra": "rounded-(--cell-radius) px-1 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       },
       "ArrowPrev": {
         "keys": [
