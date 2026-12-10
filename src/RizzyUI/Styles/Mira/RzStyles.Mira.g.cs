@@ -19,7 +19,8 @@ public static partial class RzStyles
     /// <remarks>
     /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-mira.css</c> after <c>rizzyui-plugin.css</c>
     /// so that Tailwind generates them.
-    /// shadcn/ui pairs it with the Inter font.
+    /// shadcn/ui pairs it with the Inter font: apply <see cref="Fonts.Mira"/> and link
+    /// <c>css/fonts/rizzyui-font-mira.css</c> to use them.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Mira(RzTheme theme)
@@ -140,7 +141,7 @@ public static partial class RzStyles
 
         theme.CardTitle = new(
             extends: CardTitle.StructureDescriptor,
-            @base: "text-sm font-medium");
+            @base: "text-sm font-medium font-heading");
 
         theme.CardDescription = new(
             extends: CardDescription.StructureDescriptor,
@@ -302,7 +303,7 @@ public static partial class RzStyles
 
         theme.DialogTitle = new(
             extends: DialogTitle.StructureDescriptor,
-            @base: "text-sm font-medium");
+            @base: "text-sm font-medium font-heading");
 
         theme.DialogDescription = new(
             extends: DialogDescription.StructureDescriptor,
@@ -342,7 +343,7 @@ public static partial class RzStyles
 
         theme.AlertDialogTitle = new(
             extends: AlertDialogTitle.StructureDescriptor,
-            @base: "text-sm font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2");
+            @base: "text-sm font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2 font-heading");
 
         theme.AlertDialogDescription = new(
             extends: AlertDialogDescription.StructureDescriptor,
@@ -375,7 +376,7 @@ public static partial class RzStyles
 
         theme.SheetTitle = new(
             extends: SheetTitle.StructureDescriptor,
-            @base: "text-foreground text-sm font-medium");
+            @base: "text-foreground text-sm font-medium font-heading");
 
         theme.SheetDescription = new(
             extends: SheetDescription.StructureDescriptor,

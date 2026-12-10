@@ -21,5 +21,5 @@ public partial class CardTitle
     /// </summary>
     public static readonly TvDescriptor<RzComponent<CardTitle.Slots>, CardTitle.Slots> DefaultDescriptor = new(
         extends: StructureDescriptor,
-        @base: "text-base leading-normal font-medium group-data-[size=sm]/card:text-sm");
+        @base: "text-base leading-normal font-medium group-data-[size=sm]/card:text-sm font-heading");
 }

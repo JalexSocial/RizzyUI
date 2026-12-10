@@ -19,7 +19,8 @@ public static partial class RzStyles
     /// <remarks>
     /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-sera.css</c> after <c>rizzyui-plugin.css</c>
     /// so that Tailwind generates them.
-    /// shadcn/ui pairs it with the Noto Sans, with Playfair Display headings font.
+    /// shadcn/ui pairs it with the Noto Sans font, with Playfair Display headings: apply <see cref="Fonts.Sera"/> and link
+    /// <c>css/fonts/rizzyui-font-sera.css</c> to use them.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Sera(RzTheme theme)
@@ -140,7 +141,7 @@ public static partial class RzStyles
 
         theme.CardTitle = new(
             extends: CardTitle.StructureDescriptor,
-            @base: "text-lg font-semibold tracking-wider uppercase");
+            @base: "text-lg font-semibold tracking-wider uppercase font-heading");
 
         theme.CardDescription = new(
             extends: CardDescription.StructureDescriptor,
@@ -301,7 +302,7 @@ public static partial class RzStyles
 
         theme.DialogTitle = new(
             extends: DialogTitle.StructureDescriptor,
-            @base: "text-lg font-semibold leading-none uppercase tracking-wider");
+            @base: "text-lg font-semibold leading-none uppercase tracking-wider font-heading");
 
         theme.DialogDescription = new(
             extends: DialogDescription.StructureDescriptor,
@@ -341,7 +342,7 @@ public static partial class RzStyles
 
         theme.AlertDialogTitle = new(
             extends: AlertDialogTitle.StructureDescriptor,
-            @base: "text-lg font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2 uppercase tracking-wider");
+            @base: "text-lg font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2 uppercase tracking-wider font-heading");
 
         theme.AlertDialogDescription = new(
             extends: AlertDialogDescription.StructureDescriptor,
@@ -374,7 +375,7 @@ public static partial class RzStyles
 
         theme.SheetTitle = new(
             extends: SheetTitle.StructureDescriptor,
-            @base: "text-foreground text-lg font-semibold uppercase tracking-wider");
+            @base: "text-foreground text-lg font-semibold uppercase tracking-wider font-heading");
 
         theme.SheetDescription = new(
             extends: SheetDescription.StructureDescriptor,

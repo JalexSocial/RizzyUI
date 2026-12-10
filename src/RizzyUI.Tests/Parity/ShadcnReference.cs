@@ -71,6 +71,13 @@ internal static class ShadcnReference
                 if (token is "cn-menu-target" or "cn-menu-translucent")
                     continue;
 
+                // Headings: RizzyUI's font-heading utility (the theme's heading font, or its sans font).
+                if (token == "cn-font-heading")
+                {
+                    tokens.Add("font-heading");
+                    continue;
+                }
+
                 if (!token.StartsWith("cn-", StringComparison.Ordinal))
                 {
                     tokens.Add(token);

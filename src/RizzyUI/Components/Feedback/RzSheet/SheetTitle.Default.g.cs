@@ -21,5 +21,5 @@ public partial class SheetTitle
     /// </summary>
     public static readonly TvDescriptor<RzComponent<SheetTitle.Slots>, SheetTitle.Slots> DefaultDescriptor = new(
         extends: StructureDescriptor,
-        @base: "text-foreground font-medium");
+        @base: "text-foreground font-medium font-heading");
 }

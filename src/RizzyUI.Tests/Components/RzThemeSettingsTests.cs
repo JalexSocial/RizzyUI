@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 
@@ -36,6 +36,31 @@ public class RzThemeSettingsTests : BunitAlbaContext, IClassFixture<WebAppFixtur
             Assert.Equal("Geist Mono, monospace", LastValue(block, "font-mono"));
             Assert.Equal("0.22rem", LastValue(block, "spacing"));
         }
+    }
+
+    [Fact]
+    public void StyleFonts_SetTheSansAndHeadingFonts()
+    {
+        var theme = new ArcticTheme().With(RzStyles.Sera).With(RzStyles.Fonts.Sera);
+
+        var (light, dark) = RenderBlocks(theme);
+
+        foreach (var block in new[] { light, dark })
+        {
+            Assert.StartsWith("\"Noto Sans\"", LastValue(block, "font-sans"));
+            Assert.StartsWith("\"Playfair Display\"", LastValue(block, "font-heading"));
+        }
+    }
+
+    [Fact]
+    public void StyleFonts_WithoutAHeadingFont_LeaveHeadingsInTheSansFont()
+    {
+        var theme = new ArcticTheme().With(RzStyles.Fonts.Sera).With(RzStyles.Fonts.Lyra);
+
+        var (light, _) = RenderBlocks(theme);
+
+        Assert.StartsWith("\"JetBrains Mono\"", LastValue(light, "font-sans"));
+        Assert.DoesNotContain("--font-heading", light);
     }
 
     [Fact]

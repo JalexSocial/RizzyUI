@@ -547,6 +547,7 @@ public partial class RzTheme
         FontSans = source.FontSans;
         FontSerif = source.FontSerif;
         FontMono = source.FontMono;
+        FontHeading = source.FontHeading;
         Spacing = source.Spacing;
         Defaults = source.Defaults.Copy();
         Light = source.Light?.Copy()!;
@@ -646,6 +647,14 @@ public partial class RzTheme
     ///     <see cref="RzThemeVariant.FontMono" />. Leave it <see langword="null" /> to use the variants' values.
     /// </summary>
     public string? FontMono { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the font family for headings: card, dialog and alert titles and other elements shadcn/ui sets in
+    ///     its heading font (the <c>font-heading</c> utility). It maps to <c>--font-heading</c> and applies in light and
+    ///     dark mode. Leave it <see langword="null" /> for headings in the sans font. The font itself must be loaded by
+    ///     the page.
+    /// </summary>
+    public string? FontHeading { get; set; }
 
     /// <summary>
     ///     Gets or sets Tailwind's spacing unit (<c>--spacing</c>, <c>0.25rem</c> by default). Every padding, margin,

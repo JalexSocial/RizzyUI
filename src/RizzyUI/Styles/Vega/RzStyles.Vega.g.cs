@@ -18,7 +18,8 @@ public static partial class RzStyles
     /// </example>
     /// <remarks>
     /// Vega is RizzyUI's default style: applying it restores the default look of the components shadcn/ui styles.
-    /// shadcn/ui pairs it with the Inter font.
+    /// shadcn/ui pairs it with the Inter font: apply <see cref="Fonts.Vega"/> and link
+    /// <c>css/fonts/rizzyui-font-vega.css</c> to use them.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Vega(RzTheme theme)

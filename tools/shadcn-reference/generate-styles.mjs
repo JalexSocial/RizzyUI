@@ -15,16 +15,27 @@ const repoRoot = path.resolve(here, '../..');
 const reference = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/RizzyUI.Tests/Parity/shadcn-reference.json'), 'utf8'));
 
 const defaultStyle = 'vega';
-const styleInfo = {
-    vega: { title: 'Vega', description: 'clean, neutral and familiar', font: 'Inter' },
-    nova: { title: 'Nova', description: 'reduced padding and margins', font: 'Geist' },
-    maia: { title: 'Maia', description: 'rounded, with generous spacing', font: 'Figtree' },
-    lyra: { title: 'Lyra', description: 'boxy and sharp, for mono fonts', font: 'JetBrains Mono' },
-    mira: { title: 'Mira', description: 'made for compact interfaces', font: 'Inter' },
-    luma: { title: 'Luma', description: 'fluid, luminous and soft', font: 'Inter' },
-    rhea: { title: 'Rhea', description: 'like Luma, but compact', font: 'Inter' },
-    sera: { title: 'Sera', description: 'editorial and typographic', font: 'Noto Sans, with Playfair Display headings' },
+// Each style's metadata and the fonts shadcn/ui pairs it with: the body font (sans), the heading font when it differs,
+// and the Google Fonts families that load them.
+const fonts = {
+    inter: { name: 'Inter', stack: 'Inter, ui-sans-serif, system-ui, sans-serif', google: 'Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900' },
+    geist: { name: 'Geist', stack: 'Geist, ui-sans-serif, system-ui, sans-serif', google: 'Geist:wght@100..900' },
+    figtree: { name: 'Figtree', stack: 'Figtree, ui-sans-serif, system-ui, sans-serif', google: 'Figtree:ital,wght@0,300..900;1,300..900' },
+    jetbrains: { name: 'JetBrains Mono', stack: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace', google: 'JetBrains+Mono:ital,wght@0,100..800;1,100..800' },
+    noto: { name: 'Noto Sans', stack: '"Noto Sans", ui-sans-serif, system-ui, sans-serif', google: 'Noto+Sans:ital,wght@0,100..900;1,100..900' },
+    playfair: { name: 'Playfair Display', stack: '"Playfair Display", ui-serif, Georgia, serif', google: 'Playfair+Display:ital,wght@0,400..900;1,400..900' },
 };
+const styleInfo = {
+    vega: { title: 'Vega', description: 'clean, neutral and familiar', sans: fonts.inter },
+    nova: { title: 'Nova', description: 'reduced padding and margins', sans: fonts.geist },
+    maia: { title: 'Maia', description: 'rounded, with generous spacing', sans: fonts.figtree },
+    lyra: { title: 'Lyra', description: 'boxy and sharp, for mono fonts', sans: fonts.jetbrains },
+    mira: { title: 'Mira', description: 'made for compact interfaces', sans: fonts.inter },
+    luma: { title: 'Luma', description: 'fluid, luminous and soft', sans: fonts.inter },
+    rhea: { title: 'Rhea', description: 'like Luma, but compact', sans: fonts.inter },
+    sera: { title: 'Sera', description: 'editorial and typographic', sans: fonts.noto, heading: fonts.playfair },
+};
+const fontDescription = info => info.heading ? `${info.sans.name} font, with ${info.heading.name} headings` : `${info.sans.name} font`;
 
 const missing = new Set();
 const isHook = token => token.startsWith('cn-');
@@ -47,8 +58,13 @@ function replaceWords(classes, replace) {
 // (cn-menu-translucent, with cn-menu-target marking the elements it applies to). RizzyUI renders the defaults.
 const optionalHooks = new Set(['cn-menu-target', 'cn-menu-translucent']);
 
+// cn-font-heading marks headings, which shadcn/ui sets in its heading font: RizzyUI's font-heading utility, the
+// theme's FontHeading or, when that is unset, its sans font.
+const headingHook = 'cn-font-heading';
+
 function hook(name, style) {
     if (optionalHooks.has(name)) return '';
+    if (name === headingHook) return 'font-heading';
     const classes = reference.styles[style][name];
     if (classes === undefined) {
         missing.add(`${style}:${name}`);
@@ -228,7 +244,8 @@ for (const [file, entries] of files) {
 
 // Every style, Vega (which restores the defaults) included: RzStyles.<Name>.
 for (const style of Object.keys(reference.styles)) {
-    const info = styleInfo[style] ?? { title: style[0].toUpperCase() + style.slice(1), description: '', font: '' };
+    const info = styleInfo[style];
+    if (!info) throw new Error(`No styleInfo for ${style}: add its title, description and fonts.`);
     const assignments = mapping.map(entry => {
         if (style === defaultStyle) return `        theme.${entry.property} = ${entry.defaultRef ?? `${entry.type}.DefaultDescriptor`};`;
         const args = descriptorArguments(entry, 'style', style, '            ');
@@ -255,7 +272,8 @@ for (const style of Object.keys(reference.styles)) {
             ? `    /// ${info.title} is RizzyUI's default style: applying it restores the default look of the components shadcn/ui styles.`
             : `    /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-${style}.css</c> after <c>rizzyui-plugin.css</c>`,
         isDefault ? null : '    /// so that Tailwind generates them.',
-        `    /// shadcn/ui pairs it with the ${info.font} font.`,
+        `    /// shadcn/ui pairs it with the ${fontDescription(info)}: apply <see cref="Fonts.${info.title}"/> and link`,
+        `    /// <c>css/fonts/rizzyui-font-${style}.css</c> to use them.`,
         '    /// </remarks>',
         '    /// <param name="theme">The theme to change.</param>',
         `    public static void ${info.title}(RzTheme theme)`,
@@ -273,6 +291,51 @@ for (const style of Object.keys(reference.styles)) {
         '',
     ].filter(line => line !== null).join('\n');
     writeFile(`src/RizzyUI/Styles/${info.title}/RzStyles.${info.title}.g.cs`, body);
+}
+
+// RzStyles.Fonts: per style, the fonts shadcn/ui pairs it with, and a stylesheet that loads them from Google Fonts.
+{
+    const methods = Object.entries(styleInfo).map(([style, info]) => [
+        '        /// <summary>',
+        `        /// Sets the theme's fonts to the ones shadcn/ui pairs with <see cref="RzStyles.${info.title}"/>: the ${fontDescription(info)}.`,
+        `        /// The page loads them: link <c>_content/RizzyUI/css/fonts/rizzyui-font-${style}.css</c>, or self-host them.`,
+        '        /// </summary>',
+        '        /// <param name="theme">The theme to change.</param>',
+        `        public static void ${info.title}(RzTheme theme)`,
+        '        {',
+        '            ArgumentNullException.ThrowIfNull(theme);',
+        `            theme.FontSans = ${literal(info.sans.stack)};`,
+        info.heading ? `            theme.FontHeading = ${literal(info.heading.stack)};` : '            theme.FontHeading = null;',
+        '        }',
+    ].join('\n'));
+    writeFile('src/RizzyUI/Styles/RzStyles.Fonts.g.cs', [
+        ...header,
+        'namespace RizzyUI;',
+        '',
+        'public static partial class RzStyles',
+        '{',
+        '    /// <summary>',
+        "    /// The fonts shadcn/ui pairs with each style, applied with <see cref=\"RzTheme.With(System.Action{RzTheme})\"/> after the",
+        '    /// style: <c>RzTheme.VercelTheme.With(RzStyles.Lyra).With(RzStyles.Fonts.Lyra)</c>. They set the theme\'s',
+        '    /// <see cref="RzTheme.FontSans"/> and <see cref="RzTheme.FontHeading"/>; the page loads the fonts.',
+        '    /// </summary>',
+        '    public static class Fonts',
+        '    {',
+        methods.join('\n\n'),
+        '    }',
+        '}',
+        '',
+    ].join('\n'));
+    for (const [style, info] of Object.entries(styleInfo)) {
+        const families = [info.sans, info.heading].filter(Boolean).map(font => `family=${font.google}`).join('&');
+        const file = path.join(repoRoot, `packages/rizzyui/src/css/fonts/rizzyui-font-${style}.css`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, [
+            `/* The fonts shadcn/ui pairs with the ${info.title} style (RzStyles.Fonts.${info.title}): the ${fontDescription(info)}, from Google Fonts. */`,
+            `@import url("https://fonts.googleapis.com/css2?${families}&display=swap");`,
+            '',
+        ].join('\n'));
+    }
 }
 
 // The parity manifest: for each descriptor, the shadcn class strings each slot should match for each variant value.

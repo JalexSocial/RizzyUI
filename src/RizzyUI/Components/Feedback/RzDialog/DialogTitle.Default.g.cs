@@ -21,5 +21,5 @@ public partial class DialogTitle
     /// </summary>
     public static readonly TvDescriptor<RzComponent<DialogTitle.Slots>, DialogTitle.Slots> DefaultDescriptor = new(
         extends: StructureDescriptor,
-        @base: "leading-none font-medium");
+        @base: "leading-none font-medium font-heading");
 }

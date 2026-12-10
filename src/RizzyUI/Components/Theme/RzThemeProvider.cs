@@ -172,6 +172,7 @@ public class RzThemeProvider : ComponentBase
         AppendIfSet(sb, "font-sans", theme.FontSans);
         AppendIfSet(sb, "font-serif", theme.FontSerif);
         AppendIfSet(sb, "font-mono", theme.FontMono);
+        AppendIfSet(sb, "font-heading", theme.FontHeading);
         AppendIfSet(sb, "spacing", theme.Spacing);
     }
 
