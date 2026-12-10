@@ -2,9 +2,10 @@ namespace RizzyUI.Variants.Tests;
 
 /// <summary>
 /// Pins down the order in which <see cref="TwVariants.Invoke{TOwner, TSlots}"/> adds classes, because
-/// Tailwind Merge lets the later class win a conflict. The documented order is: base and slots (ancestors
-/// first), variants (own, then inherited), compound variants (own, then inherited), the owner's
-/// <c>Classes</c>, then the owner's <c>Class</c>.
+/// Tailwind Merge lets the later class win a conflict. The documented order is: base and slots, variants,
+/// compound variants, the owner's <c>Classes</c>, then the owner's <c>Class</c>. Within each step,
+/// inherited classes come first (farthest ancestor first) and the descriptor's own come last, so a child
+/// wins a conflict with its parent, as in tailwind-variants.
 /// </summary>
 public class MergeOrderTests : BunitContext
 {
@@ -21,6 +22,13 @@ public class MergeOrderTests : BunitContext
                 ["medium"] = "px-3"
             }
         });
+
+    private static Variant<string, GhostButtonSlots> MediumSize(string classes) => new() { ["medium"] = classes };
+
+    private string? BaseOf<TOwner, TSlots>(TOwner owner, TvDescriptor<TOwner, TSlots> descriptor)
+        where TSlots : ISlots, new()
+        where TOwner : ISlottable<TSlots>
+        => Tv.Invoke(owner, descriptor)[s => s.Base];
 
     [Fact]
     public void AVariant_BeatsTheBase()
@@ -41,17 +49,41 @@ public class MergeOrderTests : BunitContext
     }
 
     [Fact]
-    public void AParentVariant_BeatsAChildVariantForTheSameState()
+    public void AChildVariant_BeatsAParentVariantForTheSameState()
     {
         var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
             extends: Parent,
-            variants: new()
-            {
-                [b => b.Size] = new Variant<string, GhostButtonSlots>
-                {
-                    ["medium"] = "px-8"
-                }
-            });
+            variants: new() { [b => b.Size] = MediumSize("px-8") });
+
+        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-8");
+    }
+
+    [Fact]
+    public void AChildCompoundVariant_BeatsAParentCompoundVariant()
+    {
+        var parent = new TvDescriptor<ButtonComponent, ButtonSlots>(
+            @base: "rounded-md",
+            compoundVariants: [new(b => b.Size == "medium") { Class = "px-3" }]);
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: parent,
+            compoundVariants: [new(b => b.Size == "medium") { Class = "px-8" }]);
+
+        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-8");
+    }
+
+    [Fact]
+    public void AParentCompoundVariant_BeatsAChildVariant()
+    {
+        var parent = new TvDescriptor<ButtonComponent, ButtonSlots>(
+            @base: "rounded-md",
+            compoundVariants: [new(b => b.Size == "medium") { Class = "px-3" }]);
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: parent,
+            variants: new() { [b => b.Size] = MediumSize("px-8") });
 
         var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
 
@@ -59,18 +91,54 @@ public class MergeOrderTests : BunitContext
     }
 
     [Fact]
-    public void AChildCompoundVariant_BeatsAParentVariant()
+    public void InAChain_EachLevelBeatsTheOnesItExtends()
     {
-        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+        var middle = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
             extends: Parent,
-            compoundVariants:
-            [
-                new(b => b.Size == "medium") { Class = "px-8" }
-            ]);
+            @base: "px-4",
+            variants: new() { [b => b.Size] = MediumSize("px-5") });
+        var leaf = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: middle,
+            @base: "px-6",
+            variants: new() { [b => b.Size] = MediumSize("px-7") });
 
-        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
+        Assert.Equal("rounded-md px-6", BaseOf(new GhostButtonComponent(), leaf));
+        Assert.Equal("rounded-md px-7", BaseOf(new GhostButtonComponent { Size = "medium" }, leaf));
+        Assert.Equal("rounded-md px-5", BaseOf(new GhostButtonComponent { Size = "medium" }, middle));
+    }
 
-        result.ShouldEqual(s => s.Base, "rounded-md px-8");
+    [Fact]
+    public void InAChain_EachAncestorIsIncludedOnce()
+    {
+        var middle = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: Parent,
+            @base: "border",
+            variants: new() { [b => b.Size] = MediumSize("h-9") },
+            compoundVariants: [new(b => b.Size == "medium") { Class = "gap-2" }]);
+        var leaf = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: middle,
+            @base: "shadow",
+            variants: new() { [b => b.Size] = MediumSize("text-sm") },
+            compoundVariants: [new(b => b.Size == "medium") { Class = "gap-3" }]);
+
+        var combined = (ITvDescriptor)leaf;
+
+        Assert.Equal("rounded-md px-2 border shadow", combined.Slots["base"]);
+        Assert.Equal(3, combined.Variants!.Count);
+        Assert.Equal(2, combined.CompoundVariants!.Count);
+    }
+
+    [Fact]
+    public void ACompoundVariantCollection_CanBeSharedBetweenDescriptors()
+    {
+        CompoundVariantCollection<ButtonComponent, ButtonSlots> shared = [new(b => b.Size == "medium") { Class = "px-3" }];
+
+        var first = new TvDescriptor<ButtonComponent, ButtonSlots>(@base: "rounded-md", compoundVariants: shared);
+        var second = new TvDescriptor<ButtonComponent, ButtonSlots>(@base: "rounded-md", compoundVariants: shared);
+
+        Assert.Empty(shared.Single());
+        Assert.Equal("rounded-md px-3", BaseOf(new ButtonComponent { Size = "medium" }, first));
+        Assert.Equal("rounded-md px-3", BaseOf(new ButtonComponent { Size = "medium" }, second));
     }
 
     [Fact]

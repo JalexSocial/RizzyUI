@@ -31,7 +31,7 @@ public class ExtendingSampleTests : BunitContext
     }
 
     [Fact]
-    public void AChildVariant_DoesNotReplaceTheParentsClassesForTheSameState()
+    public void AChildVariant_ReplacesTheParentsClassesForTheSameState()
     {
         TvDescriptor<RzComponent<RzButton.Slots>, RzButton.Slots> taller = new(
             extends: RzButton.DefaultDescriptor,
@@ -45,8 +45,33 @@ public class ExtendingSampleTests : BunitContext
 
         var tokens = Tokens(BaseClasses(new RzButton { Size = Size.Medium }, taller));
 
-        Assert.Contains("h-9", tokens);
-        Assert.DoesNotContain("h-11", tokens);
+        Assert.Contains("h-11", tokens);
+        Assert.DoesNotContain("h-9", tokens);
+        Assert.Contains("px-4", tokens);
+    }
+
+    [Fact]
+    public void ThemeStyles_LayerByExtendingTheThemesCurrentDescriptor()
+    {
+        Action<RzTheme> pill = t => t.RzButton = new(extends: t.RzButton, @base: "rounded-full");
+        Action<RzTheme> tall = t => t.RzButton = new(
+            extends: t.RzButton,
+            variants: new()
+            {
+                [b => ((RzButton)b).Size] = new Variant<Size, RzButton.Slots>
+                {
+                    [Size.Medium] = "h-11"
+                }
+            });
+
+        var theme = RzTheme.ArcticTheme.With(pill).With(tall);
+        var tokens = Tokens(BaseClasses(new RzButton { Size = Size.Medium }, theme.RzButton));
+
+        Assert.Contains("rounded-full", tokens);
+        Assert.Contains("h-11", tokens);
+        Assert.DoesNotContain("rounded-md", tokens);
+        Assert.DoesNotContain("h-9", tokens);
+        Assert.Same(RzButton.DefaultDescriptor, RzTheme.ArcticTheme.RzButton);
     }
 
     [Fact]

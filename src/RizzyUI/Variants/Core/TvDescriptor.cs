@@ -121,32 +121,9 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 
     #region Precompute helpers
 
-    /// <summary>
-    /// Generic helper that walks the extends chain (immediate -> ancestor -> ancestor...) and
-    /// collects per-descriptor collections in the *same append order* as the original implementation.
-    /// </summary>
-    private static List<T>? InheritFromAncestors<T>(ITvDescriptor? extends, Func<ITvDescriptor, IReadOnlyCollection<T>?> selector)
-    {
-        if (extends is null) return null;
-
-        List<T>? result = null;
-        var current = extends;
-
-        // The original recursive implementation added immediate extends first,
-        // then their extends, etc. Appending in this loop reproduces that exact order.
-        while (current != null)
-        {
-            var items = selector(current);
-            if (items != null)
-            {
-                result ??= [];
-                foreach (var it in items) result.Add(it);
-            }
-            current = current.Extends;
-        }
-
-        return result;
-    }
+    // Extending follows tailwind-variants: inherited classes come first and this descriptor's own come
+    // last, so Tailwind Merge resolves a conflict in favor of the child. A parent's combined collections
+    // already include its own ancestors, so only the immediate parent is read.
 
     private void Precompute()
     {
@@ -155,81 +132,52 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
         _compounds = PrecomputeCompoundVariantsDefinitions();
     }
 
-    /// <summary>
-    /// Recreates the original "precompute base and top-level slots" semantics:
-    /// - current descriptor's Base and Slots are present (as before)
-    /// - then each extends' Slots are inserted so that farthest ancestor ends up first in the
-    ///   final ordering (exactly the same ordering as original recursion that used Insert(0)).
-    /// </summary>
     private Dictionary<string, string> PrecomputeBaseAndTopLevelSlots()
     {
-        // same as original map type
-        var map = new Dictionary<string, ClassValue>(StringComparer.Ordinal);
+        var own = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        // Add current descriptor's Slots and Base (same as original: current values are present)
         if (Slots is not null)
         {
             foreach (var (key, value) in Slots)
             {
-                map[GetSlot(key)] = value;
+                own[GetSlot(key)] = value.ToString();
             }
         }
 
         if (Base is not null)
         {
-            map[GetSlot<TSlots>(s => s.Base)] = Base;
+            own[GetSlot<TSlots>(s => s.Base)] = Base.ToString();
         }
 
-        // Merge extends chain: for each ancestor (immediate -> parent -> ...),
-        // insert ancestor values at the front of existing ClassValue (Insert(0, ...))
-        // to preserve the original ordering (farthest ancestor comes first).
-        var cur = Extends;
-        while (cur != null)
+        if (Extends?.Slots is not { Count: > 0 } inherited)
         {
-            if (cur.Slots is not null)
-            {
-                foreach (var (key, value) in cur.Slots)
-                {
-                    var name = key;
-                    if (!map.TryGetValue(name, out var classValue))
-                    {
-                        classValue = [];
-                        map[name] = classValue;
-                    }
-                    // Insert at 0 exactly as the original recursion did
-                    classValue.Insert(0, value);
-                }
-            }
-            cur = cur.Extends;
+            return own;
         }
 
-        // Convert to the same final dictionary shape (string values are ToString() of ClassValue)
-        return map.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.ToString());
+        var map = new Dictionary<string, string>(inherited, StringComparer.Ordinal);
+        foreach (var (name, classes) in own)
+        {
+            map[name] = map.TryGetValue(name, out var parentClasses)
+                ? JoinClasses(parentClasses, classes)
+                : classes;
+        }
+
+        return map;
     }
 
     private List<ICompiledCompoundVariant>? PrecomputeCompoundVariantsDefinitions()
     {
-        List<ICompiledCompoundVariant>? compounds = null;
+        List<ICompiledCompoundVariant>? compounds = Extends?.CompoundVariants is { Count: > 0 } inherited
+            ? [.. inherited]
+            : null;
 
         if (CompoundVariants is not null)
         {
-            compounds = [];
+            compounds ??= [];
             foreach (var cv in CompoundVariants)
             {
-                if (!string.IsNullOrEmpty(cv.Class))
-                {
-                    cv.Slots.Add(cv.Class);
-                }
-                compounds.Add(new CompiledCompoundVariant<TOwner, TSlots>(cv.Predicate, cv.Slots));
+                compounds.Add(new CompiledCompoundVariant<TOwner, TSlots>(cv.Predicate, WithClass(cv)));
             }
-        }
-
-        // Append inherited compiled compound variants in the same order as original
-        var inherited = InheritFromAncestors(Extends, d => d.CompoundVariants);
-        if (inherited != null)
-        {
-            compounds ??= [];
-            compounds.AddRange(inherited);
         }
 
         return compounds;
@@ -237,27 +185,44 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 
     private List<ICompiledVariant>? PrecomputeVariantDefinitions()
     {
-        List<ICompiledVariant>? variants = null;
+        List<ICompiledVariant>? variants = Extends?.Variants is { Count: > 0 } inherited
+            ? [.. inherited]
+            : null;
 
         if (Variants is not null)
         {
-            variants = [];
+            variants ??= [];
             foreach (var (key, value) in Variants)
             {
-                var accessor = key.Compile();
-                variants.Add(new CompiledVariant<TOwner, TSlots>(key, value, accessor));
+                variants.Add(new CompiledVariant<TOwner, TSlots>(key, value, key.Compile()));
             }
         }
 
-        // Append inherited compiled variants in the same order as original
-        var inherited = InheritFromAncestors(Extends, d => d.Variants);
-        if (inherited != null)
+        return variants;
+    }
+
+    private static string JoinClasses(string first, string second)
+        => first.Length == 0 ? second : second.Length == 0 ? first : first + " " + second;
+
+    /// <summary>
+    /// Returns the compound variant's slot classes with its <see cref="CompoundVariant{TOwner, TSlots}.Class"/>
+    /// added to the base slot, without changing the compound variant itself, so a collection can be shared
+    /// between descriptors.
+    /// </summary>
+    private static SlotCollection<TSlots> WithClass(CompoundVariant<TOwner, TSlots> cv)
+    {
+        if (string.IsNullOrEmpty(cv.Class))
         {
-            variants ??= [];
-            variants.AddRange(inherited);
+            return cv.Slots;
         }
 
-        return variants;
+        var slots = new SlotCollection<TSlots>();
+        foreach (var (key, value) in cv.Slots)
+        {
+            slots.Add(key, value);
+        }
+        slots.Add(cv.Class);
+        return slots;
     }
 
     #endregion Precompute helpers

@@ -58,19 +58,23 @@ RizzyUI does the same thing internally. For example, `RzInputText` extends the s
 
 ## What a child inherits
 
+The parent's classes always come first and the child's last, so the **child wins** a conflict with its parent.
+
 | Part | Rule |
 |---|---|
-| Base and slots | The parent's classes come first, then the child's, so the **child wins** conflicts. |
-| Variants | Both apply. The child's come first, then the parent's, so the **parent wins** conflicts for the same state. |
-| Compound variants | Both apply, the child's first. All compound variants come after all variants. |
-| Chains | A child can extend a descriptor that extends another. The farthest ancestor's base and slot classes come first. |
+| Base and slots | Both apply: the parent's classes, then the child's. A child can also style a slot the parent doesn't. |
+| Variants | Both apply: the parent's, then the child's. The child can add values to a parameter the parent styles, or style a new one. |
+| Compound variants | Both apply: the parent's, then the child's. All compound variants come after all variants. |
+| Chains | A child can extend a descriptor that extends another. The farthest ancestor comes first, and each ancestor is included once. |
+
+This is the same rule as the JavaScript library tailwind-variants, where the child's options are applied last.
 
 ## Changing a parent's variant
 
-Because the parent's variants are applied after the child's, a child variant can't replace classes that the parent sets for the same state. This doesn't work:
+To change what the parent sets for one state, give the child a variant for that state. Only the classes that conflict are replaced:
 
 ```csharp
-// The parent's Size.Medium classes (h-9 px-4 py-2) are applied after this one, so h-9 still wins.
+// Size.Medium is "h-9 px-4 py-2" in the default descriptor. This replaces h-9 and keeps px-4 py-2.
 RzButton = new(
     extends: RizzyUI.RzButton.DefaultDescriptor,
     variants: new()
@@ -82,7 +86,7 @@ RzButton = new(
     });
 ```
 
-Use a compound variant instead. Compound variants are applied after every variant, so the child's wins:
+Steps still run in order, so a parent's **compound variant** beats a child's **variant**: compound variants come after all variants. If the parent sets a class in a compound variant, change it with a compound variant of your own for the same condition:
 
 ```csharp
 RzButton = new(
@@ -93,7 +97,34 @@ RzButton = new(
     ]);
 ```
 
-A child variant is still the right tool for a parameter the parent doesn't style, such as a new parameter on a component of your own.
+## Writing a theme style
+
+A theme style changes how components look, such as rounder corners or a more compact layout, without touching colors. Write it as an `Action&lt;RzTheme&gt;` that extends the theme's **current** descriptors, and apply it with `With()`:
+
+```csharp
+public static class ThemeStyles
+{
+    public static void Pill(RzTheme t) =&gt;
+        t.RzButton = new(extends: t.RzButton, @@base: "rounded-full");
+
+    public static void Tall(RzTheme t) =&gt;
+        t.RzButton = new(
+            extends: t.RzButton,
+            variants: new()
+            {
+                [b =&gt; ((RizzyUI.RzButton)b).Size] = new Variant&lt;Size, RizzyUI.RzButton.Slots&gt;
+                {
+                    [Size.Medium] = "h-11"
+                }
+            });
+}
+```
+
+```csharp
+var theme = RzTheme.VercelTheme.With(ThemeStyles.Pill).With(ThemeStyles.Tall);
+```
+
+Because each style extends `t.RzButton` rather than `RizzyUI.RzButton.DefaultDescriptor`, styles stack: the second builds on the first, and both build on whatever the theme already changed. A style only needs to name the components and classes it changes. Every other component keeps its descriptor, and `With()` leaves the source theme alone.
 
 ## Replacing a descriptor instead
 
