@@ -35,7 +35,7 @@
         <ItemGroup>
             <_RizzyUI_CodeBehindRazor Include="@(Content);@(None)" Condition="'%(Extension)' == '.razor'" />
             <_RizzyUI_CodeBehindRazor Include="@(RazorComponent)" />
-            <_RizzyUI_CodeBehindCandidate Include="@(_RizzyUI_CodeBehindRazor->'%(FullPath)'->Distinct())">
+            <_RizzyUI_CodeBehindCandidate Include="@(_RizzyUI_CodeBehindRazor->'%(FullPath)'->Distinct())" Condition="Exists('%(FullPath)')">
                 <Declared>$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(FullPath)')), '$(_RizzyUI_RazorDeclarationPattern)'))</Declared>
                 <ModuleBase>%(FullPath)</ModuleBase>
             </_RizzyUI_CodeBehindCandidate>
