@@ -17,7 +17,7 @@ public static partial class RzSwitchStyles
         @base: "group/switch relative inline-flex shrink-0 items-center align-middle",
         slots: new()
         {
-            [s => s.Input] = "peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 appearance-none cursor-pointer",
+            [s => s.Input] = "peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 appearance-none bg-none cursor-pointer",
             [s => s.Thumb] = "pointer-events-none block ring-0 transition-transform absolute top-1/2 left-px -translate-y-1/2 peer-disabled:opacity-50"
         });
 

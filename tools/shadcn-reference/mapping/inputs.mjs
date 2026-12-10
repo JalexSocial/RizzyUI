@@ -25,7 +25,8 @@ export default [
         owner: 'RzComponent<RzNativeSelectSlots>',
         base: { literal: 'cn-native-select-wrapper' },
         slotSpecs: {
-            Select: { literal: 'cn-native-select' },
+            // bg-none: @tailwindcss/forms draws its own chevron, and the component has one.
+            Select: { literal: 'cn-native-select', add: 'bg-none' },
             Icon: { literal: 'cn-native-select-icon' },
         },
         parity: { type: 'RizzyUI.RzNativeSelect`1', typeArguments: ['System.String'] },

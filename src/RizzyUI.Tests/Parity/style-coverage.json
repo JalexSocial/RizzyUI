@@ -1,0 +1,742 @@
+{
+  "accordion": {
+    "hooks": 5,
+    "mapped": [
+      "cn-accordion",
+      "cn-accordion-content",
+      "cn-accordion-content-inner",
+      "cn-accordion-item",
+      "cn-accordion-trigger"
+    ],
+    "unmapped": []
+  },
+  "alert": {
+    "hooks": 6,
+    "mapped": [
+      "cn-alert",
+      "cn-alert-description",
+      "cn-alert-title",
+      "cn-alert-variant-default",
+      "cn-alert-variant-destructive"
+    ],
+    "unmapped": [
+      "cn-alert-action"
+    ]
+  },
+  "alert-dialog": {
+    "hooks": 7,
+    "mapped": [
+      "cn-alert-dialog-content",
+      "cn-alert-dialog-description",
+      "cn-alert-dialog-footer",
+      "cn-alert-dialog-header",
+      "cn-alert-dialog-overlay",
+      "cn-alert-dialog-title"
+    ],
+    "unmapped": [
+      "cn-alert-dialog-media"
+    ]
+  },
+  "attachment": {
+    "hooks": 14,
+    "mapped": [],
+    "unmapped": [
+      "cn-attachment",
+      "cn-attachment-actions",
+      "cn-attachment-content",
+      "cn-attachment-description",
+      "cn-attachment-group",
+      "cn-attachment-media",
+      "cn-attachment-media-variant-image",
+      "cn-attachment-orientation-horizontal",
+      "cn-attachment-orientation-vertical",
+      "cn-attachment-size-default",
+      "cn-attachment-size-sm",
+      "cn-attachment-size-xs",
+      "cn-attachment-title",
+      "cn-attachment-trigger"
+    ]
+  },
+  "avatar": {
+    "hooks": 5,
+    "mapped": [
+      "cn-avatar",
+      "cn-avatar-badge",
+      "cn-avatar-fallback",
+      "cn-avatar-group-count",
+      "cn-avatar-image"
+    ],
+    "unmapped": []
+  },
+  "badge": {
+    "hooks": 7,
+    "mapped": [
+      "cn-badge",
+      "cn-badge-variant-default",
+      "cn-badge-variant-destructive",
+      "cn-badge-variant-ghost",
+      "cn-badge-variant-outline",
+      "cn-badge-variant-secondary"
+    ],
+    "unmapped": [
+      "cn-badge-variant-link"
+    ]
+  },
+  "breadcrumb": {
+    "hooks": 6,
+    "mapped": [
+      "cn-breadcrumb-ellipsis",
+      "cn-breadcrumb-item",
+      "cn-breadcrumb-link",
+      "cn-breadcrumb-list",
+      "cn-breadcrumb-page",
+      "cn-breadcrumb-separator"
+    ],
+    "unmapped": []
+  },
+  "bubble": {
+    "hooks": 15,
+    "mapped": [],
+    "unmapped": [
+      "cn-bubble",
+      "cn-bubble-content",
+      "cn-bubble-group",
+      "cn-bubble-reactions",
+      "cn-bubble-reactions-align-end",
+      "cn-bubble-reactions-align-start",
+      "cn-bubble-reactions-side-bottom",
+      "cn-bubble-reactions-side-top",
+      "cn-bubble-variant-default",
+      "cn-bubble-variant-destructive",
+      "cn-bubble-variant-ghost",
+      "cn-bubble-variant-muted",
+      "cn-bubble-variant-outline",
+      "cn-bubble-variant-secondary",
+      "cn-bubble-variant-tinted"
+    ]
+  },
+  "button": {
+    "hooks": 15,
+    "mapped": [
+      "cn-button",
+      "cn-button-size-default",
+      "cn-button-size-icon",
+      "cn-button-size-icon-lg",
+      "cn-button-size-icon-sm",
+      "cn-button-size-icon-xs",
+      "cn-button-size-lg",
+      "cn-button-size-sm",
+      "cn-button-size-xs",
+      "cn-button-variant-default",
+      "cn-button-variant-destructive",
+      "cn-button-variant-ghost",
+      "cn-button-variant-outline",
+      "cn-button-variant-secondary"
+    ],
+    "unmapped": [
+      "cn-button-variant-link"
+    ]
+  },
+  "button-group": {
+    "hooks": 5,
+    "mapped": [],
+    "unmapped": [
+      "cn-button-group",
+      "cn-button-group-orientation-horizontal",
+      "cn-button-group-orientation-vertical",
+      "cn-button-group-separator",
+      "cn-button-group-text"
+    ]
+  },
+  "calendar": {
+    "hooks": 4,
+    "mapped": [],
+    "unmapped": [
+      "cn-calendar",
+      "cn-calendar-caption",
+      "cn-calendar-caption-label",
+      "cn-calendar-dropdown-root"
+    ]
+  },
+  "card": {
+    "hooks": 6,
+    "mapped": [
+      "cn-card",
+      "cn-card-content",
+      "cn-card-description",
+      "cn-card-footer",
+      "cn-card-header",
+      "cn-card-title"
+    ],
+    "unmapped": []
+  },
+  "carousel": {
+    "hooks": 2,
+    "mapped": [],
+    "unmapped": [
+      "cn-carousel-next",
+      "cn-carousel-previous"
+    ]
+  },
+  "chart": {
+    "hooks": 1,
+    "mapped": [],
+    "unmapped": [
+      "cn-chart-tooltip"
+    ]
+  },
+  "checkbox": {
+    "hooks": 2,
+    "mapped": [
+      "cn-checkbox",
+      "cn-checkbox-indicator"
+    ],
+    "unmapped": []
+  },
+  "code-block": {
+    "hooks": 13,
+    "mapped": [],
+    "unmapped": [
+      "cn-code-block",
+      "cn-code-block-actions",
+      "cn-code-block-content",
+      "cn-code-block-copy-button",
+      "cn-code-block-footer",
+      "cn-code-block-header",
+      "cn-code-block-line",
+      "cn-code-block-line-variant-added",
+      "cn-code-block-line-variant-highlighted",
+      "cn-code-block-line-variant-removed",
+      "cn-code-block-title",
+      "cn-code-block-variant-default",
+      "cn-code-block-variant-destructive"
+    ]
+  },
+  "combobox": {
+    "hooks": 13,
+    "mapped": [],
+    "unmapped": [
+      "cn-combobox-chip",
+      "cn-combobox-chip-remove",
+      "cn-combobox-chips",
+      "cn-combobox-content",
+      "cn-combobox-content-logical",
+      "cn-combobox-empty",
+      "cn-combobox-item",
+      "cn-combobox-item-indicator",
+      "cn-combobox-label",
+      "cn-combobox-list",
+      "cn-combobox-separator",
+      "cn-combobox-trigger",
+      "cn-combobox-trigger-icon"
+    ]
+  },
+  "command": {
+    "hooks": 12,
+    "mapped": [],
+    "unmapped": [
+      "cn-command",
+      "cn-command-dialog",
+      "cn-command-empty",
+      "cn-command-group",
+      "cn-command-input",
+      "cn-command-input-group",
+      "cn-command-input-icon",
+      "cn-command-input-wrapper",
+      "cn-command-item",
+      "cn-command-list",
+      "cn-command-separator",
+      "cn-command-shortcut"
+    ]
+  },
+  "context-menu": {
+    "hooks": 10,
+    "mapped": [],
+    "unmapped": [
+      "cn-context-menu-checkbox-item",
+      "cn-context-menu-content",
+      "cn-context-menu-item",
+      "cn-context-menu-item-indicator",
+      "cn-context-menu-label",
+      "cn-context-menu-radio-item",
+      "cn-context-menu-separator",
+      "cn-context-menu-shortcut",
+      "cn-context-menu-sub-content",
+      "cn-context-menu-sub-trigger"
+    ]
+  },
+  "dialog": {
+    "hooks": 7,
+    "mapped": [
+      "cn-dialog-close",
+      "cn-dialog-content",
+      "cn-dialog-description",
+      "cn-dialog-footer",
+      "cn-dialog-header",
+      "cn-dialog-overlay",
+      "cn-dialog-title"
+    ],
+    "unmapped": []
+  },
+  "drawer": {
+    "hooks": 7,
+    "mapped": [],
+    "unmapped": [
+      "cn-drawer-content",
+      "cn-drawer-description",
+      "cn-drawer-footer",
+      "cn-drawer-handle",
+      "cn-drawer-header",
+      "cn-drawer-overlay",
+      "cn-drawer-title"
+    ]
+  },
+  "dropdown-menu": {
+    "hooks": 10,
+    "mapped": [
+      "cn-dropdown-menu-checkbox-item",
+      "cn-dropdown-menu-content",
+      "cn-dropdown-menu-item",
+      "cn-dropdown-menu-item-indicator",
+      "cn-dropdown-menu-label",
+      "cn-dropdown-menu-radio-item",
+      "cn-dropdown-menu-separator",
+      "cn-dropdown-menu-shortcut",
+      "cn-dropdown-menu-sub-content",
+      "cn-dropdown-menu-sub-trigger"
+    ],
+    "unmapped": []
+  },
+  "empty": {
+    "hooks": 8,
+    "mapped": [],
+    "unmapped": [
+      "cn-empty",
+      "cn-empty-content",
+      "cn-empty-description",
+      "cn-empty-header",
+      "cn-empty-media",
+      "cn-empty-media-default",
+      "cn-empty-media-icon",
+      "cn-empty-title"
+    ]
+  },
+  "field": {
+    "hooks": 11,
+    "mapped": [],
+    "unmapped": [
+      "cn-field",
+      "cn-field-content",
+      "cn-field-description",
+      "cn-field-error",
+      "cn-field-group",
+      "cn-field-label",
+      "cn-field-legend",
+      "cn-field-separator",
+      "cn-field-separator-content",
+      "cn-field-set",
+      "cn-field-title"
+    ]
+  },
+  "hover-card": {
+    "hooks": 1,
+    "mapped": [
+      "cn-hover-card-content"
+    ],
+    "unmapped": []
+  },
+  "input": {
+    "hooks": 1,
+    "mapped": [
+      "cn-input"
+    ],
+    "unmapped": []
+  },
+  "input-group": {
+    "hooks": 14,
+    "mapped": [],
+    "unmapped": [
+      "cn-input-group",
+      "cn-input-group-addon",
+      "cn-input-group-addon-align-block-end",
+      "cn-input-group-addon-align-block-start",
+      "cn-input-group-addon-align-inline-end",
+      "cn-input-group-addon-align-inline-start",
+      "cn-input-group-button",
+      "cn-input-group-button-size-icon-sm",
+      "cn-input-group-button-size-icon-xs",
+      "cn-input-group-button-size-sm",
+      "cn-input-group-button-size-xs",
+      "cn-input-group-input",
+      "cn-input-group-text",
+      "cn-input-group-textarea"
+    ]
+  },
+  "input-otp": {
+    "hooks": 5,
+    "mapped": [],
+    "unmapped": [
+      "cn-input-otp",
+      "cn-input-otp-caret-line",
+      "cn-input-otp-group",
+      "cn-input-otp-separator",
+      "cn-input-otp-slot"
+    ]
+  },
+  "item": {
+    "hooks": 19,
+    "mapped": [],
+    "unmapped": [
+      "cn-item",
+      "cn-item-actions",
+      "cn-item-content",
+      "cn-item-description",
+      "cn-item-footer",
+      "cn-item-group",
+      "cn-item-header",
+      "cn-item-media",
+      "cn-item-media-variant-default",
+      "cn-item-media-variant-icon",
+      "cn-item-media-variant-image",
+      "cn-item-separator",
+      "cn-item-size-default",
+      "cn-item-size-sm",
+      "cn-item-size-xs",
+      "cn-item-title",
+      "cn-item-variant-default",
+      "cn-item-variant-muted",
+      "cn-item-variant-outline"
+    ]
+  },
+  "kbd": {
+    "hooks": 2,
+    "mapped": [
+      "cn-kbd",
+      "cn-kbd-group"
+    ],
+    "unmapped": []
+  },
+  "label": {
+    "hooks": 1,
+    "mapped": [
+      "cn-label"
+    ],
+    "unmapped": []
+  },
+  "marker": {
+    "hooks": 5,
+    "mapped": [],
+    "unmapped": [
+      "cn-marker",
+      "cn-marker-content",
+      "cn-marker-icon",
+      "cn-marker-variant-border",
+      "cn-marker-variant-separator"
+    ]
+  },
+  "menubar": {
+    "hooks": 13,
+    "mapped": [],
+    "unmapped": [
+      "cn-menubar",
+      "cn-menubar-checkbox-item",
+      "cn-menubar-checkbox-item-indicator",
+      "cn-menubar-content",
+      "cn-menubar-item",
+      "cn-menubar-label",
+      "cn-menubar-radio-item",
+      "cn-menubar-radio-item-indicator",
+      "cn-menubar-separator",
+      "cn-menubar-shortcut",
+      "cn-menubar-sub-content",
+      "cn-menubar-sub-trigger",
+      "cn-menubar-trigger"
+    ]
+  },
+  "message": {
+    "hooks": 6,
+    "mapped": [],
+    "unmapped": [
+      "cn-message",
+      "cn-message-avatar",
+      "cn-message-content",
+      "cn-message-footer",
+      "cn-message-group",
+      "cn-message-header"
+    ]
+  },
+  "message-scroller": {
+    "hooks": 1,
+    "mapped": [],
+    "unmapped": [
+      "cn-message-scroller-content"
+    ]
+  },
+  "native-select": {
+    "hooks": 2,
+    "mapped": [
+      "cn-native-select",
+      "cn-native-select-icon"
+    ],
+    "unmapped": []
+  },
+  "navigation-menu": {
+    "hooks": 9,
+    "mapped": [],
+    "unmapped": [
+      "cn-navigation-menu",
+      "cn-navigation-menu-content",
+      "cn-navigation-menu-indicator",
+      "cn-navigation-menu-indicator-arrow",
+      "cn-navigation-menu-link",
+      "cn-navigation-menu-list",
+      "cn-navigation-menu-trigger",
+      "cn-navigation-menu-trigger-icon",
+      "cn-navigation-menu-viewport"
+    ]
+  },
+  "other": {
+    "hooks": 1,
+    "mapped": [],
+    "unmapped": [
+      "cn-toast"
+    ]
+  },
+  "pagination": {
+    "hooks": 4,
+    "mapped": [],
+    "unmapped": [
+      "cn-pagination-content",
+      "cn-pagination-ellipsis",
+      "cn-pagination-next",
+      "cn-pagination-previous"
+    ]
+  },
+  "popover": {
+    "hooks": 4,
+    "mapped": [
+      "cn-popover-content"
+    ],
+    "unmapped": [
+      "cn-popover-description",
+      "cn-popover-header",
+      "cn-popover-title"
+    ]
+  },
+  "progress": {
+    "hooks": 2,
+    "mapped": [
+      "cn-progress",
+      "cn-progress-indicator"
+    ],
+    "unmapped": []
+  },
+  "questionnaire": {
+    "hooks": 17,
+    "mapped": [],
+    "unmapped": [
+      "cn-questionnaire",
+      "cn-questionnaire-actions",
+      "cn-questionnaire-choice",
+      "cn-questionnaire-choice-content",
+      "cn-questionnaire-choice-description",
+      "cn-questionnaire-choice-indicator",
+      "cn-questionnaire-choice-indicator-check",
+      "cn-questionnaire-choice-indicator-dot",
+      "cn-questionnaire-choices",
+      "cn-questionnaire-description",
+      "cn-questionnaire-error",
+      "cn-questionnaire-input",
+      "cn-questionnaire-input-wrapper",
+      "cn-questionnaire-item",
+      "cn-questionnaire-progress",
+      "cn-questionnaire-shortcut",
+      "cn-questionnaire-title"
+    ]
+  },
+  "radio-group": {
+    "hooks": 4,
+    "mapped": [
+      "cn-radio-group",
+      "cn-radio-group-indicator-icon",
+      "cn-radio-group-item"
+    ],
+    "unmapped": [
+      "cn-radio-group-indicator"
+    ]
+  },
+  "resizable": {
+    "hooks": 1,
+    "mapped": [],
+    "unmapped": [
+      "cn-resizable-handle-icon"
+    ]
+  },
+  "scroll-area": {
+    "hooks": 2,
+    "mapped": [],
+    "unmapped": [
+      "cn-scroll-area-scrollbar",
+      "cn-scroll-area-thumb"
+    ]
+  },
+  "select": {
+    "hooks": 10,
+    "mapped": [],
+    "unmapped": [
+      "cn-select-content",
+      "cn-select-group",
+      "cn-select-item",
+      "cn-select-item-indicator",
+      "cn-select-label",
+      "cn-select-scroll-down-button",
+      "cn-select-scroll-up-button",
+      "cn-select-separator",
+      "cn-select-trigger",
+      "cn-select-trigger-icon"
+    ]
+  },
+  "sheet": {
+    "hooks": 7,
+    "mapped": [
+      "cn-sheet-close",
+      "cn-sheet-content",
+      "cn-sheet-description",
+      "cn-sheet-footer",
+      "cn-sheet-header",
+      "cn-sheet-overlay",
+      "cn-sheet-title"
+    ],
+    "unmapped": []
+  },
+  "sidebar": {
+    "hooks": 27,
+    "mapped": [],
+    "unmapped": [
+      "cn-sidebar-content",
+      "cn-sidebar-footer",
+      "cn-sidebar-gap",
+      "cn-sidebar-group",
+      "cn-sidebar-group-action",
+      "cn-sidebar-group-content",
+      "cn-sidebar-group-label",
+      "cn-sidebar-header",
+      "cn-sidebar-inner",
+      "cn-sidebar-input",
+      "cn-sidebar-inset",
+      "cn-sidebar-menu",
+      "cn-sidebar-menu-action",
+      "cn-sidebar-menu-badge",
+      "cn-sidebar-menu-button",
+      "cn-sidebar-menu-button-size-default",
+      "cn-sidebar-menu-button-size-lg",
+      "cn-sidebar-menu-button-size-sm",
+      "cn-sidebar-menu-button-variant-default",
+      "cn-sidebar-menu-button-variant-outline",
+      "cn-sidebar-menu-skeleton",
+      "cn-sidebar-menu-skeleton-icon",
+      "cn-sidebar-menu-skeleton-text",
+      "cn-sidebar-menu-sub",
+      "cn-sidebar-menu-sub-button",
+      "cn-sidebar-rail",
+      "cn-sidebar-separator"
+    ]
+  },
+  "skeleton": {
+    "hooks": 1,
+    "mapped": [
+      "cn-skeleton"
+    ],
+    "unmapped": []
+  },
+  "slider": {
+    "hooks": 4,
+    "mapped": [],
+    "unmapped": [
+      "cn-slider",
+      "cn-slider-range",
+      "cn-slider-thumb",
+      "cn-slider-track"
+    ]
+  },
+  "switch": {
+    "hooks": 2,
+    "mapped": [
+      "cn-switch",
+      "cn-switch-thumb"
+    ],
+    "unmapped": []
+  },
+  "table": {
+    "hooks": 9,
+    "mapped": [
+      "cn-table",
+      "cn-table-body",
+      "cn-table-caption",
+      "cn-table-cell",
+      "cn-table-container",
+      "cn-table-footer",
+      "cn-table-head",
+      "cn-table-header",
+      "cn-table-row"
+    ],
+    "unmapped": []
+  },
+  "tabs": {
+    "hooks": 4,
+    "mapped": [
+      "cn-tabs",
+      "cn-tabs-content",
+      "cn-tabs-list",
+      "cn-tabs-trigger"
+    ],
+    "unmapped": []
+  },
+  "textarea": {
+    "hooks": 1,
+    "mapped": [
+      "cn-textarea"
+    ],
+    "unmapped": []
+  },
+  "toggle": {
+    "hooks": 6,
+    "mapped": [],
+    "unmapped": [
+      "cn-toggle",
+      "cn-toggle-size-default",
+      "cn-toggle-size-lg",
+      "cn-toggle-size-sm",
+      "cn-toggle-variant-default",
+      "cn-toggle-variant-outline"
+    ]
+  },
+  "toggle-group": {
+    "hooks": 2,
+    "mapped": [],
+    "unmapped": [
+      "cn-toggle-group",
+      "cn-toggle-group-item"
+    ]
+  },
+  "tooltip": {
+    "hooks": 2,
+    "mapped": [
+      "cn-tooltip-arrow",
+      "cn-tooltip-content"
+    ],
+    "unmapped": []
+  },
+  "trace": {
+    "hooks": 6,
+    "mapped": [],
+    "unmapped": [
+      "cn-trace",
+      "cn-trace-collapsible-content",
+      "cn-trace-collapsible-content-inner",
+      "cn-trace-collapsible-trigger",
+      "cn-trace-icon",
+      "cn-trace-line"
+    ]
+  }
+}

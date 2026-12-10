@@ -4,7 +4,8 @@
 import { simple } from './helpers.mjs';
 
 export default [
-    simple('Form/RzCheckboxGroup', 'RzInputCheckbox', { literal: 'cn-checkbox', add: 'appearance-none cursor-pointer' }, {
+    // The inputs are native: appearance-none and bg-none drop the browser's and @tailwindcss/forms' own drawing.
+    simple('Form/RzCheckboxGroup', 'RzInputCheckbox', { literal: 'cn-checkbox', add: 'appearance-none bg-none cursor-pointer' }, {
         property: 'RzCheckbox',
         description: 'the checkbox',
         slotSpecs: {
@@ -25,7 +26,7 @@ export default [
         owner: 'RzComponent<RzSwitchSlots>',
         base: { structure: 'group/switch relative inline-flex shrink-0 items-center align-middle' },
         slotSpecs: {
-            Input: { literal: 'cn-switch', add: 'appearance-none cursor-pointer' },
+            Input: { literal: 'cn-switch', add: 'appearance-none bg-none cursor-pointer' },
             Thumb: { literal: 'cn-switch-thumb', add: 'absolute top-1/2 left-px -translate-y-1/2 peer-disabled:opacity-50' },
         },
         parity: { type: 'RizzyUI.RzSwitch' },

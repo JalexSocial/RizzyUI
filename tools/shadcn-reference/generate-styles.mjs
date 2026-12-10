@@ -62,7 +62,10 @@ const optionalHooks = new Set(['cn-menu-target', 'cn-menu-translucent']);
 // theme's FontHeading or, when that is unset, its sans font.
 const headingHook = 'cn-font-heading';
 
+const usedHooks = new Set();
+
 function hook(name, style) {
+    usedHooks.add(name);
     if (optionalHooks.has(name)) return '';
     if (name === headingHook) return 'font-heading';
     const classes = reference.styles[style][name];
@@ -336,6 +339,56 @@ for (const style of Object.keys(reference.styles)) {
             '',
         ].join('\n'));
     }
+}
+
+// Style coverage: per shadcn/ui component, its hooks and which of them RizzyUI's descriptors use. The tests check the
+// unmapped ones against src/RizzyUI.Tests/Parity/unported-hooks.txt, and the docs gallery shows the table.
+{
+    const components = ['accordion', 'alert-dialog', 'alert', 'aspect-ratio', 'attachment', 'avatar', 'badge', 'breadcrumb',
+        'bubble', 'button-group', 'button', 'calendar', 'card', 'carousel', 'chart', 'checkbox', 'code-block', 'collapsible',
+        'combobox', 'command', 'context-menu', 'dialog', 'direction', 'drawer', 'dropdown-menu', 'empty', 'field', 'hover-card',
+        'input-group', 'input-otp', 'input', 'item', 'kbd', 'label', 'marker', 'menubar', 'message-scroller', 'message',
+        'native-select', 'navigation-menu', 'pagination', 'popover', 'progress', 'questionnaire', 'radio-group', 'resizable',
+        'scroll-area', 'select', 'separator', 'sheet', 'sidebar', 'skeleton', 'slider', 'sonner', 'spinner', 'switch', 'table',
+        'tabs', 'textarea', 'toggle-group', 'toggle', 'tooltip', 'trace'];
+    const byLength = [...components].sort((a, b) => b.length - a.length);
+    const componentOf = name => byLength.find(c => name === `cn-${c}` || name.startsWith(`cn-${c}-`)) ?? 'other';
+    const hooks = new Set();
+    for (const styleHooks of Object.values(reference.styles)) for (const name of Object.keys(styleHooks)) hooks.add(name);
+    for (const name of optionalHooks) hooks.delete(name);
+    // Hooks no Radix component uses belong to shadcn/ui's other bases (React Aria, Base UI): RizzyUI follows Radix.
+    const radixHooks = new Set(Object.values(reference.literals).flatMap(classes => classes.split(/\s+/)).filter(isHook));
+    for (const name of [...hooks]) if (!radixHooks.has(name)) hooks.delete(name);
+    const coverage = {};
+    for (const name of [...hooks].sort()) {
+        const entry = coverage[componentOf(name)] ??= { hooks: 0, mapped: [], unmapped: [] };
+        entry.hooks++;
+        (usedHooks.has(name) ? entry.mapped : entry.unmapped).push(name);
+    }
+    const sorted = Object.fromEntries(Object.entries(coverage).sort(([a], [b]) => a.localeCompare(b)));
+    fs.writeFileSync(path.join(repoRoot, 'src/RizzyUI.Tests/Parity/style-coverage.json'), JSON.stringify(sorted, null, 2) + '\n');
+    const mappedCount = Object.values(sorted).reduce((n, c) => n + c.mapped.length, 0);
+    console.log(`coverage: ${mappedCount} of ${hooks.size} hooks mapped`);
+
+    const rows = Object.entries(sorted).map(([name, c]) => `        new(${literal(name)}, ${c.hooks}, ${c.mapped.length}),`);
+    writeFile('src/RizzyUI.Docs/Components/Pages/StyleCoverage.g.cs', [
+        ...header,
+        'namespace RizzyUI.Docs.Components.Pages;',
+        '',
+        '/// <summary>How many of each shadcn/ui component\'s style hooks RizzyUI\'s descriptors use.</summary>',
+        'public static class StyleCoverage',
+        '{',
+        '    /// <summary>A shadcn/ui component, its style hooks and how many RizzyUI maps.</summary>',
+        '    public sealed record Entry(string Component, int Hooks, int Mapped);',
+        '',
+        '    /// <summary>Every shadcn/ui component with style hooks, by name.</summary>',
+        '    public static readonly IReadOnlyList<Entry> Components =',
+        '    [',
+        ...rows,
+        '    ];',
+        '}',
+        '',
+    ].join('\n'));
 }
 
 // The parity manifest: for each descriptor, the shadcn class strings each slot should match for each variant value.

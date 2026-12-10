@@ -17,10 +17,11 @@ namespace RizzyUI;
 public partial class RzThemeScope : RzComponent<RzThemeScope.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzThemeScope component: the scope's text takes the scoped foreground color.
+    /// Defines the default styling for the RzThemeScope component: the scope's text takes the scoped font and
+    /// foreground color, which it would otherwise inherit from the page.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-foreground"
+        @base: "font-sans text-foreground"
     );
 
     /// <summary>

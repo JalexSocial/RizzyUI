@@ -14,7 +14,7 @@ public partial class RzInputCheckbox
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<RzInputCheckbox.Slots>, RzInputCheckbox.Slots> StructureDescriptor = new(
-        @base: "peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 appearance-none cursor-pointer",
+        @base: "peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 appearance-none bg-none cursor-pointer",
         slots: new()
         {
             [s => s.Wrapper] = "peer relative inline-flex shrink-0 align-middle",

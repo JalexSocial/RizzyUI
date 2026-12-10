@@ -786,7 +786,7 @@
         "keys": [
           "cn-native-select"
         ],
-        "extra": ""
+        "extra": "bg-none"
       },
       "Icon": {
         "keys": [
@@ -808,7 +808,7 @@
         "keys": [
           "cn-checkbox"
         ],
-        "extra": "appearance-none cursor-pointer"
+        "extra": "appearance-none bg-none cursor-pointer"
       },
       "Wrapper": {
         "keys": [],
@@ -838,7 +838,7 @@
         "keys": [
           "cn-switch"
         ],
-        "extra": "appearance-none cursor-pointer"
+        "extra": "appearance-none bg-none cursor-pointer"
       },
       "Thumb": {
         "keys": [

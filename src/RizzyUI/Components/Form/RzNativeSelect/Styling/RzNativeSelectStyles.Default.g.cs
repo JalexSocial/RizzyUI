@@ -17,7 +17,7 @@ public static partial class RzNativeSelectStyles
         @base: "group/native-select relative w-fit has-[select:disabled]:opacity-50",
         slots: new()
         {
-            [s => s.Select] = "outline-none disabled:pointer-events-none disabled:cursor-not-allowed",
+            [s => s.Select] = "outline-none disabled:pointer-events-none disabled:cursor-not-allowed bg-none",
             [s => s.Icon] = "pointer-events-none absolute select-none"
         });
 
