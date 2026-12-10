@@ -4,3 +4,4 @@
 @plugin "@tailwindcss/forms";
 
 @source "../../../../src/RizzyUI/";
+@source not "../../../../src/RizzyUI/Styles/";

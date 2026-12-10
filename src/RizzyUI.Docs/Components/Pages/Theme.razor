@@ -1,5 +1,7 @@
 ﻿@page "/themes"
 
+@using Microsoft.Extensions.Options
+
 <PageTitle>Themes</PageTitle>
 
 <RzQuickReferenceContainer>
@@ -448,6 +450,44 @@ config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
 Use this for choices a design makes everywhere, such as a compact default size. Combined with descriptors that
 [extend the theme's own](/docs/styling-engine/extending), a set of changes can be packaged as a theme style.
 
+## Theme Styles
+
+A theme style packages these changes: descriptors that extend the theme's own, settings such as `Radius`, and
+component defaults. It changes how components look, not their colors, so one style works with any theme. RizzyUI
+ships one so far, `RzStyles.Lyra`, based on the shadcn/ui style of the same name: boxy and sharp, with square
+corners, smaller text, shorter controls and thin focus rings.
+
+```csharp
+config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Lyra);
+```
+
+A style's Tailwind classes aren't in the main safelist, so apps that don't use it don't generate them. Import the
+style's stylesheet after `rizzyui-plugin.css`:
+
+```css
+@@import "@@jalexsocial/rizzyui/dist/css/rizzyui-plugin.css";
+@@import "@@jalexsocial/rizzyui/dist/css/rizzyui-style-lyra.css";
+```
+
+The stylesheet only points Tailwind at the classes the style adds: 21 for Lyra, about 3 KB of minified CSS.
+
+            </RzMarkdown>
+            <div class="not-prose my-6 grid gap-6 md:grid-cols-2">
+                <div>
+                    <p class="mb-2 text-sm font-medium text-muted-foreground">Default</p>
+                    <ThemeStylePreview />
+                </div>
+                <div style="--radius: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0;">
+                    <p class="mb-2 text-sm font-medium text-muted-foreground">Lyra</p>
+                    <CascadingValue Value="_lyra">
+                        <ThemeStylePreview />
+                    </CascadingValue>
+                </div>
+            </div>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+The preview sets the radius variables on its own container because a theme's settings are written for the whole
+page; the descriptors come from a cascaded copy of the theme with `RzStyles.Lyra` applied.
+
 ## Runtime Theme Switching &amp; Dark Mode
 
 RizzyUI handles dark mode toggling automatically, but switching entire theme definitions (e.g. Blue vs Red) requires explicit state management in SSR.
@@ -510,3 +550,11 @@ Thanks for reading—now go build something beautiful!
         </MainContent>
     </RzArticle>
 </RzQuickReferenceContainer>
+
+@code {
+    [Inject] private IOptions<RizzyUIConfig> Config { get; set; } = default!;
+
+    private RzTheme _lyra = default!;
+
+    protected override void OnInitialized() => _lyra = Config.Value.DefaultTheme.With(RzStyles.Lyra);
+}

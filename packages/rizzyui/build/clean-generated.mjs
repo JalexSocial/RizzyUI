@@ -12,7 +12,20 @@ import {
     generatedTopLevelFiles,
     generatedJsFolders,
 } from './paths.mjs';
+import fs from 'node:fs/promises';
 import { logStep, removeIfExists } from './utils.mjs';
+
+// Per-style outputs from build-style-safelists.mjs; their names depend on the styles, so they are matched by pattern.
+const styleOutput = /^(safelist-[\w-]+\.js|rizzyui-style-[\w-]+\.css)$/;
+
+async function styleOutputs(dir) {
+    try {
+        return (await fs.readdir(dir)).filter(file => styleOutput.test(file)).map(file => path.join(dir, file));
+    } catch (error) {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+    }
+}
 
 export async function cleanGenerated({ local = true, downstream = true } = {}) {
     const targets = [];

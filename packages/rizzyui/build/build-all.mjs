@@ -22,7 +22,10 @@ async function buildAll() {
     logStep('Generating safelist...');
     await runNode(path.join(buildRoot, 'parse-tailwind-css.js'), [], { cwd: packageRoot });
 
-    // 7-8) Clean downstream generated targets and copy dist output.
+    // 7) Generate a safelist and stylesheet for each theme style.
+    await runNode(path.join(buildRoot, 'build-style-safelists.mjs'), [], { cwd: packageRoot });
+
+    // 8-9) Clean downstream generated targets and copy dist output.
     await runNode(path.join(buildRoot, 'copy-dist.mjs'), [], { cwd: packageRoot });
 }
 

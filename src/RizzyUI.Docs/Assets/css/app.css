@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../../../packages/rizzyui/dist/css/rizzyui-plugin.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-lyra.css";
 
 @plugin "@tailwindcss/forms";
 
