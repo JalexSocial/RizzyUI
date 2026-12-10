@@ -392,7 +392,7 @@ export default function rzNavigationMenu() {
       if (this._usesViewport()) {
         // The viewport is the panel's frame: the panel fills it from its top-left corner.
         this._moveToViewport(newContentEl);
-        Object.assign(newContentEl.style, { left: '', top: '' });
+        Object.assign(newContentEl.style, { left: '', top: '', visibility: '' });
         newContentEl.style.display = 'block';
         // Show the viewport before measuring: a panel inside a hidden viewport has no size.
         this._showViewport();
@@ -404,17 +404,19 @@ export default function rzNavigationMenu() {
           if (panel !== newContentEl && panel.style.display !== 'none') panel.style.display = 'none';
         });
 
-        // Position first
+        // The panel is laid out (so it can be measured) but kept invisible until it is placed: shown at once, it
+        // would flash for a frame wherever it was last opened.
+        newContentEl.style.visibility = 'hidden';
         computePosition(newControl, newContentEl, {
           placement: 'bottom-start',
           middleware: [offset(6), flip(), shift({ padding: 8 })],
         }).then(({ x, y }) => {
-          Object.assign(newContentEl.style, { left: `${x}px`, top: `${y}px` });
+          Object.assign(newContentEl.style, { left: `${x}px`, top: `${y}px`, visibility: '' });
         }).catch(() => {
           // The menu was removed (an htmx swap) before the panel could be measured: nothing to place.
+          newContentEl.style.visibility = '';
         });
 
-        // Then make visible and animate
         newContentEl.style.display = 'block';
       }
       this._placeIndicator(newControl);

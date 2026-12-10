@@ -371,3 +371,17 @@ test('Without a viewport, opening a panel hides one that is still closing, so tw
   assert.equal(contentOne.style.display, 'none');
   assert.equal(contentTwo.style.display, 'block');
 });
+
+test('Without a viewport, a panel stays invisible until it has been placed', async () => {
+  const { doc, menu, contentTwo } = createMenuFixture();
+  globalThis.document = doc;
+
+  menu.openMenu('item-two');
+
+  assert.equal(contentTwo.style.display, 'block');
+  assert.equal(contentTwo.style.visibility, 'hidden');
+
+  // The fake DOM cannot be measured, so placement fails; the panel must not stay invisible.
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(contentTwo.style.visibility, '');
+});
