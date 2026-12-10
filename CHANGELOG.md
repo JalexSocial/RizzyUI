@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Sidebar** generated from shadcn/ui in every style. A floating sidebar is ringed rather than bordered, the plain sidebar's edge border is drawn only for the `Sidebar` variant (as in shadcn), and `SidebarTrigger` is shadcn's small ghost icon button.
 - **Scroll area**, **Resizable** handle and **Carousel** buttons generated from shadcn/ui in every style. A resizable grip is shadcn's plain bar (the grip icon is hidden), and carousel buttons are shadcn's small outline icon buttons.
 - **Navigation menu** generated from shadcn/ui in every style, as shadcn's menu without a viewport (the root carries `data-viewport="false"`): each panel opens under its trigger. The trigger's chevron is a new `Icon` slot.
 - **Command** generated from shadcn/ui in every style. `CommandInput` frames its search icon and input in an input group, as shadcn does, with new `Group` and `Addon` slots; group headings carry `cmdk-group-heading`. `RzCommandDialog` sits a third of the way down the screen, as in shadcn, and its `Command` slot is empty by default.

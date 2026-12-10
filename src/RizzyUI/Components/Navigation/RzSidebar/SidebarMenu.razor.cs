@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarMenu : RzComponent<SidebarMenu.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarMenu component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-full min-w-0 flex-col gap-1"
-    );
-
-    /// <summary>
     /// The menu items.
     /// </summary>
     [Parameter]

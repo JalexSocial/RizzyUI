@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarHeader : RzComponent<SidebarHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-2 p-2 shrink-0"
-    );
-
-    /// <summary>
     /// The content of the header.
     /// </summary>
     [Parameter]

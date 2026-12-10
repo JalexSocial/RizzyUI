@@ -61,7 +61,7 @@ public static class StyleCoverage
         new("scroll-area", 2, 2),
         new("select", 10, 0),
         new("sheet", 7, 7),
-        new("sidebar", 27, 0),
+        new("sidebar", 27, 26),
         new("skeleton", 1, 1),
         new("slider", 4, 4),
         new("switch", 2, 2),

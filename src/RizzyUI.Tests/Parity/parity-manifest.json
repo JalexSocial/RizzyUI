@@ -4831,5 +4831,521 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "Sidebar",
+    "type": "RizzyUI.Sidebar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.Sidebar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "group peer text-sidebar-foreground hidden md:block"
+      },
+      "Gap": {
+        "keys": [
+          "cn-sidebar-gap"
+        ],
+        "extra": "group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180"
+      },
+      "DesktopContainer": {
+        "keys": [],
+        "extra": "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex"
+      },
+      "DesktopInner": {
+        "keys": [
+          "cn-sidebar-inner"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Floating": {
+            "set": {
+              "Variant": "Floating"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
+              }
+            }
+          },
+          "Inset": {
+            "set": {
+              "Variant": "Inset"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
+              }
+            }
+          },
+          "Sidebar": {
+            "set": {
+              "Variant": "Sidebar"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Side",
+        "values": {
+          "Left": {
+            "set": {
+              "Side": "Left"
+            },
+            "slots": {
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
+              },
+              "DesktopInner": {
+                "keys": [],
+                "extra": "group-data-[variant=sidebar]:border-r"
+              }
+            }
+          },
+          "Right": {
+            "set": {
+              "Side": "Right"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "order-last"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]"
+              },
+              "DesktopInner": {
+                "keys": [],
+                "extra": "group-data-[variant=sidebar]:border-l"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarInset",
+    "type": "RizzyUI.SidebarInset",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarInset+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-inset"
+        ],
+        "extra": "min-w-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarHeader",
+    "type": "RizzyUI.SidebarHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-header"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarFooter",
+    "type": "RizzyUI.SidebarFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-footer"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarSeparator",
+    "type": "RizzyUI.SidebarSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarContent",
+    "type": "RizzyUI.SidebarContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroup",
+    "type": "RizzyUI.SidebarGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupLabel",
+    "type": "RizzyUI.SidebarGroupLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupAction",
+    "type": "RizzyUI.SidebarGroupAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupContent",
+    "type": "RizzyUI.SidebarGroupContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenu",
+    "type": "RizzyUI.SidebarMenu",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenu+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuButton",
+    "type": "RizzyUI.SidebarMenuButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-button"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Outline": {
+            "set": {
+              "Variant": "Outline"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Medium": {
+            "set": {
+              "Size": "Medium"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Large": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-lg"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarMenuAction",
+    "type": "RizzyUI.SidebarMenuAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "ShowOnHover",
+        "values": {
+          "true": {
+            "set": {
+              "ShowOnHover": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "peer-data-active/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 aria-expanded:opacity-100 md:opacity-0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarMenuBadge",
+    "type": "RizzyUI.SidebarMenuBadge",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuBadge+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-badge"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSkeleton",
+    "type": "RizzyUI.SidebarMenuSkeleton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSkeleton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-skeleton"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-sidebar-menu-skeleton-icon"
+        ],
+        "extra": ""
+      },
+      "Text": {
+        "keys": [
+          "cn-sidebar-menu-skeleton-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSub",
+    "type": "RizzyUI.SidebarMenuSub",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSub+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-sub"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSubButton",
+    "type": "RizzyUI.SidebarMenuSubButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSubButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-sub-button"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarRail",
+    "type": "RizzyUI.SidebarRail",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarRail+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-rail"
+        ],
+        "extra": "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize [[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize hover:group-data-[collapsible=offcanvas]:bg-sidebar group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full [[data-side=left][data-collapsible=offcanvas]_&]:-right-2 [[data-side=right][data-collapsible=offcanvas]_&]:-left-2"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarTrigger",
+    "type": "RizzyUI.SidebarTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-sm",
+          "cn-sidebar-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

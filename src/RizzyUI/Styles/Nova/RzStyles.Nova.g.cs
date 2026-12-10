@@ -1127,6 +1127,105 @@ public static partial class RzStyles
             extends: CarouselNext.StructureDescriptor,
             @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg rounded-full");
 
+        theme.Sidebar = new(
+            extends: Sidebar.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Gap] = "transition-[width] duration-200 ease-linear",
+                [s => s.DesktopInner] = "bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1"
+            });
+
+        theme.SidebarInset = new(
+            extends: SidebarInset.StructureDescriptor,
+            @base: "bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2");
+
+        theme.SidebarHeader = new(
+            extends: SidebarHeader.StructureDescriptor,
+            @base: "gap-2 p-2");
+
+        theme.SidebarFooter = new(
+            extends: SidebarFooter.StructureDescriptor,
+            @base: "gap-2 p-2");
+
+        theme.SidebarSeparator = new(
+            extends: SidebarSeparator.StructureDescriptor,
+            @base: "bg-sidebar-border mx-2");
+
+        theme.SidebarContent = new(
+            extends: SidebarContent.StructureDescriptor,
+            @base: "no-scrollbar gap-0");
+
+        theme.SidebarGroup = new(
+            extends: SidebarGroup.StructureDescriptor,
+            @base: "p-2");
+
+        theme.SidebarGroupLabel = new(
+            extends: SidebarGroupLabel.StructureDescriptor,
+            @base: "text-sidebar-foreground/70 ring-sidebar-ring h-8 rounded-md px-2 text-xs font-medium transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4");
+
+        theme.SidebarGroupAction = new(
+            extends: SidebarGroupAction.StructureDescriptor,
+            @base: "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4");
+
+        theme.SidebarGroupContent = new(
+            extends: SidebarGroupContent.StructureDescriptor,
+            @base: "text-sm");
+
+        theme.SidebarMenu = new(
+            extends: SidebarMenu.StructureDescriptor,
+            @base: "gap-0");
+
+        theme.SidebarMenuButton = new(
+            extends: SidebarMenuButton.StructureDescriptor,
+            @base: "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium",
+            variants: new()
+            {
+                [b => ((SidebarMenuButton)b).Variant] = new Variant<SidebarMenuButtonVariant, SidebarMenuButton.Slots>
+                {
+                    [SidebarMenuButtonVariant.Default] = "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                    [SidebarMenuButtonVariant.Outline] = "bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]"
+                },
+                [b => ((SidebarMenuButton)b).Size] = new Variant<Size, SidebarMenuButton.Slots>
+                {
+                    [Size.Small] = "h-7 text-xs",
+                    [Size.Medium] = "h-8 text-sm",
+                    [Size.Large] = "h-12 text-sm group-data-[collapsible=icon]:p-0!"
+                }
+            });
+
+        theme.SidebarMenuAction = new(
+            extends: SidebarMenuAction.StructureDescriptor,
+            @base: "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4");
+
+        theme.SidebarMenuBadge = new(
+            extends: SidebarMenuBadge.StructureDescriptor,
+            @base: "text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 flex h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1");
+
+        theme.SidebarMenuSkeleton = new(
+            extends: SidebarMenuSkeleton.StructureDescriptor,
+            @base: "h-8 gap-2 rounded-md px-2",
+            slots: new()
+            {
+                [s => s.Icon] = "size-4 rounded-md",
+                [s => s.Text] = "h-4"
+            });
+
+        theme.SidebarMenuSub = new(
+            extends: SidebarMenuSub.StructureDescriptor,
+            @base: "border-sidebar-border mx-3.5 translate-x-px gap-1 border-l px-2.5 py-0.5 group-data-[collapsible=icon]:hidden");
+
+        theme.SidebarMenuSubButton = new(
+            extends: SidebarMenuSubButton.StructureDescriptor,
+            @base: "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground h-7 gap-2 rounded-md px-2 focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4");
+
+        theme.SidebarRail = new(
+            extends: SidebarRail.StructureDescriptor,
+            @base: "hover:after:bg-sidebar-border");
+
+        theme.SidebarTrigger = new(
+            extends: SidebarTrigger.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg");
+
         NovaExtras(theme);
     }
 

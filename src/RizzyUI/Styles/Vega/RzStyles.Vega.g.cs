@@ -202,6 +202,25 @@ public static partial class RzStyles
         theme.ResizableHandle = ResizableHandle.DefaultDescriptor;
         theme.CarouselPrevious = CarouselPrevious.DefaultDescriptor;
         theme.CarouselNext = CarouselNext.DefaultDescriptor;
+        theme.Sidebar = Sidebar.DefaultDescriptor;
+        theme.SidebarInset = SidebarInset.DefaultDescriptor;
+        theme.SidebarHeader = SidebarHeader.DefaultDescriptor;
+        theme.SidebarFooter = SidebarFooter.DefaultDescriptor;
+        theme.SidebarSeparator = SidebarSeparator.DefaultDescriptor;
+        theme.SidebarContent = SidebarContent.DefaultDescriptor;
+        theme.SidebarGroup = SidebarGroup.DefaultDescriptor;
+        theme.SidebarGroupLabel = SidebarGroupLabel.DefaultDescriptor;
+        theme.SidebarGroupAction = SidebarGroupAction.DefaultDescriptor;
+        theme.SidebarGroupContent = SidebarGroupContent.DefaultDescriptor;
+        theme.SidebarMenu = SidebarMenu.DefaultDescriptor;
+        theme.SidebarMenuButton = SidebarMenuButton.DefaultDescriptor;
+        theme.SidebarMenuAction = SidebarMenuAction.DefaultDescriptor;
+        theme.SidebarMenuBadge = SidebarMenuBadge.DefaultDescriptor;
+        theme.SidebarMenuSkeleton = SidebarMenuSkeleton.DefaultDescriptor;
+        theme.SidebarMenuSub = SidebarMenuSub.DefaultDescriptor;
+        theme.SidebarMenuSubButton = SidebarMenuSubButton.DefaultDescriptor;
+        theme.SidebarRail = SidebarRail.DefaultDescriptor;
+        theme.SidebarTrigger = SidebarTrigger.DefaultDescriptor;
 
         VegaExtras(theme);
     }

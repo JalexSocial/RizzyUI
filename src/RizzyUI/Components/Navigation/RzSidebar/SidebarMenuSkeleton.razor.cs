@@ -13,18 +13,6 @@ public partial class SidebarMenuSkeleton : RzComponent<SidebarMenuSkeleton.Slots
     private string _width = "100%";
 
     /// <summary>
-    /// Defines the default styling and variations for the SidebarMenuSkeleton component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex h-8 items-center gap-2 rounded-md px-2",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4 rounded-md",
-            [s => s.Text] = "h-4 flex-1 rounded-md"
-        }
-    );
-
-    /// <summary>
     /// If true, renders a placeholder block for an icon.
     /// </summary>
     [Parameter]

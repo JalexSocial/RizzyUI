@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarMenuSub : RzComponent<SidebarMenuSub.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarMenuSub component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5 group-data-[collapsible=icon]:hidden"
-    );
-
-    /// <summary>
     /// The submenu items.
     /// </summary>
     [Parameter]

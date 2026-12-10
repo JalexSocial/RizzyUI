@@ -607,8 +607,7 @@
   },
   "sidebar": {
     "hooks": 27,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-sidebar-content",
       "cn-sidebar-footer",
       "cn-sidebar-gap",
@@ -618,7 +617,6 @@
       "cn-sidebar-group-label",
       "cn-sidebar-header",
       "cn-sidebar-inner",
-      "cn-sidebar-input",
       "cn-sidebar-inset",
       "cn-sidebar-menu",
       "cn-sidebar-menu-action",
@@ -636,6 +634,9 @@
       "cn-sidebar-menu-sub-button",
       "cn-sidebar-rail",
       "cn-sidebar-separator"
+    ],
+    "unmapped": [
+      "cn-sidebar-input"
     ]
   },
   "skeleton": {

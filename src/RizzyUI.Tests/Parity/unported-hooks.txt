@@ -144,33 +144,7 @@ cn-select-trigger
 cn-select-trigger-icon
 
 [sidebar]
-cn-sidebar-content
-cn-sidebar-footer
-cn-sidebar-gap
-cn-sidebar-group
-cn-sidebar-group-action
-cn-sidebar-group-content
-cn-sidebar-group-label
-cn-sidebar-header
-cn-sidebar-inner
 cn-sidebar-input
-cn-sidebar-inset
-cn-sidebar-menu
-cn-sidebar-menu-action
-cn-sidebar-menu-badge
-cn-sidebar-menu-button
-cn-sidebar-menu-button-size-default
-cn-sidebar-menu-button-size-lg
-cn-sidebar-menu-button-size-sm
-cn-sidebar-menu-button-variant-default
-cn-sidebar-menu-button-variant-outline
-cn-sidebar-menu-skeleton
-cn-sidebar-menu-skeleton-icon
-cn-sidebar-menu-skeleton-text
-cn-sidebar-menu-sub
-cn-sidebar-menu-sub-button
-cn-sidebar-rail
-cn-sidebar-separator
 
 [trace]
 cn-trace
