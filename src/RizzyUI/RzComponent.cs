@@ -241,4 +241,22 @@ public abstract partial class RzComponent : ComponentBase
     }
 
     private RzTheme ResolveTheme() => CascadedTheme ?? Config?.Value.DefaultTheme ?? RzTheme.Default;
+
+    /// <summary>
+    /// Applies the theme's parameter defaults (<see cref="RzTheme.Defaults"/>) for this component, then sets the
+    /// parameters from the markup, which overwrite them. The theme comes from the cascade or the configured default;
+    /// the library's fallback theme has no defaults, so it is not built here.
+    /// </summary>
+    /// <param name="parameters">The parameters supplied by the parent component, including cascading values.</param>
+    /// <returns>A task that completes when the parameters are set and the component has rendered.</returns>
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        var theme = parameters.TryGetValue<RzTheme>(nameof(CascadedTheme), out var cascaded) && cascaded is not null
+            ? cascaded
+            : Config?.Value.DefaultTheme;
+
+        theme?.Defaults.Apply(this);
+
+        return base.SetParametersAsync(parameters);
+    }
 }

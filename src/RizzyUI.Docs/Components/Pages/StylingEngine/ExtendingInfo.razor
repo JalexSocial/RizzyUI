@@ -126,6 +126,18 @@ var theme = RzTheme.VercelTheme.With(ThemeStyles.Pill).With(ThemeStyles.Tall);
 
 Because each style extends `t.RzButton` rather than `RizzyUI.RzButton.DefaultDescriptor`, styles stack: the second builds on the first, and both build on whatever the theme already changed. A style only needs to name the components and classes it changes. Every other component keeps its descriptor, and `With()` leaves the source theme alone.
 
+A style can change more than descriptors. The theme's `Radius`, fonts and `Spacing` change every component at once, and `Defaults` changes a component's default parameters, such as making buttons small unless the markup says otherwise:
+
+```csharp
+public static void Compact(RzTheme t)
+{
+    t.Spacing = "0.22rem";
+    t.Defaults.Set((RizzyUI.RzButton b) =&gt; b.Size, Size.Small);
+}
+```
+
+See [Fonts, Spacing and Radius](/themes) and [Component Defaults](/themes) on the Themes page.
+
 ## Replacing a descriptor instead
 
 To drop part of the parent, for example its compound variants, build a new descriptor without `extends` and reuse the parts you want:

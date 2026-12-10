@@ -547,6 +547,11 @@ public partial class RzTheme
         Name = source.Name;
         ThemeCode = source.ThemeCode;
         Radius = source.Radius;
+        FontSans = source.FontSans;
+        FontSerif = source.FontSerif;
+        FontMono = source.FontMono;
+        Spacing = source.Spacing;
+        Defaults = source.Defaults.Copy();
         Light = source.Light?.Copy()!;
         Dark = source.Dark?.Copy()!;
         AdditionalProperties = source.AdditionalProperties is null
@@ -614,9 +619,47 @@ public partial class RzTheme
     public RzThemeVariant Dark { get; set; } = new();
 
     /// <summary>
-    ///     Gets or sets the default border radius value used across components (e.g., "6px", "0.5rem").
+    ///     Gets or sets the default border radius value used across components (e.g., "6px", "0.5rem"). It maps to
+    ///     <c>--radius</c> and applies in light and dark mode, over the <see cref="RzThemeVariant.Radius" /> of
+    ///     <see cref="Light" /> and <see cref="Dark" />. Leave it empty to use the variants' values.
     /// </summary>
     public string Radius { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the sans-serif font family used across components (e.g., <c>"Geist, sans-serif"</c>). It maps to
+    ///     <c>--font-sans</c>, Tailwind's default font, and applies in light and dark mode over the
+    ///     <see cref="RzThemeVariant.FontSans" /> of <see cref="Light" /> and <see cref="Dark" />. Leave it
+    ///     <see langword="null" /> to use the variants' values. The font itself must be loaded by the page.
+    /// </summary>
+    public string? FontSans { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the serif font family (the <c>font-serif</c> utility). It maps to <c>--font-serif</c> and
+    ///     applies in light and dark mode over the variants' <see cref="RzThemeVariant.FontSerif" />. Leave it
+    ///     <see langword="null" /> to use the variants' values.
+    /// </summary>
+    public string? FontSerif { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the monospace font family (the <c>font-mono</c> utility, used for code and keyboard keys). It
+    ///     maps to <c>--font-mono</c> and applies in light and dark mode over the variants'
+    ///     <see cref="RzThemeVariant.FontMono" />. Leave it <see langword="null" /> to use the variants' values.
+    /// </summary>
+    public string? FontMono { get; set; }
+
+    /// <summary>
+    ///     Gets or sets Tailwind's spacing unit (<c>--spacing</c>, <c>0.25rem</c> by default). Every padding, margin,
+    ///     gap, width and height utility is a multiple of it (<c>p-4</c> is four units), so a smaller value makes every
+    ///     component more compact and a larger one more open. Text sizes do not change. Leave it
+    ///     <see langword="null" /> to keep the stylesheet's value.
+    /// </summary>
+    public string? Spacing { get; set; }
+
+    /// <summary>
+    ///     Gets the default parameter values this theme gives its components, for example a smaller default
+    ///     <see cref="RzButton.Size" />. A value set in the markup always wins over a default.
+    /// </summary>
+    public RzComponentDefaults Defaults { get; } = new();
 
     /// <summary>
     /// Any additional variables that should be applied to elements using this theme
