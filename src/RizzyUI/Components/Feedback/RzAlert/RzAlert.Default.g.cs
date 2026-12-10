@@ -17,7 +17,7 @@ public partial class RzAlert
         @base: "group/alert relative w-full has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none",
         slots: new()
         {
-            [s => s.IconContainer] = "relative row-span-2 inline-flex translate-y-0.5 [&>svg]:size-4",
+            [s => s.IconContainer] = "relative row-span-2 inline-flex self-start translate-y-0.5 [&>svg]:size-4",
             [s => s.IconPulse] = "absolute inset-0 animate-ping rounded-full bg-current/15 motion-reduce:animate-none",
             [s => s.CloseButton] = "absolute top-2.5 right-3 cursor-pointer rounded-full p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
             [s => s.CloseButtonIcon] = "size-4 shrink-0"

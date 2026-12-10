@@ -156,7 +156,11 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         Assert.NotNull(cut.Find("[data-slot='alert-icon-pulse']"));
+        // The container spans the alert's two rows; without self-start it stretches to the alert's height and the
+        // pulse, which fills it, becomes a tall oval.
+        Assert.Contains("self-start", cut.Find("[data-slot='alert-icon-container']").ClassList);
     }
+
     [Theory]
     [InlineData(ThemeVariant.Information, "info")]
     [InlineData(ThemeVariant.Success, "success")]

@@ -15,7 +15,8 @@ export default [
     ], {
         description: 'the alert',
         slotSpecs: {
-            IconContainer: { structure: 'relative row-span-2 inline-flex translate-y-0.5 [&>svg]:size-4' },
+            // self-start: a grid item stretches to the rows it spans, which would stretch the pulse into a tall oval.
+            IconContainer: { structure: 'relative row-span-2 inline-flex self-start translate-y-0.5 [&>svg]:size-4' },
             IconPulse: { structure: 'absolute inset-0 animate-ping rounded-full bg-current/15 motion-reduce:animate-none' },
             CloseButton: { structure: 'absolute top-2.5 right-3 cursor-pointer rounded-full p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none' },
             CloseButtonIcon: { structure: 'size-4 shrink-0' },

@@ -97,6 +97,7 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Fixed
 - **Contrast and target size in the shadcn/ui styles.** Inactive tabs use `text-muted-foreground` (shadcn's `text-foreground/60` is 3.6:1 on the list with RizzyUI's foreground); trace descriptions use `text-muted-foreground` (shadcn's `/70` is below 4.5:1) and a pending trace step fades only its icon (shadcn fades the whole line to 2.5:1); the destructive button and badge darken their light-mode text, a mix of `--destructive`, to reach 4.5:1 on their tint; and `SidebarMenuAction` stays 24px (shadcn's is 20px), the WCAG 2.2 minimum target size.
+- **A pulsing alert icon pulses at the icon's size.** Its container spans the alert's two grid rows and stretched to the alert's height, so the pulse was a tall oval; it now aligns to the start of the row.
 - **Highlighting an option no longer throws in Chrome.** The active-descendant helper scrolled options into view with `behavior: 'nearest'`, which is not a scroll behavior; it now uses `auto`.
 - **`npm run build` gives the same output every time.** The per-style safelists from the previous build were left in place while Tailwind scanned the library, so each build's CSS and safelists differed from the last one's.
 - `RzCalendar` passed its weekday row classes to vanilla-calendar-pro under the wrong keys (`weekdays`, `weekday` instead of `week`, `weekDay`), so they never applied; and a single selected date was not filled, because the library marks it without `aria-selected`.

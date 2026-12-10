@@ -14,7 +14,7 @@
       },
       "IconContainer": {
         "keys": [],
-        "extra": "relative row-span-2 inline-flex translate-y-0.5 [&>svg]:size-4"
+        "extra": "relative row-span-2 inline-flex self-start translate-y-0.5 [&>svg]:size-4"
       },
       "IconPulse": {
         "keys": [],
