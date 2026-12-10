@@ -323,8 +323,7 @@
   },
   "field": {
     "hooks": 11,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-field",
       "cn-field-content",
       "cn-field-description",
@@ -336,7 +335,8 @@
       "cn-field-separator-content",
       "cn-field-set",
       "cn-field-title"
-    ]
+    ],
+    "unmapped": []
   },
   "hover-card": {
     "hooks": 1,

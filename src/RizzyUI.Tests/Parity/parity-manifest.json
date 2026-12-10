@@ -2427,5 +2427,218 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "Field",
+    "type": "RizzyUI.Field",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-vertical"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-horizontal"
+                ],
+                "extra": "has-[>[data-slot=field-content]]:[&>[data-slot=checkbox-wrapper]]:mt-px"
+              }
+            }
+          },
+          "Responsive": {
+            "set": {
+              "Orientation": "Responsive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-responsive"
+                ],
+                "extra": "@md/field-group:has-[>[data-slot=field-content]]:[&>[data-slot=checkbox-wrapper]]:mt-px"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "FieldLabel",
+    "type": "RizzyUI.FieldLabel`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.FieldLabelSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-label",
+          "cn-field-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldContent",
+    "type": "RizzyUI.FieldContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldDescription",
+    "type": "RizzyUI.FieldDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldError",
+    "type": "RizzyUI.FieldError",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldError+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-error"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldLegend",
+    "type": "RizzyUI.FieldLegend",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldLegend+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-legend"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldTitle",
+    "type": "RizzyUI.FieldTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldSeparator",
+    "type": "RizzyUI.FieldSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-separator"
+        ],
+        "extra": ""
+      },
+      "Separator": {
+        "keys": [],
+        "extra": "absolute inset-0 top-1/2"
+      },
+      "Content": {
+        "keys": [
+          "cn-field-separator-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldGroup",
+    "type": "RizzyUI.RzFieldGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzFieldGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzFieldSet",
+    "type": "RizzyUI.RzFieldSet",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzFieldSet+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-set"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

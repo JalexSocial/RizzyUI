@@ -142,19 +142,6 @@ cn-empty-media-default
 cn-empty-media-icon
 cn-empty-title
 
-[field]
-cn-field
-cn-field-content
-cn-field-description
-cn-field-error
-cn-field-group
-cn-field-label
-cn-field-legend
-cn-field-separator
-cn-field-separator-content
-cn-field-set
-cn-field-title
-
 [input-group]
 cn-input-group
 cn-input-group-addon

@@ -105,6 +105,16 @@ public static partial class RzStyles
         theme.BreadcrumbPage = BreadcrumbPage.DefaultDescriptor;
         theme.BreadcrumbSeparator = BreadcrumbSeparator.DefaultDescriptor;
         theme.BreadcrumbEllipsis = BreadcrumbEllipsis.DefaultDescriptor;
+        theme.Field = FieldStyles.DefaultDescriptor;
+        theme.FieldLabel = FieldLabelStyles.DefaultDescriptor;
+        theme.FieldContent = FieldContent.DefaultDescriptor;
+        theme.FieldDescription = FieldDescription.DefaultDescriptor;
+        theme.FieldError = FieldError.DefaultDescriptor;
+        theme.FieldLegend = FieldLegend.DefaultDescriptor;
+        theme.FieldTitle = FieldTitle.DefaultDescriptor;
+        theme.FieldSeparator = FieldSeparator.DefaultDescriptor;
+        theme.FieldGroup = RzFieldGroup.DefaultDescriptor;
+        theme.RzFieldSet = RzFieldSet.DefaultDescriptor;
 
         VegaExtras(theme);
     }

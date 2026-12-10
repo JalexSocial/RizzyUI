@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class FieldContent : RzComponent<FieldContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the FieldContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/field-content flex flex-1 flex-col gap-1.5 leading-snug"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered, typically a form input control.
     /// </summary>
     [Parameter]

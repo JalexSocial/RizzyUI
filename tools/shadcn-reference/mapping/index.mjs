@@ -29,5 +29,6 @@ import overlays, { popups } from './overlays.mjs';
 import menus from './menus.mjs';
 import table from './table.mjs';
 import avatar from './avatar.mjs';
+import field from './field.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field];

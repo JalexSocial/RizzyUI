@@ -10,18 +10,6 @@ namespace RizzyUI;
 public partial class FieldSeparator : RzComponent<FieldSeparator.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the FieldSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
-        slots: new()
-        {
-            [s => s.Separator] = "absolute inset-0 top-1/2",
-            [s => s.Content] = "bg-background text-muted-foreground relative mx-auto block w-fit px-2"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the optional content to be rendered in the middle of the separator line.
     /// </summary>
     [Parameter]

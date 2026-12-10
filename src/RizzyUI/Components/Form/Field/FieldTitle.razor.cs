@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class FieldTitle : RzComponent<FieldTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the FieldTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-fit items-center gap-2 text-sm leading-snug font-medium group-data-[disabled=true]/field:opacity-50"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered as the title.
     /// </summary>
     [Parameter]

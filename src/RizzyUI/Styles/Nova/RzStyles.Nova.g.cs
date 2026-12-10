@@ -578,6 +578,50 @@ public static partial class RzStyles
             extends: BreadcrumbEllipsis.StructureDescriptor,
             @base: "size-5 [&>svg]:size-4");
 
+        theme.Field = new(
+            extends: FieldStyles.StructureDescriptor,
+            @base: "data-[invalid=true]:text-destructive gap-2");
+
+        theme.FieldLabel = new(
+            extends: FieldLabelStyles.StructureDescriptor,
+            @base: "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 *:data-[slot=field]:p-2.5");
+
+        theme.FieldContent = new(
+            extends: FieldContent.StructureDescriptor,
+            @base: "gap-0.5");
+
+        theme.FieldDescription = new(
+            extends: FieldDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 leading-normal");
+
+        theme.FieldError = new(
+            extends: FieldError.StructureDescriptor,
+            @base: "text-destructive text-sm");
+
+        theme.FieldLegend = new(
+            extends: FieldLegend.StructureDescriptor,
+            @base: "mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base");
+
+        theme.FieldTitle = new(
+            extends: FieldTitle.StructureDescriptor,
+            @base: "gap-2 leading-snug text-sm font-medium group-data-[disabled=true]/field:opacity-50");
+
+        theme.FieldSeparator = new(
+            extends: FieldSeparator.StructureDescriptor,
+            @base: "-my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
+            slots: new()
+            {
+                [s => s.Content] = "text-muted-foreground px-2"
+            });
+
+        theme.FieldGroup = new(
+            extends: RzFieldGroup.StructureDescriptor,
+            @base: "gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4");
+
+        theme.RzFieldSet = new(
+            extends: RzFieldSet.StructureDescriptor,
+            @base: "gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3");
+
         NovaExtras(theme);
     }
 

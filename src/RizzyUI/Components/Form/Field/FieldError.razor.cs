@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class FieldError : RzComponent<FieldError.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the FieldError component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-destructive text-sm font-normal"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the error message container.
     /// If provided, this will be used instead of processing the `Errors` collection.
     /// </summary>

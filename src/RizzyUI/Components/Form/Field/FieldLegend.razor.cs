@@ -10,21 +10,6 @@ namespace RizzyUI;
 public partial class FieldLegend : RzComponent<FieldLegend.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the FieldLegend component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mb-3 font-medium",
-        variants: new()
-        {
-            [c => ((FieldLegend)c).Variant] = new Variant<FieldLegendVariant, Slots>
-            {
-                [FieldLegendVariant.Legend] = "text-base",
-                [FieldLegendVariant.Label] = "text-sm"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the legend.
     /// </summary>
     [Parameter]

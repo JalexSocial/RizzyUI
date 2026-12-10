@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Field family** (`Field`, `FieldLabel`, `FieldContent`, `FieldDescription`, `FieldError`, `FieldLegend`, `FieldTitle`, `FieldSeparator`, `RzFieldGroup`, `RzFieldSet`) generated from shadcn/ui in every style. `FieldLabel` takes shadcn's label classes too, and highlights a checked control inside it; `FieldDescription` no longer adjusts its margins by position.
 - **Radius scale follows shadcn/ui.** `--radius-sm` to `--radius-4xl` are multiples of `--radius` (0.6, 0.8, 1, 1.4, 1.8, 2.2, 2.6), so `rounded-2xl` to `rounded-4xl` follow the theme's radius too. `rounded-sm` and `rounded-md` are slightly rounder than before at small radii.
 
 - **Badges, alerts, skeletons, keyboard keys and labels look like their shadcn/ui counterparts,** generated and parity-tested in every style. A default badge is shadcn/ui's outline badge, a destructive badge is a soft red, and a skeleton is `bg-muted`. Alerts are a grid with a card background; `Destructive` and `Primary` alerts color their text, and `Information`, `Success` and `Warning` alerts tint the background and color the icon and border. `AlertTitle` takes its color from the alert, so its `Variant` no longer changes the default styles.

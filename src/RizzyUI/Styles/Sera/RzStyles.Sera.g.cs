@@ -577,6 +577,50 @@ public static partial class RzStyles
             extends: BreadcrumbEllipsis.StructureDescriptor,
             @base: "size-5 [&>svg]:size-4");
 
+        theme.Field = new(
+            extends: FieldStyles.StructureDescriptor,
+            @base: "data-[invalid=true]:text-destructive gap-3");
+
+        theme.FieldLabel = new(
+            extends: FieldLabelStyles.StructureDescriptor,
+            @base: "gap-2 font-semibold peer-data-[slot=checkbox]:text-sm peer-data-[slot=radio-group-item]:text-sm peer-data-[slot=radio]:text-sm peer-data-[slot=switch]:text-sm leading-relaxed group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-[slot=checkbox]:font-normal peer-data-[slot=radio-group-item]:font-normal peer-data-[slot=switch]:font-normal uppercase text-xs tracking-wide peer-data-[slot=checkbox]:normal-case peer-data-[slot=checkbox]:tracking-normal peer-data-[slot=radio-group-item]:normal-case peer-data-[slot=radio-group-item]:tracking-normal peer-data-[slot=switch]:normal-case peer-data-[slot=switch]:tracking-normal has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 gap-2 group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-none has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/30 has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 *:data-[slot=field]:p-4 leading-relaxed");
+
+        theme.FieldContent = new(
+            extends: FieldContent.StructureDescriptor,
+            @base: "gap-1");
+
+        theme.FieldDescription = new(
+            extends: FieldDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 normal-case tracking-normal text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 normal-case tracking-normal leading-normal");
+
+        theme.FieldError = new(
+            extends: FieldError.StructureDescriptor,
+            @base: "text-destructive text-sm");
+
+        theme.FieldLegend = new(
+            extends: FieldLegend.StructureDescriptor,
+            @base: "mb-3 font-semibold uppercase data-[variant=label]:text-xs data-[variant=legend]:text-xs");
+
+        theme.FieldTitle = new(
+            extends: FieldTitle.StructureDescriptor,
+            @base: "gap-2 group-data-[disabled=true]/field:opacity-50 leading-normal font-semibold uppercase in-data-[slot=field-label]:font-semibold text-xs");
+
+        theme.FieldSeparator = new(
+            extends: FieldSeparator.StructureDescriptor,
+            @base: "-my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
+            slots: new()
+            {
+                [s => s.Content] = "text-muted-foreground px-2"
+            });
+
+        theme.FieldGroup = new(
+            extends: RzFieldGroup.StructureDescriptor,
+            @base: "gap-10 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4");
+
+        theme.RzFieldSet = new(
+            extends: RzFieldSet.StructureDescriptor,
+            @base: "gap-6 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3");
+
         SeraExtras(theme);
     }
 
