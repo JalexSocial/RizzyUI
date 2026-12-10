@@ -8,7 +8,9 @@ const hover = 'w-full hover:bg-accent hover:text-accent-foreground';
 const indicator = { literal: 'cn-dropdown-menu-item-indicator', add: '[[data-state=unchecked]>&]:hidden' };
 
 export default [
-    simple(dir, 'DropdownMenuContent', { literal: 'cn-dropdown-menu-content', add: 'absolute mt-1' }, {
+    // transition-none: the script sets left/top on a panel that also has a duration-* class, and CSS's initial
+    // transition-property is all, so without it the panel slides from its default position on the first open.
+    simple(dir, 'DropdownMenuContent', { literal: 'cn-dropdown-menu-content', add: 'absolute mt-1 transition-none' }, {
         description: 'the dropdown menu panel',
         slotSpecs: { InnerContainer: { structure: '' } },
     }),
@@ -34,7 +36,7 @@ export default [
         description: 'a submenu trigger',
         slotSpecs: { Icon: { structure: 'inline-flex shrink-0' }, Chevron: { structure: 'ml-auto' } },
     }),
-    simple(dir, 'DropdownMenuSubContent', { literal: 'cn-dropdown-menu-sub-content', add: 'absolute' }, {
+    simple(dir, 'DropdownMenuSubContent', { literal: 'cn-dropdown-menu-sub-content', add: 'absolute transition-none' }, {
         description: 'a submenu panel',
         slotSpecs: { InnerContainer: { structure: '' } },
     }),
@@ -43,7 +45,7 @@ export default [
 // Context menu <- shadcn context-menu. rzContextMenu focuses an item under the pointer, as Radix does, and sets its own
 // --rz-context-menu-content-* variables on the fixed panels.
 const cm = 'Navigation/RzContextMenu';
-const cmPanel = 'fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden';
+const cmPanel = 'transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden';
 const cmIndicator = { literal: 'cn-context-menu-item-indicator', add: 'flex items-center justify-center [[data-state=unchecked]>&]:hidden' };
 
 export const contextMenu = [
@@ -76,11 +78,11 @@ const mbIndicator = hook => ({ literal: hook, add: '[[data-state=unchecked]>&]:h
 export const menubar = [
     simple(mb, 'RzMenubar', { literal: 'cn-menubar' }, { description: 'a menubar' }),
     simple(mb, 'MenubarTrigger', { literal: 'cn-menubar-trigger' }, { description: 'a menubar trigger', owner: 'RzAsChildComponent<MenubarTrigger.Slots>' }),
-    simple(mb, 'MenubarContent', { literal: 'cn-menubar-content', add: 'absolute overflow-visible' }, {
+    simple(mb, 'MenubarContent', { literal: 'cn-menubar-content', add: 'absolute overflow-visible transition-none' }, {
         description: 'a menubar panel',
         slotSpecs: { InnerContainer: { structure: '' } },
     }),
-    simple(mb, 'MenubarSubContent', { literal: 'cn-menubar-sub-content', add: 'absolute top-0 left-full' }, { description: 'a menubar submenu panel' }),
+    simple(mb, 'MenubarSubContent', { literal: 'cn-menubar-sub-content', add: 'absolute top-0 left-full transition-none' }, { description: 'a menubar submenu panel' }),
     simple(mb, 'MenubarItem', { literal: 'cn-menubar-item', add: 'w-full' }, {
         description: 'a menubar item',
         slotSpecs: { Icon: { structure: '' } },
@@ -151,7 +153,7 @@ export const navigationMenu = [
     }),
     simple(nav, 'NavigationMenuContent', {
         literal: 'cn-navigation-menu-content',
-        add: 'absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0',
+        add: 'absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0 transition-none',
     }, { description: 'a navigation menu panel' }),
     simple(nav, 'NavigationMenuLink', { literal: 'cn-navigation-menu-link' }, {
         description: 'a navigation menu link',

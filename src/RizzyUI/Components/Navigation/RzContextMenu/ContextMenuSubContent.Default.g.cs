@@ -14,7 +14,7 @@ public partial class ContextMenuSubContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<ContextMenuSubContent.Slots>, ContextMenuSubContent.Slots> StructureDescriptor = new(
-        @base: "z-50 origin-(--radix-context-menu-content-transform-origin) overflow-hidden fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden");
+        @base: "z-50 origin-(--radix-context-menu-content-transform-origin) overflow-hidden transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden");
 
     /// <summary>
     /// The default styling for a context submenu panel: <see cref="StructureDescriptor"/> with the default

@@ -14,7 +14,7 @@ public partial class NavigationMenuContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<NavigationMenuContent.Slots>, NavigationMenuContent.Slots> StructureDescriptor = new(
-        @base: "top-0 left-0 w-full group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:overflow-hidden **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none md:absolute md:w-auto absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0");
+        @base: "top-0 left-0 w-full group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:overflow-hidden **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none md:absolute md:w-auto absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0 transition-none");
 
     /// <summary>
     /// The default styling for a navigation menu panel: <see cref="StructureDescriptor"/> with the default

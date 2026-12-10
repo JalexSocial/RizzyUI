@@ -14,7 +14,7 @@ public partial class PopoverContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<PopoverContent.Slots>, PopoverContent.Slots> StructureDescriptor = new(
-        @base: "z-50 w-72 origin-(--radix-popover-content-transform-origin) outline-hidden");
+        @base: "z-50 w-72 origin-(--radix-popover-content-transform-origin) outline-hidden transition-none");
 
     /// <summary>
     /// The default styling for the popover panel: <see cref="StructureDescriptor"/> with the default

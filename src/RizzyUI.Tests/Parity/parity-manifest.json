@@ -10,7 +10,7 @@
         "keys": [
           "cn-alert"
         ],
-        "extra": "has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none"
+        "extra": "not-prose has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none"
       },
       "IconContainer": {
         "keys": [],
@@ -1744,7 +1744,7 @@
         "keys": [
           "cn-popover-content"
         ],
-        "extra": ""
+        "extra": "transition-none"
       }
     },
     "variants": []
@@ -1825,7 +1825,7 @@
         "keys": [
           "cn-hover-card-content"
         ],
-        "extra": "absolute top-0 left-0 origin-(--rz-hover-card-transform-origin)"
+        "extra": "absolute top-0 left-0 origin-(--rz-hover-card-transform-origin) transition-none"
       }
     },
     "variants": []
@@ -1841,7 +1841,7 @@
         "keys": [
           "cn-dropdown-menu-content"
         ],
-        "extra": "absolute mt-1"
+        "extra": "absolute mt-1 transition-none"
       },
       "InnerContainer": {
         "keys": [],
@@ -2005,7 +2005,7 @@
         "keys": [
           "cn-dropdown-menu-sub-content"
         ],
-        "extra": "absolute"
+        "extra": "absolute transition-none"
       },
       "InnerContainer": {
         "keys": [],
@@ -3462,7 +3462,7 @@
         "keys": [
           "cn-pagination"
         ],
-        "extra": ""
+        "extra": "not-prose"
       }
     },
     "variants": []
@@ -4000,7 +4000,7 @@
         "keys": [
           "cn-context-menu-content"
         ],
-        "extra": "fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+        "extra": "transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
       }
     },
     "variants": []
@@ -4016,7 +4016,7 @@
         "keys": [
           "cn-context-menu-sub-content"
         ],
-        "extra": "fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+        "extra": "transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
       }
     },
     "variants": []
@@ -4200,7 +4200,7 @@
         "keys": [
           "cn-menubar-content"
         ],
-        "extra": "absolute overflow-visible"
+        "extra": "absolute overflow-visible transition-none"
       },
       "InnerContainer": {
         "keys": [],
@@ -4220,7 +4220,7 @@
         "keys": [
           "cn-menubar-sub-content"
         ],
-        "extra": "absolute top-0 left-full"
+        "extra": "absolute top-0 left-full transition-none"
       }
     },
     "variants": []
@@ -4633,7 +4633,7 @@
         "keys": [
           "cn-navigation-menu-content"
         ],
-        "extra": "absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0"
+        "extra": "absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0 transition-none"
       }
     },
     "variants": []
@@ -6889,7 +6889,7 @@
         "keys": [
           "cn-select-content"
         ],
-        "extra": ""
+        "extra": "transition-none"
       },
       "Viewport": {
         "keys": [],

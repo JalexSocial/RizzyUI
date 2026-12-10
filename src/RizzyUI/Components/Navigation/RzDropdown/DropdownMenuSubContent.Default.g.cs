@@ -14,7 +14,7 @@ public partial class DropdownMenuSubContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<DropdownMenuSubContent.Slots>, DropdownMenuSubContent.Slots> StructureDescriptor = new(
-        @base: "z-50 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden absolute");
+        @base: "z-50 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden absolute transition-none");
 
     /// <summary>
     /// The default styling for a submenu panel: <see cref="StructureDescriptor"/> with the default

@@ -14,7 +14,7 @@ public partial class SelectContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<SelectContent.Slots>, SelectContent.Slots> StructureDescriptor = new(
-        @base: "relative z-50 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+        @base: "relative z-50 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none transition-none",
         slots: new()
         {
             [s => s.Viewport] = "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"

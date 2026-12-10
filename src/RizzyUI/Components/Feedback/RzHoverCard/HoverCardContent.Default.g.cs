@@ -14,7 +14,7 @@ public partial class HoverCardContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<HoverCardContent.Slots>, HoverCardContent.Slots> StructureDescriptor = new(
-        @base: "z-50 origin-(--radix-hover-card-content-transform-origin) outline-hidden absolute top-0 left-0 origin-(--rz-hover-card-transform-origin)");
+        @base: "z-50 origin-(--radix-hover-card-content-transform-origin) outline-hidden absolute top-0 left-0 origin-(--rz-hover-card-transform-origin) transition-none");
 
     /// <summary>
     /// The default styling for the hover card: <see cref="StructureDescriptor"/> with the default

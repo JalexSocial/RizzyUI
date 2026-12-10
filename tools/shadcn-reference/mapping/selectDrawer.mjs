@@ -24,7 +24,8 @@ export const selectMappings = [
         description: 'the select trigger',
         slotSpecs: { Icon: { literal: 'cn-select-trigger-icon' } },
     }),
-    simple(select, 'SelectContent', { literal: 'cn-select-content' }, {
+    // transition-none: the script positions the panel; see DropdownMenuContent in menus.mjs.
+    simple(select, 'SelectContent', { literal: 'cn-select-content', add: 'transition-none' }, {
         description: 'the select list',
         slotSpecs: {
             Viewport: { structure: 'data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)' },

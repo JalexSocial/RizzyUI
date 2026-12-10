@@ -14,7 +14,7 @@ public partial class RzPagination
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<RzPagination.Slots>, RzPagination.Slots> StructureDescriptor = new(
-        @base: "mx-auto flex w-full justify-center");
+        @base: "mx-auto flex w-full justify-center not-prose");
 
     /// <summary>
     /// The default styling for pagination: <see cref="StructureDescriptor"/> with the default

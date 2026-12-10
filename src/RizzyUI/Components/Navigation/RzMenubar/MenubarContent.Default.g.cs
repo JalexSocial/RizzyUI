@@ -14,7 +14,7 @@ public partial class MenubarContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<MenubarContent.Slots>, MenubarContent.Slots> StructureDescriptor = new(
-        @base: "z-50 origin-(--radix-menubar-content-transform-origin) overflow-hidden absolute overflow-visible");
+        @base: "z-50 origin-(--radix-menubar-content-transform-origin) overflow-hidden absolute overflow-visible transition-none");
 
     /// <summary>
     /// The default styling for a menubar panel: <see cref="StructureDescriptor"/> with the default

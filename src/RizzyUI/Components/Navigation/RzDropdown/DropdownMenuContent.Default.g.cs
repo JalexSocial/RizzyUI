@@ -14,7 +14,7 @@ public partial class DropdownMenuContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<DropdownMenuContent.Slots>, DropdownMenuContent.Slots> StructureDescriptor = new(
-        @base: "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-[state=closed]:overflow-hidden absolute mt-1");
+        @base: "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-[state=closed]:overflow-hidden absolute mt-1 transition-none");
 
     /// <summary>
     /// The default styling for the dropdown menu panel: <see cref="StructureDescriptor"/> with the default

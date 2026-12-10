@@ -67,7 +67,8 @@ export const item = [
 // Pagination links are buttons: ghost, or outline for the current page; icon-sized, or default-sized with text for
 // Previous and Next.
 export const pagination = [
-    simple('Navigation/RzPagination', 'RzPagination', { literal: 'cn-pagination' }, { description: 'pagination' }),
+    // not-prose: inside Tailwind Typography, prose would add list padding and markers to the pagination list.
+    simple('Navigation/RzPagination', 'RzPagination', { literal: 'cn-pagination', add: 'not-prose' }, { description: 'pagination' }),
     simple('Navigation/RzPagination', 'PaginationList', { literal: 'cn-pagination-content' }, { description: 'the list of pagination items' }),
     simple('Navigation/RzPagination', 'PaginationItem', { structure: '' }, { description: 'a pagination item' }),
     simple('Navigation/RzPagination', 'PaginationLink', [{ literal: 'cn-button' }, 'cn-button-size-icon', { literal: 'cn-pagination-link' }], {

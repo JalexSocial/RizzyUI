@@ -68,7 +68,8 @@ export default [
 // Popover, tooltip and hover card <- shadcn popover, tooltip and hover-card. Floating UI positions them, so they
 // keep RizzyUI's absolute positioning; the tooltip's arrow is a rotated square on the edge, placed by rzTooltip.
 export const popups = [
-    simple('Feedback/RzPopover', 'PopoverContent', { literal: 'cn-popover-content' }, { description: 'the popover panel' }),
+    // transition-none: the script positions the panel; see DropdownMenuContent in menus.mjs.
+    simple('Feedback/RzPopover', 'PopoverContent', { literal: 'cn-popover-content', add: 'transition-none' }, { description: 'the popover panel' }),
     simple('Feedback/RzPopover', 'PopoverHeader', { literal: 'cn-popover-header' }, { description: 'a popover header' }),
     simple('Feedback/RzPopover', 'PopoverTitle', { literal: 'cn-popover-title' }, { description: 'a popover title' }),
     simple('Feedback/RzPopover', 'PopoverDescription', { literal: 'cn-popover-description' }, { description: 'a popover description' }),
@@ -80,6 +81,6 @@ export const popups = [
     }),
     simple('Feedback/RzHoverCard', 'HoverCardContent', {
         literal: 'cn-hover-card-content',
-        add: 'absolute top-0 left-0 origin-(--rz-hover-card-transform-origin)',
+        add: 'absolute top-0 left-0 origin-(--rz-hover-card-transform-origin) transition-none',
     }, { description: 'the hover card' }),
 ];
