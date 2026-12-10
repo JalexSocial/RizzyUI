@@ -1976,6 +1976,7 @@ RizzyUI.RzCard
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
+  Size: RizzyUI.Size
 RizzyUI.RzCarousel
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AriaLabel: System.String

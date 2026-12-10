@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/card"
 @using RizzyUI.Docs.Components.Layout
 @using RizzyUI
@@ -68,7 +68,7 @@
 	    &lt;RzCard class=&quot;w-full&quot;&gt;
 	        &lt;CardHeader&gt;
 	            &lt;CardTitle&gt;Information&lt;/CardTitle&gt;
-	            &lt;CardSubtitle&gt;This is a subtitle&lt;/CardDescription&gt;
+	            &lt;CardDescription&gt;This is a subtitle&lt;/CardDescription&gt;
 	            &lt;CardAction&gt;
 	                &lt;RzButton Size=&quot;Size.Small&quot; Variant=&quot;ThemeVariant.Information&quot;&gt;
 	                    &lt;Blazicon Svg=&quot;MdiIcon.Plus&quot;&gt;&lt;/Blazicon&gt;
@@ -87,6 +87,37 @@
 
 	        </section>
 		
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Small Card" class="scroll-mt-20">Small Card</RzHeading>
+                <RzParagraph TextColor="SemanticColor.Foreground">
+                    Set <code>Size</code> to <code>Size.Small</code> for a compact card. It renders <code>data-size="sm"</code>, and the card's padding and the gaps between its parts come from the <code>--card-spacing</code> variable, which a small card sets lower.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex items-center justify-center gap-4 rounded-md p-8">
+                        <RzCard Size="Size.Small" class="w-full max-w-sm">
+                            <CardHeader>
+                                <CardTitle>Scheduled backup</CardTitle>
+                                <CardDescription>Runs every night at 2:00.</CardDescription>
+                            </CardHeader>
+                            <CardContent>The last backup finished in 4 minutes.</CardContent>
+                            <CardFooter><RzButton Size="Size.Small">Run now</RzButton></CardFooter>
+                        </RzCard>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language=@CodeLanguage.Razor class="mb-10">
+&lt;RzCard Size="Size.Small" class="w-full max-w-sm"&gt;
+    &lt;CardHeader&gt;
+        &lt;CardTitle&gt;Scheduled backup&lt;/CardTitle&gt;
+        &lt;CardDescription&gt;Runs every night at 2:00.&lt;/CardDescription&gt;
+    &lt;/CardHeader&gt;
+    &lt;CardContent&gt;The last backup finished in 4 minutes.&lt;/CardContent&gt;
+    &lt;CardFooter&gt;&lt;RzButton Size="Size.Small"&gt;Run now&lt;/RzButton&gt;&lt;/CardFooter&gt;
+&lt;/RzCard&gt;
+                </RzCodeViewer>
+            </section>
+
             <section class="my-8 py-2">
 
 	            <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="RzArticle Card" class="scroll-mt-20">Article Card</RzHeading>
@@ -155,6 +186,12 @@
                                 <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>RenderFragment?</code> – The content to be rendered inside the card.</td>
                                 <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td>
                                 <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Size</code> – <code>Small</code> or <code>ExtraSmall</code> makes a compact card (<code>data-size="sm"</code>); other sizes are the default card.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">Size.Medium</code></td>
                             </tr>
                         </tbody>
                     </table>

@@ -1,1 +1,1 @@
-module.exports = ["rounded-[min(var(--radius-md),12px)]","in-data-[slot=button-group]:rounded-lg","[&_svg:not([class*='size-'])]:size-3.5"];
+module.exports = ["p-(--card-spacing)","[--card-spacing:--spacing(4)]","has-data-[slot=card-footer]:pb-0","data-[size=sm]:[--card-spacing:--spacing(3)]","data-[size=sm]:has-data-[slot=card-footer]:pb-0"];

@@ -17,8 +17,9 @@ public static partial class RzStyles
     /// <code>config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Rhea);</code>
     /// </example>
     /// <remarks>
-    /// shadcn/ui pairs it with the Inter font. Its classes are not in the main RizzyUI safelist: import
-    /// <c>rizzyui-style-rhea.css</c> after <c>rizzyui-plugin.css</c> so that Tailwind generates them.
+    /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-rhea.css</c> after <c>rizzyui-plugin.css</c>
+    /// so that Tailwind generates them.
+    /// shadcn/ui pairs it with the Inter font.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Rhea(RzTheme theme)
@@ -68,6 +69,33 @@ public static partial class RzStyles
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Warning) { Class = "border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground border-warning text-warning hover:bg-warning/10 hover:text-warning dark:border-warning dark:hover:bg-warning/10 aria-expanded:bg-warning/10 aria-expanded:text-warning" },
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground border-success text-success hover:bg-success/10 hover:text-success dark:border-success dark:hover:bg-success/10 aria-expanded:bg-success/10 aria-expanded:text-success" }
             ]);
+
+        theme.RzCard = new(
+            extends: RzCard.StructureDescriptor,
+            @base: "bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-[min(var(--radius-4xl),24px)] py-(--card-spacing) text-sm shadow-sm ring-1 [--card-spacing:--spacing(5)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-[min(var(--radius-4xl),24px)] *:[img:last-child]:rounded-b-[min(var(--radius-4xl),24px)]");
+
+        theme.CardHeader = new(
+            extends: CardHeader.StructureDescriptor,
+            @base: "gap-1.5 rounded-t-[min(var(--radius-4xl),24px)] px-(--card-spacing) [.border-b]:pb-(--card-spacing)");
+
+        theme.CardTitle = new(
+            extends: CardTitle.StructureDescriptor,
+            @base: "text-base font-medium");
+
+        theme.CardDescription = new(
+            extends: CardDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-sm");
+
+        theme.CardAction = new(
+            extends: CardAction.StructureDescriptor);
+
+        theme.CardContent = new(
+            extends: CardContent.StructureDescriptor,
+            @base: "px-(--card-spacing)");
+
+        theme.CardFooter = new(
+            extends: CardFooter.StructureDescriptor,
+            @base: "rounded-b-[min(var(--radius-4xl),24px)] px-(--card-spacing) [.border-t]:pt-(--card-spacing)");
 
         RheaExtras(theme);
     }

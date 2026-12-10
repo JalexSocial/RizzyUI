@@ -109,7 +109,7 @@ public class RzThemeSettingsTests : BunitAlbaContext, IClassFixture<WebAppFixtur
             .Add(x => x.Theme, theme)
             .AddChildContent<RzCard>(b => b.AddChildContent("Body")));
 
-        Assert.NotNull(cut.Find("section[data-slot='card-card']"));
+        Assert.NotNull(cut.Find("section[data-slot='card']"));
     }
 
     [Fact]

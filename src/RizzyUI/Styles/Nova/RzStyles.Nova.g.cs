@@ -17,8 +17,9 @@ public static partial class RzStyles
     /// <code>config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Nova);</code>
     /// </example>
     /// <remarks>
-    /// shadcn/ui pairs it with the Geist font. Its classes are not in the main RizzyUI safelist: import
-    /// <c>rizzyui-style-nova.css</c> after <c>rizzyui-plugin.css</c> so that Tailwind generates them.
+    /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-nova.css</c> after <c>rizzyui-plugin.css</c>
+    /// so that Tailwind generates them.
+    /// shadcn/ui pairs it with the Geist font.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Nova(RzTheme theme)
@@ -68,6 +69,33 @@ public static partial class RzStyles
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Warning) { Class = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground border-warning text-warning hover:bg-warning/10 hover:text-warning dark:border-warning dark:hover:bg-warning/10 aria-expanded:bg-warning/10 aria-expanded:text-warning" },
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground border-success text-success hover:bg-success/10 hover:text-success dark:border-success dark:hover:bg-success/10 aria-expanded:bg-success/10 aria-expanded:text-success" }
             ]);
+
+        theme.RzCard = new(
+            extends: RzCard.StructureDescriptor,
+            @base: "ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl");
+
+        theme.CardHeader = new(
+            extends: CardHeader.StructureDescriptor,
+            @base: "gap-1 rounded-t-xl px-(--card-spacing) [.border-b]:pb-(--card-spacing)");
+
+        theme.CardTitle = new(
+            extends: CardTitle.StructureDescriptor,
+            @base: "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm");
+
+        theme.CardDescription = new(
+            extends: CardDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-sm");
+
+        theme.CardAction = new(
+            extends: CardAction.StructureDescriptor);
+
+        theme.CardContent = new(
+            extends: CardContent.StructureDescriptor,
+            @base: "px-(--card-spacing)");
+
+        theme.CardFooter = new(
+            extends: CardFooter.StructureDescriptor,
+            @base: "bg-muted/50 rounded-b-xl border-t p-(--card-spacing)");
 
         NovaExtras(theme);
     }

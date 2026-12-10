@@ -1,0 +1,379 @@
+[
+  {
+    "property": "RzButton",
+    "type": "RizzyUI.RzButton",
+    "slotsType": "RizzyUI.RzButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": [
+      {
+        "property": "Animate",
+        "values": {
+          "true": {
+            "set": {
+              "Animate": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "active:scale-95 motion-reduce:active:scale-100"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "EffectiveVariant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Primary": {
+            "set": {
+              "Variant": "Primary"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Secondary": {
+            "set": {
+              "Variant": "Secondary"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-variant-secondary"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Ghost": {
+            "set": {
+              "Variant": "Ghost"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Accent": {
+            "set": {
+              "Variant": "Accent"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Inverse": {
+            "set": {
+              "Variant": "Inverse"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Information": {
+            "set": {
+              "Variant": "Information"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Warning": {
+            "set": {
+              "Variant": "Warning"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Success": {
+            "set": {
+              "Variant": "Success"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      },
+      {
+        "property": "DataSize",
+        "values": {
+          "xs": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "sm": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "default": {
+            "set": {
+              "Size": "Medium"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "lg": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-lg"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "xl": {
+            "set": {
+              "Size": "ExtraLarge"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "icon-xs": {
+            "set": {
+              "Size": "ExtraSmall",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-icon-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-sm": {
+            "set": {
+              "Size": "Small",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-icon-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon": {
+            "set": {
+              "Size": "Medium",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-icon"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-lg": {
+            "set": {
+              "Size": "Large",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-size-icon-lg"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-xl": {
+            "set": {
+              "Size": "ExtraLarge",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzCard",
+    "type": "RizzyUI.RzCard",
+    "slotsType": "RizzyUI.RzCard+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardHeader",
+    "type": "RizzyUI.CardHeader",
+    "slotsType": "RizzyUI.CardHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardTitle",
+    "type": "RizzyUI.CardTitle",
+    "slotsType": "RizzyUI.CardTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardDescription",
+    "type": "RizzyUI.CardDescription",
+    "slotsType": "RizzyUI.CardDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardAction",
+    "type": "RizzyUI.CardAction",
+    "slotsType": "RizzyUI.CardAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardContent",
+    "type": "RizzyUI.CardContent",
+    "slotsType": "RizzyUI.CardContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardFooter",
+    "type": "RizzyUI.CardFooter",
+    "slotsType": "RizzyUI.CardFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  }
+]

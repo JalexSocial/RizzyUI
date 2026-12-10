@@ -36,12 +36,6 @@ public static partial class RzStyles
         theme.RzBadge = new(extends: theme.RzBadge, @base: "h-5 rounded-none px-2");
         theme.RzProgress = new(extends: theme.RzProgress, @base: "h-1 rounded-none");
 
-        theme.RzCard = new(extends: theme.RzCard, @base: "gap-4 border-0 py-4 text-xs/relaxed shadow-none ring-1 ring-foreground/10");
-        theme.CardHeader = new(extends: theme.CardHeader, @base: "gap-1 px-4 [.border-b]:pb-4");
-        theme.CardTitle = new(extends: theme.CardTitle, @base: "text-sm font-medium");
-        theme.CardDescription = new(extends: theme.CardDescription, @base: "text-xs/relaxed");
-        theme.CardContent = new(extends: theme.CardContent, @base: "px-4");
-        theme.CardFooter = new(extends: theme.CardFooter, @base: "px-4 [.border-t]:pt-4");
 
         theme.TabsList = new(extends: theme.TabsList, @base: "h-8");
         theme.TabsTrigger = new(extends: theme.TabsTrigger, @base: "px-1.5 py-0.5 text-xs");

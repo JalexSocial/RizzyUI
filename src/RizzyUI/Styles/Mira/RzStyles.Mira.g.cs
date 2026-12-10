@@ -17,8 +17,9 @@ public static partial class RzStyles
     /// <code>config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Mira);</code>
     /// </example>
     /// <remarks>
-    /// shadcn/ui pairs it with the Inter font. Its classes are not in the main RizzyUI safelist: import
-    /// <c>rizzyui-style-mira.css</c> after <c>rizzyui-plugin.css</c> so that Tailwind generates them.
+    /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-mira.css</c> after <c>rizzyui-plugin.css</c>
+    /// so that Tailwind generates them.
+    /// shadcn/ui pairs it with the Inter font.
     /// </remarks>
     /// <param name="theme">The theme to change.</param>
     public static void Mira(RzTheme theme)
@@ -68,6 +69,33 @@ public static partial class RzStyles
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Warning) { Class = "border-border dark:bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground border-warning text-warning hover:bg-warning/10 hover:text-warning dark:border-warning dark:hover:bg-warning/10 aria-expanded:bg-warning/10 aria-expanded:text-warning" },
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border-border dark:bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground border-success text-success hover:bg-success/10 hover:text-success dark:border-success dark:hover:bg-success/10 aria-expanded:bg-success/10 aria-expanded:text-success" }
             ]);
+
+        theme.RzCard = new(
+            extends: RzCard.StructureDescriptor,
+            @base: "ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-lg py-(--card-spacing) text-xs/relaxed ring-1 [--card-spacing:--spacing(4)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] *:[img:first-child]:rounded-t-lg *:[img:last-child]:rounded-b-lg");
+
+        theme.CardHeader = new(
+            extends: CardHeader.StructureDescriptor,
+            @base: "gap-1 rounded-t-lg px-(--card-spacing) [.border-b]:pb-(--card-spacing)");
+
+        theme.CardTitle = new(
+            extends: CardTitle.StructureDescriptor,
+            @base: "text-sm font-medium");
+
+        theme.CardDescription = new(
+            extends: CardDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-xs/relaxed");
+
+        theme.CardAction = new(
+            extends: CardAction.StructureDescriptor);
+
+        theme.CardContent = new(
+            extends: CardContent.StructureDescriptor,
+            @base: "px-(--card-spacing)");
+
+        theme.CardFooter = new(
+            extends: CardFooter.StructureDescriptor,
+            @base: "rounded-b-lg px-(--card-spacing) [.border-t]:pt-(--card-spacing)");
 
         MiraExtras(theme);
     }

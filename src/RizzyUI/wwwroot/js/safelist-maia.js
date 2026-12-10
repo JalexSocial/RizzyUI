@@ -1,1 +1,1 @@
-module.exports = ["rounded-4xl","bg-input/30","hover:bg-input/50","has-data-[icon=inline-end]:pr-2.5","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-start]:pl-2.5","has-data-[icon=inline-start]:pl-3","aria-invalid:ring-[3px]"];
+module.exports = [];

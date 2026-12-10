@@ -9,9 +9,26 @@ namespace RizzyUI;
 
 public partial class RzButton
 {
-    // The default (shadcn/ui Vega) style on the structure descriptor.
-    private static TvDescriptor<RzComponent<RzButton.Slots>, RzButton.Slots> CreateDefaultDescriptor(ITvDescriptor structure) => new(
-        extends: structure,
+    /// <summary>
+    /// The structure of the button: the layout and behavior classes every style shares. A
+    /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
+    /// </summary>
+    public static readonly TvDescriptor<RzComponent<RzButton.Slots>, RzButton.Slots> StructureDescriptor = new(
+        @base: "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer",
+        variants: new()
+        {
+            [b => ((RzButton)b).Animate] = new Variant<bool, RzButton.Slots>
+            {
+                [true] = "active:scale-95 motion-reduce:active:scale-100"
+            }
+        });
+
+    /// <summary>
+    /// The default styling for the button: <see cref="StructureDescriptor"/> with the default
+    /// (shadcn/ui Vega) style. Themes use it as the base definition, and it can be overridden.
+    /// </summary>
+    public static readonly TvDescriptor<RzComponent<RzButton.Slots>, RzButton.Slots> DefaultDescriptor = new(
+        extends: StructureDescriptor,
         @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4",
         variants: new()
         {
@@ -52,6 +69,5 @@ public partial class RzButton
             new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Information) { Class = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground shadow-xs border-info text-info hover:bg-info/10 hover:text-info dark:border-info dark:hover:bg-info/10 aria-expanded:bg-info/10 aria-expanded:text-info" },
             new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Warning) { Class = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground shadow-xs border-warning text-warning hover:bg-warning/10 hover:text-warning dark:border-warning dark:hover:bg-warning/10 aria-expanded:bg-warning/10 aria-expanded:text-warning" },
             new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground shadow-xs border-success text-success hover:bg-success/10 hover:text-success dark:border-success dark:hover:bg-success/10 aria-expanded:bg-success/10 aria-expanded:text-success" }
-        ]
-    );
+        ]);
 }

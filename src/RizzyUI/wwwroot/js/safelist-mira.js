@@ -1,1 +1,1 @@
-module.exports = ["text-xs/relaxed","hover:bg-input/50","focus-visible:ring-ring/30","aria-invalid:ring-2","[&_svg:not([class*='size-'])]:size-2.5","[&_svg:not([class*='size-'])]:size-3.5"];
+module.exports = ["rounded-t-lg","rounded-b-lg","[--card-spacing:--spacing(4)]","data-[size=sm]:[--card-spacing:--spacing(3)]","*:[img:first-child]:rounded-t-lg","*:[img:last-child]:rounded-b-lg"];

@@ -1,1 +1,1 @@
-module.exports = ["rounded-4xl","focus-visible:ring-ring/30","has-data-[icon=inline-end]:pr-2.5","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-start]:pl-2.5","has-data-[icon=inline-start]:pl-3","dark:hover:bg-input/30"];
+module.exports = ["rounded-t-4xl","rounded-b-4xl","ring-foreground/5","dark:ring-foreground/10","*:[img:first-child]:rounded-t-4xl","*:[img:last-child]:rounded-b-4xl"];

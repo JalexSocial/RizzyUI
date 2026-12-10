@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using TailwindMerge;
 
 namespace RizzyUI.Tests.Parity;
@@ -34,7 +34,13 @@ internal static class ShadcnReference
     /// </summary>
     /// <param name="style">The style, such as <c>vega</c> or <c>lyra</c>.</param>
     /// <param name="keys">The element's class strings, by their first hook (<c>cn-button</c>), in order.</param>
-    public static string Classes(string style, params string[] keys)
+    public static string Classes(string style, params string[] keys) => Classes(style, keys, "");
+
+    /// <summary>
+    /// The classes shadcn/ui gives an element in <paramref name="style"/>, followed by RizzyUI's
+    /// <paramref name="extra"/> classes, merged with Tailwind Merge.
+    /// </summary>
+    public static string Classes(string style, IEnumerable<string> keys, string extra)
     {
         var data = Reference.Value;
         var styleClasses = data.Styles[style];
@@ -44,7 +50,10 @@ internal static class ShadcnReference
         {
             if (!data.Literals.TryGetValue(key, out var literal))
             {
-                throw new ArgumentException($"shadcn-reference.json has no class string for {key}.", nameof(keys));
+                // A hook that no element starts with, such as cn-font-heading, stands for itself.
+                literal = key.StartsWith("cn-", StringComparison.Ordinal)
+                    ? key
+                    : throw new ArgumentException($"shadcn-reference.json has no class string for {key}.", nameof(keys));
             }
 
             foreach (var token in literal.Split(' ', StringSplitOptions.RemoveEmptyEntries))
@@ -60,6 +69,7 @@ internal static class ShadcnReference
             }
         }
 
+        tokens.Add(extra);
         return Merge.Merge(string.Join(' ', tokens)) ?? string.Empty;
     }
 

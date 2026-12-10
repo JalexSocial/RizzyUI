@@ -21,11 +21,19 @@ export default [
         declaration: 'public partial class RzButton',
         slots: 'RzButton.Slots',
         owner: 'RzComponent<RzButton.Slots>',
-        base: 'cn-button',
+        description: 'the button',
+        base: [{ literal: 'cn-button' }, { structure: 'cursor-pointer' }],
         variants: [
+            {
+                accessor: 'b => ((RzButton)b).Animate',
+                type: 'bool',
+                param: 'Animate',
+                values: { true: { structure: 'active:scale-95 motion-reduce:active:scale-100' } },
+            },
             {
                 accessor: 'b => ((RzButton)b).EffectiveVariant',
                 type: 'ThemeVariant',
+                param: 'Variant',
                 values: {
                     Default: 'cn-button-variant-outline',
                     Primary: 'cn-button-variant-default',
@@ -40,6 +48,12 @@ export default [
             {
                 accessor: 'b => ((RzButton)b).DataSize',
                 type: 'string',
+                set: {
+                    xs: { Size: 'ExtraSmall' }, sm: { Size: 'Small' }, default: { Size: 'Medium' }, lg: { Size: 'Large' },
+                    xl: { Size: 'ExtraLarge' }, 'icon-xs': { Size: 'ExtraSmall', IconOnly: true },
+                    'icon-sm': { Size: 'Small', IconOnly: true }, icon: { Size: 'Medium', IconOnly: true },
+                    'icon-lg': { Size: 'Large', IconOnly: true }, 'icon-xl': { Size: 'ExtraLarge', IconOnly: true },
+                },
                 values: {
                     xs: 'cn-button-size-xs',
                     sm: 'cn-button-size-sm',

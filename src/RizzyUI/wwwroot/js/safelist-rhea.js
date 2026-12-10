@@ -1,1 +1,1 @@
-module.exports = ["focus-visible:ring-ring/30","has-data-[icon=inline-end]:pr-2.5","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-start]:pl-2.5","has-data-[icon=inline-start]:pl-3","dark:hover:bg-input/30"];
+module.exports = ["rounded-[min(var(--radius-4xl),24px)]","rounded-t-[min(var(--radius-4xl),24px)]","rounded-b-[min(var(--radius-4xl),24px)]","ring-foreground/5","[--card-spacing:--spacing(5)]","dark:ring-foreground/10","*:[img:first-child]:rounded-t-[min(var(--radius-4xl),24px)]","*:[img:last-child]:rounded-b-[min(var(--radius-4xl),24px)]"];

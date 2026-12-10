@@ -10,27 +10,6 @@ namespace RizzyUI;
 public partial class RzButton : RzComponent<RzButton.Slots>
 {
     /// <summary>
-    /// The button's structure: the layout and behavior classes every style shares. A theme style extends it with its
-    /// own look, as <see cref="DefaultDescriptor"/> does with the default style.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> StructureDescriptor = new(
-        @base: "group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer",
-        variants: new()
-        {
-            [b => ((RzButton)b).Animate] = new Variant<bool, Slots>
-            {
-                [true] = "active:scale-95 motion-reduce:active:scale-100"
-            }
-        }
-    );
-
-    /// <summary>
-    /// Defines the default styling for the RzButton component: <see cref="StructureDescriptor"/> with the default
-    /// (shadcn/ui Vega) style. Themes use it as the base definition, and it can be overridden.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = CreateDefaultDescriptor(StructureDescriptor);
-
-    /// <summary>
     /// Gets the variant cascaded from a parent RzButtonGroup, if any.
     /// </summary>
     [CascadingParameter(Name = "GroupVariant")]

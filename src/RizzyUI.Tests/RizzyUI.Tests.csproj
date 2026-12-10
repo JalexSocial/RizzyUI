@@ -41,6 +41,7 @@
 
     <ItemGroup>
       <None Update="Parity\shadcn-reference.json" CopyToOutputDirectory="PreserveNewest" />
+      <None Update="Parity\parity-manifest.json" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

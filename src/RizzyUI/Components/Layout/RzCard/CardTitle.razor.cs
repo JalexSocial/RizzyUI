@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class CardTitle : RzComponent<CardTitle.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the CardTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "leading-none font-semibold"
-    );
-
     /// <summary> The text or content to be rendered as the card title. </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }

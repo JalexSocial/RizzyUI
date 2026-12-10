@@ -1,6 +1,8 @@
-// Generates RizzyUI's style layers from shadcn-reference.json and the mapping (see mapping/index.mjs):
-//   - each mapped component's CreateDefaultDescriptor (shadcn Vega), in a .Default.g.cs partial next to it
-//   - src/RizzyUI/Styles/<Name>/RzStyles.<Name>.g.cs for every other shadcn style
+// Generates RizzyUI's styling from shadcn-reference.json and the mapping (see mapping/index.mjs):
+//   - each mapped descriptor's StructureDescriptor (shadcn's layout classes) and DefaultDescriptor (the structure
+//     with shadcn's Vega style), in a .Default.g.cs partial next to the component
+//   - src/RizzyUI/Styles/<Name>/RzStyles.<Name>.g.cs for every shadcn style, Vega included
+//   - src/RizzyUI.Tests/Parity/parity-manifest.json, which DescriptorParityTests checks every style against
 // Usage: node tools/shadcn-reference/generate-styles.mjs
 
 import fs from 'node:fs';
@@ -25,6 +27,8 @@ const styleInfo = {
 };
 
 const missing = new Set();
+const isHook = token => token.startsWith('cn-');
+const join = (...parts) => parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 
 // Replaces whole words (a-z runs), so "primary" also changes "primary-foreground" and "var(--primary)".
 function replaceWords(classes, replace) {
@@ -39,79 +43,124 @@ function replaceWords(classes, replace) {
     return result;
 }
 
-function resolve(spec, style) {
-    if (spec == null) return '';
-    if (typeof spec === 'string') {
-        const classes = reference.styles[style][spec];
-        if (classes === undefined) {
-            missing.add(`${style}:${spec}`);
-            return '';
-        }
-        return classes;
+function hook(name, style) {
+    const classes = reference.styles[style][name];
+    if (classes === undefined) {
+        missing.add(`${style}:${name}`);
+        return '';
     }
-    if (Array.isArray(spec)) return spec.map(s => resolve(s, style)).filter(Boolean).join(' ');
-    if ('classes' in spec) return spec.classes;
+    return classes;
+}
+
+// A spec resolves to { structure, style }: the classes every style shares, and the style's own.
+//   'cn-x'                       a hook: the style's classes for it
+//   { literal: 'cn-x' }          shadcn's class string for an element: its classes are structure, its hooks style
+//   { structure: '...' }         RizzyUI's own structural classes
+//   { classes: '...' }           literal style classes
+//   { from, replace, add }       style classes derived from another spec
+//   [spec, ...]                  the specs joined
+function resolve(spec, style) {
+    if (spec == null) return { structure: '', style: '' };
+    if (typeof spec === 'string') {
+        if (!isHook(spec)) throw new Error(`"${spec}" is not a hook: use { classes } or { structure }.`);
+        return { structure: '', style: hook(spec, style) };
+    }
+    if (Array.isArray(spec)) {
+        const parts = spec.map(s => resolve(s, style));
+        return { structure: join(...parts.map(p => p.structure)), style: join(...parts.map(p => p.style)) };
+    }
+    if ('literal' in spec) {
+        const literal = reference.literals[spec.literal];
+        if (literal === undefined) throw new Error(`shadcn-reference.json has no class string ${spec.literal}`);
+        const tokens = literal.split(' ').filter(Boolean);
+        return {
+            structure: join(tokens.filter(t => !isHook(t)).join(' '), spec.add),
+            style: join(...tokens.filter(isHook).map(t => hook(t, style))),
+        };
+    }
+    if ('structure' in spec) return { structure: spec.structure, style: '' };
+    if ('classes' in spec) return { structure: '', style: spec.classes };
     if ('from' in spec) {
-        let classes = resolve(spec.from, style);
-        if (spec.replace) classes = replaceWords(classes, spec.replace);
-        return [classes, spec.add].filter(Boolean).join(' ');
+        const from = resolve(spec.from, style);
+        return {
+            structure: from.structure,
+            style: join(spec.replace ? replaceWords(from.style, spec.replace) : from.style, spec.add),
+        };
     }
     throw new Error(`Unknown spec ${JSON.stringify(spec)}`);
 }
 
-const literal = classes => `"${classes.trim().replace(/\s+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-
-function slotValue(value, style, indent) {
-    if (value && typeof value === 'object' && !Array.isArray(value) && 'slots' in value) {
-        const entries = Object.entries(value.slots)
-            .map(([slot, spec]) => [slot, resolve(spec, style)])
-            .filter(([, classes]) => classes);
-        return `new() { ${entries.map(([slot, classes]) => `[s => s.${slot}] = ${literal(classes)}`).join(', ')} }`;
+// The keys and extra classes the parity test expects for a spec, or null when it is derived from shadcn
+// (RizzyUI's extra colors and sizes) and has no shadcn counterpart to compare with.
+function expectation(spec) {
+    if (spec == null) return { keys: [], extra: '' };
+    if (typeof spec === 'string') return { keys: [spec], extra: '' };
+    if (Array.isArray(spec)) {
+        const parts = spec.map(expectation);
+        if (parts.some(p => p === null)) return null;
+        return { keys: parts.flatMap(p => p.keys), extra: join(...parts.map(p => p.extra)) };
     }
-    return literal(resolve(value, style));
+    if ('literal' in spec) return { keys: [spec.literal], extra: spec.add ?? '' };
+    if ('structure' in spec) return { keys: [], extra: spec.structure };
+    if ('classes' in spec) return { keys: [], extra: spec.classes };
+    return null;
 }
 
+const isSlotMap = value => value && typeof value === 'object' && !Array.isArray(value) && 'slots' in value;
+const slotSpecs = (entry, value) => isSlotMap(value) ? value.slots : { [entry.baseSlot ?? 'Base']: value };
+
+const literal = classes => `"${classes.trim().replace(/\s+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 const variantKey = (type, key) => type === 'string' ? `["${key}"]` : type === 'bool' ? `[${key}]` : `[${type}.${key}]`;
 
-// The C# arguments after extends: for one entry in one style.
-function descriptorArguments(entry, style, pad) {
+// The C# arguments for one part ('structure' or 'style') of an entry in a style.
+function descriptorArguments(entry, part, style, pad) {
+    // pad is the indentation of each argument; blocks open at pad and their entries sit 4 deeper.
     const args = [];
-    const base = resolve(entry.base, style);
+    const pick = spec => resolve(spec, style)[part];
+    const slotAssignments = (specs, indent) => Object.entries(specs)
+        .map(([slot, spec]) => [slot, pick(spec)])
+        .filter(([, classes]) => classes)
+        .map(([slot, classes]) => `${indent}[s => s.${slot}] = ${literal(classes)}`);
+
+    const base = pick(entry.base);
     if (base) args.push(`@base: ${literal(base)}`);
 
-    if (entry.slots) {
-        const slots = Object.entries(entry.slots).map(([slot, spec]) => [slot, resolve(spec, style)]).filter(([, c]) => c);
-        if (slots.length) {
-            args.push(`slots: new()\n${pad}{\n${slots.map(([slot, c]) => `${pad}    [s => s.${slot}] = ${literal(c)}`).join(',\n')}\n${pad}}`);
-        }
+    if (entry.slotSpecs) {
+        const slots = slotAssignments(entry.slotSpecs, `${pad}    `);
+        if (slots.length) args.push(`slots: new()\n${pad}{\n${slots.join(',\n')}\n${pad}}`);
     }
 
-    if (entry.variants?.length) {
-        const variants = entry.variants.map(variant => {
-            const values = Object.entries(variant.values)
-                .map(([key, value]) => `${pad}        ${variantKey(variant.type, key)} = ${slotValue(value, style)}`);
-            return `${pad}    [${variant.accessor}] = new Variant<${variant.type}, ${entry.slotsName}>\n${pad}    {\n${values.join(',\n')}\n${pad}    }`;
-        });
-        args.push(`variants: new()\n${pad}{\n${variants.join(',\n')}\n${pad}}`);
-    }
-
-    if (entry.compounds?.length) {
-        const compounds = entry.compounds.map(compound => {
-            const value = compound.value;
-            if (value && typeof value === 'object' && !Array.isArray(value) && 'slots' in value) {
-                const entries = Object.entries(value.slots).map(([slot, spec]) => `[s => s.${slot}] = ${literal(resolve(spec, style))}`);
-                return `${pad}    new(${compound.when}) { ${entries.join(', ')} }`;
+    const variants = (entry.variants ?? []).map(variant => {
+        const values = Object.entries(variant.values).flatMap(([key, value]) => {
+            if (isSlotMap(value)) {
+                const slots = Object.entries(value.slots).map(([slot, spec]) => [slot, pick(spec)]).filter(([, c]) => c);
+                return slots.length
+                    ? [`${pad}        ${variantKey(variant.type, key)} = new() { ${slots.map(([slot, c]) => `[s => s.${slot}] = ${literal(c)}`).join(', ')} }`]
+                    : [];
             }
-            return `${pad}    new(${compound.when}) { Class = ${literal(resolve(value, style))} }`;
+            const classes = pick(value);
+            return classes ? [`${pad}        ${variantKey(variant.type, key)} = ${literal(classes)}`] : [];
         });
-        args.push(`compoundVariants:\n${pad}[\n${compounds.join(',\n')}\n${pad}]`);
-    }
+        return values.length
+            ? `${pad}    [${variant.accessor}] = new Variant<${variant.type}, ${entry.slots}>\n${pad}    {\n${values.join(',\n')}\n${pad}    }`
+            : null;
+    }).filter(Boolean);
+    if (variants.length) args.push(`variants: new()\n${pad}{\n${variants.join(',\n')}\n${pad}}`);
+
+    const compounds = (entry.compounds ?? []).map(compound => {
+        const value = compound.value;
+        if (isSlotMap(value)) {
+            const slots = Object.entries(value.slots).map(([slot, spec]) => [slot, pick(spec)]).filter(([, c]) => c);
+            return slots.length ? `${pad}    new(${compound.when}) { ${slots.map(([slot, c]) => `[s => s.${slot}] = ${literal(c)}`).join(', ')} }` : null;
+        }
+        const classes = pick(value);
+        return classes ? `${pad}    new(${compound.when}) { Class = ${literal(classes)} }` : null;
+    }).filter(Boolean);
+    if (compounds.length) args.push(`compoundVariants:\n${pad}[\n${compounds.join(',\n')}\n${pad}]`);
 
     if (entry.overrides) {
-        const overrides = Object.entries(entry.overrides).map(([slot, spec]) => [slot, resolve(spec, style)]).filter(([, c]) => c);
-        if (overrides.length) {
-            args.push(`overrides: new()\n${pad}{\n${overrides.map(([slot, c]) => `${pad}    [s => s.${slot}] = ${literal(c)}`).join(',\n')}\n${pad}}`);
-        }
+        const overrides = slotAssignments(entry.overrides, `${pad}    `);
+        if (overrides.length) args.push(`overrides: new()\n${pad}{\n${overrides.join(',\n')}\n${pad}}`);
     }
 
     return args;
@@ -128,41 +177,58 @@ const header = [
 function writeFile(relative, content) {
     const file = path.join(repoRoot, relative);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, content.replace(/\n/g, '\r\n'));
+    fs.writeFileSync(file, content.replace(/\r?\n/g, '\r\n'));
 }
 
+const descriptorType = entry => `TvDescriptor<${entry.owner}, ${entry.slots}>`;
+const structureRef = entry => entry.structureRef ?? `${entry.type}.StructureDescriptor`;
+const newDescriptor = (args, pad) => args.length ? `new(\n${pad}${args.join(`,\n${pad}`)})` : 'new()';
+
+// The default layer: StructureDescriptor and DefaultDescriptor in each component's partial class, in that order
+// so that static initialization sees the structure first. Entries that share a file are written together.
+const files = new Map();
 for (const entry of mapping) {
-    entry.slotsName = entry.slots;
+    if (!files.has(entry.file)) files.set(entry.file, []);
+    files.get(entry.file).push(entry);
+}
+for (const [file, entries] of files) {
+    const declaration = entries[0].declaration;
+    const members = entries.map(entry => {
+        const structure = descriptorArguments(entry, 'structure', defaultStyle, '        ');
+        const style = descriptorArguments(entry, 'style', defaultStyle, '        ');
+        const prefix = entry.memberPrefix ?? '';
+        const lines = [];
+        if (!entry.handWrittenStructure) {
+            lines.push(
+                '    /// <summary>',
+                `    /// The structure of ${entry.description ?? entry.property}: the layout and behavior classes every style shares. A`,
+                `    /// theme style extends it with its own look, as <see cref="${prefix}DefaultDescriptor"/> does with the default style.`,
+                '    /// </summary>',
+                `    public static readonly ${descriptorType(entry)} ${prefix}StructureDescriptor = ${newDescriptor(structure, '        ')};`,
+                '');
+        } else if (structure.length) {
+            throw new Error(`${entry.property}: a hand-written structure cannot take generated structure classes.`);
+        }
+        lines.push(
+            '    /// <summary>',
+            `    /// The default styling for ${entry.description ?? entry.property}: <see cref="${prefix}StructureDescriptor"/> with the default`,
+            '    /// (shadcn/ui Vega) style. Themes use it as the base definition, and it can be overridden.',
+            '    /// </summary>',
+            `    public static readonly ${descriptorType(entry)} ${prefix}DefaultDescriptor = ${newDescriptor([`extends: ${prefix}StructureDescriptor`, ...style], '        ')};`);
+        return lines.join('\n');
+    });
+    writeFile(file, [...header, 'using RizzyUI.Variants;', '', 'namespace RizzyUI;', '', declaration, '{', members.join('\n\n'), '}', ''].join('\n'));
 }
 
-// Default layer: a CreateDefaultDescriptor method in each component's partial class.
-for (const entry of mapping) {
-    const args = descriptorArguments({ ...entry, slots: entry.slotSpecs }, defaultStyle, '            ');
-    const body = [
-        ...header,
-        'using RizzyUI.Variants;',
-        '',
-        'namespace RizzyUI;',
-        '',
-        `${entry.declaration}`,
-        '{',
-        `    // The default (shadcn/ui ${styleInfo[defaultStyle].title}) style on the structure descriptor.`,
-        `    private static TvDescriptor<${entry.owner}, ${entry.slots}> CreateDefaultDescriptor(ITvDescriptor structure) => new(`,
-        `        ${['extends: structure', ...args].join(',\n        ').replace(/\n {12}/g, '\n        ')}`,
-        '    );',
-        '}',
-        '',
-    ].join('\n');
-    writeFile(entry.file, body);
-}
-
-// Every other style: RzStyles.<Name>.
-for (const style of Object.keys(reference.styles).filter(s => s !== defaultStyle)) {
+// Every style, Vega (which restores the defaults) included: RzStyles.<Name>.
+for (const style of Object.keys(reference.styles)) {
     const info = styleInfo[style] ?? { title: style[0].toUpperCase() + style.slice(1), description: '', font: '' };
     const assignments = mapping.map(entry => {
-        const args = descriptorArguments({ ...entry, slots: entry.slotSpecs }, style, '            ');
-        return `        theme.${entry.property} = new(\n            ${['extends: ' + entry.type + '.StructureDescriptor', ...args].join(',\n            ')});`;
+        if (style === defaultStyle) return `        theme.${entry.property} = ${entry.defaultRef ?? `${entry.type}.DefaultDescriptor`};`;
+        const args = descriptorArguments(entry, 'style', style, '            ');
+        return `        theme.${entry.property} = ${newDescriptor([`extends: ${structureRef(entry)}`, ...args], '            ')};`;
     });
+    const isDefault = style === defaultStyle;
     const body = [
         ...header,
         'using RizzyUI.Variants;',
@@ -179,15 +245,18 @@ for (const style of Object.keys(reference.styles).filter(s => s !== defaultStyle
         `    /// <code>config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.${info.title});</code>`,
         '    /// </example>',
         '    /// <remarks>',
-        `    /// shadcn/ui pairs it with the ${info.font} font. Its classes are not in the main RizzyUI safelist: import`,
-        `    /// <c>rizzyui-style-${style}.css</c> after <c>rizzyui-plugin.css</c> so that Tailwind generates them.`,
+        isDefault
+            ? `    /// ${info.title} is RizzyUI's default style: applying it restores the default look of the components shadcn/ui styles.`
+            : `    /// Its classes are not in the main RizzyUI safelist: import <c>rizzyui-style-${style}.css</c> after <c>rizzyui-plugin.css</c>`,
+        isDefault ? null : '    /// so that Tailwind generates them.',
+        `    /// shadcn/ui pairs it with the ${info.font} font.`,
         '    /// </remarks>',
         '    /// <param name="theme">The theme to change.</param>',
         `    public static void ${info.title}(RzTheme theme)`,
         '    {',
         '        ArgumentNullException.ThrowIfNull(theme);',
         '',
-        assignments.join('\n\n'),
+        assignments.join(isDefault ? '\n' : '\n\n'),
         '',
         `        ${info.title}Extras(theme);`,
         '    }',
@@ -196,9 +265,36 @@ for (const style of Object.keys(reference.styles).filter(s => s !== defaultStyle
         `    static partial void ${info.title}Extras(RzTheme theme);`,
         '}',
         '',
-    ].join('\n');
+    ].filter(line => line !== null).join('\n');
     writeFile(`src/RizzyUI/Styles/${info.title}/RzStyles.${info.title}.g.cs`, body);
 }
 
+// The parity manifest: for each descriptor, the shadcn class strings each slot should match for each variant value.
+const stringValues = set => set && Object.fromEntries(Object.entries(set).map(([k, v]) => [k, String(v)]));
+const accessorProperty = accessor => accessor.match(/\)\s*\w+\)\.(\w+)\s*$/)?.[1] ?? accessor.match(/\.(\w+)\s*$/)?.[1];
+const manifest = mapping.filter(entry => !entry.skipParity).map(entry => {
+    const slots = Object.fromEntries(Object.entries({ [entry.baseSlot ?? 'Base']: entry.base, ...(entry.slotSpecs ?? {}) })
+        .map(([slot, spec]) => [slot, expectation(spec)]));
+    const variants = (entry.variants ?? []).map(variant => ({
+        property: variant.property ?? accessorProperty(variant.accessor),
+        values: Object.fromEntries(Object.entries(variant.values).map(([key, value]) => [key, {
+            set: stringValues(variant.set?.[key] ?? (variant.param ? { [variant.param]: key } : null)),
+            slots: Object.fromEntries(Object.entries(slotSpecs(entry, value)).map(([slot, spec]) => [slot, expectation(spec)])),
+        }])),
+    }));
+    return {
+        property: entry.property,
+        type: entry.clrType ?? `RizzyUI.${entry.type}`,
+        slotsType: entry.clrSlotsType ?? `RizzyUI.${entry.slots.replace(/\./g, '+')}`,
+        setup: stringValues(entry.paritySetup ?? {}),
+        slots,
+        variants,
+    };
+});
+fs.writeFileSync(path.join(repoRoot, 'src/RizzyUI.Tests/Parity/parity-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+
 console.log(`${mapping.length} descriptors, ${Object.keys(reference.styles).length} styles`);
-if (missing.size) console.log(`hooks a style doesn't define (left empty): ${[...missing].sort().join(', ')}`);
+// Hooks no style defines (cn-font-heading, cn-card-action) only mark elements; report the ones some styles define.
+const definedSomewhere = name => Object.values(reference.styles).some(classes => name in classes);
+const notable = [...missing].filter(m => definedSomewhere(m.slice(m.indexOf(':') + 1)));
+if (notable.length) console.log(`hooks a style doesn't define (left empty): ${notable.sort().join(', ')}`);
