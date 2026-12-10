@@ -73,6 +73,18 @@ public static partial class RzStyles
         theme.SheetFooter = SheetFooter.DefaultDescriptor;
         theme.SheetTitle = SheetTitle.DefaultDescriptor;
         theme.SheetDescription = SheetDescription.DefaultDescriptor;
+        theme.PopoverContent = PopoverContent.DefaultDescriptor;
+        theme.TooltipContent = TooltipContent.DefaultDescriptor;
+        theme.HoverCardContent = HoverCardContent.DefaultDescriptor;
+        theme.DropdownMenuContent = DropdownMenuContent.DefaultDescriptor;
+        theme.DropdownMenuItem = DropdownMenuItem.DefaultDescriptor;
+        theme.DropdownMenuCheckboxItem = DropdownMenuCheckboxItem.DefaultDescriptor;
+        theme.DropdownMenuRadioItem = DropdownMenuRadioItem.DefaultDescriptor;
+        theme.DropdownMenuLabel = DropdownMenuLabel.DefaultDescriptor;
+        theme.DropdownMenuSeparator = DropdownMenuSeparator.DefaultDescriptor;
+        theme.DropdownMenuShortcut = DropdownMenuShortcut.DefaultDescriptor;
+        theme.DropdownMenuSubTrigger = DropdownMenuSubTrigger.DefaultDescriptor;
+        theme.DropdownMenuSubContent = DropdownMenuSubContent.DefaultDescriptor;
 
         VegaExtras(theme);
     }

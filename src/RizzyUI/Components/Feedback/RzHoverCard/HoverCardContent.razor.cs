@@ -9,13 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class HoverCardContent : RzComponent<HoverCardContent.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the HoverCardContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "absolute top-0 left-0 z-50 w-64 origin-(--rz-hover-card-transform-origin) rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
-    );
-
     [CascadingParameter]
     private RzHoverCard? Parent { get; set; }
 

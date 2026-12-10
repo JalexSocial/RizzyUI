@@ -63,3 +63,19 @@ export default [
     simple(sheet, 'SheetTitle', { literal: 'cn-sheet-title' }, { description: 'the sheet title' }),
     simple(sheet, 'SheetDescription', { literal: 'cn-sheet-description' }, { description: 'the sheet description' }),
 ];
+
+// Popover, tooltip and hover card <- shadcn popover, tooltip and hover-card. Floating UI positions them, so they
+// keep RizzyUI's absolute positioning; the tooltip's arrow is a rotated square on the edge, placed by rzTooltip.
+export const popups = [
+    simple('Feedback/RzPopover', 'PopoverContent', { literal: 'cn-popover-content' }, { description: 'the popover panel' }),
+    simple('Feedback/RzTooltip', 'TooltipContent', { literal: 'cn-tooltip-content', add: 'absolute data-[state=closed]:hidden' }, {
+        description: 'the tooltip',
+        slotSpecs: {
+            Arrow: [{ structure: 'absolute bg-foreground fill-foreground' }, { from: 'cn-tooltip-arrow', add: 'translate-y-0' }],
+        },
+    }),
+    simple('Feedback/RzHoverCard', 'HoverCardContent', {
+        literal: 'cn-hover-card-content',
+        add: 'absolute top-0 left-0 origin-(--rz-hover-card-transform-origin)',
+    }, { description: 'the hover card' }),
+];

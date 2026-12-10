@@ -1684,5 +1684,238 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "PopoverContent",
+    "type": "RizzyUI.PopoverContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TooltipContent",
+    "type": "RizzyUI.TooltipContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TooltipContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tooltip-content"
+        ],
+        "extra": "absolute data-[state=closed]:hidden"
+      },
+      "Arrow": null
+    },
+    "variants": []
+  },
+  {
+    "property": "HoverCardContent",
+    "type": "RizzyUI.HoverCardContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.HoverCardContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-hover-card-content"
+        ],
+        "extra": "absolute top-0 left-0 origin-(--rz-hover-card-transform-origin)"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuContent",
+    "type": "RizzyUI.DropdownMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-content"
+        ],
+        "extra": "absolute mt-1"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuItem",
+    "type": "RizzyUI.DropdownMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground data-[variant=destructive]:hover:bg-destructive/10 data-[variant=destructive]:hover:text-destructive"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "inline-flex shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuCheckboxItem",
+    "type": "RizzyUI.DropdownMenuCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-checkbox-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-dropdown-menu-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuRadioItem",
+    "type": "RizzyUI.DropdownMenuRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-radio-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-dropdown-menu-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuLabel",
+    "type": "RizzyUI.DropdownMenuLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSeparator",
+    "type": "RizzyUI.DropdownMenuSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuShortcut",
+    "type": "RizzyUI.DropdownMenuShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSubTrigger",
+    "type": "RizzyUI.DropdownMenuSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-sub-trigger"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "inline-flex shrink-0"
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSubContent",
+    "type": "RizzyUI.DropdownMenuSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-sub-content"
+        ],
+        "extra": "absolute"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

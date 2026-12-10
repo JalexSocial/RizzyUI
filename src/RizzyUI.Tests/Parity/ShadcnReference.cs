@@ -67,6 +67,10 @@ internal static class ShadcnReference
 
             foreach (var token in literal.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
+                // Hooks for shadcn's opt-in options (the translucent menu), which its registry drops by default.
+                if (token is "cn-menu-target" or "cn-menu-translucent")
+                    continue;
+
                 if (!token.StartsWith("cn-", StringComparison.Ordinal))
                 {
                     tokens.Add(token);

@@ -10,9 +10,6 @@ public static partial class RzStyles
     {
         theme.Radius = "0";
 
-        theme.DropdownMenuContent = new(extends: theme.DropdownMenuContent, @base: "min-w-32 border-0 ring-1 ring-foreground/10 duration-100");
-        theme.DropdownMenuItem = new(extends: theme.DropdownMenuItem, @base: "py-2 text-xs");
-        theme.PopoverContent = new(extends: theme.PopoverContent, @base: "border-0 p-2.5 text-xs ring-1 ring-foreground/10");
 
         theme.RzTable = new(
             extends: theme.RzTable,

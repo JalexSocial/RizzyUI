@@ -43,7 +43,12 @@ function replaceWords(classes, replace) {
     return result;
 }
 
+// Hooks for shadcn's opt-in options, which its registry keeps only when the option is chosen: the translucent menu
+// (cn-menu-translucent, with cn-menu-target marking the elements it applies to). RizzyUI renders the defaults.
+const optionalHooks = new Set(['cn-menu-target', 'cn-menu-translucent']);
+
 function hook(name, style) {
+    if (optionalHooks.has(name)) return '';
     const classes = reference.styles[style][name];
     if (classes === undefined) {
         missing.add(`${style}:${name}`);

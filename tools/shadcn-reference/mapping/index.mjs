@@ -25,6 +25,7 @@ import display, { progress } from './display.mjs';
 import inputs from './inputs.mjs';
 import toggles, { radio } from './toggles.mjs';
 import { tabs, accordion } from './navigation.mjs';
-import overlays from './overlays.mjs';
+import overlays, { popups } from './overlays.mjs';
+import menus from './menus.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus];
