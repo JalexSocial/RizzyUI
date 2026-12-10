@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class AlertDialogHeader : RzComponent<AlertDialogHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AlertDialogHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "flex flex-col gap-2 text-center sm:text-left");
-
-    /// <summary>
     /// Gets or sets the content rendered inside the header.
     /// </summary>
     [Parameter]

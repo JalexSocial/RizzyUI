@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SheetFooter : RzComponent<SheetFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the SheetFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mt-auto flex flex-col gap-2 p-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the footer.
     /// </summary>
     [Parameter]

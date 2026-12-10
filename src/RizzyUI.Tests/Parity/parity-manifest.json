@@ -1152,5 +1152,537 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "DialogContent",
+    "type": "RizzyUI.DialogContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-content"
+        ],
+        "extra": ""
+      },
+      "Backdrop": {
+        "keys": [
+          "cn-dialog-overlay"
+        ],
+        "extra": ""
+      },
+      "CloseButton": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-icon-sm",
+          "hook:cn-dialog-close"
+        ],
+        "extra": "cursor-pointer"
+      },
+      "CloseButtonIcon": {
+        "keys": [],
+        "extra": "pointer-events-none shrink-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xs"
+              }
+            }
+          },
+          "Small": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-sm"
+              }
+            }
+          },
+          "Medium": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-md"
+              }
+            }
+          },
+          "Large": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-lg"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xl"
+              }
+            }
+          },
+          "TwoXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-2xl"
+              }
+            }
+          },
+          "ThreeXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-3xl"
+              }
+            }
+          },
+          "FourXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-4xl"
+              }
+            }
+          },
+          "FiveXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-5xl"
+              }
+            }
+          },
+          "SixXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-6xl"
+              }
+            }
+          },
+          "SevenXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-7xl"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "DialogHeader",
+    "type": "RizzyUI.DialogHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogFooter",
+    "type": "RizzyUI.DialogFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogTitle",
+    "type": "RizzyUI.DialogTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogDescription",
+    "type": "RizzyUI.DialogDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogContent",
+    "type": "RizzyUI.AlertDialogContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-content"
+        ],
+        "extra": ""
+      },
+      "Backdrop": {
+        "keys": [
+          "cn-alert-dialog-overlay"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xs"
+              }
+            }
+          },
+          "Small": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-sm"
+              }
+            }
+          },
+          "Medium": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-md"
+              }
+            }
+          },
+          "Large": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-lg"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xl"
+              }
+            }
+          },
+          "TwoXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-2xl"
+              }
+            }
+          },
+          "ThreeXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-3xl"
+              }
+            }
+          },
+          "FourXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-4xl"
+              }
+            }
+          },
+          "FiveXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-5xl"
+              }
+            }
+          },
+          "SixXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-6xl"
+              }
+            }
+          },
+          "SevenXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-7xl"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AlertDialogHeader",
+    "type": "RizzyUI.AlertDialogHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogFooter",
+    "type": "RizzyUI.AlertDialogFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogTitle",
+    "type": "RizzyUI.AlertDialogTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogDescription",
+    "type": "RizzyUI.AlertDialogDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogAction",
+    "type": "RizzyUI.AlertDialogAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-default",
+          "hook:cn-button-size-default",
+          "hook:cn-alert-dialog-action"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogCancel",
+    "type": "RizzyUI.AlertDialogCancel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogCancel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-outline",
+          "hook:cn-button-size-default",
+          "hook:cn-alert-dialog-cancel"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetContent",
+    "type": "RizzyUI.SheetContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-content"
+        ],
+        "extra": ""
+      },
+      "Overlay": {
+        "keys": [
+          "cn-sheet-overlay"
+        ],
+        "extra": ""
+      },
+      "CloseButton": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-icon-sm",
+          "hook:cn-sheet-close"
+        ],
+        "extra": "cursor-pointer"
+      },
+      "CloseButtonIcon": {
+        "keys": [],
+        "extra": "pointer-events-none shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetHeader",
+    "type": "RizzyUI.SheetHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetFooter",
+    "type": "RizzyUI.SheetFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetTitle",
+    "type": "RizzyUI.SheetTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetDescription",
+    "type": "RizzyUI.SheetDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

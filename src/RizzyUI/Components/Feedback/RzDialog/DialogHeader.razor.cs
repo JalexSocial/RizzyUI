@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class DialogHeader : RzComponent<DialogHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DialogHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-2 text-center sm:text-left"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the header.
     /// </summary>
     [Parameter]

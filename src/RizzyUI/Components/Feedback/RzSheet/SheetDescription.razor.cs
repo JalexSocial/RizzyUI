@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SheetDescription : RzComponent<SheetDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the SheetDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-sm text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="RzSheet"/> component.
     /// </summary>
     [CascadingParameter]

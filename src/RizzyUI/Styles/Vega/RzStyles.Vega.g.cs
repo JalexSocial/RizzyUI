@@ -56,6 +56,23 @@ public static partial class RzStyles
         theme.ProgressIndicator = ProgressIndicator.DefaultDescriptor;
         theme.RzAccordion = RzAccordion.DefaultDescriptor;
         theme.AccordionItem = AccordionItem.DefaultDescriptor;
+        theme.DialogContent = DialogContent.DefaultDescriptor;
+        theme.DialogHeader = DialogHeader.DefaultDescriptor;
+        theme.DialogFooter = DialogFooter.DefaultDescriptor;
+        theme.DialogTitle = DialogTitle.DefaultDescriptor;
+        theme.DialogDescription = DialogDescription.DefaultDescriptor;
+        theme.AlertDialogContent = AlertDialogContent.DefaultDescriptor;
+        theme.AlertDialogHeader = AlertDialogHeader.DefaultDescriptor;
+        theme.AlertDialogFooter = AlertDialogFooter.DefaultDescriptor;
+        theme.AlertDialogTitle = AlertDialogTitle.DefaultDescriptor;
+        theme.AlertDialogDescription = AlertDialogDescription.DefaultDescriptor;
+        theme.AlertDialogAction = AlertDialogAction.DefaultDescriptor;
+        theme.AlertDialogCancel = AlertDialogCancel.DefaultDescriptor;
+        theme.SheetContent = SheetContent.DefaultDescriptor;
+        theme.SheetHeader = SheetHeader.DefaultDescriptor;
+        theme.SheetFooter = SheetFooter.DefaultDescriptor;
+        theme.SheetTitle = SheetTitle.DefaultDescriptor;
+        theme.SheetDescription = SheetDescription.DefaultDescriptor;
 
         VegaExtras(theme);
     }

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
 namespace RizzyUI;
@@ -8,34 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class AlertDialogContent : RzComponent<AlertDialogContent.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the AlertDialogContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg bg-background",
-        slots: new()
-        {
-            [s => s.Backdrop] = "fixed inset-0 z-50 bg-black/80"
-        },
-        variants: new()
-        {
-            [c => ((AlertDialogContent)c).Size] = new Variant<ModalSize, Slots>
-            {
-                [ModalSize.ExtraSmall] = new() { [s => s.Base] = "sm:max-w-xs" },
-                [ModalSize.Small] = new() { [s => s.Base] = "sm:max-w-sm" },
-                [ModalSize.Medium] = new() { [s => s.Base] = "sm:max-w-md" },
-                [ModalSize.Large] = new() { [s => s.Base] = "sm:max-w-lg" },
-                [ModalSize.ExtraLarge] = new() { [s => s.Base] = "sm:max-w-xl" },
-                [ModalSize.TwoXL] = new() { [s => s.Base] = "sm:max-w-2xl" },
-                [ModalSize.ThreeXL] = new() { [s => s.Base] = "sm:max-w-3xl" },
-                [ModalSize.FourXL] = new() { [s => s.Base] = "sm:max-w-4xl" },
-                [ModalSize.FiveXL] = new() { [s => s.Base] = "sm:max-w-5xl" },
-                [ModalSize.SixXL] = new() { [s => s.Base] = "sm:max-w-6xl" },
-                [ModalSize.SevenXL] = new() { [s => s.Base] = "sm:max-w-7xl" }
-            }
-        }
-    );
-
     /// <summary>
     /// Gets or sets the parent <see cref="RzAlertDialog"/> component.
     /// </summary>
@@ -49,10 +21,17 @@ public partial class AlertDialogContent : RzComponent<AlertDialogContent.Slots>
     public RenderFragment ChildContent { get; set; } = default!;
 
     /// <summary>
-    /// Gets or sets the size variant controlling the maximum width.
+    /// Gets or sets the alert dialog's maximum width. Leave it unset for the style's own width; <see cref="ModalSize.Small"/>
+    /// and <see cref="ModalSize.ExtraSmall"/> also render <c>data-size="sm"</c>, shadcn/ui's small alert dialog, whose
+    /// footer buttons share a row.
     /// </summary>
     [Parameter]
-    public ModalSize Size { get; set; } = ModalSize.Large;
+    public ModalSize? Size { get; set; }
+
+    /// <summary>
+    /// Gets the size name rendered as <c>data-size</c>, in shadcn/ui's terms: <c>sm</c> or <c>default</c>.
+    /// </summary>
+    public string DataSize => Size is ModalSize.Small or ModalSize.ExtraSmall ? "sm" : "default";
 
     /// <inheritdoc/>
     protected override void OnInitialized()

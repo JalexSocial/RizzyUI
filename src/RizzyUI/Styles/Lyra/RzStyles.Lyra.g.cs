@@ -265,6 +265,120 @@ public static partial class RzStyles
                 [s => s.ContentContainer] = "pt-0 pb-2.5"
             });
 
+        theme.DialogContent = new(
+            extends: DialogContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/10 grid max-w-[calc(100%-2rem)] gap-4 rounded-none p-4 text-xs/relaxed ring-1 duration-100 sm:max-w-sm",
+            slots: new()
+            {
+                [s => s.Backdrop] = "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs",
+                [s => s.CloseButton] = "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-none absolute top-2 right-2"
+            },
+            variants: new()
+            {
+                [c => ((DialogContent)c).Size] = new Variant<ModalSize, DialogContent.Slots>
+                {
+                    [ModalSize.ExtraSmall] = "sm:max-w-xs",
+                    [ModalSize.Small] = "sm:max-w-sm",
+                    [ModalSize.Medium] = "sm:max-w-md",
+                    [ModalSize.Large] = "sm:max-w-lg",
+                    [ModalSize.ExtraLarge] = "sm:max-w-xl",
+                    [ModalSize.TwoXL] = "sm:max-w-2xl",
+                    [ModalSize.ThreeXL] = "sm:max-w-3xl",
+                    [ModalSize.FourXL] = "sm:max-w-4xl",
+                    [ModalSize.FiveXL] = "sm:max-w-5xl",
+                    [ModalSize.SixXL] = "sm:max-w-6xl",
+                    [ModalSize.SevenXL] = "sm:max-w-7xl"
+                }
+            });
+
+        theme.DialogHeader = new(
+            extends: DialogHeader.StructureDescriptor,
+            @base: "gap-1 text-left");
+
+        theme.DialogFooter = new(
+            extends: DialogFooter.StructureDescriptor);
+
+        theme.DialogTitle = new(
+            extends: DialogTitle.StructureDescriptor,
+            @base: "text-sm font-medium");
+
+        theme.DialogDescription = new(
+            extends: DialogDescription.StructureDescriptor,
+            @base: "text-muted-foreground *:[a]:hover:text-foreground text-xs/relaxed *:[a]:underline *:[a]:underline-offset-3");
+
+        theme.AlertDialogContent = new(
+            extends: AlertDialogContent.StructureDescriptor,
+            @base: "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 bg-popover text-popover-foreground ring-foreground/10 gap-4 rounded-none p-4 ring-1 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
+            slots: new()
+            {
+                [s => s.Backdrop] = "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs"
+            },
+            variants: new()
+            {
+                [c => ((AlertDialogContent)c).Size] = new Variant<ModalSize, AlertDialogContent.Slots>
+                {
+                    [ModalSize.ExtraSmall] = "sm:max-w-xs",
+                    [ModalSize.Small] = "sm:max-w-sm",
+                    [ModalSize.Medium] = "sm:max-w-md",
+                    [ModalSize.Large] = "sm:max-w-lg",
+                    [ModalSize.ExtraLarge] = "sm:max-w-xl",
+                    [ModalSize.TwoXL] = "sm:max-w-2xl",
+                    [ModalSize.ThreeXL] = "sm:max-w-3xl",
+                    [ModalSize.FourXL] = "sm:max-w-4xl",
+                    [ModalSize.FiveXL] = "sm:max-w-5xl",
+                    [ModalSize.SixXL] = "sm:max-w-6xl",
+                    [ModalSize.SevenXL] = "sm:max-w-7xl"
+                }
+            });
+
+        theme.AlertDialogHeader = new(
+            extends: AlertDialogHeader.StructureDescriptor,
+            @base: "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]");
+
+        theme.AlertDialogFooter = new(
+            extends: AlertDialogFooter.StructureDescriptor);
+
+        theme.AlertDialogTitle = new(
+            extends: AlertDialogTitle.StructureDescriptor,
+            @base: "text-sm font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2");
+
+        theme.AlertDialogDescription = new(
+            extends: AlertDialogDescription.StructureDescriptor,
+            @base: "text-muted-foreground *:[a]:hover:text-foreground text-xs/relaxed text-balance md:text-pretty *:[a]:underline *:[a]:underline-offset-3");
+
+        theme.AlertDialogAction = new(
+            extends: AlertDialogAction.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/80 h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2");
+
+        theme.AlertDialogCancel = new(
+            extends: AlertDialogCancel.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2");
+
+        theme.SheetContent = new(
+            extends: SheetContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground fixed z-50 flex flex-col bg-clip-padding text-xs/relaxed shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
+            slots: new()
+            {
+                [s => s.Overlay] = "bg-black/10 text-xs/relaxed supports-backdrop-filter:backdrop-blur-xs",
+                [s => s.CloseButton] = "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-medium focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-none absolute top-3 right-3"
+            });
+
+        theme.SheetHeader = new(
+            extends: SheetHeader.StructureDescriptor,
+            @base: "gap-0.5 p-4");
+
+        theme.SheetFooter = new(
+            extends: SheetFooter.StructureDescriptor,
+            @base: "gap-2 p-4");
+
+        theme.SheetTitle = new(
+            extends: SheetTitle.StructureDescriptor,
+            @base: "text-foreground text-sm font-medium");
+
+        theme.SheetDescription = new(
+            extends: SheetDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-xs/relaxed");
+
         LyraExtras(theme);
     }
 

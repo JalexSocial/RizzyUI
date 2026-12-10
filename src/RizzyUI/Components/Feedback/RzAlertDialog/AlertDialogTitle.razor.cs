@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class AlertDialogTitle : RzComponent<AlertDialogTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AlertDialogTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "text-lg font-semibold");
-
-    /// <summary>
     /// Gets or sets the parent <see cref="RzAlertDialog"/> component.
     /// </summary>
     [CascadingParameter]

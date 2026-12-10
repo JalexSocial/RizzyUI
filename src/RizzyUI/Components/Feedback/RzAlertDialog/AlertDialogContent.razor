@@ -1,4 +1,4 @@
-@namespace RizzyUI
+﻿@namespace RizzyUI
 @inherits RzComponent<AlertDialogContent.Slots>
 
 <RzModalPrimitive AdditionalAttributes="@AdditionalAttributes"
@@ -6,6 +6,7 @@
                   ContentClass="@SlotClasses.GetBase()"
                   OverlayDataSlot="alert-dialog-overlay"
                   ContentDataSlot="alert-dialog-content"
+                  ContentDataSize="@DataSize"
                   Role="alertdialog"
                   AriaLabelledBy="@ParentAlertDialog?.AriaLabelId"
                   AriaDescribedBy="@ParentAlertDialog?.AriaDescriptionId">

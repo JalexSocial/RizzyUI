@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace RizzyUI;
 
@@ -48,6 +48,12 @@ public partial class RzModalPrimitive : RzComponent
     /// </summary>
     [Parameter]
     public string? ContentClass { get; set; }
+
+    /// <summary>
+    /// Gets or sets the panel's <c>data-size</c>, which shadcn/ui's alert dialog classes read. None when null.
+    /// </summary>
+    [Parameter]
+    public string? ContentDataSize { get; set; }
 
     /// <summary>
     /// Gets or sets the data-slot value for the overlay element.

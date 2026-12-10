@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class AlertDialogDescription : RzComponent<AlertDialogDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AlertDialogDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "text-sm text-muted-foreground");
-
-    /// <summary>
     /// Gets or sets the parent <see cref="RzAlertDialog"/> component.
     /// </summary>
     [CascadingParameter]

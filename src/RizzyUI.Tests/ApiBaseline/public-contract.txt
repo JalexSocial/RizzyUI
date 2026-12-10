@@ -44,7 +44,7 @@ RizzyUI.AlertDialogContent
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
-  Size: RizzyUI.ModalSize
+  Size: RizzyUI.ModalSize?
 RizzyUI.AlertDialogDescription
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
@@ -763,7 +763,7 @@ RizzyUI.DialogContent
   Id: System.String
   LoadStrategy: System.String
   ShowCloseButton: System.Boolean
-  Size: RizzyUI.ModalSize
+  Size: RizzyUI.ModalSize?
 RizzyUI.DialogDescription
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
@@ -2703,6 +2703,7 @@ RizzyUI.RzModalPrimitive
   AriaLabelledBy: System.String
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
   ContentClass: System.String
+  ContentDataSize: System.String
   ContentDataSlot: System.String
   Element: System.String
   Id: System.String

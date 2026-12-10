@@ -10,25 +10,9 @@ public static partial class RzStyles
     {
         theme.Radius = "0";
 
-
-
-
-
-        theme.DialogContent = new(
-            extends: theme.DialogContent,
-            @base: "gap-4 border-0 bg-popover p-4 text-xs/relaxed text-popover-foreground shadow-none ring-1 ring-foreground/10 duration-100",
-            slots: new()
-            {
-                [s => s.Backdrop] = "bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs",
-                [s => s.CloseButton] = "top-2 right-2"
-            });
-        theme.DialogTitle = new(extends: theme.DialogTitle, @base: "text-sm font-medium");
-        theme.DialogDescription = new(extends: theme.DialogDescription, @base: "text-xs/relaxed");
-
         theme.DropdownMenuContent = new(extends: theme.DropdownMenuContent, @base: "min-w-32 border-0 ring-1 ring-foreground/10 duration-100");
         theme.DropdownMenuItem = new(extends: theme.DropdownMenuItem, @base: "py-2 text-xs");
         theme.PopoverContent = new(extends: theme.PopoverContent, @base: "border-0 p-2.5 text-xs ring-1 ring-foreground/10");
-
 
         theme.RzTable = new(
             extends: theme.RzTable,

@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -9,36 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class DialogContent : RzComponent<DialogContent.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the DialogContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-        slots: new()
-        {
-            [s => s.Backdrop] = "fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-            [s => s.CloseButton] = "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none",
-            [s => s.CloseButtonIcon] = "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-        },
-        variants: new()
-        {
-            [c => ((DialogContent)c).Size] = new Variant<ModalSize, Slots>
-            {
-                [ModalSize.ExtraSmall] = new() { [s => s.Base] = "sm:max-w-xs" },
-                [ModalSize.Small] = new() { [s => s.Base] = "sm:max-w-sm" },
-                [ModalSize.Medium] = new() { [s => s.Base] = "sm:max-w-md" },
-                [ModalSize.Large] = new() { [s => s.Base] = "sm:max-w-lg" },
-                [ModalSize.ExtraLarge] = new() { [s => s.Base] = "sm:max-w-xl" },
-                [ModalSize.TwoXL] = new() { [s => s.Base] = "sm:max-w-2xl" },
-                [ModalSize.ThreeXL] = new() { [s => s.Base] = "sm:max-w-3xl" },
-                [ModalSize.FourXL] = new() { [s => s.Base] = "sm:max-w-4xl" },
-                [ModalSize.FiveXL] = new() { [s => s.Base] = "sm:max-w-5xl" },
-                [ModalSize.SixXL] = new() { [s => s.Base] = "sm:max-w-6xl" },
-                [ModalSize.SevenXL] = new() { [s => s.Base] = "sm:max-w-7xl" }
-            }
-        }
-    );
-
     /// <summary>
     /// Gets the parent <see cref="RzDialog"/> component.
     /// </summary>
@@ -59,11 +29,11 @@ public partial class DialogContent : RzComponent<DialogContent.Slots>
     public bool ShowCloseButton { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets the size variant of the dialog, controlling its maximum width.
-    /// Defaults to <see cref="ModalSize.Large"/>.
+    /// Gets or sets the dialog's maximum width on screens from <c>sm</c> up. Leave it unset for the style's own
+    /// width (shadcn/ui's: <c>max-w-md</c> in Vega); set it for a wider or narrower dialog.
     /// </summary>
     [Parameter]
-    public ModalSize Size { get; set; } = ModalSize.Large;
+    public ModalSize? Size { get; set; }
 
 
     /// <summary>

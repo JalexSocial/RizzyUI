@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SheetTitle : RzComponent<SheetTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the SheetTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "font-semibold text-foreground"
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="RzSheet"/> component.
     /// </summary>
     [CascadingParameter]

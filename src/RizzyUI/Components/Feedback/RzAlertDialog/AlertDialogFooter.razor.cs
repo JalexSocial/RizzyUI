@@ -9,11 +9,6 @@ namespace RizzyUI;
 public partial class AlertDialogFooter : RzComponent<AlertDialogFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AlertDialogFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(@base: "flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-2");
-
-    /// <summary>
     /// Gets or sets the parent <see cref="RzAlertDialog"/> component.
     /// </summary>
     [CascadingParameter]
