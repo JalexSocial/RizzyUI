@@ -5780,5 +5780,379 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzAttachment",
+    "type": "RizzyUI.RzAttachment",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAttachment+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "Default": {
+            "set": {
+              "Size": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Orientation",
+        "values": {
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-orientation-horizontal"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-orientation-vertical"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AttachmentMedia",
+    "type": "RizzyUI.AttachmentMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Icon": {
+            "set": {
+              "Variant": "Icon"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-media-variant-icon"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Image": {
+            "set": {
+              "Variant": "Image"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-media-variant-image"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AttachmentContent",
+    "type": "RizzyUI.AttachmentContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentTitle",
+    "type": "RizzyUI.AttachmentTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentDescription",
+    "type": "RizzyUI.AttachmentDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentActions",
+    "type": "RizzyUI.AttachmentActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentGroup",
+    "type": "RizzyUI.AttachmentGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentTrigger",
+    "type": "RizzyUI.AttachmentTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzTrace",
+    "type": "RizzyUI.RzTrace",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTrace+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceLine",
+    "type": "RizzyUI.TraceLine",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceLine+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-line"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceIcon",
+    "type": "RizzyUI.TraceIcon",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceIcon+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceTitle",
+    "type": "RizzyUI.TraceTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceDescription",
+    "type": "RizzyUI.TraceDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsible",
+    "type": "RizzyUI.TraceCollapsible",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsible+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsibleTrigger",
+    "type": "RizzyUI.TraceCollapsibleTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsibleTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible-trigger"
+        ],
+        "extra": ""
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsibleContent",
+    "type": "RizzyUI.TraceCollapsibleContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsibleContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible-content-inner"
+        ],
+        "extra": ""
+      },
+      "Content": {
+        "keys": [
+          "cn-trace-collapsible-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

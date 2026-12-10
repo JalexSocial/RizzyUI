@@ -37,8 +37,7 @@
   },
   "attachment": {
     "hooks": 14,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-attachment",
       "cn-attachment-actions",
       "cn-attachment-content",
@@ -53,7 +52,8 @@
       "cn-attachment-size-xs",
       "cn-attachment-title",
       "cn-attachment-trigger"
-    ]
+    ],
+    "unmapped": []
   },
   "avatar": {
     "hooks": 5,
@@ -726,14 +726,14 @@
   },
   "trace": {
     "hooks": 6,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-trace",
       "cn-trace-collapsible-content",
       "cn-trace-collapsible-content-inner",
       "cn-trace-collapsible-trigger",
       "cn-trace-icon",
       "cn-trace-line"
-    ]
+    ],
+    "unmapped": []
   }
 }

@@ -10,17 +10,6 @@ namespace RizzyUI;
 public partial class TraceCollapsibleContent : RzComponent<TraceCollapsibleContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the TraceCollapsibleContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word text-muted-foreground",
-        slots: new()
-        {
-            [s => s.Content] = "min-w-0 overflow-hidden"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the details.
     /// </summary>
     [Parameter]

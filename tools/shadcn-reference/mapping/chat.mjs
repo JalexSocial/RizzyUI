@@ -67,3 +67,57 @@ export default [
         slotSpecs: { Spacer: { structure: 'shrink-0' } },
     }),
 ];
+
+const attachment = 'Chat/RzAttachment';
+const trace = 'Chat/RzTrace';
+
+export const attachmentAndTrace = [
+    simple(attachment, 'RzAttachment', { literal: 'cn-attachment' }, {
+        description: 'an attachment',
+        variants: [
+            {
+                accessor: 'c => ((RzAttachment)c).Size',
+                type: 'AttachmentSize',
+                param: 'Size',
+                values: { Default: 'cn-attachment-size-default', Small: 'cn-attachment-size-sm', ExtraSmall: 'cn-attachment-size-xs' },
+            },
+            {
+                accessor: 'c => ((RzAttachment)c).Orientation',
+                type: 'Orientation',
+                param: 'Orientation',
+                values: { Horizontal: 'cn-attachment-orientation-horizontal', Vertical: 'cn-attachment-orientation-vertical' },
+            },
+        ],
+    }),
+    simple(attachment, 'AttachmentMedia', { literal: 'cn-attachment-media' }, {
+        description: 'an attachment\'s media',
+        variants: [
+            {
+                accessor: 'c => ((AttachmentMedia)c).Variant',
+                type: 'AttachmentMediaVariant',
+                param: 'Variant',
+                values: { Icon: 'cn-attachment-media-variant-icon', Image: 'cn-attachment-media-variant-image' },
+            },
+        ],
+    }),
+    simple(attachment, 'AttachmentContent', { literal: 'cn-attachment-content' }, { description: 'an attachment\'s content' }),
+    simple(attachment, 'AttachmentTitle', { literal: 'cn-attachment-title' }, { description: 'an attachment\'s title' }),
+    simple(attachment, 'AttachmentDescription', { literal: 'cn-attachment-description' }, { description: 'an attachment\'s description' }),
+    simple(attachment, 'AttachmentActions', { literal: 'cn-attachment-actions' }, { description: 'an attachment\'s actions' }),
+    simple(attachment, 'AttachmentGroup', { literal: 'cn-attachment-group' }, { description: 'a group of attachments' }),
+    simple(attachment, 'AttachmentTrigger', { literal: 'cn-attachment-trigger' }, { description: 'an attachment\'s trigger', owner: 'RzAsChildComponent<AttachmentTrigger.Slots>' }),
+    simple(trace, 'RzTrace', { literal: 'cn-trace' }, { description: 'a trace' }),
+    simple(trace, 'TraceLine', { literal: 'cn-trace-line' }, { description: 'a trace line' }),
+    simple(trace, 'TraceIcon', { literal: 'cn-trace-icon' }, { description: 'a trace icon' }),
+    simple(trace, 'TraceTitle', { literal: 'cn-trace-title' }, { description: 'a trace title' }),
+    simple(trace, 'TraceDescription', { literal: 'cn-trace-description' }, { description: 'a trace description' }),
+    simple(trace, 'TraceCollapsible', { literal: 'cn-trace-collapsible' }, { description: 'a collapsible trace' }),
+    simple(trace, 'TraceCollapsibleTrigger', { literal: 'cn-trace-collapsible-trigger' }, {
+        description: 'a collapsible trace\'s trigger',
+        slotSpecs: { Chevron: { structure: 'transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90' } },
+    }),
+    simple(trace, 'TraceCollapsibleContent', { literal: 'cn-trace-collapsible-content-inner' }, {
+        description: 'a collapsible trace\'s content',
+        slotSpecs: { Content: { literal: 'cn-trace-collapsible-content' } },
+    }),
+];

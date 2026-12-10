@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class TraceTitle : RzComponent<TraceTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the TraceTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "min-w-0 truncate motion-reduce:shimmer-none"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

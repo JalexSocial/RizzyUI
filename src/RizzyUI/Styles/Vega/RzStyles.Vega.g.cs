@@ -235,6 +235,22 @@ public static partial class RzStyles
         theme.MarkerContent = MarkerContent.DefaultDescriptor;
         theme.MarkerIcon = MarkerIcon.DefaultDescriptor;
         theme.MessageScrollerContent = MessageScrollerContent.DefaultDescriptor;
+        theme.RzAttachment = RzAttachment.DefaultDescriptor;
+        theme.AttachmentMedia = AttachmentMedia.DefaultDescriptor;
+        theme.AttachmentContent = AttachmentContent.DefaultDescriptor;
+        theme.AttachmentTitle = AttachmentTitle.DefaultDescriptor;
+        theme.AttachmentDescription = AttachmentDescription.DefaultDescriptor;
+        theme.AttachmentActions = AttachmentActions.DefaultDescriptor;
+        theme.AttachmentGroup = AttachmentGroup.DefaultDescriptor;
+        theme.AttachmentTrigger = AttachmentTrigger.DefaultDescriptor;
+        theme.RzTrace = RzTrace.DefaultDescriptor;
+        theme.TraceLine = TraceLine.DefaultDescriptor;
+        theme.TraceIcon = TraceIcon.DefaultDescriptor;
+        theme.TraceTitle = TraceTitle.DefaultDescriptor;
+        theme.TraceDescription = TraceDescription.DefaultDescriptor;
+        theme.TraceCollapsible = TraceCollapsible.DefaultDescriptor;
+        theme.TraceCollapsibleTrigger = TraceCollapsibleTrigger.DefaultDescriptor;
+        theme.TraceCollapsibleContent = TraceCollapsibleContent.DefaultDescriptor;
 
         VegaExtras(theme);
     }

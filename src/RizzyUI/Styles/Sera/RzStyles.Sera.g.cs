@@ -1313,6 +1313,92 @@ public static partial class RzStyles
             extends: MessageScrollerContent.StructureDescriptor,
             @base: "gap-8");
 
+        theme.RzAttachment = new(
+            extends: RzAttachment.StructureDescriptor,
+            @base: "rounded-none w-fit focus-within:ring-1 focus-within:ring-ring/30",
+            variants: new()
+            {
+                [c => ((RzAttachment)c).Size] = new Variant<AttachmentSize, RzAttachment.Slots>
+                {
+                    [AttachmentSize.Default] = "gap-2 has-data-[slot=attachment-content]:px-3 has-data-[slot=attachment-content]:py-2.5 has-data-[slot=attachment-media]:p-2.5 text-sm",
+                    [AttachmentSize.Small] = "gap-2.5 has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2 text-xs",
+                    [AttachmentSize.ExtraSmall] = "gap-1.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 has-data-[slot=attachment-media]:p-1.5 text-xs rounded-none"
+                },
+                [c => ((RzAttachment)c).Orientation] = new Variant<Orientation, RzAttachment.Slots>
+                {
+                    [Orientation.Horizontal] = "min-w-40",
+                    [Orientation.Vertical] = "w-24 has-data-[slot=attachment-content]:w-30"
+                }
+            });
+
+        theme.AttachmentMedia = new(
+            extends: AttachmentMedia.StructureDescriptor,
+            @base: "bg-muted text-foreground w-10 rounded-none group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-none [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!",
+            variants: new()
+            {
+                [c => ((AttachmentMedia)c).Variant] = new Variant<AttachmentMediaVariant, AttachmentMedia.Slots>
+                {
+                    [AttachmentMediaVariant.Image] = "opacity-60 group-data-[state=idle]/attachment:opacity-100 group-data-[state=done]/attachment:opacity-100"
+                }
+            });
+
+        theme.AttachmentContent = new(
+            extends: AttachmentContent.StructureDescriptor,
+            @base: "leading-tight group-data-[orientation=vertical]/attachment:px-1");
+
+        theme.AttachmentTitle = new(
+            extends: AttachmentTitle.StructureDescriptor,
+            @base: "font-medium");
+
+        theme.AttachmentDescription = new(
+            extends: AttachmentDescription.StructureDescriptor,
+            @base: "mt-0.5 text-xs");
+
+        theme.AttachmentActions = new(
+            extends: AttachmentActions.StructureDescriptor,
+            @base: "group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 relative z-20 group-data-[orientation=vertical]/attachment:gap-1");
+
+        theme.AttachmentGroup = new(
+            extends: AttachmentGroup.StructureDescriptor,
+            @base: "gap-3 scroll-px-1 py-1");
+
+        theme.AttachmentTrigger = new(
+            extends: AttachmentTrigger.StructureDescriptor,
+            @base: "absolute inset-0 z-10 outline-none");
+
+        theme.RzTrace = new(
+            extends: RzTrace.StructureDescriptor,
+            @base: "gap-3 *:has-[>[data-slot=trace-line]]:rounded-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-2 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/30");
+
+        theme.TraceLine = new(
+            extends: TraceLine.StructureDescriptor,
+            @base: "gap-2 text-sm");
+
+        theme.TraceIcon = new(
+            extends: TraceIcon.StructureDescriptor,
+            @base: "size-4 [&_svg:not([class*='size-'])]:size-4 [[data-slot=trace-title]~&]:-ml-1");
+
+        theme.TraceTitle = new(
+            extends: TraceTitle.StructureDescriptor);
+
+        theme.TraceDescription = new(
+            extends: TraceDescription.StructureDescriptor);
+
+        theme.TraceCollapsible = new(
+            extends: TraceCollapsible.StructureDescriptor);
+
+        theme.TraceCollapsibleTrigger = new(
+            extends: TraceCollapsibleTrigger.StructureDescriptor,
+            @base: "gap-1 rounded-none focus-visible:ring-2 focus-visible:ring-ring/30");
+
+        theme.TraceCollapsibleContent = new(
+            extends: TraceCollapsibleContent.StructureDescriptor,
+            @base: "mt-3 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed",
+            slots: new()
+            {
+                [s => s.Content] = "duration-200"
+            });
+
         SeraExtras(theme);
     }
 

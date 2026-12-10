@@ -17,7 +17,7 @@ public static class StyleCoverage
         new("accordion", 5, 5),
         new("alert", 6, 6),
         new("alert-dialog", 7, 7),
-        new("attachment", 14, 0),
+        new("attachment", 14, 14),
         new("avatar", 5, 5),
         new("badge", 7, 7),
         new("breadcrumb", 6, 6),
@@ -71,6 +71,6 @@ public static class StyleCoverage
         new("toggle", 6, 6),
         new("toggle-group", 2, 2),
         new("tooltip", 2, 2),
-        new("trace", 6, 0),
+        new("trace", 6, 6),
     ];
 }

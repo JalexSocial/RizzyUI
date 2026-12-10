@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class TraceIcon : RzComponent<TraceIcon.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the TraceIcon component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex size-4 shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [[data-slot=trace-title]~&]:-ml-1"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

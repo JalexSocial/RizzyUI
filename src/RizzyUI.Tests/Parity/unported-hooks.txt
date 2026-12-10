@@ -2,22 +2,6 @@
 # style-coverage.json, which the generator writes: remove a hook here when a mapping uses it, and list new ones
 # here until they are mapped.
 
-[attachment]
-cn-attachment
-cn-attachment-actions
-cn-attachment-content
-cn-attachment-description
-cn-attachment-group
-cn-attachment-media
-cn-attachment-media-variant-image
-cn-attachment-orientation-horizontal
-cn-attachment-orientation-vertical
-cn-attachment-size-default
-cn-attachment-size-sm
-cn-attachment-size-xs
-cn-attachment-title
-cn-attachment-trigger
-
 [calendar]
 cn-calendar
 cn-calendar-caption
@@ -110,11 +94,3 @@ cn-select-trigger-icon
 
 [sidebar]
 cn-sidebar-input
-
-[trace]
-cn-trace
-cn-trace-collapsible-content
-cn-trace-collapsible-content-inner
-cn-trace-collapsible-trigger
-cn-trace-icon
-cn-trace-line

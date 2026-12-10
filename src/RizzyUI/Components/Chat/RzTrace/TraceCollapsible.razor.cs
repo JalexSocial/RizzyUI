@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class TraceCollapsible : RzComponent<TraceCollapsible.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the TraceCollapsible component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-full min-w-0 flex-col"
-    );
-
-    /// <summary>
     /// Gets or sets the trigger and content.
     /// </summary>
     [Parameter]

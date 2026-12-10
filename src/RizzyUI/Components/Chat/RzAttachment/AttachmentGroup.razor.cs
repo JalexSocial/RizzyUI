@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AttachmentGroup : RzComponent<AttachmentGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AttachmentGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]
