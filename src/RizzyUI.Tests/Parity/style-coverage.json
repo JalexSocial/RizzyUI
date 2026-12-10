@@ -478,16 +478,17 @@
   },
   "navigation-menu": {
     "hooks": 9,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-navigation-menu",
       "cn-navigation-menu-content",
-      "cn-navigation-menu-indicator",
-      "cn-navigation-menu-indicator-arrow",
       "cn-navigation-menu-link",
       "cn-navigation-menu-list",
       "cn-navigation-menu-trigger",
-      "cn-navigation-menu-trigger-icon",
+      "cn-navigation-menu-trigger-icon"
+    ],
+    "unmapped": [
+      "cn-navigation-menu-indicator",
+      "cn-navigation-menu-indicator-arrow",
       "cn-navigation-menu-viewport"
     ]
   },

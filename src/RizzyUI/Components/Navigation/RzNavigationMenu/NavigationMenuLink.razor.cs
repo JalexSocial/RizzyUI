@@ -11,11 +11,6 @@ namespace RizzyUI;
 public partial class NavigationMenuLink : RzAsChildComponent<NavigationMenuLink.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the NavigationMenuLink component.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new();
-
-    /// <summary>
     /// The content to display within the link, typically an `&lt;a&gt;` or `&lt;RzLink&gt;` component.
     /// </summary>
     [Parameter]

@@ -136,3 +136,25 @@ export const command = [
         slotSpecs: { Command: { structure: '' } },
     }),
 ];
+
+// Navigation menu <- shadcn navigation-menu without a viewport (viewport={false}): rzNavigationMenu places each panel
+// under its trigger with Floating UI, which sets the offset, so a panel stays absolute with no margin of its own.
+const nav = 'Navigation/RzNavigationMenu';
+
+export const navigationMenu = [
+    simple(nav, 'RzNavigationMenu', { literal: 'cn-navigation-menu' }, { description: 'a navigation menu' }),
+    simple(nav, 'NavigationMenuList', { literal: 'cn-navigation-menu-list' }, { description: 'the navigation menu list' }),
+    simple(nav, 'NavigationMenuItem', { literal: 'cn-navigation-menu-item' }, { description: 'a navigation menu item' }),
+    simple(nav, 'NavigationMenuTrigger', { literal: 'cn-navigation-menu-trigger' }, {
+        description: 'a navigation menu trigger',
+        slotSpecs: { Icon: { literal: 'cn-navigation-menu-trigger-icon' } },
+    }),
+    simple(nav, 'NavigationMenuContent', {
+        literal: 'cn-navigation-menu-content',
+        add: 'absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0',
+    }, { description: 'a navigation menu panel' }),
+    simple(nav, 'NavigationMenuLink', { literal: 'cn-navigation-menu-link' }, {
+        description: 'a navigation menu link',
+        owner: 'RzAsChildComponent<NavigationMenuLink.Slots>',
+    }),
+];

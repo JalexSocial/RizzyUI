@@ -3934,7 +3934,7 @@ RizzyUI.NavigationMenuContent.SlotTypes: Base=0
 RizzyUI.NavigationMenuItem.SlotTypes: Base=0
 RizzyUI.NavigationMenuLink.SlotTypes: Base=0
 RizzyUI.NavigationMenuList.SlotTypes: Base=0
-RizzyUI.NavigationMenuTrigger.SlotTypes: Base=0
+RizzyUI.NavigationMenuTrigger.SlotTypes: Base=0, Icon=1
 RizzyUI.NumberTickerDirection: Up=0, Down=1
 RizzyUI.Orientation: Horizontal=0, Vertical=1
 RizzyUI.OriginPoint: OriginCenter=0, OriginTop=1, OriginTopRight=2, OriginRight=3, OriginBottomRight=4, OriginBottom=5, OriginBottomLeft=6, OriginLeft=7, OriginTopLeft=8

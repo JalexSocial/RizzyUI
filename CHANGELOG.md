@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Navigation menu** generated from shadcn/ui in every style, as shadcn's menu without a viewport (the root carries `data-viewport="false"`): each panel opens under its trigger. The trigger's chevron is a new `Icon` slot.
 - **Command** generated from shadcn/ui in every style. `CommandInput` frames its search icon and input in an input group, as shadcn does, with new `Group` and `Addon` slots; group headings carry `cmdk-group-heading`. `RzCommandDialog` sits a third of the way down the screen, as in shadcn, and its `Command` slot is empty by default.
 - **Context menu** and **Menubar** generated from shadcn/ui in every style. Context menu check and radio indicators sit on the right, as in shadcn v4 and the dropdown menu; menubar indicators stay on the left. An unchecked menubar item hides its indicator rather than making it transparent.
 - **Slider** generated from shadcn/ui in every style; its track, range and thumbs carry `data-orientation`, as Radix's do.

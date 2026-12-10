@@ -4561,5 +4561,107 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzNavigationMenu",
+    "type": "RizzyUI.RzNavigationMenu",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzNavigationMenu+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuList",
+    "type": "RizzyUI.NavigationMenuList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuItem",
+    "type": "RizzyUI.NavigationMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuTrigger",
+    "type": "RizzyUI.NavigationMenuTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-trigger"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-navigation-menu-trigger-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuContent",
+    "type": "RizzyUI.NavigationMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-content"
+        ],
+        "extra": "absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuLink",
+    "type": "RizzyUI.NavigationMenuLink",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuLink+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-link"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]
