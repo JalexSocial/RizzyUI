@@ -139,13 +139,31 @@ export default function rzNavigationMenu() {
       }
     },
 
+    // Runs callback once el's exit animation ends. Hiding on animationend, before the next paint, keeps an element
+    // that finished animating from showing again at full opacity for a frame; the timer covers an element with no
+    // animation (or a reduced-motion setting that removes it).
+    _afterExit(el, callback) {
+      let finished = false;
+      const onEnd = (e) => {
+        if (e.target === el) finish();
+      };
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        el.removeEventListener?.('animationend', onEnd);
+        callback();
+      };
+      el.addEventListener?.('animationend', onEnd);
+      setTimeout(finish, 350);
+    },
+
     // Hides a panel once its closing animation ends, unless it was opened again in the meantime.
     _hideLater(content, id) {
-      setTimeout(() => {
+      this._afterExit(content, () => {
         if (this.open && this.activeItemId === id) return;
         content.style.display = 'none';
         this._returnHome(content);
-      }, 150);
+      });
     },
 
     _sizeViewport(content) {
@@ -167,9 +185,9 @@ export default function rzNavigationMenu() {
       const viewport = this.viewport;
       if (!viewport) return;
       viewport.dataset.state = 'closed';
-      setTimeout(() => {
+      this._afterExit(viewport, () => {
         if (!this.open) viewport.hidden = true;
-      }, 150);
+      });
     },
 
     _placeIndicator(control) {
@@ -187,9 +205,9 @@ export default function rzNavigationMenu() {
       const indicator = this.indicator;
       if (!indicator) return;
       indicator.dataset.state = 'hidden';
-      setTimeout(() => {
+      this._afterExit(indicator, () => {
         if (!this.open) indicator.hidden = true;
-      }, 150);
+      });
     },
 
     // In viewport mode the open panel sits after the list, so Tab is routed by hand: from an open trigger into its
