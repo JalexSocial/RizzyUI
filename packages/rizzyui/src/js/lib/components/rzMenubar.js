@@ -34,6 +34,9 @@ export default function rzMenubar() {
         // dialog: the menus are teleported to <body>, outside the dialog's trap.
         menuTrapActive: false,
         _unregisterLayer: null,
+        onDocumentPointerDown: null,
+        onWindowBlur: null,
+        onDocumentFocusIn: null,
 
         /**
          * The content of this menubar's menu `value`. Menu content is teleported to <body>, and two
