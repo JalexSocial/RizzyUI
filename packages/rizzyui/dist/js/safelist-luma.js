@@ -1,1 +1,1 @@
-module.exports = ["rounded-t-4xl","rounded-b-4xl","ring-foreground/5","dark:ring-foreground/10","*:[img:first-child]:rounded-t-4xl","*:[img:last-child]:rounded-b-4xl"];
+module.exports = ["rounded-t-4xl","rounded-b-4xl","ring-foreground/5","dark:size-2.5","dark:ring-foreground/10","*:[img:first-child]:rounded-t-4xl","*:[img:last-child]:rounded-b-4xl"];

@@ -23,6 +23,7 @@ public class DescriptorParityTests
     private sealed record Entry(
         string Property,
         string Type,
+        string[] TypeArguments,
         string SlotsType,
         Dictionary<string, string> Setup,
         Dictionary<string, Expectation?> Slots,
@@ -59,6 +60,8 @@ public class DescriptorParityTests
     {
         var entry = Manifest.Value[property];
         var componentType = FindType(entry.Type);
+        if (entry.TypeArguments.Length > 0)
+            componentType = componentType.MakeGenericType([.. entry.TypeArguments.Select(name => Type.GetType(name, throwOnError: true)!)]);
         var slotsType = FindType(entry.SlotsType);
         var component = Activator.CreateInstance(componentType)!;
 

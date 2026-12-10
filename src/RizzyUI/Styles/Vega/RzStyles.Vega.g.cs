@@ -41,6 +41,13 @@ public static partial class RzStyles
         theme.RzKbd = RzKbd.DefaultDescriptor;
         theme.RzKbdGroup = RzKbdGroup.DefaultDescriptor;
         theme.Label = Label.DefaultDescriptor;
+        theme.RzInput = FormInputStyles.DefaultDescriptor;
+        theme.RzInputTextArea = RzInputTextArea.DefaultDescriptor;
+        theme.RzNativeSelect = RzNativeSelectStyles.DefaultDescriptor;
+        theme.RzCheckbox = RzInputCheckbox.DefaultDescriptor;
+        theme.RzSwitch = RzSwitchStyles.DefaultDescriptor;
+        theme.RzRadioGroup = RzRadioGroupStyles.DefaultDescriptor;
+        theme.RadioGroupItemIndicator = RadioGroupItemIndicator.DefaultDescriptor;
 
         VegaExtras(theme);
     }

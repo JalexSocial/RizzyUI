@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 
@@ -23,7 +23,7 @@ public class RzInputTextAreaTests : BunitAlbaContext, IClassFixture<WebAppFixtur
 
         var textarea = cut.Find("textarea[data-slot='textarea']");
         Assert.Equal("Type here", textarea.GetAttribute("placeholder"));
-        Assert.Contains("resize-none", textarea.ClassList);
+        Assert.Contains("field-sizing-content", textarea.ClassList);
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public class RzInputTextAreaTests : BunitAlbaContext, IClassFixture<WebAppFixtur
             .AddChildContent<global::RizzyUI.RzInputTextArea>(tp => tp.Add(p => p.For, () => model.Value)));
 
         var classes = cut.Find("textarea[data-slot='textarea']").ClassList;
-        foreach (var expected in new[] { "border", "border-input", "rounded-md", "px-3", "py-2", "w-full", "focus-visible:ring-[3px]", "dark:bg-input/30", "min-h-16" })
+        foreach (var expected in new[] { "border", "border-input", "rounded-md", "px-2.5", "py-2", "w-full", "focus-visible:ring-3", "dark:bg-input/30", "min-h-16" })
             Assert.Contains(expected, classes);
         Assert.DoesNotContain("h-9", classes);
     }

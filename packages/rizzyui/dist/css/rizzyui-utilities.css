@@ -7,6 +7,10 @@
  * State variants from the shadcn package's tailwind.css (MIT), so component classes can be written as shadcn
  * writes them: data-open: matches data-state="open" (Radix, and RizzyUI's Alpine components) or a data-open
  * attribute, and the same for closed, checked, unchecked, active, disabled, selected and the orientations.
+ * RizzyUI adds native inputs: data-checked: and data-unchecked: also match a checkbox or radio input by its
+ * :checked state, and the elements after it (a switch thumb, a check mark, a radio circle), and data-disabled:
+ * matches a disabled input. So RizzyUI's checkbox, switch and radio, which are native inputs, take shadcn/ui's
+ * classes unchanged and need no script.
  */
 @custom-variant data-open {
   &:where([data-state="open"]),
@@ -24,14 +28,18 @@
 
 @custom-variant data-checked {
   &:where([data-state="checked"]),
-  &:where([data-checked]:not([data-checked="false"])) {
+  &:where([data-checked]:not([data-checked="false"])),
+  &:where(input:checked),
+  &:where(input:checked ~ *) {
     @slot;
   }
 }
 
 @custom-variant data-unchecked {
   &:where([data-state="unchecked"]),
-  &:where([data-unchecked]:not([data-unchecked="false"])) {
+  &:where([data-unchecked]:not([data-unchecked="false"])),
+  &:where(input:is([type="checkbox"], [type="radio"]):not(:checked)),
+  &:where(input:is([type="checkbox"], [type="radio"]):not(:checked) ~ *) {
     @slot;
   }
 }
@@ -44,7 +52,8 @@
 
 @custom-variant data-disabled {
   &:where([data-disabled="true"]),
-  &:where([data-disabled]:not([data-disabled="false"])) {
+  &:where([data-disabled]:not([data-disabled="false"])),
+  &:where(input:disabled) {
     @slot;
   }
 }

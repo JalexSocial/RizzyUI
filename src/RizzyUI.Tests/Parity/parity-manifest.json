@@ -2,6 +2,7 @@
   {
     "property": "RzAlert",
     "type": "RizzyUI.RzAlert",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzAlert+Slots",
     "setup": {},
     "slots": {
@@ -129,6 +130,7 @@
   {
     "property": "AlertTitle",
     "type": "RizzyUI.AlertTitle",
+    "typeArguments": [],
     "slotsType": "RizzyUI.AlertTitle+Slots",
     "setup": {},
     "slots": {
@@ -144,6 +146,7 @@
   {
     "property": "AlertDescription",
     "type": "RizzyUI.AlertDescription",
+    "typeArguments": [],
     "slotsType": "RizzyUI.AlertDescription+Slots",
     "setup": {},
     "slots": {
@@ -159,6 +162,7 @@
   {
     "property": "RzButton",
     "type": "RizzyUI.RzButton",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzButton+Slots",
     "setup": {},
     "slots": {
@@ -431,6 +435,7 @@
   {
     "property": "RzBadge",
     "type": "RizzyUI.RzBadge",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzBadge+Slots",
     "setup": {},
     "slots": {
@@ -557,6 +562,7 @@
   {
     "property": "RzCard",
     "type": "RizzyUI.RzCard",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzCard+Slots",
     "setup": {},
     "slots": {
@@ -572,6 +578,7 @@
   {
     "property": "CardHeader",
     "type": "RizzyUI.CardHeader",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardHeader+Slots",
     "setup": {},
     "slots": {
@@ -587,6 +594,7 @@
   {
     "property": "CardTitle",
     "type": "RizzyUI.CardTitle",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardTitle+Slots",
     "setup": {},
     "slots": {
@@ -602,6 +610,7 @@
   {
     "property": "CardDescription",
     "type": "RizzyUI.CardDescription",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardDescription+Slots",
     "setup": {},
     "slots": {
@@ -617,6 +626,7 @@
   {
     "property": "CardAction",
     "type": "RizzyUI.CardAction",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardAction+Slots",
     "setup": {},
     "slots": {
@@ -632,6 +642,7 @@
   {
     "property": "CardContent",
     "type": "RizzyUI.CardContent",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardContent+Slots",
     "setup": {},
     "slots": {
@@ -647,6 +658,7 @@
   {
     "property": "CardFooter",
     "type": "RizzyUI.CardFooter",
+    "typeArguments": [],
     "slotsType": "RizzyUI.CardFooter+Slots",
     "setup": {},
     "slots": {
@@ -662,6 +674,7 @@
   {
     "property": "RzSkeleton",
     "type": "RizzyUI.RzSkeleton",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzSkeleton+Slots",
     "setup": {},
     "slots": {
@@ -677,6 +690,7 @@
   {
     "property": "RzKbd",
     "type": "RizzyUI.RzKbd",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzKbd+Slots",
     "setup": {},
     "slots": {
@@ -692,6 +706,7 @@
   {
     "property": "RzKbdGroup",
     "type": "RizzyUI.RzKbdGroup",
+    "typeArguments": [],
     "slotsType": "RizzyUI.RzKbdGroup+Slots",
     "setup": {},
     "slots": {
@@ -707,6 +722,7 @@
   {
     "property": "Label",
     "type": "RizzyUI.Label",
+    "typeArguments": [],
     "slotsType": "RizzyUI.Label+Slots",
     "setup": {},
     "slots": {
@@ -715,6 +731,181 @@
           "cn-label"
         ],
         "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputText",
+    "type": "RizzyUI.RzInputText",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputText+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputTextArea",
+    "type": "RizzyUI.RzInputTextArea",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputTextArea+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-textarea"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzNativeSelect",
+    "type": "RizzyUI.RzNativeSelect`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzNativeSelectSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-native-select-wrapper"
+        ],
+        "extra": ""
+      },
+      "Select": {
+        "keys": [
+          "cn-native-select"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-native-select-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCheckbox",
+    "type": "RizzyUI.RzInputCheckbox",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputCheckbox+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-checkbox"
+        ],
+        "extra": "appearance-none cursor-pointer"
+      },
+      "Wrapper": {
+        "keys": [],
+        "extra": "peer relative inline-flex shrink-0 align-middle"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-checkbox-indicator"
+        ],
+        "extra": "pointer-events-none absolute inset-0 text-primary-foreground invisible data-checked:visible peer-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzSwitch",
+    "type": "RizzyUI.RzSwitch",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzSwitchSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "group/switch relative inline-flex shrink-0 items-center align-middle"
+      },
+      "Input": {
+        "keys": [
+          "cn-switch"
+        ],
+        "extra": "appearance-none cursor-pointer"
+      },
+      "Thumb": {
+        "keys": [
+          "cn-switch-thumb"
+        ],
+        "extra": "absolute top-1/2 left-px -translate-y-1/2 peer-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzRadioGroup",
+    "type": "RizzyUI.RzRadioGroup`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzRadioGroupSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-radio-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "flex flex-row flex-wrap"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RadioGroupItemIndicator",
+    "type": "RizzyUI.RadioGroupItemIndicator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RadioGroupItemIndicator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-radio-group-item"
+        ],
+        "extra": "items-center justify-center group-has-[input:focus-visible]:border-ring group-has-[input:focus-visible]:ring-3 group-has-[input:focus-visible]:ring-ring/50"
+      },
+      "Dot": {
+        "keys": [
+          "cn-radio-group-indicator-icon"
+        ],
+        "extra": "pointer-events-none invisible group-has-[input:checked]:visible"
+      },
+      "CustomContentWrapper": {
+        "keys": [],
+        "extra": "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100"
       }
     },
     "variants": []

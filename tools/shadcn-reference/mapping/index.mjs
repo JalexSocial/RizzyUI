@@ -22,5 +22,7 @@ import alert from './alert.mjs';
 import badge from './badge.mjs';
 import card from './card.mjs';
 import display from './display.mjs';
+import inputs from './inputs.mjs';
+import toggles, { radio } from './toggles.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio];

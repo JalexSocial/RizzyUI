@@ -8,30 +8,7 @@ public static partial class RzStyles
     // square corners from the theme's radius. RzStyles.Lyra.g.cs calls this after the generated ones.
     static partial void LyraExtras(RzTheme theme)
     {
-
         theme.Radius = "0";
-
-        const string input = "h-8 px-2.5 text-xs md:text-xs shadow-none transition-colors file:h-6 file:text-xs focus-visible:ring-1 aria-invalid:ring-1 disabled:bg-input/50 dark:disabled:bg-input/80";
-        theme.RzInput = new(extends: theme.RzInput, @base: input);
-
-
-        theme.RzInputTextArea = new(
-            extends: theme.RzInputTextArea,
-            @base: "px-2.5 py-2 text-xs md:text-xs shadow-none transition-colors focus-visible:ring-1 aria-invalid:ring-1 disabled:bg-input/50 dark:disabled:bg-input/80");
-        theme.RzNativeSelect = new(
-            extends: theme.RzNativeSelect,
-            slots: new()
-            {
-                [s => s.Select] = "h-8 py-1 pr-8 pl-2.5 text-xs shadow-none transition-colors focus-visible:ring-1 aria-invalid:ring-1",
-                [s => s.Icon] = "right-2.5"
-            });
-        theme.RzSwitch = new(
-            extends: theme.RzSwitch,
-            slots: new()
-            {
-                [s => s.Track] = "shadow-none focus-visible:ring-1",
-                [s => s.Thumb] = "shadow-none"
-            });
 
         theme.RzProgress = new(extends: theme.RzProgress, @base: "h-1 rounded-none");
 

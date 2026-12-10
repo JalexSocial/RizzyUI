@@ -1,19 +1,18 @@
-
-@namespace RizzyUI
+﻿@namespace RizzyUI
 @inherits InputBase<bool, RzSwitchSlots>
 
-<HtmlElement Element="@EffectiveElement" data-slot="switch" @attributes="AdditionalAttributes" id="@($"{Id}-wrapper")" class="@SlotClasses.GetBase()">
+<HtmlElement Element="@EffectiveElement" data-slot="@RzSwitchSlotNames.NameOf(RzSwitchSlotTypes.Base)" data-size="@DataSize" @attributes="AdditionalAttributes" id="@($"{Id}-wrapper")" class="@SlotClasses.GetBase()">
     <InputCheckbox
         ValueExpression="@For"
         Value="@Value"
         DisplayName="@DisplayName"
         @attributes="InputAttributes"
         class="@SlotClasses.GetInput()"
+        data-slot="@RzSwitchSlotNames.NameOf(RzSwitchSlotTypes.Input)"
+        data-size="@DataSize"
         id="@Id"
         role="switch"
         aria-label="@AriaLabel"
     />
-    <label for="@Id" class="@SlotClasses.GetTrack()">
-        <span class="@SlotClasses.GetThumb()"></span>
-    </label>
+    <span class="@SlotClasses.GetThumb()" aria-hidden="true" data-slot="@RzSwitchSlotNames.NameOf(RzSwitchSlotTypes.Thumb)"></span>
 </HtmlElement>

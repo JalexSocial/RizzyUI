@@ -1,1 +1,1 @@
-module.exports = ["ring-foreground/5","[--card-spacing:--spacing(8)]","data-[size=sm]:[--card-spacing:--spacing(5)]","*:[img:first-child]:rounded-none","*:[img:last-child]:rounded-none"];
+module.exports = ["ring-foreground/5","[--card-spacing:--spacing(8)]","aria-invalid:aria-checked:border-foreground","data-[size=sm]:[--card-spacing:--spacing(5)]","data-checked:border-foreground","group-has-[:focus-visible]/field-label:data-checked:border-foreground","*:[img:first-child]:rounded-none","*:[img:last-child]:rounded-none"];

@@ -282,10 +282,14 @@ const manifest = mapping.filter(entry => !entry.skipParity).map(entry => {
             slots: Object.fromEntries(Object.entries(slotSpecs(entry, value)).map(([slot, spec]) => [slot, expectation(spec)])),
         }])),
     }));
+    // The test renders the descriptor with an instance of the component; parity names it when the descriptor's
+    // owner is a styles class, or the theme property to check when another one derives from this.
+    const parity = entry.parity ?? {};
     return {
-        property: entry.property,
-        type: entry.clrType ?? `RizzyUI.${entry.type}`,
-        slotsType: entry.clrSlotsType ?? `RizzyUI.${entry.slots.replace(/\./g, '+')}`,
+        property: parity.property ?? entry.property,
+        type: parity.type ?? `RizzyUI.${entry.type}`,
+        typeArguments: parity.typeArguments ?? [],
+        slotsType: parity.slotsType ?? `RizzyUI.${entry.slots.replace(/\./g, '+')}`,
         setup: stringValues(entry.paritySetup ?? {}),
         slots,
         variants,

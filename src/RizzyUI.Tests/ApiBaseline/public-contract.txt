@@ -2736,6 +2736,7 @@ RizzyUI.RzNativeSelect<TValue>
   For: System.Linq.Expressions.Expression<System.Func<TValue>> [EditorRequired]
   Id: System.String
   LoadStrategy: System.String
+  Size: RizzyUI.Size
   Value: TValue
   ValueChanged: Microsoft.AspNetCore.Components.EventCallback<TValue>
 RizzyUI.RzNavigationMenu
@@ -3024,6 +3025,7 @@ RizzyUI.RzSwitch
   For: System.Linq.Expressions.Expression<System.Func<System.Boolean>> [EditorRequired]
   Id: System.String
   LoadStrategy: System.String
+  Size: RizzyUI.Size
   Value: System.Boolean
 RizzyUI.RzTable
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
@@ -3967,7 +3969,7 @@ RizzyUI.RzHeading.SlotTypes: Base=0
 RizzyUI.RzHighlighter.SlotTypes: Base=0, Content=1
 RizzyUI.RzHoverCard.SlotTypes: Base=0
 RizzyUI.RzIndicator.SlotTypes: Base=0
-RizzyUI.RzInputCheckbox.SlotTypes: Base=0
+RizzyUI.RzInputCheckbox.SlotTypes: Base=0, Indicator=1, Wrapper=2
 RizzyUI.RzInputColor.SlotTypes: Base=0, Input=1, InputGroup=2, Thumbnail=3, ThumbnailContainer=4
 RizzyUI.RzInputGroup.SlotTypes: Base=0
 RizzyUI.RzInputNumberSlotTypes: Base=0
@@ -4009,7 +4011,7 @@ RizzyUI.RzSkeleton.SlotTypes: Base=0
 RizzyUI.RzSlider.SlotTypes: Base=0, Input=1, Range=2, Thumb=3, Track=4
 RizzyUI.RzSpinner.SlotTypes: Base=0
 RizzyUI.RzSteps.SlotTypes: Base=0, Caption=1, CircleCompleted=2, CircleCompletedIcon=3, CircleCompletedSrText=4, CircleDefault=5, CircleDefaultIcon=6, Label=7, StepContentContainer=8, StepItem=9
-RizzyUI.RzSwitchSlotTypes: Base=0, Input=1, Thumb=2, Track=3
+RizzyUI.RzSwitchSlotTypes: Base=0, Input=1, Thumb=2
 RizzyUI.RzTableSlotTypes: Base=0, Table=1
 RizzyUI.RzTabs.SlotTypes: Base=0
 RizzyUI.RzToastProviderSlotTypes: ActionButton=0, ActionContainer=1, Base=2, CloseButton=3, CloseButtonIcon=4, ContentContainer=5, Description=6, IconContainer=7, IconPulse=8, InnerContainer=9, LoadingIndicator=10, ProgressIndicator=11, ProgressTrack=12, SrOnly=13, Stack=14, Title=15, Toast=16, Viewport=17

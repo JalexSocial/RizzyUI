@@ -1,11 +1,11 @@
-
+﻿
 @namespace RizzyUI
 @typeparam TValue
 @using Blazicons
 @using Rizzy.Components
 @inherits InputBase<TValue, RzNativeSelectSlots>
 
-<HtmlElement Element="@EffectiveElement" @attributes="AdditionalAttributes" id="@($"{Id}-wrapper")" class="@SlotClasses.GetBase()">
+<HtmlElement Element="@EffectiveElement" @attributes="AdditionalAttributes" id="@($"{Id}-wrapper")" data-slot="native-select-wrapper" data-size="@DataSize" class="@SlotClasses.GetBase()">
     <InputSelect TValue="TValue"
                  Value="@Value"
                  ValueChanged="@ValueChanged"
@@ -13,7 +13,8 @@
                  @attributes="SanitizedInputAttributes"
                  class="@SlotClasses.GetSelect()"
                  id="@Id"
-                 data-slot="native-select">
+                 data-slot="native-select"
+                 data-size="@DataSize">
         @ChildContent
     </InputSelect>
     <Blazicon Svg="@Lucide.ChevronDown" class="@SlotClasses.GetIcon()" aria-hidden="true" data-slot="native-select-icon" />

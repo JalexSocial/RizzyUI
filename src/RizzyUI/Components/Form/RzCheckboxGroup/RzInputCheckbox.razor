@@ -1,13 +1,18 @@
-
-@namespace RizzyUI
+﻿@namespace RizzyUI
+@using Blazicons
 @inherits InputBase<bool, RzInputCheckbox.Slots>
 
-<InputCheckbox
-    @ref="_elem"
-    ValueExpression="@For"
-    Value="@Value"
-    DisplayName="@DisplayName"
-    data-slot="@RzInputCheckbox.SlotNames.NameOf(SlotTypes.Base)" @attributes="InputAttributes"
-    class="@SlotClasses.GetBase()"
-    id="@Id"
-/>
+<span class="@SlotClasses.GetWrapper()" data-slot="@RzInputCheckbox.SlotNames.NameOf(SlotTypes.Wrapper)">
+    <InputCheckbox
+        @ref="_elem"
+        ValueExpression="@For"
+        Value="@Value"
+        DisplayName="@DisplayName"
+        data-slot="@RzInputCheckbox.SlotNames.NameOf(SlotTypes.Base)" @attributes="InputAttributes"
+        class="@SlotClasses.GetBase()"
+        id="@Id"
+    />
+    <span class="@SlotClasses.GetIndicator()" aria-hidden="true" data-slot="@RzInputCheckbox.SlotNames.NameOf(SlotTypes.Indicator)">
+        <Blazicon Svg="Lucide.Check" />
+    </span>
+</span>
