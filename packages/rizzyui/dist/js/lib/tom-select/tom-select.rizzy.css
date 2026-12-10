@@ -77,15 +77,6 @@
     @apply cursor-pointer;
 }
 
-/* A single combobox marks its selected option with a check, where shadcn puts the item indicator. */
-.ts-wrapper.single .ts-dropdown .option.selected::after {
-    @apply pointer-events-none absolute right-2 size-4;
-    content: "";
-    background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
-}
-
 .ts-dropdown .option[data-disabled] {
     @apply pointer-events-none opacity-50;
 }
@@ -95,21 +86,10 @@
     @apply bg-primary/20 rounded-xs text-foreground font-semibold;
 }
 
-/* --- Grouping (Optgroups) --- */
-.ts-dropdown .optgroup-header {
-    @apply text-muted-foreground px-2 py-1.5 text-xs;
-}
-.ts-dropdown .optgroup .option {
-    @apply pl-6;
-}
-.ts-dropdown .optgroup:not(:first-child) {
-    @apply border-t border-border mt-1 pt-1;
-}
+/* --- Groups, their separators and headings, and the no-results message take the RzCombobox Separator, Label
+   and Empty slots (rzCombobox renders them) --- */
 
-/* --- Special States: No Results & Create --- */
-.ts-dropdown .no-results {
-    @apply text-muted-foreground w-full py-2 text-center text-sm;
-}
+/* --- Special States: Create --- */
 
 .ts-dropdown .create {
     @apply text-muted-foreground cursor-pointer px-2 py-1.5 text-sm;
@@ -119,14 +99,13 @@
     @apply bg-accent text-accent-foreground rounded-sm;
 }
 
-/* --- Plugin: Remove Button (The 'x' on items) --- */
+/* --- Plugin: Remove Button: the chip's X takes the RzCombobox ChipRemove slot --- */
 .ts-wrapper.plugin-remove_button .item {
     @apply pr-0;
 }
 
 .ts-wrapper.plugin-remove_button .item .remove {
-    @apply flex size-5 cursor-pointer items-center justify-center rounded-sm opacity-50 transition-opacity hover:opacity-100;
-    font-size: 1em;
+    @apply cursor-pointer;
 }
 
 /* --- Plugin: Clear Button (The 'x' on the main input) --- */
@@ -171,15 +150,7 @@
     right: 2.25rem;
 }
 
-/* --- Caret / Chevron (Single Select) --- */
-.ts-wrapper.single .ts-control::after {
-    @apply pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50;
-    content: "";
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-chevron-down'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-}
+/* The chevron of a single combobox is the RzCombobox Trigger slot, after Tom Select's wrapper. */
 
 /* --- Accessibility Utility --- */
 .ts-hidden-accessible {

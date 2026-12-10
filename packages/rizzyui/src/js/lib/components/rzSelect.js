@@ -40,6 +40,9 @@ export default function rzSelect() {
         side: 'bottom',
         // An object, so Alpine applies it with style.setProperty, which a CSP allows.
         contentStyle: {},
+        canScrollUp: false,
+        canScrollDown: false,
+        _scrollTimer: null,
         // The select's root. Methods run from handlers on child elements, where Alpine's $el is that element.
         _root: null,
         _trigger: null,
@@ -138,6 +141,7 @@ export default function rzSelect() {
             // Placed before an option is highlighted: highlighting scrolls the option into view.
             await this.updatePosition();
             this.startAutoUpdate();
+            this.updateScrollButtons();
 
             this._active?.destroy();
             this._active = createActiveDescendant(this._trigger, this.getEnabledItems(), {
@@ -162,6 +166,9 @@ export default function rzSelect() {
         },
 
         teardown() {
+            this.stopScrolling();
+            this.canScrollUp = false;
+            this.canScrollDown = false;
             this.teardownAutoUpdate();
             this.unregisterLayer();
             for (const item of this.getItems()) item.removeAttribute('data-highlighted');
@@ -173,6 +180,44 @@ export default function rzSelect() {
         },
 
         // Moves the highlight (data-highlighted, aria-activedescendant) to an option.
+        // Shows the scroll buttons at the ends of a list that can scroll further that way, as Radix's select does.
+        updateScrollButtons() {
+            const content = this._content;
+            if (!content || !this.open) return;
+            const max = content.scrollHeight - content.clientHeight;
+            this.canScrollUp = content.scrollTop > 0;
+            this.canScrollDown = Math.ceil(content.scrollTop) < max - 1;
+            if (!this.canScrollUp && !this.canScrollDown) this.stopScrolling();
+        },
+
+        startScrollUp() {
+            this.startScrolling(-1);
+        },
+
+        startScrollDown() {
+            this.startScrolling(1);
+        },
+
+        // Scrolls the list by about an item every 50 ms while the pointer stays on a scroll button.
+        startScrolling(direction) {
+            this.stopScrolling();
+            const content = this._content;
+            if (!content) return;
+            const step = this.getItems()[0]?.offsetHeight || 32;
+            this._scrollTimer = setInterval(() => {
+                content.scrollTop += direction * step;
+                this.updateScrollButtons();
+                if ((direction < 0 && !this.canScrollUp) || (direction > 0 && !this.canScrollDown)) this.stopScrolling();
+            }, 50);
+        },
+
+        stopScrolling() {
+            if (this._scrollTimer) {
+                clearInterval(this._scrollTimer);
+                this._scrollTimer = null;
+            }
+        },
+
         highlight(item) {
             if (!this._active) return;
             if (item) {

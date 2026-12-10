@@ -1,4 +1,4 @@
-
+﻿
 using RizzyUI.Variants;
 
 namespace RizzyUI;
@@ -50,6 +50,34 @@ public sealed partial class RzComboboxSlots : ISlots
     /// <summary>An option in the dropdown (Tom Select's <c>.option</c>).</summary>
     [Slot("combobox-item")]
     public string? Option { get; set; }
+
+    /// <summary>The check after the selected option in a single combobox.</summary>
+    [Slot("combobox-item-indicator")]
+    public string? ItemIndicator { get; set; }
+
+    /// <summary>A group's heading in the dropdown (Tom Select's <c>.optgroup-header</c>).</summary>
+    [Slot("combobox-label")]
+    public string? Label { get; set; }
+
+    /// <summary>The line between groups in the dropdown.</summary>
+    [Slot("combobox-separator")]
+    public string? Separator { get; set; }
+
+    /// <summary>The message the dropdown shows when nothing matches (Tom Select's <c>.no-results</c>).</summary>
+    [Slot("combobox-empty")]
+    public string? Empty { get; set; }
+
+    /// <summary>The button that removes a chip (the <c>remove_button</c> plugin's <c>.remove</c>).</summary>
+    [Slot("combobox-chip-remove")]
+    public string? ChipRemove { get; set; }
+
+    /// <summary>The chevron at the end of a single combobox's control.</summary>
+    [Slot("combobox-trigger")]
+    public string? Trigger { get; set; }
+
+    /// <summary>The chevron's icon.</summary>
+    [Slot("combobox-trigger-icon")]
+    public string? TriggerIcon { get; set; }
 }
 
 /// <summary>

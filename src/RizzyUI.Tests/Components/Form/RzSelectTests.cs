@@ -32,6 +32,23 @@ public class RzSelectTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     private static IDocumentFragment ListOf(IRenderedComponent<RzSelect> cut) => ((IHtmlTemplateElement)cut.Find("template")).Content;
 
     [Fact]
+    public void List_HasScrollButtonsShownOnlyWhenItCanScroll()
+    {
+        var list = ListOf(RenderSelect());
+
+        var up = list.QuerySelector("[data-slot='select-scroll-up-button']")!;
+        var down = list.QuerySelector("[data-slot='select-scroll-down-button']")!;
+        Assert.Equal("canScrollUp", up.GetAttribute("x-show"));
+        Assert.Equal("canScrollDown", down.GetAttribute("x-show"));
+        // Pointer-only, as in Radix: the keyboard scrolls the list by moving the highlight.
+        Assert.Equal("true", up.GetAttribute("aria-hidden"));
+        Assert.Equal("startScrollDown", down.GetAttribute("x-on:pointerenter"));
+        Assert.Contains("sticky", up.ClassList);
+        Assert.Contains("bottom-0", down.ClassList);
+        Assert.Equal("updateScrollButtons", list.QuerySelector("[data-slot='select-content']")!.GetAttribute("x-on:scroll"));
+    }
+
+    [Fact]
     public void Root_IsTheRzSelectStateRoot()
     {
         var cut = RenderSelect("banana");

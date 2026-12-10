@@ -574,6 +574,11 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<SidebarMenuSub.Slots>, SidebarMenuSub.Slots> SidebarMenuSub { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SidebarRail"/> component. </summary>
     public virtual TvDescriptor<RzComponent<SidebarRail.Slots>, SidebarRail.Slots> SidebarRail { get; set; }
+    /// <summary>
+    /// Gets or sets the classes the <see cref="RizzyUI.SidebarInput"/> adds to <see cref="RzInput"/>: its base classes
+    /// are added after the input's. Each style sets its own; <see cref="SidebarInput"/> follows it.
+    /// </summary>
+    public virtual TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots> SidebarInputAdditions { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SidebarSeparator"/> component. </summary>
     public virtual TvDescriptor<RzComponent<SidebarSeparator.Slots>, SidebarSeparator.Slots> SidebarSeparator { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SidebarTrigger"/> component. </summary>

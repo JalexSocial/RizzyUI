@@ -93,6 +93,32 @@ export default function rzCombobox() {
                 render.item = (data, escape) => createAlpineRow(this.$refs.itemTemplate, data);
             }
 
+            // The theme's classes for the parts Tom Select renders from templates: a group's separator and
+            // heading, the no-results message and, after a plain option's text, the check a selected option shows.
+            const { indicatorClass, labelClass, separatorClass, emptyClass, emptyText, removeClass } = this.$el.dataset;
+            const checkIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+            const removeIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+            render.optgroup = (data) => {
+                const group = document.createElement('div');
+                group.className = 'optgroup';
+                const separator = document.createElement('div');
+                separator.className = separatorClass ?? '';
+                separator.setAttribute('aria-hidden', 'true');
+                separator.dataset.slot = 'combobox-separator';
+                group.append(separator, data.options);
+                return group;
+            };
+            render.optgroup_header = function (data, escape) {
+                return `<div class="optgroup-header ${labelClass ?? ''}" data-slot="combobox-label">${escape(data[this.settings.optgroupLabelField])}</div>`;
+            };
+            render.no_results = (data, escape) =>
+                `<div class="no-results ${emptyClass ?? ''}" data-slot="combobox-empty">${escape(emptyText || 'No results found.')}</div>`;
+            if (!render.option) {
+                render.option = function (data, escape) {
+                    return `<div>${escape(data[this.settings.labelField])}<span class="${indicatorClass ?? ''}" data-slot="combobox-item-indicator">${checkIcon}</span></div>`;
+                };
+            }
+
             config.dataAttr = "data-item";
 
             // The theme's classes for the parts Tom Select renders, after Tom Select's own class names.
@@ -103,6 +129,18 @@ export default function rzCombobox() {
             config.dropdownContentClass = themed('ts-dropdown-content', listClass);
             config.optionClass = themed('option', optionClass);
             config.itemClass = themed('item', itemClass);
+
+            // A chip's remove button takes the theme's classes and an X icon, unless the app set its own.
+            if (Array.isArray(config.plugins)) {
+                config.plugins = config.plugins.map((plugin) => {
+                    const name = typeof plugin === 'string' ? plugin : plugin?.name;
+                    if (name !== 'remove_button') return plugin;
+                    const options = { ...(typeof plugin === 'object' ? plugin.options : null) };
+                    if (!options.className || options.className === 'remove') options.className = themed('remove', removeClass);
+                    if (!options.label || options.label === '&times;') options.label = removeIcon;
+                    return { name, options };
+                });
+            }
 
             const alpine = this;
 

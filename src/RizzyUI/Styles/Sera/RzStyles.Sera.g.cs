@@ -221,7 +221,8 @@ public static partial class RzStyles
             @base: "border-input bg-transparent data-checked:border-foreground aria-invalid:aria-checked:border-foreground aria-invalid:border-destructive focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:border-destructive/50 flex size-4.5 rounded-full border focus-visible:ring-2 aria-invalid:ring-2 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input group-has-[:focus-visible]/field-label:data-checked:border-foreground",
             slots: new()
             {
-                [s => s.Dot] = "bg-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                [s => s.Dot] = "bg-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                [s => s.CustomContentWrapper] = "flex size-4.5 items-center justify-center"
             });
 
         theme.RzTabs = new(
@@ -1560,9 +1561,16 @@ public static partial class RzStyles
             {
                 [s => s.Control] = "border-transparent border-b-input bg-transparent focus-within:border-b-ring has-aria-invalid:border-b-destructive dark:has-aria-invalid:border-b-destructive/50 flex min-h-10 flex-wrap items-center gap-1.5 rounded-none border bg-clip-padding px-0 py-1.5 text-sm transition-[color,border-color] has-data-[slot=combobox-chip]:px-0 relative w-full cursor-text in-[.single]:pr-8 in-[.multi]:has-[.item]:px-1.5",
                 [s => s.Chip] = "bg-muted text-foreground flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-none px-2 text-xs font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0",
-                [s => s.Dropdown] = "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5 absolute top-[calc(100%+4px)] left-0 z-50 w-full",
+                [s => s.Dropdown] = "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 *:data-[slot=input-group]:bg-transparent *:data-[slot=input-group]:border-b-input max-h-72 min-w-36 overflow-hidden rounded-none shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-transparent *:data-[slot=input-group]:focus-within:border-transparent *:data-[slot=input-group]:px-2.5 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 absolute top-[calc(100%+4px)] left-0 z-50 w-full",
                 [s => s.List] = "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto p-1.5 data-empty:p-0 max-h-72 overflow-y-auto overscroll-contain",
-                [s => s.Option] = "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2.5 rounded-none py-2 pr-8 pl-3 text-sm [&_svg:not([class*='size-'])]:size-3.5"
+                [s => s.Option] = "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2.5 rounded-none py-2 pr-8 pl-3 text-sm [&_svg:not([class*='size-'])]:size-3.5",
+                [s => s.ItemIndicator] = "pointer-events-none absolute right-2 flex size-4 items-center justify-center invisible in-[.selected]:visible",
+                [s => s.Label] = "px-3 py-2 text-xs uppercase tracking-wider font-semibold text-muted-foreground",
+                [s => s.Separator] = "bg-border/50 -mx-1.5 my-1.5 h-px",
+                [s => s.Empty] = "text-muted-foreground w-full justify-center py-2 text-center text-sm flex",
+                [s => s.ChipRemove] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 [&_svg:not([class*='size-'])]:size-3 -ml-1 opacity-50 hover:opacity-100",
+                [s => s.Trigger] = "[&_svg:not([class*='size-'])]:size-3.5",
+                [s => s.TriggerIcon] = "text-muted-foreground size-3.5"
             });
 
         theme.RzToastProvider = new(
@@ -1582,7 +1590,12 @@ public static partial class RzStyles
 
         theme.SelectContent = new(
             extends: SelectContent.StructureDescriptor,
-            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-none shadow-md ring-1 duration-100");
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-none shadow-md ring-1 duration-100",
+            slots: new()
+            {
+                [s => s.ScrollUpButton] = "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-3.5",
+                [s => s.ScrollDownButton] = "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-3.5"
+            });
 
         theme.SelectGroup = new(
             extends: SelectGroup.StructureDescriptor,
@@ -1628,6 +1641,13 @@ public static partial class RzStyles
         theme.DrawerDescription = new(
             extends: DrawerDescription.StructureDescriptor,
             @base: "text-muted-foreground text-sm leading-relaxed mt-0.5");
+
+        theme.RzChart = new(
+            extends: RzChart.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Tooltip] = "bg-popover text-popover-foreground ring-foreground/10 gap-1.5 px-2.5 py-1.5 text-xs shadow-sm ring-1"
+            });
 
         theme.RzDarkModeToggle = new(
             extends: RzDarkModeToggle.StructureDescriptor,
@@ -1740,6 +1760,10 @@ public static partial class RzStyles
             {
                 [s => s.CopyButton] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9"
             });
+
+        theme.SidebarInputAdditions = new(
+            extends: SidebarInput.AdditionsStructureDescriptor,
+            @base: "bg-transparent border-input h-8 w-full shadow-none");
 
         SeraExtras(theme);
     }

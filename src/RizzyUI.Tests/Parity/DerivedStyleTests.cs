@@ -1,4 +1,5 @@
 using Bunit;
+using RizzyUI.Variants;
 
 namespace RizzyUI.Tests.Parity;
 
@@ -47,6 +48,17 @@ public class DerivedStyleTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         var actual = Tokens(cut.Find("[data-slot=dark-mode-toggle]").GetAttribute("class"));
 
         Assert.Empty(Tokens(expected).Except(actual));
+    }
+
+    [Theory]
+    [MemberData(nameof(Styles))]
+    public void SidebarInput_IsTheStylesInputWithItsSidebarInputClasses(string style)
+    {
+        var theme = ShadcnReference.Theme(style);
+        var classes = Tokens(((ITvDescriptor)theme.SidebarInput).Slots.Values.Single());
+
+        Assert.Same(theme.RzInput, ((ITvDescriptor)theme.SidebarInput).Extends);
+        Assert.Empty(Tokens(ShadcnReference.Classes(style, "hook:cn-sidebar-input")).Except(classes));
     }
 
     [Theory]

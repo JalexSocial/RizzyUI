@@ -14,7 +14,7 @@ internal static partial class RzDirectiveRules
         ["DataTableSelectAllCheckbox"] = new(false, ["checked", "disabled"], []),
         ["DataTableSortIcon"] = new(true, [], []),
         ["DataTableSortToggle"] = new(false, ["aria-label", "data-sort-direction", "disabled"], []),
-        ["RzChart"] = new(false, [], ["canvas"]),
+        ["RzChart"] = new(false, [], ["canvas", "tooltip"]),
         ["RzConfetti"] = new(false, [], ["canvas"]),
         ["RzIndicator"] = new(true, ["aria-hidden"], []),
         ["ProgressIndicator"] = new(false, ["style"], []),

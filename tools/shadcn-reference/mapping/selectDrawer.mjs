@@ -25,10 +25,14 @@ export const selectMappings = [
         slotSpecs: { Icon: { literal: 'cn-select-trigger-icon' } },
     }),
     // transition-none: the script positions the panel; see DropdownMenuContent in menus.mjs.
-    simple(select, 'SelectContent', { literal: 'cn-select-content', add: 'transition-none' }, {
+    // scroll-py-6 keeps a highlighted item clear of the sticky scroll buttons when it scrolls into view.
+    simple(select, 'SelectContent', { literal: 'cn-select-content', add: 'transition-none scroll-py-6' }, {
         description: 'the select list',
         slotSpecs: {
             Viewport: { structure: 'data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)' },
+            // Inside the scrolling list, so they stick to its ends instead of being Radix's separate elements.
+            ScrollUpButton: { literal: 'cn-select-scroll-up-button', add: 'sticky top-0' },
+            ScrollDownButton: { literal: 'cn-select-scroll-down-button', add: 'sticky bottom-0' },
         },
     }),
     simple(select, 'SelectGroup', { literal: 'cn-select-group' }, { description: 'a select group' }),

@@ -315,6 +315,10 @@
   <data name="RzCombobox.DefaultPlaceholder" xml:space="preserve">
     <value>Selecteer optie</value>
   </data>
+  <data name="RzCombobox.NoResults" xml:space="preserve">
+  <value>Geen resultaten gevonden.</value>
+    <comment>Shown in RzCombobox's dropdown when no option matches the search</comment>
+</data>
   <data name="RzCalendar.DefaultAriaLabel" xml:space="preserve">
     <value>Kalender</value>
   </data>

@@ -387,6 +387,7 @@ public partial class RzTheme
         SidebarMenuItem = RizzyUI.SidebarMenuItem.DefaultDescriptor;
         SidebarMenuSub = RizzyUI.SidebarMenuSub.DefaultDescriptor;
         SidebarRail = RizzyUI.SidebarRail.DefaultDescriptor;
+        SidebarInputAdditions = RizzyUI.SidebarInput.AdditionsDefaultDescriptor;
         SidebarSeparator = RizzyUI.SidebarSeparator.DefaultDescriptor;
         SidebarTrigger = RizzyUI.SidebarTrigger.DefaultDescriptor;
         SidebarGroupAction = RizzyUI.SidebarGroupAction.DefaultDescriptor;

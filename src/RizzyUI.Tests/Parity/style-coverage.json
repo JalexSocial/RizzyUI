@@ -177,10 +177,10 @@
   },
   "chart": {
     "hooks": 1,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-chart-tooltip"
-    ]
+    ],
+    "unmapped": []
   },
   "checkbox": {
     "hooks": 2,
@@ -213,21 +213,20 @@
     "hooks": 13,
     "mapped": [
       "cn-combobox-chip",
+      "cn-combobox-chip-remove",
       "cn-combobox-chips",
       "cn-combobox-content",
-      "cn-combobox-item",
-      "cn-combobox-list"
-    ],
-    "unmapped": [
-      "cn-combobox-chip-remove",
       "cn-combobox-content-logical",
       "cn-combobox-empty",
+      "cn-combobox-item",
       "cn-combobox-item-indicator",
       "cn-combobox-label",
+      "cn-combobox-list",
       "cn-combobox-separator",
       "cn-combobox-trigger",
       "cn-combobox-trigger-icon"
-    ]
+    ],
+    "unmapped": []
   },
   "command": {
     "hooks": 12,
@@ -556,12 +555,11 @@
     "hooks": 4,
     "mapped": [
       "cn-radio-group",
+      "cn-radio-group-indicator",
       "cn-radio-group-indicator-icon",
       "cn-radio-group-item"
     ],
-    "unmapped": [
-      "cn-radio-group-indicator"
-    ]
+    "unmapped": []
   },
   "resizable": {
     "hooks": 1,
@@ -586,14 +584,13 @@
       "cn-select-item",
       "cn-select-item-indicator",
       "cn-select-label",
+      "cn-select-scroll-down-button",
+      "cn-select-scroll-up-button",
       "cn-select-separator",
       "cn-select-trigger",
       "cn-select-trigger-icon"
     ],
-    "unmapped": [
-      "cn-select-scroll-down-button",
-      "cn-select-scroll-up-button"
-    ]
+    "unmapped": []
   },
   "sheet": {
     "hooks": 7,
@@ -620,6 +617,7 @@
       "cn-sidebar-group-label",
       "cn-sidebar-header",
       "cn-sidebar-inner",
+      "cn-sidebar-input",
       "cn-sidebar-inset",
       "cn-sidebar-menu",
       "cn-sidebar-menu-action",
@@ -638,9 +636,7 @@
       "cn-sidebar-rail",
       "cn-sidebar-separator"
     ],
-    "unmapped": [
-      "cn-sidebar-input"
-    ]
+    "unmapped": []
   },
   "skeleton": {
     "hooks": 1,

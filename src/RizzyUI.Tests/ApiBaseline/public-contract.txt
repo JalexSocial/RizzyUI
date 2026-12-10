@@ -4150,7 +4150,7 @@ RizzyUI.RzCalendar.SlotTypes: ArrowNext=0, ArrowPrev=1, Base=2, CalendarContaine
 RizzyUI.RzCalendarProvider.SlotTypes: Base=0
 RizzyUI.RzCard.SlotTypes: Base=0
 RizzyUI.RzCarousel.SlotTypes: Base=0, Wrapper=1
-RizzyUI.RzChart.SlotTypes: Base=0, Canvas=1, Container=2
+RizzyUI.RzChart.SlotTypes: Base=0, Canvas=1, Container=2, Tooltip=3, TooltipIndicator=4, TooltipItem=5, TooltipItemLabel=6, TooltipItemValue=7, TooltipLabel=8
 RizzyUI.RzCheckboxGroupFieldSlotTypes: Base=0
 RizzyUI.RzCheckboxGroupItemSlotTypes: Base=0, Input=1
 RizzyUI.RzCheckboxGroupSlotTypes: Base=0, Legend=1
@@ -4161,7 +4161,7 @@ RizzyUI.RzCollapsible.SlotTypes: Base=0
 RizzyUI.RzColorPickerProvider.SlotTypes: Base=0
 RizzyUI.RzColorPickerTrigger.SlotTypes: Base=0
 RizzyUI.RzColorSwatch.SlotTypes: Base=0, Swatch=1
-RizzyUI.RzComboboxSlotTypes: Base=0, Chip=1, Control=2, Dropdown=3, List=4, Option=5, Select=6
+RizzyUI.RzComboboxSlotTypes: Base=0, Chip=1, ChipRemove=2, Control=3, Dropdown=4, Empty=5, ItemIndicator=6, Label=7, List=8, Option=9, Select=10, Separator=11, Trigger=12, TriggerIcon=13
 RizzyUI.RzCommand.SlotTypes: Base=0
 RizzyUI.RzCommandDialog.SlotTypes: Base=0, Command=1
 RizzyUI.RzConfetti.SlotTypes: AlpineRoot=0, Base=1, Canvas=2, Content=3
@@ -4241,7 +4241,7 @@ RizzyUI.RzTypingAnimation.SlotTypes: AlpineRoot=0, Base=1, Cursor=2, NoScript=3,
 RizzyUI.ScrollAreaType: Hover=0, Always=1, Scroll=2, Auto=3
 RizzyUI.ScrollBar.SlotTypes: Base=0, Thumb=1
 RizzyUI.SectionLayout: Stacked=0, TwoColumn=1
-RizzyUI.SelectContent.SlotTypes: Base=0, Viewport=1
+RizzyUI.SelectContent.SlotTypes: Base=0, ScrollDownButton=1, ScrollUpButton=2, Viewport=3
 RizzyUI.SelectGroup.SlotTypes: Base=0
 RizzyUI.SelectItem.SlotTypes: Base=0, Indicator=1, IndicatorIcon=2, Text=3
 RizzyUI.SelectLabel.SlotTypes: Base=0

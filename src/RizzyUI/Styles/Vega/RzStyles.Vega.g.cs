@@ -294,6 +294,7 @@ public static partial class RzStyles
         theme.DrawerFooter = DrawerFooter.DefaultDescriptor;
         theme.DrawerTitle = DrawerTitle.DefaultDescriptor;
         theme.DrawerDescription = DrawerDescription.DefaultDescriptor;
+        theme.RzChart = RzChart.DefaultDescriptor;
         theme.RzDarkModeToggle = RzDarkModeToggle.DefaultDescriptor;
         theme.RzSearchButton = RzSearchButton.DefaultDescriptor;
         theme.RzBackToTop = RzBackToTop.DefaultDescriptor;
@@ -309,6 +310,7 @@ public static partial class RzStyles
         theme.RzEventViewer = RzEventViewer.DefaultDescriptor;
         theme.RzBrowser = RzBrowser.DefaultDescriptor;
         theme.RzCodeViewer = RzCodeViewer.DefaultDescriptor;
+        theme.SidebarInputAdditions = SidebarInput.AdditionsDefaultDescriptor;
 
         VegaExtras(theme);
     }
