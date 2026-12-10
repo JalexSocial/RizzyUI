@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class RzAccordion : RzComponent<RzAccordion.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzAccordion component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "w-full"
-    );
-
     /// <summary> When true, multiple sections may be open simultaneously. </summary>
     [Parameter]
     public AccordionType Type { get; set; }

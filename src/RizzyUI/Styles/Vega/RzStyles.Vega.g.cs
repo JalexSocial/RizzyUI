@@ -48,6 +48,14 @@ public static partial class RzStyles
         theme.RzSwitch = RzSwitchStyles.DefaultDescriptor;
         theme.RzRadioGroup = RzRadioGroupStyles.DefaultDescriptor;
         theme.RadioGroupItemIndicator = RadioGroupItemIndicator.DefaultDescriptor;
+        theme.RzTabs = RzTabs.DefaultDescriptor;
+        theme.TabsList = TabsList.DefaultDescriptor;
+        theme.TabsTrigger = TabsTrigger.DefaultDescriptor;
+        theme.TabsContent = TabsContent.DefaultDescriptor;
+        theme.RzProgress = RzProgress.DefaultDescriptor;
+        theme.ProgressIndicator = ProgressIndicator.DefaultDescriptor;
+        theme.RzAccordion = RzAccordion.DefaultDescriptor;
+        theme.AccordionItem = AccordionItem.DefaultDescriptor;
 
         VegaExtras(theme);
     }

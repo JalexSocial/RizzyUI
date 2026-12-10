@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/tabs"
 @using System.ComponentModel
 @using RizzyUI
@@ -195,6 +195,41 @@
                 </RzCodeViewer>
             </section>
 
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Line and Vertical" class="scroll-mt-20">
+                    Line and Vertical
+                </RzHeading>
+                <RzParagraph>
+                    Set <code>Variant="TabsListVariant.Line"</code> on the list to underline the active tab instead of raising it, and <code>Orientation="Orientation.Vertical"</code> on <code>RzTabs</code> to put the list beside the panels.
+                </RzParagraph>
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="p-6">
+                        <RzTabs DefaultValue="overview" Orientation="Orientation.Vertical">
+                            <TabsList Variant="TabsListVariant.Line">
+                                <TabsTrigger Value="overview">Overview</TabsTrigger>
+                                <TabsTrigger Value="analytics">Analytics</TabsTrigger>
+                                <TabsTrigger Value="reports">Reports</TabsTrigger>
+                            </TabsList>
+                            <TabsContent Value="overview">A summary of the account.</TabsContent>
+                            <TabsContent Value="analytics">Traffic and conversion charts.</TabsContent>
+                            <TabsContent Value="reports">Exported reports.</TabsContent>
+                        </RzTabs>
+                    </div>
+                </RzBrowser>
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzTabs DefaultValue=&quot;overview&quot; Orientation=&quot;Orientation.Vertical&quot;&gt;
+    &lt;TabsList Variant=&quot;TabsListVariant.Line&quot;&gt;
+        &lt;TabsTrigger Value=&quot;overview&quot;&gt;Overview&lt;/TabsTrigger&gt;
+        &lt;TabsTrigger Value=&quot;analytics&quot;&gt;Analytics&lt;/TabsTrigger&gt;
+        &lt;TabsTrigger Value=&quot;reports&quot;&gt;Reports&lt;/TabsTrigger&gt;
+    &lt;/TabsList&gt;
+    &lt;TabsContent Value=&quot;overview&quot;&gt;A summary of the account.&lt;/TabsContent&gt;
+    &lt;TabsContent Value=&quot;analytics&quot;&gt;Traffic and conversion charts.&lt;/TabsContent&gt;
+    &lt;TabsContent Value=&quot;reports&quot;&gt;Exported reports.&lt;/TabsContent&gt;
+&lt;/RzTabs&gt;
+                </RzCodeViewer>
+            </section>
+
             <!-- Usage Section -->
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Usage" class="scroll-mt-20">
@@ -347,6 +382,7 @@
                         </thead>
                         <tbody class="divide-y">
                             <tr class="align-top"><td class="p-4"><code>DefaultValue</code></td><td class="p-4"><code>string?</code></td><td class="p-4">First tab</td><td class="p-4">The value of the tab that should be active on initial render.</td></tr>
+                            <tr class="align-top"><td class="p-4"><code>Orientation</code></td><td class="p-4"><code>Orientation</code></td><td class="p-4"><code>Horizontal</code></td><td class="p-4"><code>Vertical</code> puts the list beside the panels and stacks its tabs. Rendered as <code>data-orientation</code> on the root; the list follows it.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>ChildContent</code></td><td class="p-4"><code>RenderFragment</code></td><td class="p-4">Required</td><td class="p-4">The content, which should include a <code>TabsList</code> and <code>TabsContent</code> components.</td></tr>
                         </tbody>
                     </table>
@@ -361,7 +397,8 @@
                         <tbody class="divide-y">
                             <tr class="align-top"><td class="p-4"><code>ChildContent</code></td><td class="p-4"><code>RenderFragment</code></td><td class="p-4">Required</td><td class="p-4">The content, which should be a series of <code>TabsTrigger</code> components.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>AriaLabel</code></td><td class="p-4"><code>string?</code></td><td class="p-4">"Tabs"</td><td class="p-4">The accessible name for the tab list.</td></tr>
-                            <tr class="align-top"><td class="p-4"><code>Orientation</code></td><td class="p-4"><code>Orientation</code></td><td class="p-4"><code>Horizontal</code></td><td class="p-4">The orientation of the tab list, affecting keyboard navigation.</td></tr>
+                            <tr class="align-top"><td class="p-4"><code>Orientation</code></td><td class="p-4"><code>Orientation?</code></td><td class="p-4">The tabs' orientation</td><td class="p-4">The orientation of the list's arrow keys and <code>aria-orientation</code>. Leave it unset: set <code>Orientation</code> on <code>RzTabs</code>, which also lays the list out.</td></tr>
+                            <tr class="align-top"><td class="p-4"><code>Variant</code></td><td class="p-4"><code>TabsListVariant</code></td><td class="p-4"><code>Default</code></td><td class="p-4"><code>Default</code> draws the tabs as segments on a muted background; <code>Line</code> underlines the active tab. Rendered as <code>data-variant</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>

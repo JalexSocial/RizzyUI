@@ -217,6 +217,55 @@ public static partial class RzStyles
                 [s => s.Dot] = "bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full dark:size-2.5"
             });
 
+        theme.RzTabs = new(
+            extends: RzTabs.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.TabsList = new(
+            extends: TabsList.StructureDescriptor,
+            @base: "rounded-2xl p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none group-data-vertical/tabs:p-1");
+
+        theme.TabsTrigger = new(
+            extends: TabsTrigger.StructureDescriptor,
+            @base: "gap-1.5 rounded-2xl border border-transparent! px-1.5 py-0.5 text-sm font-medium group-data-vertical/tabs:px-3 group-data-vertical/tabs:py-0.5 [&_svg:not([class*='size-'])]:size-4");
+
+        theme.TabsContent = new(
+            extends: TabsContent.StructureDescriptor,
+            @base: "text-sm");
+
+        theme.RzProgress = new(
+            extends: RzProgress.StructureDescriptor,
+            @base: "bg-muted h-2 rounded-2xl");
+
+        theme.ProgressIndicator = new(
+            extends: ProgressIndicator.StructureDescriptor,
+            @base: "bg-primary",
+            variants: new()
+            {
+                [c => ((ProgressIndicator)c).Variant] = new Variant<StatusColor, ProgressIndicator.Slots>
+                {
+                    [StatusColor.Secondary] = "bg-secondary-foreground",
+                    [StatusColor.Success] = "bg-success",
+                    [StatusColor.Info] = "bg-info",
+                    [StatusColor.Warning] = "bg-warning",
+                    [StatusColor.Destructive] = "bg-destructive"
+                }
+            });
+
+        theme.RzAccordion = new(
+            extends: RzAccordion.StructureDescriptor,
+            @base: "overflow-hidden rounded-2xl border");
+
+        theme.AccordionItem = new(
+            extends: AccordionItem.StructureDescriptor,
+            @base: "data-open:bg-muted/50 not-last:border-b",
+            slots: new()
+            {
+                [s => s.Button] = "**:data-[slot=accordion-trigger-icon]:text-muted-foreground gap-6 p-4 text-left text-sm font-medium hover:underline **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4",
+                [s => s.ContentContainerWrapper] = "data-open:animate-accordion-down data-closed:animate-accordion-up px-4 text-sm",
+                [s => s.ContentContainer] = "pt-0 pb-4"
+            });
+
         RheaExtras(theme);
     }
 

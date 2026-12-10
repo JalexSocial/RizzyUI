@@ -40,7 +40,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-alert-variant-default"
+                  "hook:cn-alert-variant-default"
                 ],
                 "extra": ""
               }
@@ -53,7 +53,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-alert-variant-destructive"
+                  "hook:cn-alert-variant-destructive"
                 ],
                 "extra": ""
               }
@@ -200,7 +200,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-variant-outline"
+                  "hook:cn-button-variant-outline"
                 ],
                 "extra": ""
               }
@@ -213,7 +213,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-variant-default"
+                  "hook:cn-button-variant-default"
                 ],
                 "extra": ""
               }
@@ -226,7 +226,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-variant-secondary"
+                  "hook:cn-button-variant-secondary"
                 ],
                 "extra": ""
               }
@@ -239,7 +239,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-variant-ghost"
+                  "hook:cn-button-variant-ghost"
                 ],
                 "extra": ""
               }
@@ -252,7 +252,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-variant-destructive"
+                  "hook:cn-button-variant-destructive"
                 ],
                 "extra": ""
               }
@@ -310,7 +310,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-xs"
+                  "hook:cn-button-size-xs"
                 ],
                 "extra": ""
               }
@@ -323,7 +323,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-sm"
+                  "hook:cn-button-size-sm"
                 ],
                 "extra": ""
               }
@@ -336,7 +336,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-default"
+                  "hook:cn-button-size-default"
                 ],
                 "extra": ""
               }
@@ -349,7 +349,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-lg"
+                  "hook:cn-button-size-lg"
                 ],
                 "extra": ""
               }
@@ -371,7 +371,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-icon-xs"
+                  "hook:cn-button-size-icon-xs"
                 ],
                 "extra": ""
               }
@@ -385,7 +385,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-icon-sm"
+                  "hook:cn-button-size-icon-sm"
                 ],
                 "extra": ""
               }
@@ -399,7 +399,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-icon"
+                  "hook:cn-button-size-icon"
                 ],
                 "extra": ""
               }
@@ -413,7 +413,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-button-size-icon-lg"
+                  "hook:cn-button-size-icon-lg"
                 ],
                 "extra": ""
               }
@@ -457,7 +457,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-badge-variant-outline"
+                  "hook:cn-badge-variant-outline"
                 ],
                 "extra": ""
               }
@@ -470,7 +470,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-badge-variant-default"
+                  "hook:cn-badge-variant-default"
                 ],
                 "extra": ""
               }
@@ -483,7 +483,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-badge-variant-secondary"
+                  "hook:cn-badge-variant-secondary"
                 ],
                 "extra": ""
               }
@@ -496,7 +496,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-badge-variant-destructive"
+                  "hook:cn-badge-variant-destructive"
                 ],
                 "extra": ""
               }
@@ -509,7 +509,7 @@
             "slots": {
               "Base": {
                 "keys": [
-                  "cn-badge-variant-ghost"
+                  "hook:cn-badge-variant-ghost"
                 ],
                 "extra": ""
               }
@@ -906,6 +906,249 @@
       "CustomContentWrapper": {
         "keys": [],
         "extra": "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzTabs",
+    "type": "RizzyUI.RzTabs",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTabs+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TabsList",
+    "type": "RizzyUI.TabsList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-tabs-list-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Line": {
+            "set": {
+              "Variant": "Line"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-tabs-list-variant-line"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TabsTrigger",
+    "type": "RizzyUI.TabsTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-trigger"
+        ],
+        "extra": "cursor-pointer group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TabsContent",
+    "type": "RizzyUI.TabsContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzProgress",
+    "type": "RizzyUI.RzProgress",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzProgress+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-progress"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ProgressIndicator",
+    "type": "RizzyUI.ProgressIndicator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ProgressIndicator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-progress-indicator"
+        ],
+        "extra": "h-full w-full -translate-x-full duration-300 ease-out motion-reduce:transition-none in-data-[state=indeterminate]:w-1/3 in-data-[state=indeterminate]:animate-progress-indeterminate in-data-[state=indeterminate]:transition-none motion-reduce:in-data-[state=indeterminate]:animate-none motion-reduce:in-data-[state=indeterminate]:w-full motion-reduce:in-data-[state=indeterminate]:translate-x-0 motion-reduce:in-data-[state=indeterminate]:opacity-60"
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Secondary": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-secondary-foreground"
+              }
+            }
+          },
+          "Success": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-success"
+              }
+            }
+          },
+          "Info": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-info"
+              }
+            }
+          },
+          "Warning": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-warning"
+              }
+            }
+          },
+          "Destructive": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-destructive"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzAccordion",
+    "type": "RizzyUI.RzAccordion",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAccordion+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-accordion"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AccordionItem",
+    "type": "RizzyUI.AccordionItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AccordionItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-accordion-item"
+        ],
+        "extra": ""
+      },
+      "Header": {
+        "keys": [],
+        "extra": "m-0 flex"
+      },
+      "Button": {
+        "keys": [
+          "cn-accordion-trigger"
+        ],
+        "extra": "w-full cursor-pointer"
+      },
+      "ChevronIcon": {
+        "keys": [
+          "hook:cn-accordion-trigger-icon"
+        ],
+        "extra": "pointer-events-none shrink-0 transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180"
+      },
+      "ChevronIconExpanded": {
+        "keys": [],
+        "extra": "rotate-180"
+      },
+      "ContentContainerWrapper": {
+        "keys": [
+          "cn-accordion-content"
+        ],
+        "extra": ""
+      },
+      "ContentContainer": {
+        "keys": [
+          "cn-accordion-content-inner"
+        ],
+        "extra": "h-auto"
       }
     },
     "variants": []

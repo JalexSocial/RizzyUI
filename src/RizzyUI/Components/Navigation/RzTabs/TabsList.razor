@@ -1,4 +1,4 @@
-
+﻿
 @namespace RizzyUI
 @inherits RzComponent<TabsList.Slots>
 
@@ -7,8 +7,9 @@
              id="@Id"
              class="@SlotClasses.GetBase()"
              aria-label="@EffectiveAriaLabel"
-             aria-orientation="@Orientation.ToString().ToLowerInvariant()"
-             data-orientation="@Orientation.ToString().ToLowerInvariant()"
+             aria-orientation="@EffectiveOrientation.ToString().ToLowerInvariant()"
+             data-orientation="@EffectiveOrientation.ToString().ToLowerInvariant()"
+             data-variant="@DataVariant"
              x-on:keydown="onListKeydown">
     @ChildContent
 </HtmlElement>

@@ -1,7 +1,8 @@
-@namespace RizzyUI
+﻿@namespace RizzyUI
 @inherits RzComponent<AccordionItem.Slots>
 
 <div data-slot="accordion-item" @attributes="@AdditionalAttributes" x-data="accordionItem" x-load="@LoadStrategyOrNull" x-ref="@SectionId" data-is-open="@((!Collapsed).ToString().ToLowerInvariant())"
+     data-state="@(Collapsed ? "closed" : "open")" x-bind:data-state="getDataState"
      data-section-id="@SectionId"
      data-expanded-class="@SlotClasses.GetChevronIconExpanded()"
      class="@SlotClasses.GetBase()">
@@ -17,7 +18,7 @@
                 @Title
             }
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2"
-                 stroke="currentColor" class="@SlotClasses.GetChevronIcon() motion-safe:transition-transform" data-slot="accordion-chevron-icon" aria-hidden="true"
+                 stroke="currentColor" class="@SlotClasses.GetChevronIcon() motion-safe:transition-transform" data-slot="accordion-trigger-icon" aria-hidden="true"
                  x-bind:class="getExpandedCss">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
             </svg>

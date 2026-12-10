@@ -1,1 +1,1 @@
-module.exports = [];
+module.exports = ["h-3","rounded-[6px]","bg-input/30","group-data-vertical/tabs:rounded-2xl","group-data-vertical/tabs:px-2.5","group-data-vertical/tabs:py-1.5","hover:bg-input/50","has-data-[icon=inline-end]:pr-2.5","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-start]:pl-2.5","has-data-[icon=inline-start]:pl-3","aria-invalid:ring-[3px]","data-open:bg-muted/50"];

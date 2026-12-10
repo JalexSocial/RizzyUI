@@ -94,7 +94,8 @@ function resolve(spec, style) {
 // (RizzyUI's extra colors and sizes) and has no shadcn counterpart to compare with.
 function expectation(spec) {
     if (spec == null) return { keys: [], extra: '' };
-    if (typeof spec === 'string') return { keys: [spec], extra: '' };
+    // hook: marks the hook alone, as distinct from the class string of the element it starts.
+    if (typeof spec === 'string') return { keys: [`hook:${spec}`], extra: '' };
     if (Array.isArray(spec)) {
         const parts = spec.map(expectation);
         if (parts.some(p => p === null)) return null;

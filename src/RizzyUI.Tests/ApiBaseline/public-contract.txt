@@ -3047,6 +3047,7 @@ RizzyUI.RzTabs
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
+  Orientation: RizzyUI.Orientation
 RizzyUI.RzThemeHeadOutlet
 RizzyUI.RzThemeProvider
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
@@ -3529,7 +3530,8 @@ RizzyUI.TabsList
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
-  Orientation: RizzyUI.Orientation
+  Orientation: RizzyUI.Orientation?
+  Variant: RizzyUI.TabsListVariant
 RizzyUI.TabsTrigger
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AsChild: System.Boolean
@@ -4078,6 +4080,7 @@ RizzyUI.TableRowSlotTypes: Base=0
 RizzyUI.TableSelectionMode: None=0, Single=1, Multiple=2
 RizzyUI.TabsContent.SlotTypes: Base=0
 RizzyUI.TabsList.SlotTypes: Base=0
+RizzyUI.TabsListVariant: Default=0, Line=1
 RizzyUI.TabsTrigger.SlotTypes: Base=0
 RizzyUI.TextDecoration: None=0, Underline=1, Overline=2, LineThrough=3
 RizzyUI.TextRole: Text=0, Password=1, Email=2, Url=3, Search=4, Tel=5

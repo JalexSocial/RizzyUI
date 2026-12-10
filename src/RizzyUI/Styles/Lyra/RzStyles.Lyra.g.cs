@@ -217,6 +217,54 @@ public static partial class RzStyles
                 [s => s.Dot] = "bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
             });
 
+        theme.RzTabs = new(
+            extends: RzTabs.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.TabsList = new(
+            extends: TabsList.StructureDescriptor,
+            @base: "rounded-none p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none");
+
+        theme.TabsTrigger = new(
+            extends: TabsTrigger.StructureDescriptor,
+            @base: "gap-1.5 rounded-none border border-transparent px-1.5 py-0.5 text-xs font-medium group-data-vertical/tabs:py-[calc(--spacing(1.25))] [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1");
+
+        theme.TabsContent = new(
+            extends: TabsContent.StructureDescriptor,
+            @base: "text-xs/relaxed");
+
+        theme.RzProgress = new(
+            extends: RzProgress.StructureDescriptor,
+            @base: "bg-muted h-1 rounded-none");
+
+        theme.ProgressIndicator = new(
+            extends: ProgressIndicator.StructureDescriptor,
+            @base: "bg-primary",
+            variants: new()
+            {
+                [c => ((ProgressIndicator)c).Variant] = new Variant<StatusColor, ProgressIndicator.Slots>
+                {
+                    [StatusColor.Secondary] = "bg-secondary-foreground",
+                    [StatusColor.Success] = "bg-success",
+                    [StatusColor.Info] = "bg-info",
+                    [StatusColor.Warning] = "bg-warning",
+                    [StatusColor.Destructive] = "bg-destructive"
+                }
+            });
+
+        theme.RzAccordion = new(
+            extends: RzAccordion.StructureDescriptor);
+
+        theme.AccordionItem = new(
+            extends: AccordionItem.StructureDescriptor,
+            @base: "not-last:border-b",
+            slots: new()
+            {
+                [s => s.Button] = "focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground rounded-none py-2.5 text-left text-xs font-medium hover:underline focus-visible:ring-1 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4",
+                [s => s.ContentContainerWrapper] = "data-open:animate-accordion-down data-closed:animate-accordion-up text-xs",
+                [s => s.ContentContainer] = "pt-0 pb-2.5"
+            });
+
         LyraExtras(theme);
     }
 

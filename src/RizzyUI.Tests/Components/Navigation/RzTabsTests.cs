@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 
 namespace RizzyUI.Tests.Components.Navigation;
 
@@ -40,9 +40,9 @@ public class RzTabsTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         // Act
         var cut = Render<RzTabs>(parameters => parameters
             .Add(p => p.DefaultValue, "tab1")
+            .Add(p => p.Orientation, Orientation.Vertical)
             .AddChildContent<TabsList>(l => l
                 .Add(p => p.AriaLabel, "Account settings tabs")
-                .Add(p => p.Orientation, Orientation.Vertical)
                 .AddChildContent<TabsTrigger>(t => t.Add(p => p.Value, "tab1").AddChildContent("Tab 1"))
             )
             .AddChildContent<TabsContent>(c => c.Add(p => p.Value, "tab1"))
@@ -55,16 +55,33 @@ public class RzTabsTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Equal("vertical", list.GetAttribute("aria-orientation"));
         Assert.Equal("onListKeydown", list.GetAttribute("x-on:keydown"));
 
-        // A vertical list stacks its triggers and is as tall as they are: triggers do not grow
-        // (flex-1, full height) with the panel beside the list.
+        // The list follows the tabs' orientation. The root carries data-orientation, as Radix's Tabs root does,
+        // so shadcn's group-data-vertical/tabs: classes stack the list and lay it beside the panels.
+        Assert.Equal("vertical", cut.Find("[data-slot='tabs']").GetAttribute("data-orientation"));
         Assert.Equal("vertical", list.GetAttribute("data-orientation"));
-        Assert.Contains("flex-col", list.ClassList);
-        Assert.Contains("h-auto", list.ClassList);
-        Assert.Contains("self-start", list.ClassList);
-        Assert.DoesNotContain("h-9", list.ClassList);
+        Assert.Equal("default", list.GetAttribute("data-variant"));
+        Assert.Contains("group-data-vertical/tabs:flex-col", list.ClassList);
+        Assert.Contains("group-data-vertical/tabs:h-fit", list.ClassList);
         var trigger = cut.Find("[data-slot='tabs-trigger']");
-        Assert.Contains("group-data-[orientation=vertical]/tabs-list:flex-none", trigger.ClassList);
-        Assert.Contains("group-data-[orientation=vertical]/tabs-list:h-auto", trigger.ClassList);
+        Assert.Contains("group-data-vertical/tabs:w-full", trigger.ClassList);
+        Assert.Contains("group-data-vertical/tabs:justify-start", trigger.ClassList);
+    }
+
+    [Fact]
+    public void TabsList_OwnOrientationOverridesTheTabs()
+    {
+        var cut = Render<RzTabs>(parameters => parameters
+            .Add(p => p.DefaultValue, "tab1")
+            .AddChildContent<TabsList>(l => l
+                .Add(p => p.Orientation, Orientation.Vertical)
+                .Add(p => p.Variant, TabsListVariant.Line)
+                .AddChildContent<TabsTrigger>(t => t.Add(p => p.Value, "tab1").AddChildContent("Tab 1"))));
+
+        var list = cut.Find("[data-slot='tabs-list']");
+        Assert.Equal("horizontal", cut.Find("[data-slot='tabs']").GetAttribute("data-orientation"));
+        Assert.Equal("vertical", list.GetAttribute("aria-orientation"));
+        Assert.Equal("line", list.GetAttribute("data-variant"));
+        Assert.Contains("bg-transparent", list.ClassList);
     }
 
     [Fact]

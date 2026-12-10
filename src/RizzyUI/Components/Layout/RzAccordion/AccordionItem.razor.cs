@@ -12,22 +12,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class AccordionItem : RzComponent<AccordionItem.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the AccordionItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "border-b last:border-b-0",
-        slots: new()
-        {
-            [s => s.Header] = "m-0",
-            [s => s.Button] = "flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline w-full focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] transition-all outline-none rounded-md",
-            [s => s.ContentContainerWrapper] = "pb-4",
-            [s => s.ContentContainer] = "text-sm",
-            [s => s.ChevronIcon] = "text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200",
-            [s => s.ChevronIconExpanded] = "group-open:rotate-180"
-        }
-    );
-
     private string SectionId => $"{Id}-section";
 
     /// <summary> Gets the unique ID for the button element. </summary>
@@ -88,7 +72,7 @@ public partial class AccordionItem : RzComponent<AccordionItem.Slots>
         /// <summary>
         /// The slot for the chevron icon.
         /// </summary>
-        [Slot("accordion-chevron-icon")]
+        [Slot("accordion-trigger-icon")]
         public string? ChevronIcon { get; set; }
         /// <summary>
         /// The slot for the expanded state of the chevron icon.

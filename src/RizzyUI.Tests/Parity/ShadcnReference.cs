@@ -48,6 +48,15 @@ internal static class ShadcnReference
 
         foreach (var key in keys)
         {
+            // "hook:cn-x" is the hook alone, not the class string of the element it starts.
+            if (key.StartsWith("hook:", StringComparison.Ordinal))
+            {
+                var hook = key["hook:".Length..];
+                if (styleClasses.TryGetValue(hook, out var hookClasses))
+                    tokens.Add(hookClasses);
+                continue;
+            }
+
             if (!data.Literals.TryGetValue(key, out var literal))
             {
                 // A hook that no element starts with, such as cn-font-heading, stands for itself.

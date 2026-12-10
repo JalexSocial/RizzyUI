@@ -19,7 +19,7 @@ public class RzAccordionTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         );
 
         var root = cut.Find("[data-slot='accordion']");
-        Assert.Equal("w-full", root.GetAttribute("class"));
+        Assert.Equal("flex w-full flex-col", root.GetAttribute("class"));
 
         var alpineRoot = cut.Find("[x-data='rzAccordion']");
         Assert.Equal("rzAccordion", alpineRoot.GetAttribute("x-data"));

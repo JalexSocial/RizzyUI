@@ -37,6 +37,7 @@ internal static partial class RzDirectiveRules
         ["RzSlider"] = new(false, [], ["range", "thumbs", "track"]),
         ["RzToggle"] = new(false, ["aria-pressed", "data-disabled", "data-state"], []),
         ["RzModalPrimitive"] = new(true, [], ["rzModalPanel"]),
+        ["AccordionItem"] = new(false, ["data-state"], []),
         ["CarouselContent"] = new(false, [], ["container", "viewport"]),
         ["CarouselNext"] = new(false, ["disabled"], []),
         ["CarouselPrevious"] = new(false, ["disabled"], []),

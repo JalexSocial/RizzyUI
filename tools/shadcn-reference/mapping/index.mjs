@@ -21,8 +21,9 @@ import button from './button.mjs';
 import alert from './alert.mjs';
 import badge from './badge.mjs';
 import card from './card.mjs';
-import display from './display.mjs';
+import display, { progress } from './display.mjs';
 import inputs from './inputs.mjs';
 import toggles, { radio } from './toggles.mjs';
+import { tabs, accordion } from './navigation.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion];

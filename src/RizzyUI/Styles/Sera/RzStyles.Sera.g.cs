@@ -217,6 +217,54 @@ public static partial class RzStyles
                 [s => s.Dot] = "bg-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
             });
 
+        theme.RzTabs = new(
+            extends: RzTabs.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.TabsList = new(
+            extends: TabsList.StructureDescriptor,
+            @base: "p-1 group-data-horizontal/tabs:h-10");
+
+        theme.TabsTrigger = new(
+            extends: TabsTrigger.StructureDescriptor,
+            @base: "gap-2 border border-transparent px-4 py-1.5 text-xs font-semibold group-data-vertical/tabs:px-4 group-data-vertical/tabs:py-2 [&_svg:not([class*='size-'])]:size-3.5 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 uppercase tracking-wider");
+
+        theme.TabsContent = new(
+            extends: TabsContent.StructureDescriptor,
+            @base: "text-sm");
+
+        theme.RzProgress = new(
+            extends: RzProgress.StructureDescriptor,
+            @base: "bg-muted h-0.5 rounded-none");
+
+        theme.ProgressIndicator = new(
+            extends: ProgressIndicator.StructureDescriptor,
+            @base: "bg-primary",
+            variants: new()
+            {
+                [c => ((ProgressIndicator)c).Variant] = new Variant<StatusColor, ProgressIndicator.Slots>
+                {
+                    [StatusColor.Secondary] = "bg-secondary-foreground",
+                    [StatusColor.Success] = "bg-success",
+                    [StatusColor.Info] = "bg-info",
+                    [StatusColor.Warning] = "bg-warning",
+                    [StatusColor.Destructive] = "bg-destructive"
+                }
+            });
+
+        theme.RzAccordion = new(
+            extends: RzAccordion.StructureDescriptor);
+
+        theme.AccordionItem = new(
+            extends: AccordionItem.StructureDescriptor,
+            @base: "not-last:border-b",
+            slots: new()
+            {
+                [s => s.Button] = "focus-visible:ring-ring/30 focus-visible:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground rounded-none gap-6 py-4 text-left text-sm font-semibold hover:underline focus-visible:ring-2 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-3.5",
+                [s => s.ContentContainerWrapper] = "data-open:animate-accordion-down data-closed:animate-accordion-up text-sm",
+                [s => s.ContentContainer] = "pt-0 pb-4"
+            });
+
         SeraExtras(theme);
     }
 
