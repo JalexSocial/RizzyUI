@@ -275,6 +275,7 @@ public static partial class RzStyles
         theme.QuestionnaireNext = QuestionnaireNext.DefaultDescriptor;
         theme.QuestionnaireSubmit = QuestionnaireSubmit.DefaultDescriptor;
         theme.RzCalendar = RzCalendar.DefaultDescriptor;
+        theme.RzCombobox = RzComboboxStyles.DefaultDescriptor;
 
         VegaExtras(theme);
     }

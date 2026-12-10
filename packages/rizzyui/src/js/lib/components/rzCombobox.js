@@ -95,6 +95,15 @@ export default function rzCombobox() {
 
             config.dataAttr = "data-item";
 
+            // The theme's classes for the parts Tom Select renders, after Tom Select's own class names.
+            const themed = (base, extra) => extra ? `${base} ${extra}` : base;
+            const { controlClass, dropdownClass, listClass, optionClass, itemClass } = this.$el.dataset;
+            config.controlClass = themed('ts-control', controlClass);
+            config.dropdownClass = themed('ts-dropdown', dropdownClass);
+            config.dropdownContentClass = themed('ts-dropdown-content', listClass);
+            config.optionClass = themed('option', optionClass);
+            config.itemClass = themed('item', itemClass);
+
             const alpine = this;
 
             // SF-046: Tom Select throttles refreshing the option list (300 ms), so a fast Enter picked
@@ -113,6 +122,15 @@ export default function rzCombobox() {
                             box.setAttribute('aria-hidden', 'true');
                         });
                     });
+                    // The theme styles the highlighted option by data-highlighted, as shadcn's combobox does.
+                    const markHighlighted = () => {
+                        this.dropdown_content?.querySelectorAll('[data-highlighted]').forEach((el) => {
+                            if (el !== this.activeOption) el.removeAttribute('data-highlighted');
+                        });
+                        this.activeOption?.setAttribute('data-highlighted', '');
+                    };
+                    this.hook('after', 'setActiveOption', markHighlighted);
+                    this.hook('after', 'clearActiveOption', markHighlighted);
                     this.sync();
                     alpine.syncSelectedState(false);
                     const controlInput = this.control_input;

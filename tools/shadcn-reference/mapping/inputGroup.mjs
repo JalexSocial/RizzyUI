@@ -118,3 +118,24 @@ export const questionnaireMappings = [
     questionnaireButton('QuestionnaireNext', 'default', 'cn-questionnaire-next'),
     questionnaireButton('QuestionnaireSubmit', 'default', 'cn-questionnaire-submit'),
 ];
+
+// Combobox <- shadcn combobox. RzCombobox renders Tom Select, which takes the class names of its control,
+// dropdown, list, options and items; RzCombobox passes these slots to it. The control is shadcn's chips box
+// (an input-like box that wraps), and rzCombobox marks the active option data-highlighted.
+export const combobox = [
+    // Invalid state follows the select's aria-invalid, which server and client validation both set.
+    styled('Form/RzCombobox', 'RzCombobox', {
+        structure: 'w-full relative group/combobox has-[select[aria-invalid=true]]:[&_.ts-control]:border-destructive has-[select[aria-invalid=true]]:[&_.ts-control]:ring-3 has-[select[aria-invalid=true]]:[&_.ts-control]:ring-destructive/20',
+    }, {
+        description: 'the combobox',
+        parity: { type: 'RizzyUI.RzCombobox`2', typeArguments: ['System.String', 'System.String'] },
+        slotSpecs: {
+            Select: { structure: 'w-full' },
+            Control: [{ literal: 'cn-combobox-chips' }, { classes: 'relative w-full cursor-text in-[.single]:pr-8 in-[.multi]:has-[.item]:px-1.5' }],
+            Chip: { literal: 'cn-combobox-chip' },
+            Dropdown: ['cn-combobox-content', { classes: 'absolute top-[calc(100%+4px)] left-0 z-50 w-full' }],
+            List: ['cn-combobox-list', { classes: 'max-h-72 overflow-y-auto overscroll-contain' }],
+            Option: { literal: 'cn-combobox-item' },
+        },
+    }),
+];

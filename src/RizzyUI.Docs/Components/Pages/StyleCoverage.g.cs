@@ -30,7 +30,7 @@ public static class StyleCoverage
         new("chart", 1, 0),
         new("checkbox", 2, 2),
         new("code-block", 13, 13),
-        new("combobox", 13, 0),
+        new("combobox", 13, 5),
         new("command", 12, 12),
         new("context-menu", 10, 10),
         new("dialog", 7, 7),

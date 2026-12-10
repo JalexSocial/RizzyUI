@@ -9,16 +9,11 @@ cn-calendar-dropdown-root
 cn-chart-tooltip
 
 [combobox]
-cn-combobox-chip
 cn-combobox-chip-remove
-cn-combobox-chips
-cn-combobox-content
 cn-combobox-content-logical
 cn-combobox-empty
-cn-combobox-item
 cn-combobox-item-indicator
 cn-combobox-label
-cn-combobox-list
 cn-combobox-separator
 cn-combobox-trigger
 cn-combobox-trigger-icon

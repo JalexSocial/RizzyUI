@@ -4004,7 +4004,7 @@ RizzyUI.RzCollapsible.SlotTypes: Base=0
 RizzyUI.RzColorPickerProvider.SlotTypes: Base=0
 RizzyUI.RzColorPickerTrigger.SlotTypes: Base=0
 RizzyUI.RzColorSwatch.SlotTypes: Base=0, Swatch=1
-RizzyUI.RzComboboxSlotTypes: Base=0, Select=1
+RizzyUI.RzComboboxSlotTypes: Base=0, Chip=1, Control=2, Dropdown=3, List=4, Option=5, Select=6
 RizzyUI.RzCommand.SlotTypes: Base=0
 RizzyUI.RzCommandDialog.SlotTypes: Base=0, Command=1
 RizzyUI.RzConfetti.SlotTypes: AlpineRoot=0, Base=1, Canvas=2, Content=3

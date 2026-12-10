@@ -72,6 +72,40 @@ public class RzComboboxTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.DoesNotContain("<option value=\"\">Choose values</option>", cut.Markup);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void RzCombobox_PassesTheThemeSlotsToTomSelect(bool multiple)
+    {
+        var items = new[] { new SelectListItem { Text = "Alpha", Value = "a" } };
+        var model = new ComboboxModel();
+        var editContext = new EditContext(model);
+
+        var cut = Render(builder =>
+        {
+            builder.OpenComponent<CascadingValue<EditContext>>(0);
+            builder.AddAttribute(1, "Value", editContext);
+            builder.AddAttribute(2, "IsFixed", true);
+            builder.AddAttribute(3, "ChildContent", (RenderFragment)(child =>
+            {
+                child.OpenComponent<RzCombobox<SelectListItem, IEnumerable<string>>>(0);
+                child.AddAttribute(1, "For", (Expression<Func<IEnumerable<string>>>)(() => model.Values));
+                child.AddAttribute(2, "Items", items);
+                child.AddAttribute(3, "Multiple", multiple);
+                child.CloseComponent();
+            }));
+            builder.CloseComponent();
+        });
+
+        var root = cut.Find("[x-data='rzCombobox']");
+        Assert.Contains("min-h-9", root.GetAttribute("data-control-class"));
+        Assert.Contains("bg-popover", root.GetAttribute("data-dropdown-class"));
+        Assert.Contains("p-1", root.GetAttribute("data-list-class"));
+        Assert.Contains("data-highlighted:bg-accent", root.GetAttribute("data-option-class"));
+        // Only a multiple combobox shows its items as chips.
+        Assert.Equal(multiple, root.HasAttribute("data-item-class"));
+    }
+
     [Fact]
     public void RzCombobox_RendersFallbackSelectAccessibilityAndConfigScript()
     {

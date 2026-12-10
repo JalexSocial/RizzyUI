@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Combobox** generated from shadcn/ui in every style. `RzComboboxSlots` gains `Control`, `Chip`, `Dropdown`, `List` and `Option`, which RzCombobox passes to Tom Select as its class names; the highlighted option carries `data-highlighted`, and a single combobox checks its selected option. The invalid state now follows the select's `aria-invalid`. The bundled Tom Select stylesheet keeps only behavior and plugin rules, in the `components` layer.
 - **Calendar** generated from shadcn/ui in every style: the style's cell size and radius, ghost navigation buttons, shadcn's caption and day buttons, and a muted band behind a selected range. Inside `RzCalendar`, vanilla-calendar-pro's own sizing (padding, radii, fonts, button sizes) now gives way to the calendar's classes; disabled days are dimmed rather than struck through.
 - **Questionnaire** generated from shadcn/ui in every style; its previous, skip, next and submit buttons are shadcn buttons.
 - **Code block** generated from shadcn/ui in every style; its copy button is shadcn's extra-small ghost icon button.

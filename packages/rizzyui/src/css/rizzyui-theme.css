@@ -2,7 +2,7 @@
 @import "../js/lib/aspnet-client-validation/style.css";
 @import "../js/lib/highlightjs/highlightjs.css";
 @import "../js/lib/flatpickr/flatpickr.css";
-@import "../js/lib/tom-select/tom-select.rizzy.css";
+@import "../js/lib/tom-select/tom-select.rizzy.css" layer(components);
 @import "tw-animate-css";
 @import "./rizzyui-utilities.css";
 

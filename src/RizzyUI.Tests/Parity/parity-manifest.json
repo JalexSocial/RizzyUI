@@ -6819,5 +6819,56 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzCombobox",
+    "type": "RizzyUI.RzCombobox`2",
+    "typeArguments": [
+      "System.String",
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzComboboxSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "w-full relative group/combobox has-[select[aria-invalid=true]]:[&_.ts-control]:border-destructive has-[select[aria-invalid=true]]:[&_.ts-control]:ring-3 has-[select[aria-invalid=true]]:[&_.ts-control]:ring-destructive/20"
+      },
+      "Select": {
+        "keys": [],
+        "extra": "w-full"
+      },
+      "Control": {
+        "keys": [
+          "cn-combobox-chips"
+        ],
+        "extra": "relative w-full cursor-text in-[.single]:pr-8 in-[.multi]:has-[.item]:px-1.5"
+      },
+      "Chip": {
+        "keys": [
+          "cn-combobox-chip"
+        ],
+        "extra": ""
+      },
+      "Dropdown": {
+        "keys": [
+          "hook:cn-combobox-content"
+        ],
+        "extra": "absolute top-[calc(100%+4px)] left-0 z-50 w-full"
+      },
+      "List": {
+        "keys": [
+          "hook:cn-combobox-list"
+        ],
+        "extra": "max-h-72 overflow-y-auto overscroll-contain"
+      },
+      "Option": {
+        "keys": [
+          "cn-combobox-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]
