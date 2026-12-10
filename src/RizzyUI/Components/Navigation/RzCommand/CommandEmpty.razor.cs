@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class CommandEmpty : RzComponent<CommandEmpty.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CommandEmpty component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "py-6 text-center text-sm"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be displayed when no results are found.
     /// </summary>
     [Parameter]

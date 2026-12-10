@@ -24,7 +24,7 @@ export default function rzCommandGroup() {
             const templateContent = template?.content ? template.content.cloneNode(true) : null;
 
             if (this.heading && templateContent) {
-                this.parent.registerGroupTemplate(this.heading, templateContent, headingId);
+                this.parent.registerGroupTemplate(this.heading, templateContent, headingId, this.$el.dataset.groupClass || '');
             }
         }
     };

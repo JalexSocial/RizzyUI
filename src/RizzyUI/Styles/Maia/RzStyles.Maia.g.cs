@@ -1000,6 +1000,53 @@ public static partial class RzStyles
             extends: MenubarSubTrigger.StructureDescriptor,
             @base: "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-xl px-3 py-2 text-sm data-inset:pl-9.5 [&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzCommand = new(
+            extends: RzCommand.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground rounded-4xl p-1");
+
+        theme.CommandInput = new(
+            extends: CommandInput.StructureDescriptor,
+            @base: "p-1 pb-0",
+            slots: new()
+            {
+                [s => s.Group] = "border-input bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:border-ring has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/40 h-9 rounded-4xl border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-data-[align=block-end]:rounded-2xl has-data-[align=block-start]:rounded-2xl has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-[3px] has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-[3px] has-[textarea]:rounded-xl has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 bg-input/30 h-9",
+                [s => s.Addon] = "text-muted-foreground **:data-[slot=kbd]:bg-muted-foreground/10 h-auto gap-2 py-2 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 **:data-[slot=kbd]:rounded-4xl **:data-[slot=kbd]:px-1.5 [&>svg:not([class*='size-'])]:size-4 pl-3 has-[>button]:-ml-1 has-[>kbd]:ml-[-0.15rem]",
+                [s => s.Icon] = "size-4 shrink-0 opacity-50",
+                [s => s.Input] = "bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-4xl border px-3 py-1 text-base transition-colors file:h-7 file:text-sm file:font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] md:text-sm rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent w-full text-sm"
+            });
+
+        theme.CommandList = new(
+            extends: CommandList.StructureDescriptor,
+            @base: "no-scrollbar max-h-72 scroll-py-1 outline-none");
+
+        theme.CommandEmpty = new(
+            extends: CommandEmpty.StructureDescriptor,
+            @base: "py-6 text-center text-sm");
+
+        theme.CommandGroup = new(
+            extends: CommandGroup.StructureDescriptor,
+            @base: "text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium");
+
+        theme.CommandItem = new(
+            extends: CommandItem.StructureDescriptor,
+            @base: "data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-lg px-3 py-2 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-2xl [&_svg:not([class*='size-'])]:size-4");
+
+        theme.CommandItemTemplate = new(
+            extends: CommandItemTemplate.StructureDescriptor,
+            @base: "data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-lg px-3 py-2 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-2xl [&_svg:not([class*='size-'])]:size-4");
+
+        theme.CommandSeparator = new(
+            extends: CommandSeparator.StructureDescriptor,
+            @base: "bg-border/50 my-1 h-px");
+
+        theme.CommandShortcut = new(
+            extends: CommandShortcut.StructureDescriptor,
+            @base: "text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest");
+
+        theme.RzCommandDialog = new(
+            extends: RzCommandDialog.StructureDescriptor,
+            @base: "rounded-4xl! p-0");
+
         MaiaExtras(theme);
     }
 

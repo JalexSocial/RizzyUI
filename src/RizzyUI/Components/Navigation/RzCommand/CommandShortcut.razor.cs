@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class CommandShortcut : RzComponent<CommandShortcut.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CommandShortcut component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "ml-auto text-xs tracking-widest text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the shortcut, typically text representing key combinations.
     /// </summary>
     [Parameter]

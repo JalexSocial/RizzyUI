@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Command** generated from shadcn/ui in every style. `CommandInput` frames its search icon and input in an input group, as shadcn does, with new `Group` and `Addon` slots; group headings carry `cmdk-group-heading`. `RzCommandDialog` sits a third of the way down the screen, as in shadcn, and its `Command` slot is empty by default.
 - **Context menu** and **Menubar** generated from shadcn/ui in every style. Context menu check and radio indicators sit on the right, as in shadcn v4 and the dropdown menu; menubar indicators stay on the left. An unchecked menubar item hides its indicator rather than making it transparent.
 - **Slider** generated from shadcn/ui in every style; its track, range and thumbs carry `data-orientation`, as Radix's do.
 - **Input OTP** generated from shadcn/ui in every style. A selected slot shows the focus ring while the input has focus, as in shadcn; the element that holds the slot groups is a new `Control` slot (`contents`), so the style's gap spaces the groups.
@@ -77,6 +78,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **The Themes page's button examples extend the existing descriptor** instead of copying its base, variants and slots: the component customization example extends `RzButton.DefaultDescriptor`, and the "Copying a Theme" example extends `theme.RzButton` inside `With()`. The old examples dropped the button's compound variants, so outline buttons lost their styling.
 
 ### Fixed
+- **Command**: rendered groups take the `CommandGroup` classes; they had none, so a group's padding and heading styles were lost.
 - **Slider**: a single thumb fills the range from the start (the end when inverted) to the thumb; it showed no range.
 - **Input OTP**: the visually hidden native input no longer takes `@tailwindcss/forms` padding.
 - **Checkbox, switch and native select** no longer show `@tailwindcss/forms` check marks and chevrons under their own indicator and icon.

@@ -3754,7 +3754,7 @@ RizzyUI.ColorSwatchSize: Default=0, Small=1, Large=2
 RizzyUI.ColorThumbnailPosition: Start=0, End=1
 RizzyUI.CommandEmpty.SlotTypes: Base=0
 RizzyUI.CommandGroup.SlotTypes: Base=0, Heading=1
-RizzyUI.CommandInput.SlotTypes: Base=0, Icon=1, Input=2
+RizzyUI.CommandInput.SlotTypes: Addon=0, Base=1, Group=2, Icon=3, Input=4
 RizzyUI.CommandItem.SlotTypes: Base=0
 RizzyUI.CommandItemTemplate.SlotTypes: Base=0
 RizzyUI.CommandList.SlotTypes: Base=0

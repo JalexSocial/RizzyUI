@@ -13,18 +13,6 @@ public partial class CommandInput : RzComponent<CommandInput.Slots>
     protected internal override bool AcceptsXModel => true;
 
     /// <summary>
-    /// Defines the default styling for the CommandInput component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex h-9 items-center gap-2 border-b px-3",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4 shrink-0 opacity-50",
-            [s => s.Input] = "border-none focus-visible:ring-0 placeholder:text-muted-foreground flex h-8 w-full rounded-md bg-transparent py-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50"
-        }
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="RzCommand"/> component.
     /// </summary>
     [CascadingParameter]
@@ -51,8 +39,21 @@ public partial class CommandInput : RzComponent<CommandInput.Slots>
         /// </summary>
         [Slot("command-input-wrapper")]
         public string? Base { get; set; }
+
         /// <summary>
-        /// The slot for the search icon.
+        /// Gets or sets the CSS classes for the input group that frames the icon and the input.
+        /// </summary>
+        [Slot("input-group")]
+        public string? Group { get; set; }
+
+        /// <summary>
+        /// Gets or sets the CSS classes for the addon that holds the search icon.
+        /// </summary>
+        [Slot("input-group-addon")]
+        public string? Addon { get; set; }
+
+        /// <summary>
+        /// Gets or sets the CSS classes for the search icon.
         /// </summary>
         [Slot("icon")]
         public string? Icon { get; set; }

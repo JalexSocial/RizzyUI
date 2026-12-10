@@ -11,17 +11,6 @@ namespace RizzyUI;
 public partial class CommandGroup : RzComponent<CommandGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CommandGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "overflow-hidden p-1 text-foreground",
-        slots: new()
-        {
-            [s => s.Heading] = "px-2 py-1.5 text-xs font-medium text-muted-foreground"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the heading text for the group.
     /// </summary>
     [Parameter]

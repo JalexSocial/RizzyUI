@@ -176,6 +176,16 @@ public static partial class RzStyles
         theme.MenubarSeparator = MenubarSeparator.DefaultDescriptor;
         theme.MenubarShortcut = MenubarShortcut.DefaultDescriptor;
         theme.MenubarSubTrigger = MenubarSubTrigger.DefaultDescriptor;
+        theme.RzCommand = RzCommand.DefaultDescriptor;
+        theme.CommandInput = CommandInput.DefaultDescriptor;
+        theme.CommandList = CommandList.DefaultDescriptor;
+        theme.CommandEmpty = CommandEmpty.DefaultDescriptor;
+        theme.CommandGroup = CommandGroup.DefaultDescriptor;
+        theme.CommandItem = CommandItem.DefaultDescriptor;
+        theme.CommandItemTemplate = CommandItemTemplate.DefaultDescriptor;
+        theme.CommandSeparator = CommandSeparator.DefaultDescriptor;
+        theme.CommandShortcut = CommandShortcut.DefaultDescriptor;
+        theme.RzCommandDialog = RzCommandDialog.DefaultDescriptor;
 
         VegaExtras(theme);
     }

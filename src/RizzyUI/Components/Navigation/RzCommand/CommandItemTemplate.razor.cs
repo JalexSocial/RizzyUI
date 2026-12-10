@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class CommandItemTemplate : RzComponent<CommandItemTemplate.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CommandItemTemplate. This styling is applied to the cloned item.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-    );
-
-    /// <summary>
     /// Gets or sets the containing <see cref="RzCommand"/> component.
     /// </summary>
     [CascadingParameter]

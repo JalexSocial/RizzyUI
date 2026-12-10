@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class CommandList : RzComponent<CommandList.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CommandList component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "max-h-[300px] scroll-py-1 overflow-x-hidden overflow-y-auto"
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="RzCommand"/> component.
     /// </summary>
     [CascadingParameter]

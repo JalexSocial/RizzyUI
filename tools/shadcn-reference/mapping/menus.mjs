@@ -102,3 +102,37 @@ export const menubar = [
         slotSpecs: { Icon: { structure: '' }, Chevron: { structure: 'ml-auto' } },
     }),
 ];
+
+// Command <- shadcn command (cmdk). The input is framed as shadcn's InputGroup, with the search icon in an inline-start
+// addon; group headings carry cmdk's attribute so the group's heading classes apply. rzCommandList renders the groups
+// and items, copying the group's classes onto each rendered group.
+const cmd = 'Navigation/RzCommand';
+const commandItem = { literal: 'cn-command-item', add: 'aria-disabled:pointer-events-none aria-disabled:opacity-50' };
+const focusRing = 'has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring/50';
+
+export const command = [
+    simple(cmd, 'RzCommand', { literal: 'cn-command' }, { description: 'a command palette' }),
+    simple(cmd, 'CommandInput', { literal: 'cn-command-input-wrapper' }, {
+        description: 'the command search input',
+        slotSpecs: {
+            Group: [{ literal: 'cn-input-group', add: focusRing }, { literal: 'cn-command-input-group' }],
+            Addon: [{ literal: 'cn-input-group-addon' }, { literal: 'cn-input-group-addon-align-inline-start', add: 'pl-2!' }],
+            Icon: { literal: 'cn-command-input-icon' },
+            Input: [{ literal: 'cn-input' }, { literal: 'cn-input-group-input' }, { literal: 'cn-command-input', add: 'placeholder:text-muted-foreground' }],
+        },
+    }),
+    simple(cmd, 'CommandList', { literal: 'cn-command-list' }, { description: 'the command result list' }),
+    simple(cmd, 'CommandEmpty', { literal: 'cn-command-empty' }, { description: 'the command empty state' }),
+    simple(cmd, 'CommandGroup', { literal: 'cn-command-group' }, {
+        description: 'a command group',
+        slotSpecs: { Heading: { structure: '' } },
+    }),
+    simple(cmd, 'CommandItem', commandItem, { description: 'a command item' }),
+    simple(cmd, 'CommandItemTemplate', commandItem, { description: 'a command item template' }),
+    simple(cmd, 'CommandSeparator', { literal: 'cn-command-separator' }, { description: 'a command separator' }),
+    simple(cmd, 'CommandShortcut', { literal: 'cn-command-shortcut' }, { description: 'a command shortcut' }),
+    simple(cmd, 'RzCommandDialog', { literal: 'cn-command-dialog' }, {
+        description: 'a command palette in a dialog',
+        slotSpecs: { Command: { structure: '' } },
+    }),
+];

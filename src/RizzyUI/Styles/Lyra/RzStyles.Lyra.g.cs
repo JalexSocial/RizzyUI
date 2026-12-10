@@ -991,6 +991,53 @@ public static partial class RzStyles
             extends: MenubarSubTrigger.StructureDescriptor,
             @base: "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-none px-2 py-2 text-xs data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzCommand = new(
+            extends: RzCommand.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground rounded-none");
+
+        theme.CommandInput = new(
+            extends: CommandInput.StructureDescriptor,
+            @base: "border-b pb-0",
+            slots: new()
+            {
+                [s => s.Group] = "border-input dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:border-ring has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-destructive/40 has-disabled:[&:not(:has([popover]_:disabled))]:bg-input/50 dark:has-disabled:[&:not(:has([popover]_:disabled))]:bg-input/80 h-8 rounded-none border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:[&:not(:has([popover]_:disabled))]:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-1 has-[[data-slot][aria-invalid=true]]:[&:not(:has([popover]_[data-slot][aria-invalid=true]))]:ring-1 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 bg-input/30 border-input/30 h-8 border-none shadow-none! *:data-[slot=input-group-addon]:pl-2!",
+                [s => s.Addon] = "text-muted-foreground h-auto gap-2 py-1.5 text-xs font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-none [&>svg:not([class*='size-'])]:size-4 pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem]",
+                [s => s.Icon] = "size-4 shrink-0 opacity-50",
+                [s => s.Input] = "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-none border bg-transparent px-2.5 py-1 text-xs transition-colors file:h-6 file:text-xs file:font-medium focus-visible:ring-1 aria-invalid:ring-1 md:text-xs rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent w-full text-xs"
+            });
+
+        theme.CommandList = new(
+            extends: CommandList.StructureDescriptor,
+            @base: "no-scrollbar max-h-72 scroll-py-0 outline-none");
+
+        theme.CommandEmpty = new(
+            extends: CommandEmpty.StructureDescriptor,
+            @base: "py-6 text-center text-xs");
+
+        theme.CommandGroup = new(
+            extends: CommandGroup.StructureDescriptor,
+            @base: "text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs");
+
+        theme.CommandItem = new(
+            extends: CommandItem.StructureDescriptor,
+            @base: "data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-none px-2 py-2 text-xs outline-hidden select-none in-data-[slot=dialog-content]:rounded-none! [&_svg:not([class*='size-'])]:size-4");
+
+        theme.CommandItemTemplate = new(
+            extends: CommandItemTemplate.StructureDescriptor,
+            @base: "data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-none px-2 py-2 text-xs outline-hidden select-none in-data-[slot=dialog-content]:rounded-none! [&_svg:not([class*='size-'])]:size-4");
+
+        theme.CommandSeparator = new(
+            extends: CommandSeparator.StructureDescriptor,
+            @base: "bg-border -mx-1 h-px");
+
+        theme.CommandShortcut = new(
+            extends: CommandShortcut.StructureDescriptor,
+            @base: "text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest");
+
+        theme.RzCommandDialog = new(
+            extends: RzCommandDialog.StructureDescriptor,
+            @base: "rounded-none");
+
         LyraExtras(theme);
     }
 

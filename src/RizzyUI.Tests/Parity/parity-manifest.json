@@ -4259,5 +4259,201 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzCommand",
+    "type": "RizzyUI.RzCommand",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCommand+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandInput",
+    "type": "RizzyUI.CommandInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-input-wrapper"
+        ],
+        "extra": ""
+      },
+      "Group": {
+        "keys": [
+          "cn-input-group",
+          "cn-command-input-group"
+        ],
+        "extra": "has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring/50"
+      },
+      "Addon": {
+        "keys": [
+          "cn-input-group-addon",
+          "cn-input-group-addon-align-inline-start"
+        ],
+        "extra": "pl-2!"
+      },
+      "Icon": {
+        "keys": [
+          "cn-command-input-icon"
+        ],
+        "extra": ""
+      },
+      "Input": {
+        "keys": [
+          "cn-input",
+          "cn-input-group-input",
+          "cn-command-input"
+        ],
+        "extra": "placeholder:text-muted-foreground"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandList",
+    "type": "RizzyUI.CommandList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandEmpty",
+    "type": "RizzyUI.CommandEmpty",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandEmpty+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-empty"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandGroup",
+    "type": "RizzyUI.CommandGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-group"
+        ],
+        "extra": ""
+      },
+      "Heading": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandItem",
+    "type": "RizzyUI.CommandItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-item"
+        ],
+        "extra": "aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandItemTemplate",
+    "type": "RizzyUI.CommandItemTemplate",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandItemTemplate+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-item"
+        ],
+        "extra": "aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandSeparator",
+    "type": "RizzyUI.CommandSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandShortcut",
+    "type": "RizzyUI.CommandShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCommandDialog",
+    "type": "RizzyUI.RzCommandDialog",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCommandDialog+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-dialog"
+        ],
+        "extra": ""
+      },
+      "Command": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

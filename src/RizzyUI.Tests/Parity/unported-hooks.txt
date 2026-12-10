@@ -90,20 +90,6 @@ cn-combobox-separator
 cn-combobox-trigger
 cn-combobox-trigger-icon
 
-[command]
-cn-command
-cn-command-dialog
-cn-command-empty
-cn-command-group
-cn-command-input
-cn-command-input-group
-cn-command-input-icon
-cn-command-input-wrapper
-cn-command-item
-cn-command-list
-cn-command-separator
-cn-command-shortcut
-
 [drawer]
 cn-drawer-content
 cn-drawer-description
