@@ -1,4 +1,4 @@
-using Blazicons;
+﻿using Blazicons;
 using Bunit;
 
 namespace RizzyUI.Tests.Components.Feedback;
@@ -23,7 +23,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         var root = cut.Find("[data-slot='alert']");
-        var alpineDiv = root.FirstElementChild;
+        var alpineDiv = root; // the alert root is the Alpine component
         Assert.NotNull(alpineDiv);
         Assert.Equal("rzAlert", alpineDiv.GetAttribute("x-data"));
         Assert.Equal(id, alpineDiv.GetAttribute("data-alpine-root"));
@@ -41,7 +41,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         var root = cut.Find("[data-slot='alert']");
-        var liveRegion = root.FirstElementChild;
+        var liveRegion = root;
         Assert.NotNull(liveRegion);
         Assert.Equal("alert", root.GetAttribute("role"));
         Assert.Equal("assertive", root.GetAttribute("aria-live"));
@@ -59,7 +59,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         var root = cut.Find("[data-slot='alert']");
-        var liveRegion = root.FirstElementChild;
+        var liveRegion = root;
         Assert.NotNull(liveRegion);
         Assert.Equal("status", root.GetAttribute("role"));
         Assert.Equal("polite", root.GetAttribute("aria-live"));
@@ -68,7 +68,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
     [Theory]
     [InlineData(ThemeVariant.Information, "border-info")]
-    [InlineData(ThemeVariant.Destructive, "border-destructive")]
+    [InlineData(ThemeVariant.Destructive, "text-destructive")]
     [InlineData(ThemeVariant.Success, "border-success")]
     public void VariantParameter_AppliesCorrectClasses(ThemeVariant variant, string expectedClass)
     {
@@ -107,7 +107,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         var root = cut.Find("[data-slot='alert']");
-        var alpineDiv = root.FirstElementChild;
+        var alpineDiv = root; // the alert root is the Alpine component
         Assert.NotNull(alpineDiv);
         var button = cut.Find("button[data-slot='alert-close-button']");
         Assert.Null(root.GetAttribute("autofocus"));
@@ -126,6 +126,18 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         );
 
         // Assert
+        var icon = cut.Find("[data-slot='alert'] > svg");
+        Assert.Equal("true", icon.GetAttribute("aria-hidden"));
+    }
+
+    [Fact]
+    public void PulsingIcon_IsHiddenFromAssistiveTechnologies()
+    {
+        var cut = Render<RzAlert>(parameters => parameters
+            .Add(p => p.Icon, MdiIcon.Home)
+            .Add(p => p.Pulse, true)
+        );
+
         var iconContainer = cut.Find("[data-slot='alert-icon-container']");
         Assert.Equal("true", iconContainer.GetAttribute("aria-hidden"));
     }
@@ -153,7 +165,7 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         var cut = Render<RzAlert>(p => p.Add(x => x.Variant, variant).AddChildContent("<p>Plain content</p>"));
 
         var root = cut.Find("[data-slot='alert']");
-        Assert.Contains("text-foreground", root.ClassList);
+        Assert.Contains("text-card-foreground", root.ClassList);
         Assert.DoesNotContain($"text-{status}-foreground", root.ClassList);
         Assert.Contains($"bg-{status}/10", root.ClassList);
     }

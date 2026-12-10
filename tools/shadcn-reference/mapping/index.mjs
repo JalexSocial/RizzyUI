@@ -18,6 +18,9 @@
 // names, then add classes after them.
 
 import button from './button.mjs';
+import alert from './alert.mjs';
+import badge from './badge.mjs';
 import card from './card.mjs';
+import display from './display.mjs';
 
-export default [...button, ...card];
+export default [...alert, ...button, ...badge, ...card, ...display];

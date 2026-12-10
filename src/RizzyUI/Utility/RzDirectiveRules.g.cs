@@ -22,6 +22,7 @@ internal static partial class RzDirectiveRules
         ["RzCodeViewer"] = new(false, [], ["codeBlock"]),
         ["RzEmbeddedPreview"] = new(false, [], ["iframe"]),
         ["RzEventViewer"] = new(false, [], ["console"]),
+        ["RzAlert"] = new(true, [], []),
         ["PopoverContent"] = new(true, ["data-state", "style"], ["contentTemplate"]),
         ["PopoverTrigger"] = new(false, ["aria-expanded"], []),
         ["SheetContent"] = new(true, ["aria-hidden", "aria-modal", "data-state"], ["rzSheetPanel"]),

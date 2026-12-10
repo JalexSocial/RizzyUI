@@ -3913,7 +3913,7 @@ RizzyUI.RadioGroupItemSlotTypes: Base=0, Input=1
 RizzyUI.ResizableHandle.SlotTypes: Base=0, Grip=1, GripIcon=2
 RizzyUI.ResizablePanel.SlotTypes: Base=0
 RizzyUI.RzAccordion.SlotTypes: Base=0
-RizzyUI.RzAlert.SlotTypes: Base=0, CloseButton=1, CloseButtonIcon=2, ContentContainer=3, IconContainer=4, IconPulse=5, InnerContainer=6
+RizzyUI.RzAlert.SlotTypes: Base=0, CloseButton=1, CloseButtonIcon=2, IconContainer=3, IconPulse=4
 RizzyUI.RzAlertDialog.SlotTypes: Base=0
 RizzyUI.RzAlertLiveRegionMode: Alert=0, Status=1, None=2
 RizzyUI.RzAnimatedGradientText.SlotTypes: Base=0
@@ -3923,7 +3923,7 @@ RizzyUI.RzAttachment.SlotTypes: Base=0
 RizzyUI.RzAuroraText.SlotTypes: Base=0, SrText=1, Text=2
 RizzyUI.RzAvatar.SlotTypes: Base=0, Image=1, InitialsContainer=2, PlaceholderContainer=3, PlaceholderIcon=4
 RizzyUI.RzBackToTop.SlotTypes: Base=0, Icon=1
-RizzyUI.RzBadge.SlotTypes: Base=0, InnerSpan=1
+RizzyUI.RzBadge.SlotTypes: Base=0
 RizzyUI.RzBreadcrumb.SlotTypes: Base=0
 RizzyUI.RzBrowser.SlotTypes: Base=0, ContentArea=1, PreviewContainer=2, ScreenSizeButton=3, ScreenSizeButtonGroup=4, ScreenSizeControlsContainer=5, TopBar=6, TrafficLightGreen=7, TrafficLightRed=8, TrafficLightYellow=9, TrafficLightsContainer=10
 RizzyUI.RzBubble.SlotTypes: Base=0

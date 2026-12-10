@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/alert"
 @using RizzyUI
 
@@ -29,6 +29,9 @@
             <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="RzAlert" class="scroll-mt-20">RzAlert</RzHeading>
             <RzParagraph>
 	            RzAlert renders inline feedback for important page messages, validation outcomes, and saved-status confirmations. It uses Alpine for optional dismissal only; the component remains SSR-rendered and does not require Blazor runtime interactivity.
+            </RzParagraph>
+            <RzParagraph>
+                The alert is a grid, as in shadcn/ui: the icon fills the first column and the title and description sit beside it, so put <code>AlertTitle</code> and <code>AlertDescription</code> directly inside the alert. The root renders <code>data-variant</code> with the variant's lowercase name. The <code>Information</code>, <code>Success</code> and <code>Warning</code> alerts tint the background and color the icon and border, and keep the text in the foreground color so it stays readable.
             </RzParagraph>
 			
             <section class="my-8 py-2">
@@ -356,7 +359,7 @@
                     Alpine API
                 </RzHeading>
                 <RzParagraph>
-                    This page uses the <code>rzAlert</code> Alpine <code>x-data</code> component.
+                    This page uses the <code>rzAlert</code> Alpine <code>x-data</code> component, on the alert's root element.
                 </RzParagraph>
                 <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                     <table class="w-full text-sm">

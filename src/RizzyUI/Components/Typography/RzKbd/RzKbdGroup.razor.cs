@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class RzKbdGroup : RzComponent<RzKbdGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzKbdGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex items-center gap-1"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the group, typically multiple <see cref="RzKbd"/> components.
     /// </summary>
     [Parameter]

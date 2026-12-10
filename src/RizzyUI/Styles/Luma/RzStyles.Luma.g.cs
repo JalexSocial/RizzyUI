@@ -26,6 +26,34 @@ public static partial class RzStyles
     {
         ArgumentNullException.ThrowIfNull(theme);
 
+        theme.RzAlert = new(
+            extends: RzAlert.StructureDescriptor,
+            @base: "grid gap-0.5 rounded-2xl border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+            variants: new()
+            {
+                [b => ((RzAlert)b).Variant] = new Variant<ThemeVariant, RzAlert.Slots>
+                {
+                    [ThemeVariant.Default] = "bg-card text-card-foreground",
+                    [ThemeVariant.Destructive] = "text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+                    [ThemeVariant.Primary] = "text-primary bg-card *:data-[slot=alert-description]:text-primary/90 *:[svg]:text-current",
+                    [ThemeVariant.Information] = "bg-card text-card-foreground border-info bg-info/10 dark:bg-info/15 *:[svg]:text-info",
+                    [ThemeVariant.Success] = "bg-card text-card-foreground border-success bg-success/10 dark:bg-success/15 *:[svg]:text-success",
+                    [ThemeVariant.Warning] = "bg-card text-card-foreground border-warning bg-warning/10 dark:bg-warning/15 *:[svg]:text-warning",
+                    [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground",
+                    [ThemeVariant.Accent] = "bg-accent text-accent-foreground",
+                    [ThemeVariant.Inverse] = "bg-foreground text-background *:data-[slot=alert-description]:text-background/80",
+                    [ThemeVariant.Ghost] = "bg-card text-card-foreground border-transparent bg-transparent"
+                }
+            });
+
+        theme.AlertTitle = new(
+            extends: AlertTitle.StructureDescriptor,
+            @base: "font-medium group-has-[>svg]/alert:col-start-2");
+
+        theme.AlertDescription = new(
+            extends: AlertDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-sm text-balance md:text-pretty [&_p:not(:last-child)]:mb-4");
+
         theme.RzButton = new(
             extends: RzButton.StructureDescriptor,
             @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4",
@@ -70,6 +98,38 @@ public static partial class RzStyles
                 new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground border-success text-success hover:bg-success/10 hover:text-success dark:border-success dark:hover:bg-success/10 aria-expanded:bg-success/10 aria-expanded:text-success" }
             ]);
 
+        theme.RzBadge = new(
+            extends: RzBadge.StructureDescriptor,
+            @base: "h-5 gap-1 rounded-3xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!",
+            variants: new()
+            {
+                [b => ((RzBadge)b).Variant] = new Variant<ThemeVariant, RzBadge.Slots>
+                {
+                    [ThemeVariant.Default] = "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+                    [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+                    [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
+                    [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
+                    [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+                    [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
+                    [ThemeVariant.Inverse] = "bg-foreground text-background [a]:hover:bg-foreground/80",
+                    [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/80",
+                    [ThemeVariant.Warning] = "bg-warning text-warning-foreground [a]:hover:bg-warning/80",
+                    [ThemeVariant.Success] = "bg-success text-success-foreground [a]:hover:bg-success/80"
+                }
+            },
+            compoundVariants:
+            [
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Default) { Class = "border-input/50 bg-input/50 text-foreground hover:bg-input/80" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Primary) { Class = "border-primary/20 bg-primary/10 text-primary hover:bg-primary/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Secondary) { Class = "border-secondary/20 bg-secondary/10 text-secondary-foreground hover:bg-secondary/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Destructive) { Class = "border-destructive/20 bg-destructive/10 text-destructive hover:bg-destructive/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Accent) { Class = "border-accent/20 bg-accent/10 text-accent-foreground hover:bg-accent/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Information) { Class = "border-info/20 bg-info/10 text-info hover:bg-info/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Success) { Class = "border-success/20 bg-success/10 text-success hover:bg-success/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Warning) { Class = "border-warning/20 bg-warning/10 text-warning hover:bg-warning/20" },
+                new(b => ((RzBadge)b).Soft && ((RzBadge)b).Variant == ThemeVariant.Inverse) { Class = "border-foreground/10 bg-foreground/10 text-foreground hover:bg-foreground/20" }
+            ]);
+
         theme.RzCard = new(
             extends: RzCard.StructureDescriptor,
             @base: "bg-card text-card-foreground ring-foreground/5 dark:ring-foreground/10 gap-(--card-spacing) overflow-hidden rounded-4xl py-(--card-spacing) text-sm shadow-md ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-4xl *:[img:last-child]:rounded-b-4xl");
@@ -96,6 +156,22 @@ public static partial class RzStyles
         theme.CardFooter = new(
             extends: CardFooter.StructureDescriptor,
             @base: "rounded-b-4xl px-(--card-spacing) [.border-t]:pt-(--card-spacing)");
+
+        theme.RzSkeleton = new(
+            extends: RzSkeleton.StructureDescriptor,
+            @base: "bg-muted rounded-2xl");
+
+        theme.RzKbd = new(
+            extends: RzKbd.StructureDescriptor,
+            @base: "bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 h-5.5 w-fit min-w-5.5 gap-1 rounded-lg px-1.5 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 in-data-[slot=input-group]:bg-input");
+
+        theme.RzKbdGroup = new(
+            extends: RzKbdGroup.StructureDescriptor,
+            @base: "gap-1");
+
+        theme.Label = new(
+            extends: Label.StructureDescriptor,
+            @base: "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50");
 
         LumaExtras(theme);
     }

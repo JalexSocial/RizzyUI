@@ -33,21 +33,12 @@ public static partial class RzStyles
                 [s => s.Thumb] = "shadow-none"
             });
 
-        theme.RzBadge = new(extends: theme.RzBadge, @base: "h-5 rounded-none px-2");
         theme.RzProgress = new(extends: theme.RzProgress, @base: "h-1 rounded-none");
 
 
         theme.TabsList = new(extends: theme.TabsList, @base: "h-8");
         theme.TabsTrigger = new(extends: theme.TabsTrigger, @base: "px-1.5 py-0.5 text-xs");
 
-        theme.RzAlert = new(
-            extends: theme.RzAlert,
-            @base: "text-xs",
-            slots: new()
-            {
-                [s => s.InnerContainer] = "gap-x-2 px-2.5 py-2"
-            });
-        theme.AlertDescription = new(extends: theme.AlertDescription, @base: "text-xs/relaxed");
 
         theme.DialogContent = new(
             extends: theme.DialogContent,

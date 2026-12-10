@@ -1025,10 +1025,14 @@ body {
     display: none !important;
 }
 
-svg[blazicon] {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
+/* Icons default to the text size. In the base layer, so a size utility on the icon or a parent's [&_svg]:size-4
+   (as shadcn/ui components set) takes precedence. */
+@layer base {
+    svg[blazicon] {
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+    }
 }
 
 pre:has(> code) {

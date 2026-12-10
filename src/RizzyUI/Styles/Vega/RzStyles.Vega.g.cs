@@ -25,7 +25,11 @@ public static partial class RzStyles
     {
         ArgumentNullException.ThrowIfNull(theme);
 
+        theme.RzAlert = RzAlert.DefaultDescriptor;
+        theme.AlertTitle = AlertTitle.DefaultDescriptor;
+        theme.AlertDescription = AlertDescription.DefaultDescriptor;
         theme.RzButton = RzButton.DefaultDescriptor;
+        theme.RzBadge = RzBadge.DefaultDescriptor;
         theme.RzCard = RzCard.DefaultDescriptor;
         theme.CardHeader = CardHeader.DefaultDescriptor;
         theme.CardTitle = CardTitle.DefaultDescriptor;
@@ -33,6 +37,10 @@ public static partial class RzStyles
         theme.CardAction = CardAction.DefaultDescriptor;
         theme.CardContent = CardContent.DefaultDescriptor;
         theme.CardFooter = CardFooter.DefaultDescriptor;
+        theme.RzSkeleton = RzSkeleton.DefaultDescriptor;
+        theme.RzKbd = RzKbd.DefaultDescriptor;
+        theme.RzKbdGroup = RzKbdGroup.DefaultDescriptor;
+        theme.Label = Label.DefaultDescriptor;
 
         VegaExtras(theme);
     }

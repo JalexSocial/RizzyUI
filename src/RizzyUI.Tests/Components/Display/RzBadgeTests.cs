@@ -1,4 +1,4 @@
-
+﻿
 using Blazicons;
 using Bunit;
 
@@ -27,14 +27,15 @@ public class RzBadgeTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.NotNull(badge);
         Assert.Contains("Badge Text", badge.TextContent);
         // Default variant
-        Assert.Contains("bg-input", badge.ClassList);
+        Assert.Contains("border-border", badge.ClassList); // the default variant is shadcn's outline badge
         Assert.Contains("text-foreground", badge.ClassList);
+        Assert.Equal("outline", badge.GetAttribute("data-variant"));
     }
 
     [Theory]
     [InlineData(ThemeVariant.Primary, "bg-primary")]
     [InlineData(ThemeVariant.Secondary, "bg-secondary")]
-    [InlineData(ThemeVariant.Destructive, "bg-destructive")]
+    [InlineData(ThemeVariant.Destructive, "bg-destructive/10")]
     [InlineData(ThemeVariant.Success, "bg-success")]
     public void VariantParameter_AppliesCorrectClasses(ThemeVariant variant, string expectedClass)
     {
