@@ -357,20 +357,20 @@ page that uses it. To adjust a shared theme, copy it first.
 `With` returns a copy with your changes applied and leaves the original alone:
 
 ```csharp
-var pillButton = new TvDescriptor&lt;RzComponent&lt;RzButton.Slots&gt;, RzButton.Slots&gt;(
-    @@base: RzButton.DefaultDescriptor.Base + " rounded-full",
-    variants: RzButton.DefaultDescriptor.Variants,
-    slots: RzButton.DefaultDescriptor.Slots);
-
 builder.Services.AddRizzyUI(config =&gt;
 {
     config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
     {
         theme.Radius = "1rem";
-        theme.RzButton = pillButton;
+        theme.RzButton = new(extends: theme.RzButton, @@base: "rounded-full");
     });
 });
 ```
+
+Extending `theme.RzButton` keeps everything the theme's button already has, including its variants and compound
+variants, and adds your classes. Because each change builds on the theme's current descriptors, a set of changes can
+be written once and applied to any theme. [Writing a theme style](/docs/styling-engine/extending) shows how to keep
+them as reusable styles and stack them.
 
 The copy shares nothing you can change: every component style definition comes across, and `Light`, `Dark` and
 `AdditionalProperties` are copied rather than shared. `With` returns a plain `RzTheme`.

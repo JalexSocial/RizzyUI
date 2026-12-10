@@ -31,7 +31,7 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Changed
 
-- **The Themes page's component customization example extends `RzButton.DefaultDescriptor`** instead of copying its base, variants and slots. The old example dropped the button's compound variants, so outline buttons lost their styling.
+- **The Themes page's button examples extend the existing descriptor** instead of copying its base, variants and slots: the component customization example extends `RzButton.DefaultDescriptor`, and the "Copying a Theme" example extends `theme.RzButton` inside `With()`. The old examples dropped the button's compound variants, so outline buttons lost their styling.
 
 ## [1.0.0-preview.6] - 2026-12-07
 
