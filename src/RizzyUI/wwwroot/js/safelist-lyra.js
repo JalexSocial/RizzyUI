@@ -1,0 +1,1 @@
+module.exports = ["top-2","right-2.5","min-w-32","gap-x-2","bg-black/10","py-2.5","pb-2.5","text-xs/relaxed","ring-foreground/10","file:h-6","file:text-xs","disabled:bg-input/50","aria-invalid:ring-1","supports-backdrop-filter:backdrop-blur-xs","md:text-xs","dark:disabled:bg-input/80","[&_svg:not([class*='size-'])]:size-3.5","[.border-b]:pb-4","[.border-t]:pt-4"];

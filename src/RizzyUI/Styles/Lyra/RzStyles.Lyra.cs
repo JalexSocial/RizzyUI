@@ -1,45 +1,15 @@
-using RizzyUI.Variants;
+﻿using RizzyUI.Variants;
 
 namespace RizzyUI;
 
 public static partial class RzStyles
 {
-    /// <summary>
-    /// The Lyra style: boxy and sharp, with square corners, smaller text, shorter controls and thin focus rings.
-    /// It changes how components look, not their colors, so it can be combined with any theme.
-    /// </summary>
-    /// <example>
-    /// <code>config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Lyra);</code>
-    /// </example>
-    /// <remarks>
-    /// Lyra is based on the shadcn/ui style of the same name. Its classes are not in the main RizzyUI safelist:
-    /// import <c>rizzyui-style-lyra.css</c> after <c>rizzyui-plugin.css</c> so that Tailwind generates them.
-    /// </remarks>
-    /// <param name="theme">The theme to change.</param>
-    public static void Lyra(RzTheme theme)
+    // Lyra's components that are not generated from shadcn/ui yet (see tools/shadcn-reference/mapping), with
+    // square corners from the theme's radius. RzStyles.Lyra.g.cs calls this after the generated ones.
+    static partial void LyraExtras(RzTheme theme)
     {
-        ArgumentNullException.ThrowIfNull(theme);
 
         theme.Radius = "0";
-
-        theme.RzButton = new(
-            extends: theme.RzButton,
-            @base: "text-xs focus-visible:ring-1 aria-invalid:ring-1 active:not-aria-[haspopup]:translate-y-px",
-            variants: new()
-            {
-                [b => ((RzButton)b).EffectiveVariant] = new Variant<ThemeVariant, RzButton.Slots>
-                {
-                    [ThemeVariant.Destructive] = "bg-destructive/10 text-destructive shadow-none hover:bg-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30"
-                },
-                [b => ((RzButton)b).Size] = new Variant<Size, RzButton.Slots>
-                {
-                    [Size.ExtraSmall] = "h-6 gap-1 px-2",
-                    [Size.Small] = "h-7 gap-1 px-2.5",
-                    [Size.Medium] = "h-8 gap-1.5 px-2.5 py-0",
-                    [Size.Large] = "h-9 gap-1.5 px-2.5",
-                    [Size.ExtraLarge] = "h-10 gap-2 px-3 text-sm"
-                }
-            });
 
         const string input = "h-8 px-2.5 text-xs md:text-xs shadow-none transition-colors file:h-6 file:text-xs focus-visible:ring-1 aria-invalid:ring-1 disabled:bg-input/50 dark:disabled:bg-input/80";
         theme.RzInput = new(extends: theme.RzInput, @base: input);

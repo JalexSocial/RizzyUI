@@ -1899,6 +1899,9 @@
   .rounded-\[min\(var\(--radius-md\)\,8px\)\] {
     border-radius: min(var(--radius-md), 8px);
   }
+  .rounded-\[min\(var\(--radius-md\)\,10px\)\] {
+    border-radius: min(var(--radius-md), 10px);
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -2031,6 +2034,9 @@
   .border-accent {
     border-color: var(--accent);
   }
+  .border-accent-foreground {
+    border-color: var(--accent-foreground);
+  }
   .border-accent\/20 {
     border-color: var(--accent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -2117,6 +2123,9 @@
   }
   .border-secondary {
     border-color: var(--secondary);
+  }
+  .border-secondary-foreground {
+    border-color: var(--secondary-foreground);
   }
   .border-secondary\/20 {
     border-color: var(--secondary);
@@ -3812,26 +3821,6 @@
       rotate: 90deg;
     }
   }
-  .group-data-checked\/questionnaire-choice\:block {
-    &:is(:where(.group\/questionnaire-choice)[data-checked] *) {
-      display: block;
-    }
-  }
-  .group-data-checked\/questionnaire-choice\:border-primary {
-    &:is(:where(.group\/questionnaire-choice)[data-checked] *) {
-      border-color: var(--primary);
-    }
-  }
-  .group-data-checked\/questionnaire-choice\:bg-primary {
-    &:is(:where(.group\/questionnaire-choice)[data-checked] *) {
-      background-color: var(--primary);
-    }
-  }
-  .group-data-checked\/questionnaire-choice\:text-primary-foreground {
-    &:is(:where(.group\/questionnaire-choice)[data-checked] *) {
-      color: var(--primary-foreground);
-    }
-  }
   .group-data-\[align\=end\]\/bubble\:self-end {
     &:is(:where(.group\/bubble)[data-align="end"] *) {
       align-self: flex-end;
@@ -4467,6 +4456,26 @@
   .group-data-\[vc-date-today\]\:text-accent-foreground {
     &:is(:where(.group)[data-vc-date-today] *) {
       color: var(--accent-foreground);
+    }
+  }
+  .group-data-checked\/questionnaire-choice\:block {
+    &:is(:is(:where(.group\/questionnaire-choice):where([data-state="checked"]), :where(.group\/questionnaire-choice):where([data-checked]:not([data-checked="false"]))) *) {
+      display: block;
+    }
+  }
+  .group-data-checked\/questionnaire-choice\:border-primary {
+    &:is(:is(:where(.group\/questionnaire-choice):where([data-state="checked"]), :where(.group\/questionnaire-choice):where([data-checked]:not([data-checked="false"]))) *) {
+      border-color: var(--primary);
+    }
+  }
+  .group-data-checked\/questionnaire-choice\:bg-primary {
+    &:is(:is(:where(.group\/questionnaire-choice):where([data-state="checked"]), :where(.group\/questionnaire-choice):where([data-checked]:not([data-checked="false"]))) *) {
+      background-color: var(--primary);
+    }
+  }
+  .group-data-checked\/questionnaire-choice\:text-primary-foreground {
+    &:is(:is(:where(.group\/questionnaire-choice):where([data-state="checked"]), :where(.group\/questionnaire-choice):where([data-checked]:not([data-checked="false"]))) *) {
+      color: var(--primary-foreground);
     }
   }
   .peer-checked\:scale-100 {
@@ -5308,10 +5317,40 @@
       }
     }
   }
+  .hover\:bg-\[color-mix\(in_oklch\,var\(--accent\)\,var\(--foreground\)_5\%\)\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--accent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklch,var(--accent),var(--foreground) 5%);
+        }
+      }
+    }
+  }
+  .hover\:bg-\[color-mix\(in_oklch\,var\(--secondary\)\,var\(--foreground\)_5\%\)\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--secondary);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklch,var(--secondary),var(--foreground) 5%);
+        }
+      }
+    }
+  }
   .hover\:bg-accent {
     &:hover {
       @media (hover: hover) {
         background-color: var(--accent);
+      }
+    }
+  }
+  .hover\:bg-accent-foreground\/10 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--accent-foreground);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--accent-foreground) 10%, transparent);
+        }
       }
     }
   }
@@ -5599,6 +5638,16 @@
       }
     }
   }
+  .hover\:bg-secondary-foreground\/10 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--secondary-foreground);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--secondary-foreground) 10%, transparent);
+        }
+      }
+    }
+  }
   .hover\:bg-secondary\/10 {
     &:hover {
       @media (hover: hover) {
@@ -5750,10 +5799,24 @@
       }
     }
   }
+  .hover\:text-destructive {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--destructive);
+      }
+    }
+  }
   .hover\:text-foreground {
     &:hover {
       @media (hover: hover) {
         color: var(--foreground);
+      }
+    }
+  }
+  .hover\:text-info {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--info);
       }
     }
   }
@@ -5771,10 +5834,31 @@
       }
     }
   }
+  .hover\:text-secondary-foreground {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--secondary-foreground);
+      }
+    }
+  }
   .hover\:text-sidebar-accent-foreground {
     &:hover {
       @media (hover: hover) {
         color: var(--sidebar-accent-foreground);
+      }
+    }
+  }
+  .hover\:text-success {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--success);
+      }
+    }
+  }
+  .hover\:text-warning {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--warning);
       }
     }
   }
@@ -5987,6 +6071,14 @@
       border-width: 2px;
     }
   }
+  .focus-visible\:border-destructive\/40 {
+    &:focus-visible {
+      border-color: var(--destructive);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+      }
+    }
+  }
   .focus-visible\:border-primary {
     &:focus-visible {
       border-color: var(--primary);
@@ -6065,6 +6157,14 @@
     &:focus-visible {
       --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+  .focus-visible\:ring-destructive\/20 {
+    &:focus-visible {
+      --tw-ring-color: var(--destructive);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-ring-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+      }
     }
   }
   .focus-visible\:ring-primary {
@@ -6307,6 +6407,11 @@
       cursor: e-resize;
     }
   }
+  .in-data-\[slot\=button-group\]\:rounded-md {
+    :where(*[data-slot="button-group"]) & {
+      border-radius: calc(var(--radius) - 2px);
+    }
+  }
   .in-data-\[state\=indeterminate\]\:w-1\/3 {
     :where(*[data-state="indeterminate"]) & {
       width: calc(1 / 3 * 100%);
@@ -6335,6 +6440,26 @@
   .has-disabled\:opacity-50 {
     &:has(*:disabled) {
       opacity: 50%;
+    }
+  }
+  .has-data-\[icon\=inline-end\]\:pr-1\.5 {
+    &:has(*[data-icon="inline-end"]) {
+      padding-right: calc(var(--spacing) * 1.5);
+    }
+  }
+  .has-data-\[icon\=inline-end\]\:pr-2 {
+    &:has(*[data-icon="inline-end"]) {
+      padding-right: calc(var(--spacing) * 2);
+    }
+  }
+  .has-data-\[icon\=inline-start\]\:pl-1\.5 {
+    &:has(*[data-icon="inline-start"]) {
+      padding-left: calc(var(--spacing) * 1.5);
+    }
+  }
+  .has-data-\[icon\=inline-start\]\:pl-2 {
+    &:has(*[data-icon="inline-start"]) {
+      padding-left: calc(var(--spacing) * 2);
     }
   }
   .has-data-\[slot\=attachment-content\]\:w-30 {
@@ -6663,6 +6788,125 @@
       opacity: 50%;
     }
   }
+  .aria-expanded\:bg-accent {
+    &[aria-expanded="true"] {
+      background-color: var(--accent);
+    }
+  }
+  .aria-expanded\:bg-accent-foreground\/10 {
+    &[aria-expanded="true"] {
+      background-color: var(--accent-foreground);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--accent-foreground) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-destructive\/10 {
+    &[aria-expanded="true"] {
+      background-color: var(--destructive);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-foreground\/10 {
+    &[aria-expanded="true"] {
+      background-color: var(--foreground);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-info\/10 {
+    &[aria-expanded="true"] {
+      background-color: color-mix(in srgb, oklch(58.8% 0.158 241.966) 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--info) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-muted {
+    &[aria-expanded="true"] {
+      background-color: var(--muted);
+    }
+  }
+  .aria-expanded\:bg-primary\/10 {
+    &[aria-expanded="true"] {
+      background-color: var(--primary);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-secondary {
+    &[aria-expanded="true"] {
+      background-color: var(--secondary);
+    }
+  }
+  .aria-expanded\:bg-secondary-foreground\/10 {
+    &[aria-expanded="true"] {
+      background-color: var(--secondary-foreground);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--secondary-foreground) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-success\/10 {
+    &[aria-expanded="true"] {
+      background-color: color-mix(in srgb, oklch(62.7% 0.194 149.214) 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--success) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:bg-warning\/10 {
+    &[aria-expanded="true"] {
+      background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--warning) 10%, transparent);
+      }
+    }
+  }
+  .aria-expanded\:text-accent-foreground {
+    &[aria-expanded="true"] {
+      color: var(--accent-foreground);
+    }
+  }
+  .aria-expanded\:text-destructive {
+    &[aria-expanded="true"] {
+      color: var(--destructive);
+    }
+  }
+  .aria-expanded\:text-foreground {
+    &[aria-expanded="true"] {
+      color: var(--foreground);
+    }
+  }
+  .aria-expanded\:text-info {
+    &[aria-expanded="true"] {
+      color: var(--info);
+    }
+  }
+  .aria-expanded\:text-primary {
+    &[aria-expanded="true"] {
+      color: var(--primary);
+    }
+  }
+  .aria-expanded\:text-secondary-foreground {
+    &[aria-expanded="true"] {
+      color: var(--secondary-foreground);
+    }
+  }
+  .aria-expanded\:text-success {
+    &[aria-expanded="true"] {
+      color: var(--success);
+    }
+  }
+  .aria-expanded\:text-warning {
+    &[aria-expanded="true"] {
+      color: var(--warning);
+    }
+  }
   .aria-invalid\:border-destructive {
     &[aria-invalid="true"] {
       border-color: var(--destructive);
@@ -6803,34 +7047,6 @@
       &::-webkit-scrollbar {
         display: none;
       }
-    }
-  }
-  .data-checked\:border-primary\/40 {
-    &[data-checked] {
-      border-color: var(--primary);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--primary) 40%, transparent);
-      }
-    }
-  }
-  .data-checked\:bg-muted {
-    &[data-checked] {
-      background-color: var(--muted);
-    }
-  }
-  .data-disabled\:pointer-events-none {
-    &[data-disabled] {
-      pointer-events: none;
-    }
-  }
-  .data-disabled\:cursor-not-allowed {
-    &[data-disabled] {
-      cursor: not-allowed;
-    }
-  }
-  .data-disabled\:opacity-50 {
-    &[data-disabled] {
-      opacity: 50%;
     }
   }
   .data-invalid\:border-destructive {
@@ -7889,6 +8105,16 @@
       animation-play-state: paused;
     }
   }
+  .motion-reduce\:active\:scale-100 {
+    @media (prefers-reduced-motion: reduce) {
+      &:active {
+        --tw-scale-x: 100%;
+        --tw-scale-y: 100%;
+        --tw-scale-z: 100%;
+        scale: var(--tw-scale-x) var(--tw-scale-y);
+      }
+    }
+  }
   .motion-reduce\:in-data-\[state\=indeterminate\]\:w-full {
     @media (prefers-reduced-motion: reduce) {
       :where(*[data-state="indeterminate"]) & {
@@ -8343,6 +8569,11 @@
       }
     }
   }
+  .dark\:border-accent-foreground {
+    &:is(.dark *) {
+      border-color: var(--accent-foreground);
+    }
+  }
   .dark\:border-destructive {
     &:is(.dark *) {
       border-color: var(--destructive);
@@ -8354,6 +8585,11 @@
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
       }
+    }
+  }
+  .dark\:border-foreground {
+    &:is(.dark *) {
+      border-color: var(--foreground);
     }
   }
   .dark\:border-gray-600 {
@@ -8369,6 +8605,16 @@
   .dark\:border-input {
     &:is(.dark *) {
       border-color: var(--input);
+    }
+  }
+  .dark\:border-primary {
+    &:is(.dark *) {
+      border-color: var(--primary);
+    }
+  }
+  .dark\:border-secondary-foreground {
+    &:is(.dark *) {
+      border-color: var(--secondary-foreground);
     }
   }
   .dark\:border-slate-700 {
@@ -8417,6 +8663,14 @@
       background-color: var(--destructive);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--destructive) 15%, transparent);
+      }
+    }
+  }
+  .dark\:bg-destructive\/20 {
+    &:is(.dark *) {
+      background-color: var(--destructive);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
       }
     }
   }
@@ -8654,7 +8908,7 @@
   }
   .dark\:group-data-checked\/questionnaire-choice\:bg-primary {
     &:is(.dark *) {
-      &:is(:where(.group\/questionnaire-choice)[data-checked] *) {
+      &:is(:is(:where(.group\/questionnaire-choice):where([data-state="checked"]), :where(.group\/questionnaire-choice):where([data-checked]:not([data-checked="false"]))) *) {
         background-color: var(--primary);
       }
     }
@@ -8728,6 +8982,18 @@
       }
     }
   }
+  .dark\:hover\:bg-accent-foreground\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--accent-foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--accent-foreground) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
   .dark\:hover\:bg-accent\/50 {
     &:is(.dark *) {
       &:hover {
@@ -8759,6 +9025,54 @@
           background-color: var(--background);
           @supports (color: color-mix(in lab, red, red)) {
             background-color: color-mix(in oklab, var(--background) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-destructive\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--destructive);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-destructive\/30 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--destructive);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--destructive) 30%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-foreground\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-info\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: color-mix(in srgb, oklch(58.8% 0.158 241.966) 10%, transparent);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--info) 10%, transparent);
           }
         }
       }
@@ -8800,11 +9114,35 @@
       }
     }
   }
+  .dark\:hover\:bg-primary\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--primary);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
   .dark\:hover\:bg-secondary {
     &:is(.dark *) {
       &:hover {
         @media (hover: hover) {
           background-color: var(--secondary);
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-secondary-foreground\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--secondary-foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--secondary-foreground) 10%, transparent);
+          }
         }
       }
     }
@@ -8816,6 +9154,30 @@
           background-color: var(--secondary);
           @supports (color: color-mix(in lab, red, red)) {
             background-color: color-mix(in oklab, var(--secondary) 75%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-success\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: color-mix(in srgb, oklch(62.7% 0.194 149.214) 10%, transparent);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--success) 10%, transparent);
+          }
+        }
+      }
+    }
+  }
+  .dark\:hover\:bg-warning\/10 {
+    &:is(.dark *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 10%, transparent);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab, var(--warning) 10%, transparent);
           }
         }
       }
@@ -8906,6 +9268,16 @@
       }
     }
   }
+  .dark\:focus-visible\:ring-destructive\/40 {
+    &:is(.dark *) {
+      &:focus-visible {
+        --tw-ring-color: var(--destructive);
+        @supports (color: color-mix(in lab, red, red)) {
+          --tw-ring-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+        }
+      }
+    }
+  }
   .dark\:focus-visible\:ring-offset-background {
     &:is(.dark *) {
       &:focus-visible {
@@ -8992,13 +9364,6 @@
       }
     }
   }
-  .dark\:data-checked\:bg-muted {
-    &:is(.dark *) {
-      &[data-checked] {
-        background-color: var(--muted);
-      }
-    }
-  }
   .dark\:data-\[focused\=true\]\:data-\[active\=true\]\:aria-invalid\:ring-destructive\/40 {
     &:is(.dark *) {
       &[data-focused="true"] {
@@ -9075,6 +9440,41 @@
           }
         }
       }
+    }
+  }
+  .data-checked\:border-primary\/40 {
+    &:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])) {
+      border-color: var(--primary);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+      }
+    }
+  }
+  .data-checked\:bg-muted {
+    &:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])) {
+      background-color: var(--muted);
+    }
+  }
+  .dark\:data-checked\:bg-muted {
+    &:is(.dark *) {
+      &:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])) {
+        background-color: var(--muted);
+      }
+    }
+  }
+  .data-disabled\:pointer-events-none {
+    &:where([data-disabled="true"]), &:where([data-disabled]:not([data-disabled="false"])) {
+      pointer-events: none;
+    }
+  }
+  .data-disabled\:cursor-not-allowed {
+    &:where([data-disabled="true"]), &:where([data-disabled]:not([data-disabled="false"])) {
+      cursor: not-allowed;
+    }
+  }
+  .data-disabled\:opacity-50 {
+    &:where([data-disabled="true"]), &:where([data-disabled]:not([data-disabled="false"])) {
+      opacity: 50%;
     }
   }
   .\[\&_\.ts-control\]\:\!border-destructive {

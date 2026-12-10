@@ -1,0 +1,1 @@
+module.exports = ["rounded-4xl","focus-visible:ring-ring/30","has-data-[icon=inline-end]:pr-2.5","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-start]:pl-2.5","has-data-[icon=inline-start]:pl-3","dark:hover:bg-input/30"];

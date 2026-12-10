@@ -1916,6 +1916,7 @@ RizzyUI.RzButton
   Classes: RizzyUI.RzButton.Slots
   ConfigureClasses: System.Action<RizzyUI.RzButton.Slots>
   Element: System.String
+  IconOnly: System.Boolean
   Id: System.String
   Label: System.String
   LoadStrategy: System.String

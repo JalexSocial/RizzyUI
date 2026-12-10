@@ -1,0 +1,1 @@
+module.exports = ["size-11","focus-visible:ring-ring/30","has-data-[icon=inline-end]:pr-3","has-data-[icon=inline-end]:pr-4","has-data-[icon=inline-end]:pr-5","has-data-[icon=inline-start]:pl-3","has-data-[icon=inline-start]:pl-4","has-data-[icon=inline-start]:pl-5","aria-invalid:ring-2","dark:hover:bg-input/30","[&_svg:not([class*='size-'])]:size-3.5"];

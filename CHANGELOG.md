@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to the `RizzyUI` and `RizzyUI.Templates` NuGet packages and the
 `@jalexsocial/rizzyui` npm package are recorded here. The packages are released together, with one
@@ -34,10 +34,15 @@ Finding IDs (RZUI-0xx) refer to the
 - **Descriptor overrides.** `TvDescriptor` takes `overrides:`, classes for each slot applied after the variants and compound variants (and before the component's own `Classes` and `class`). A child descriptor can now remove a class every variant sets, such as the buttons' `shadow-xs`, which its base classes could not.
 - **Inputs follow the theme's `RzInput`.** `RzTheme.RzInputText`, `RzInputNumber` and `SidebarInput` are built on the theme's own `RzInput` until they are set, so a theme style that changes `RzInput` changes all of them. `With()` keeps that link in the copy. `RzInputText.FromInput`, `RzInputNumberStyles.FromInput` and `SidebarInput.FromInput` build them on any input descriptor.
 - **Per-style safelists.** Styles live in `src/RizzyUI/Styles/<Name>/` and are left out of the core CSS and `safelist.js`. The npm build writes `dist/js/safelist-<name>.js` with the classes a style adds (21 for Lyra) and `dist/css/rizzyui-style-<name>.css`, which apps import after `rizzyui-plugin.css`. `npm run build:styles` runs the step on its own.
+- **shadcn/ui styles for `RzButton`.** The default button style is shadcn/ui's Vega button, class for class, and `RzStyles` has all eight shadcn/ui styles: `Vega` is the default, and `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Rhea` and `Sera` are generated from shadcn/ui's sources by `tools/shadcn-reference/generate-styles.mjs`. Each style's button is tested against shadcn/ui's classes for every variant and size. Components that are not generated yet keep their current look in every style.
+- **`RzButton.IconOnly`** makes a square button for a single icon, at the height of its `Size`.
+- **`RzButton` renders `data-variant` and `data-size`** with shadcn/ui's names (`default`, `outline`, `sm`, `icon-sm` and so on), so CSS and parent components can select a button the way they select a shadcn/ui button.
+- **shadcn/ui's state variants** `data-open:`, `data-closed:`, `data-checked:`, `data-unchecked:`, `data-selected:`, `data-disabled:`, `data-active:`, `data-horizontal:` and `data-vertical:` are available in RizzyUI's CSS. Each matches the `data-state` value (as RizzyUI's components set it) or a bare attribute of the same name.
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
 
+- **`RzButton` looks like a shadcn/ui button.** Sizes are 24, 32, 36 and 40 pixels high with tighter padding (extra large is 48), the default button is shadcn/ui's outline button, `Destructive` is a soft red, and focus rings are 3 pixels wide. A pressed button moves down a pixel instead of shrinking, so `Animate` now defaults to `false`; set it to `true` for the shrink as well.
 - **The Themes page's button examples extend the existing descriptor** instead of copying its base, variants and slots: the component customization example extends `RzButton.DefaultDescriptor`, and the "Copying a Theme" example extends `theme.RzButton` inside `With()`. The old examples dropped the button's compound variants, so outline buttons lost their styling.
 
 ### Fixed

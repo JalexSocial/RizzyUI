@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 
 namespace RizzyUI.Tests.Components;
 
@@ -22,6 +22,8 @@ public class RzStylesTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Contains("text-xs", classes);
         Assert.Contains("focus-visible:ring-1", classes);
         Assert.Contains("bg-destructive/10", classes);
+        Assert.Contains("rounded-none", classes);
+        Assert.DoesNotContain("rounded-md", classes);
         Assert.DoesNotContain("h-9", classes);
         Assert.DoesNotContain("text-sm", classes);
         Assert.DoesNotContain("focus-visible:ring-[3px]", classes);

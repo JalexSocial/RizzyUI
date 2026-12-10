@@ -1,0 +1,68 @@
+// RzButton <- shadcn button (bases/radix/ui/button.tsx).
+const colors = ['Information:info', 'Warning:warning', 'Success:success'];
+
+// RizzyUI's extra colors look like shadcn's default (primary) button in their own color.
+const solid = Object.fromEntries(colors.map(entry => {
+    const [variant, color] = entry.split(':');
+    return [variant, { from: 'cn-button-variant-default', replace: { primary: color } }];
+}));
+
+// An outlined color button: shadcn's outline button, bordered and lettered in the color.
+const outlined = color => ({
+    from: 'cn-button-variant-outline',
+    add: `border-${color} text-${color} hover:bg-${color}/10 hover:text-${color} dark:border-${color} dark:hover:bg-${color}/10 aria-expanded:bg-${color}/10 aria-expanded:text-${color}`,
+});
+
+export default [
+    {
+        property: 'RzButton',
+        type: 'RzButton',
+        file: 'src/RizzyUI/Components/Form/RzButton/RzButton.Default.g.cs',
+        declaration: 'public partial class RzButton',
+        slots: 'RzButton.Slots',
+        owner: 'RzComponent<RzButton.Slots>',
+        base: 'cn-button',
+        variants: [
+            {
+                accessor: 'b => ((RzButton)b).EffectiveVariant',
+                type: 'ThemeVariant',
+                values: {
+                    Default: 'cn-button-variant-outline',
+                    Primary: 'cn-button-variant-default',
+                    Secondary: 'cn-button-variant-secondary',
+                    Ghost: 'cn-button-variant-ghost',
+                    Destructive: 'cn-button-variant-destructive',
+                    Accent: { from: 'cn-button-variant-secondary', replace: { secondary: 'accent' } },
+                    Inverse: { from: 'cn-button-variant-default', replace: { 'primary-foreground': 'background', primary: 'foreground' } },
+                    ...solid,
+                },
+            },
+            {
+                accessor: 'b => ((RzButton)b).DataSize',
+                type: 'string',
+                values: {
+                    xs: 'cn-button-size-xs',
+                    sm: 'cn-button-size-sm',
+                    default: 'cn-button-size-default',
+                    lg: 'cn-button-size-lg',
+                    xl: { from: 'cn-button-size-lg', add: 'h-12 px-8 text-base' },
+                    'icon-xs': 'cn-button-size-icon-xs',
+                    'icon-sm': 'cn-button-size-icon-sm',
+                    icon: 'cn-button-size-icon',
+                    'icon-lg': 'cn-button-size-icon-lg',
+                    'icon-xl': { from: 'cn-button-size-icon-lg', add: 'size-12' },
+                },
+            },
+        ],
+        compounds: [
+            ...['Primary:primary', 'Secondary:secondary-foreground', 'Destructive:destructive', 'Accent:accent-foreground',
+                'Inverse:foreground', ...colors].map(entry => {
+                const [variant, color] = entry.split(':');
+                return {
+                    when: `b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.${variant}`,
+                    value: outlined(color),
+                };
+            }),
+        ],
+    },
+];

@@ -1,0 +1,1 @@
+module.exports = ["rounded-[min(var(--radius-md),12px)]","in-data-[slot=button-group]:rounded-lg","[&_svg:not([class*='size-'])]:size-3.5"];

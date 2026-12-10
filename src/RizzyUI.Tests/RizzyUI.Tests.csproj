@@ -1,4 +1,4 @@
-
+﻿
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
@@ -37,6 +37,10 @@
 
     <ItemGroup>
       <ProjectReference Include="..\RizzyUI\RizzyUI.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="Parity\shadcn-reference.json" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>
