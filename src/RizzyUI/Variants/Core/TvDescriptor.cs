@@ -78,6 +78,7 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     /// <param name="slots">A collection mapping slot accessors to their corresponding CSS class values.</param>
     /// <param name="variants">A collection of variant definitions, each keyed by an accessor expression.</param>
     /// <param name="compoundVariants">A collection of compound variants, which apply additional classes based on specific predicates.</param>
+    /// <param name="overrides">Classes applied to each slot after the variants and compound variants; see <see cref="Overrides"/>.</param>
     public TvDescriptor(
         ITvDescriptor? extends = null,
         ClassValue? @base = null,

@@ -149,11 +149,10 @@
     "mapped": [
       "cn-calendar",
       "cn-calendar-caption",
-      "cn-calendar-caption-label"
-    ],
-    "unmapped": [
+      "cn-calendar-caption-label",
       "cn-calendar-dropdown-root"
-    ]
+    ],
+    "unmapped": []
   },
   "card": {
     "hooks": 6,
@@ -482,16 +481,15 @@
     "mapped": [
       "cn-navigation-menu",
       "cn-navigation-menu-content",
+      "cn-navigation-menu-indicator",
+      "cn-navigation-menu-indicator-arrow",
       "cn-navigation-menu-link",
       "cn-navigation-menu-list",
       "cn-navigation-menu-trigger",
-      "cn-navigation-menu-trigger-icon"
-    ],
-    "unmapped": [
-      "cn-navigation-menu-indicator",
-      "cn-navigation-menu-indicator-arrow",
+      "cn-navigation-menu-trigger-icon",
       "cn-navigation-menu-viewport"
-    ]
+    ],
+    "unmapped": []
   },
   "other": {
     "hooks": 1,

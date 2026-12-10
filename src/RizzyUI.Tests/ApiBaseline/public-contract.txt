@@ -2037,6 +2037,7 @@ RizzyUI.RzButtonGroup
 RizzyUI.RzCalendar
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AriaLabel: System.String
+  CaptionLayout: RizzyUI.CalendarCaptionLayout
   Classes: RizzyUI.RzCalendar.Slots
   ComponentAssetKeys: System.String[]
   ConfigureClasses: System.Action<RizzyUI.RzCalendar.Slots>
@@ -2864,8 +2865,10 @@ RizzyUI.RzNavigationMenu
   ConfigureClasses: System.Action<RizzyUI.RzNavigationMenu.Slots>
   Element: System.String
   Id: System.String
+  Indicator: System.Boolean
   LoadStrategy: System.String
   Orientation: RizzyUI.Orientation
+  Viewport: System.Boolean
 RizzyUI.RzNumberTicker
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AnimateOnce: System.Boolean
@@ -3889,6 +3892,7 @@ RizzyUI.BubbleReactionsSide: Top=0, Bottom=1
 RizzyUI.BubbleVariant: Default=0, Secondary=1, Muted=2, Tinted=3, Outline=4, Ghost=5, Destructive=6
 RizzyUI.ButtonGroupSeparator.SlotTypes: Base=0
 RizzyUI.ButtonGroupText.SlotTypes: Base=0
+RizzyUI.CalendarCaptionLayout: Label=0, Dropdown=1, DropdownMonths=2, DropdownYears=3
 RizzyUI.CalendarPosition: Auto=0, Above=1, Below=2, AutoLeft=3, AutoCenter=4, AutoRight=5, AboveLeft=6, AboveCenter=7, AboveRight=8, BelowLeft=9, BelowCenter=10, BelowRight=11
 RizzyUI.CalendarType: Default=0, Multiple=1, Month=2, Year=3
 RizzyUI.CardAction.SlotTypes: Base=0
@@ -4146,7 +4150,7 @@ RizzyUI.RzBrowser.SlotTypes: Base=0, ContentArea=1, PreviewContainer=2, ScreenSi
 RizzyUI.RzBubble.SlotTypes: Base=0
 RizzyUI.RzButton.SlotTypes: Base=0
 RizzyUI.RzButtonGroup.SlotTypes: Base=0
-RizzyUI.RzCalendar.SlotTypes: ArrowNext=0, ArrowPrev=1, Base=2, CalendarContainer=3, Dates=4, DayButton=5, DayCell=6, Grid=7, Header=8, HeaderContent=9, Month=10, Months=11, MonthsMonth=12, Root=13, Time=14, TimeContent=15, TimeHour=16, TimeKeeping=17, TimeMinute=18, TimeRange=19, TimeRanges=20, Weekday=21, Weekdays=22, Year=23, Years=24, YearsYear=25
+RizzyUI.RzCalendar.SlotTypes: ArrowNext=0, ArrowPrev=1, Base=2, CalendarContainer=3, CaptionLabel=4, Dates=5, DayButton=6, DayCell=7, Dropdown=8, DropdownRoot=9, Dropdowns=10, Grid=11, Header=12, HeaderContent=13, Month=14, Months=15, MonthsMonth=16, Root=17, Time=18, TimeContent=19, TimeHour=20, TimeKeeping=21, TimeMinute=22, TimeRange=23, TimeRanges=24, Weekday=25, Weekdays=26, Year=27, Years=28, YearsYear=29
 RizzyUI.RzCalendarProvider.SlotTypes: Base=0
 RizzyUI.RzCard.SlotTypes: Base=0
 RizzyUI.RzCarousel.SlotTypes: Base=0, Wrapper=1
@@ -4206,7 +4210,7 @@ RizzyUI.RzMenubar.SlotTypes: Base=0
 RizzyUI.RzMessage.SlotTypes: Base=0
 RizzyUI.RzMessageScroller.SlotTypes: Base=0
 RizzyUI.RzNativeSelectSlotTypes: Base=0, Icon=1, Select=2
-RizzyUI.RzNavigationMenu.SlotTypes: Base=0
+RizzyUI.RzNavigationMenu.SlotTypes: Base=0, Indicator=1, IndicatorArrow=2, Viewport=3, ViewportWrapper=4
 RizzyUI.RzNumberTicker.SlotTypes: Base=0, Body=1, Value=2
 RizzyUI.RzPagination.SlotTypes: Base=0
 RizzyUI.RzParagraph.SlotTypes: Base=0

@@ -147,11 +147,13 @@ public abstract partial class RzComponent : ComponentBase
     /// </remarks>
     [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Required by Blazor for parameter capture.")]
     [Parameter(CaptureUnmatchedValues = true)]
+#pragma warning disable BL0007 // The setter applies the directive rules once, as the renderer sets the parameter.
     public Dictionary<string, object>? AdditionalAttributes
     {
         get => _additionalAttributes;
         set => _additionalAttributes = RzDirectiveRules.Apply(this, value, DirectiveServices);
     }
+#pragma warning restore BL0007
 
     private Dictionary<string, object>? _additionalAttributes;
 

@@ -10,7 +10,15 @@ class FakeElement {
     this.children = [];
     this.parentElement = null;
     this.ownerDocument = null;
-    this.style = { display: 'block', visibility: 'visible', pointerEvents: 'auto' };
+    this.style = {
+      display: 'block',
+      visibility: 'visible',
+      pointerEvents: 'auto',
+      setProperty(name, value) { this[name] = value; },
+    };
+    this.hidden = false;
+    this.offsetWidth = 100;
+    this.offsetHeight = 40;
     this.dataset = {};
     this.disabled = false;
     this.isContentEditable = false;
@@ -23,6 +31,15 @@ class FakeElement {
       child.ownerDocument = this.ownerDocument;
       this.children.push(child);
     });
+  }
+
+  appendChild(child) {
+    if (child.parentElement) {
+      const siblings = child.parentElement.children;
+      siblings.splice(siblings.indexOf(child), 1);
+    }
+    this.append(child);
+    return child;
   }
 
   contains(candidate) {
@@ -255,4 +272,90 @@ test('ArrowDown on top-level link without content leaves focus and default behav
 
   assert.equal(event.prevented, false);
   assert.equal(doc.activeElement, topLink);
+});
+
+function createViewportFixture() {
+  const fixture = createMenuFixture();
+  const { doc, menu } = fixture;
+  const viewport = createElement(doc, 'div', { 'data-slot': 'navigation-menu-viewport' });
+  viewport.hidden = true;
+  fixture.menu.$el.append(viewport);
+  doc.register(viewport);
+  menu.viewport = viewport;
+  return { ...fixture, viewport };
+}
+
+test('With a viewport, opening moves the panel into the viewport and sizes the viewport to it', () => {
+  const { doc, menu, contentOne, viewport } = createViewportFixture();
+  globalThis.document = doc;
+  contentOne.offsetWidth = 420;
+  contentOne.offsetHeight = 180;
+
+  menu.openMenu('item-one');
+
+  assert.equal(contentOne.parentElement, viewport);
+  assert.equal(viewport.hidden, false);
+  assert.equal(viewport.dataset.state, 'open');
+  assert.equal(viewport.style['--radix-navigation-menu-viewport-width'], '420px');
+  assert.equal(viewport.style['--radix-navigation-menu-viewport-height'], '180px');
+});
+
+test('With a viewport, ArrowDown still finds the open panel after it moved', () => {
+  const { doc, menu, triggerOne, internalLink } = createViewportFixture();
+  globalThis.document = doc;
+  triggerOne.setAttribute('aria-controls', 'item-one-content');
+
+  menu.openMenu('item-one');
+  triggerOne.focus();
+  const event = keyEvent('ArrowDown', triggerOne);
+  menu.handleKeydown(event);
+
+  assert.equal(event.prevented, true);
+  assert.equal(doc.activeElement, internalLink);
+});
+
+test('With a viewport, Tab moves from an open trigger into its panel and Shift+Tab moves back', () => {
+  const { doc, menu, triggerOne, internalLink } = createViewportFixture();
+  globalThis.document = doc;
+  menu.openMenu('item-one');
+
+  triggerOne.focus();
+  const tab = keyEvent('Tab', triggerOne);
+  menu.handleKeydown(tab);
+  assert.equal(tab.prevented, true);
+  assert.equal(doc.activeElement, internalLink);
+
+  const back = { ...keyEvent('Tab', internalLink), shiftKey: true };
+  menu.handleKeydown(back);
+  assert.equal(back.prevented, true);
+  assert.equal(doc.activeElement, triggerOne);
+});
+
+test('With a viewport, Tab from the end of a panel moves to the next top-level control and closes the panel', () => {
+  const { doc, menu, triggerOne, triggerTwo, internalLink } = createViewportFixture();
+  globalThis.document = doc;
+  menu.openMenu('item-one');
+
+  internalLink.focus();
+  const tab = keyEvent('Tab', internalLink);
+  menu.handleKeydown(tab);
+
+  assert.equal(tab.prevented, true);
+  assert.equal(doc.activeElement, triggerTwo);
+  assert.equal(menu.open, false);
+  assert.equal(triggerOne.getAttribute('aria-expanded'), 'false');
+});
+
+test('Without a viewport, Tab keeps the normal document order', () => {
+  const { doc, menu, triggerOne } = createMenuFixture();
+  globalThis.document = doc;
+  menu.open = true;
+  menu.activeItemId = 'item-one';
+
+  triggerOne.focus();
+  const tab = keyEvent('Tab', triggerOne);
+  menu.handleKeydown(tab);
+
+  assert.equal(tab.prevented, false);
+  assert.equal(doc.activeElement, triggerOne);
 });

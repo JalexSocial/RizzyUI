@@ -1,5 +1,5 @@
 import { computePosition, offset, flip, shift } from '@floating-ui/dom';
-import { focusFirst } from '../../runtime/a11y/focusable.js';
+import { focusFirst, getFocusableElements } from '../../runtime/a11y/focusable.js';
 
 export default function rzNavigationMenu() {
     return {
@@ -9,6 +9,8 @@ export default function rzNavigationMenu() {
     prevIndex    : null,
     list         : null,
     isClosing    : false,
+    viewport     : null,
+    indicator    : null,
 
     /* ---------- helpers ---------- */
     _topLevelItems() {
@@ -19,8 +21,15 @@ export default function rzNavigationMenu() {
 
     _contentForItem(item) {
       if (!item) return null;
-      return Array.from(item.children ?? [])
-        .find(child => child.getAttribute?.('data-slot') === 'navigation-menu-content') ?? null;
+      const child = Array.from(item.children ?? [])
+        .find(candidate => candidate.getAttribute?.('data-slot') === 'navigation-menu-content');
+      if (child) return child;
+
+      // In viewport mode the open panel lives in the viewport: find it through its trigger.
+      const trigger = Array.from(item.children ?? [])
+        .find(candidate => candidate.getAttribute?.('data-slot') === 'navigation-menu-trigger');
+      const id = trigger?.getAttribute?.('aria-controls');
+      return id ? document.getElementById(id) : null;
     },
 
     _topLevelControlForItem(item) {
@@ -38,12 +47,18 @@ export default function rzNavigationMenu() {
     _triggerIndex(id) {
       const content = this._contentEl(id);
       if (!content) return -1;
-      const control = this._topLevelControlForItem(content.closest('[data-slot="navigation-menu-item"]'));
+      const control = this._topLevelControlForItem(this._itemForContent(content));
       return this._topLevelControls().findIndex(item => item === control);
     },
 
     _controlEl(id) {
-      return this.$refs[`trigger_${id}`] ?? this._topLevelControlForItem(this._contentEl(id)?.closest('[data-slot="navigation-menu-item"]'));
+      const content = this._contentEl(id);
+      return this.$refs[`trigger_${id}`] ?? (content ? this._topLevelControlForItem(this._itemForContent(content)) : null);
+    },
+
+    // A panel's item: where it sits, or where it came from while it is open in the viewport.
+    _itemForContent(content) {
+      return content._rzHome ?? content.closest('[data-slot="navigation-menu-item"]');
     },
 
     _contentEl(id)   { return document.getElementById(`${id}-content`); },
@@ -98,7 +113,122 @@ export default function rzNavigationMenu() {
       // Defer ref assignment until the DOM is fully patched by window.Alpine.
       this.$nextTick(() => {
         this.list = this.$refs.list;
+        this.viewport = this.$refs.viewport ?? null;
+        this.indicator = this.$refs.indicator ?? null;
       });
+    },
+
+    /* ---------- viewport and indicator ---------- */
+    _usesViewport() {
+      return !!this.viewport;
+    },
+
+    // Moves a panel into the viewport, remembering where it came from so closing can put it back.
+    _moveToViewport(content) {
+      if (!this.viewport || content.parentElement === this.viewport) return;
+      if (!content._rzHome) {
+        content._rzHome = content.parentElement;
+      }
+      this.viewport.appendChild(content);
+    },
+
+    _returnHome(content) {
+      const home = content?._rzHome;
+      if (home && content.parentElement !== home) {
+        home.appendChild(content);
+      }
+    },
+
+    // Hides a panel once its closing animation ends, unless it was opened again in the meantime.
+    _hideLater(content, id) {
+      setTimeout(() => {
+        if (this.open && this.activeItemId === id) return;
+        content.style.display = 'none';
+        this._returnHome(content);
+      }, 150);
+    },
+
+    _sizeViewport(content) {
+      if (!this.viewport || !content) return;
+      // Measure the panel at its natural width: inside the viewport it would otherwise wrap to the previous panel's width.
+      content.style.width = 'max-content';
+      this.viewport.style.setProperty('--radix-navigation-menu-viewport-width', `${content.offsetWidth}px`);
+      content.style.width = '';
+      this.viewport.style.setProperty('--radix-navigation-menu-viewport-height', `${content.offsetHeight}px`);
+    },
+
+    _showViewport() {
+      if (!this.viewport) return;
+      this.viewport.hidden = false;
+      this.viewport.dataset.state = 'open';
+    },
+
+    _hideViewport() {
+      const viewport = this.viewport;
+      if (!viewport) return;
+      viewport.dataset.state = 'closed';
+      setTimeout(() => {
+        if (!this.open) viewport.hidden = true;
+      }, 150);
+    },
+
+    _placeIndicator(control) {
+      const indicator = this.indicator;
+      if (!indicator || !control) return;
+      const origin = indicator.offsetParent ?? indicator.parentElement;
+      const left = control.getBoundingClientRect().left - (origin?.getBoundingClientRect().left ?? 0);
+      indicator.style.width = `${control.offsetWidth}px`;
+      indicator.style.transform = `translateX(${left}px)`;
+      indicator.hidden = false;
+      indicator.dataset.state = 'visible';
+    },
+
+    _hideIndicator() {
+      const indicator = this.indicator;
+      if (!indicator) return;
+      indicator.dataset.state = 'hidden';
+      setTimeout(() => {
+        if (!this.open) indicator.hidden = true;
+      }, 150);
+    },
+
+    // In viewport mode the open panel sits after the list, so Tab is routed by hand: from an open trigger into its
+    // panel, from the end of the panel to the next trigger, and from the start of the panel back to its trigger.
+    _handleViewportTab(e) {
+      if (!this._usesViewport() || !this.open || !this.activeItemId) return false;
+      const content = this._contentEl(this.activeItemId);
+      const control = this._controlEl(this.activeItemId);
+      if (!content || !control) return false;
+
+      const target = e.target ?? document.activeElement;
+      const focusables = getFocusableElements(content);
+
+      if (target === control && !e.shiftKey) {
+        if (!focusables.length) return false;
+        e.preventDefault();
+        focusables[0].focus();
+        return true;
+      }
+
+      if (!content.contains(target) || !focusables.length) return false;
+
+      if (e.shiftKey && target === focusables[0]) {
+        e.preventDefault();
+        control.focus();
+        return true;
+      }
+
+      if (!e.shiftKey && target === focusables[focusables.length - 1]) {
+        const controls = this._topLevelControls();
+        const next = controls[controls.indexOf(control) + 1];
+        if (!next) return false;
+        e.preventDefault();
+        next.focus();
+        this.closeMenu();
+        return true;
+      }
+
+      return false;
     },
 
     /* ---------- event handlers (from events with no params) ---------- */
@@ -108,6 +238,10 @@ export default function rzNavigationMenu() {
     },
 
     handleKeydown(e) {
+      if (e?.key === 'Tab') {
+        this._handleViewportTab(e);
+        return;
+      }
       if (!e || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowDown')) return;
 
       const target = e.target ?? document.activeElement;
@@ -217,13 +351,12 @@ export default function rzNavigationMenu() {
           oldTrig.dataset.state = 'closed';
         }
 
-        const oldEl = this._contentEl(this.activeItemId);
+        const oldId = this.activeItemId;
+        const oldEl = this._contentEl(oldId);
         if (oldEl) {
           const outgoingDirection = dir === 'end' ? 'start' : 'end';
           oldEl.setAttribute('data-motion', `to-${outgoingDirection}`);
-          setTimeout(() => {
-            oldEl.style.display = 'none';
-          }, 150); // Match animation duration
+          this._hideLater(oldEl, oldId);
         }
       }
 
@@ -238,16 +371,27 @@ export default function rzNavigationMenu() {
 
       if (!newControl || !newContentEl) return;
 
-      // Position first
-      computePosition(newControl, newContentEl, {
-        placement: 'bottom-start',
-        middleware: [offset(6), flip(), shift({ padding: 8 })],
-      }).then(({ x, y }) => {
-        Object.assign(newContentEl.style, { left: `${x}px`, top: `${y}px` });
-      });
+      if (this._usesViewport()) {
+        // The viewport is the panel's frame: the panel fills it from its top-left corner.
+        this._moveToViewport(newContentEl);
+        Object.assign(newContentEl.style, { left: '', top: '' });
+        newContentEl.style.display = 'block';
+        // Show the viewport before measuring: a panel inside a hidden viewport has no size.
+        this._showViewport();
+        this._sizeViewport(newContentEl);
+      } else {
+        // Position first
+        computePosition(newControl, newContentEl, {
+          placement: 'bottom-start',
+          middleware: [offset(6), flip(), shift({ padding: 8 })],
+        }).then(({ x, y }) => {
+          Object.assign(newContentEl.style, { left: `${x}px`, top: `${y}px` });
+        });
 
-      // Then make visible and animate
-      newContentEl.style.display = 'block';
+        // Then make visible and animate
+        newContentEl.style.display = 'block';
+      }
+      this._placeIndicator(newControl);
       if (isFirstOpen) {
         newContentEl.setAttribute('data-motion', 'fade-in');
       } else {
@@ -290,10 +434,10 @@ export default function rzNavigationMenu() {
       const contentEl = this._contentEl(activeId);
       if (contentEl) {
         contentEl.setAttribute('data-motion', 'fade-out');
-        setTimeout(() => {
-          contentEl.style.display = 'none';
-        }, 150); // Match animation duration
+        this._hideLater(contentEl, activeId);
       }
+      this._hideViewport();
+      this._hideIndicator();
 
       if (shouldRestoreFocus && trig && document.activeElement && contentEl && contentEl.contains(document.activeElement)) {
         trig.focus();

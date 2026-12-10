@@ -322,6 +322,14 @@
   <data name="RzCalendar.DefaultAriaLabel" xml:space="preserve">
     <value>Kalender</value>
   </data>
+  <data name="RzCalendar.ChooseMonth" xml:space="preserve">
+    <value>Kies de maand</value>
+    <comment>Accessible name of the month dropdown in RzCalendar's header (CaptionLayout).</comment>
+  </data>
+  <data name="RzCalendar.ChooseYear" xml:space="preserve">
+    <value>Kies het jaar</value>
+    <comment>Accessible name of the year dropdown in RzCalendar's header (CaptionLayout).</comment>
+  </data>
   <data name="RzPagination.AriaLabel" xml:space="preserve">
     <value>Paginatie</value>
   </data>

@@ -139,12 +139,23 @@ export const command = [
     }),
 ];
 
-// Navigation menu <- shadcn navigation-menu without a viewport (viewport={false}): rzNavigationMenu places each panel
-// under its trigger with Floating UI, which sets the offset, so a panel stays absolute with no margin of its own.
+// Navigation menu <- shadcn navigation-menu. Without a viewport (the default, shadcn's viewport={false}) rzNavigationMenu
+// places each panel under its trigger with Floating UI, which sets the offset, so a panel stays absolute with no margin
+// of its own. With Viewport, rzNavigationMenu moves the open panel into the viewport and sizes it to the panel.
 const nav = 'Navigation/RzNavigationMenu';
 
 export const navigationMenu = [
-    simple(nav, 'RzNavigationMenu', { literal: 'cn-navigation-menu' }, { description: 'a navigation menu' }),
+    simple(nav, 'RzNavigationMenu', { literal: 'cn-navigation-menu' }, {
+        description: 'a navigation menu',
+        slotSpecs: {
+            // On narrow screens a panel fills the menu's width, as the viewport there is w-full.
+            ViewportWrapper: { literal: 'cn-navigation-menu-viewport-wrapper', add: 'max-md:w-full' },
+            Viewport: { literal: 'cn-navigation-menu-viewport' },
+            // rzNavigationMenu sets the strip's width and offset to the open panel's trigger.
+            Indicator: { literal: 'cn-navigation-menu-indicator', add: 'absolute left-0' },
+            IndicatorArrow: { literal: 'cn-navigation-menu-indicator-arrow' },
+        },
+    }),
     simple(nav, 'NavigationMenuList', { literal: 'cn-navigation-menu-list' }, { description: 'the navigation menu list' }),
     simple(nav, 'NavigationMenuItem', { literal: 'cn-navigation-menu-item' }, { description: 'a navigation menu item' }),
     simple(nav, 'NavigationMenuTrigger', { literal: 'cn-navigation-menu-trigger' }, {

@@ -1,13 +1,3 @@
 # shadcn/ui style hooks RizzyUI does not map yet, by component. StyleCoverageTests checks this list against
 # style-coverage.json, which the generator writes: remove a hook here when a mapping uses it, and list new ones
 # here until they are mapped.
-
-[calendar]
-cn-calendar-dropdown-root
-
-
-[navigation-menu]
-cn-navigation-menu-indicator
-cn-navigation-menu-indicator-arrow
-cn-navigation-menu-viewport
-

@@ -26,6 +26,21 @@ public enum CalendarType
 }
 
 /// <summary>
+/// Defines how <see cref="RzCalendar"/> shows the month and year in its header.
+/// </summary>
+public enum CalendarCaptionLayout
+{
+    /// <summary>The month and year as labels. Selecting one switches the calendar to a grid of months or years.</summary>
+    Label,
+    /// <summary>A dropdown list for the month and one for the year.</summary>
+    Dropdown,
+    /// <summary>A dropdown list for the month, with the year as a label.</summary>
+    DropdownMonths,
+    /// <summary>A dropdown list for the year, with the month as a label.</summary>
+    DropdownYears
+}
+
+/// <summary>
 /// Defines the date selection mode. Can be disabled to prevent date selection.
 /// </summary>
 [JsonConverter(typeof(SelectionDatesModeConverter))]

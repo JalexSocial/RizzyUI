@@ -290,6 +290,82 @@
 }
                 </RzCodeViewer>
             </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Viewport" class="scroll-mt-20">
+                    Shared Viewport
+                </RzHeading>
+                <RzParagraph>
+                    Set <code>Viewport</code> to open every panel in one shared area below the menu, as shadcn/ui's navigation menu does by default.
+                    The viewport resizes to fit each panel, and moving between items slides the new panel in from the side it is on.
+                    Set <code>Indicator</code> to show a small arrow under the open panel's trigger.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-start min-h-96">
+                        <RzNavigationMenu Viewport Indicator AriaLabel="Viewport example">
+                            <NavigationMenuList>
+                                <NavigationMenuItem>
+                                    <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <ul class="grid w-[400px] gap-3 p-2">
+                                            @ListItem("Introduction", "/docs",
+                                                @<text>Re-usable components built for modern ASP.NET Core applications.</text>
+                                            )
+                                            @ListItem("Installation", "/docs/installation",
+                                                @<text>How to install dependencies and structure your app.</text>
+                                            )
+                                        </ul>
+                                    </NavigationMenuContent>
+                                </NavigationMenuItem>
+                                <NavigationMenuItem>
+                                    <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <ul class="grid w-[500px] gap-3 p-2 grid-cols-2">
+                                            @foreach (var component in _components)
+                                            {
+                                                @ListItem(component.Title, component.Href,
+                                                    @<text>@component.Description</text>
+                                                )
+                                            }
+                                        </ul>
+                                    </NavigationMenuContent>
+                                </NavigationMenuItem>
+                                <NavigationMenuItem>
+                                    <NavigationMenuLink AsChild Href="/docs">
+                                        <RzLink Color="SemanticColor.Foreground" Underline="false" class="@(Theme.NavigationMenuTrigger.Base)">
+                                            Docs
+                                        </RzLink>
+                                    </NavigationMenuLink>
+                                </NavigationMenuItem>
+                            </NavigationMenuList>
+                        </RzNavigationMenu>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzNavigationMenu Viewport Indicator&gt;
+    &lt;NavigationMenuList&gt;
+        &lt;NavigationMenuItem&gt;
+            &lt;NavigationMenuTrigger&gt;Getting started&lt;/NavigationMenuTrigger&gt;
+            &lt;NavigationMenuContent&gt;
+                &lt;ul class=&quot;grid w-[400px] gap-3 p-2&quot;&gt;
+                    &lt;!-- links --&gt;
+                &lt;/ul&gt;
+            &lt;/NavigationMenuContent&gt;
+        &lt;/NavigationMenuItem&gt;
+        &lt;NavigationMenuItem&gt;
+            &lt;NavigationMenuTrigger&gt;Components&lt;/NavigationMenuTrigger&gt;
+            &lt;NavigationMenuContent&gt;
+                &lt;ul class=&quot;grid w-[500px] gap-3 p-2 grid-cols-2&quot;&gt;
+                    &lt;!-- links --&gt;
+                &lt;/ul&gt;
+            &lt;/NavigationMenuContent&gt;
+        &lt;/NavigationMenuItem&gt;
+    &lt;/NavigationMenuList&gt;
+&lt;/RzNavigationMenu&gt;
+                </RzCodeViewer>
+            </section>
             
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">
@@ -354,6 +430,11 @@
                                 <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Any focusable element</td>
                                 <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Uses normal document tab order; focus is not trapped within the navigation menu. Moving focus onto a trigger does not open its panel.</td>
                             </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">An open trigger, or its panel, with <code>Viewport</code> set</td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The open panel sits in the viewport after the list, so Tab is kept in reading order: <kbd>Tab</kbd> on an open trigger moves into its panel, <kbd>Tab</kbd> from the panel's last element moves to the next top-level trigger or link and closes the panel, and <kbd>Shift</kbd>+<kbd>Tab</kbd> from the panel's first element returns to its trigger.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -396,6 +477,18 @@
                                 <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Accessible name for the navigation menu. Defaults to a localized "Main Navigation".</td>
                                 <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td>
                                 <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Viewport</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens every panel in one shared viewport below the menu that resizes to fit it. When <code>false</code>, each panel opens below its own trigger.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Indicator</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Shows a small arrow under the open panel's trigger. It is decorative and hidden from assistive technology.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td>
                             </tr>
                         </tbody>
                     </table>

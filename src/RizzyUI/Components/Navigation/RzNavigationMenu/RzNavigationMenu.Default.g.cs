@@ -14,7 +14,14 @@ public partial class RzNavigationMenu
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<RzNavigationMenu.Slots>, RzNavigationMenu.Slots> StructureDescriptor = new(
-        @base: "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center");
+        @base: "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
+        slots: new()
+        {
+            [s => s.ViewportWrapper] = "absolute top-full left-0 isolate z-50 flex justify-center max-md:w-full",
+            [s => s.Viewport] = "origin-top-center relative mt-1.5 h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden md:w-(--radix-navigation-menu-viewport-width)",
+            [s => s.Indicator] = "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden absolute left-0",
+            [s => s.IndicatorArrow] = "relative top-[60%] h-2 w-2 rotate-45"
+        });
 
     /// <summary>
     /// The default styling for a navigation menu: <see cref="StructureDescriptor"/> with the default
@@ -22,5 +29,11 @@ public partial class RzNavigationMenu
     /// </summary>
     public static readonly TvDescriptor<RzComponent<RzNavigationMenu.Slots>, RzNavigationMenu.Slots> DefaultDescriptor = new(
         extends: StructureDescriptor,
-        @base: "max-w-max");
+        @base: "max-w-max",
+        slots: new()
+        {
+            [s => s.Viewport] = "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-foreground/10 rounded-lg shadow ring-1 duration-100",
+            [s => s.Indicator] = "data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in",
+            [s => s.IndicatorArrow] = "bg-border rounded-tl-sm shadow-md"
+        });
 }

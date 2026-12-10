@@ -8,6 +8,7 @@ export default function rzCalendar() {
     return {
         calendar: null,
         initialized: false,
+        caption: null,
 
         /**
          * Executes the `init` operation.
@@ -84,6 +85,7 @@ export default function rzCalendar() {
                     });
                 },
                 onClickArrow: (self, e) => {
+                    this.syncCaptionDropdowns(self);
                     this.dispatchCalendarEvent('click-arrow', {
                         event: e,
                         year: self.context.selectedYear,
@@ -110,6 +112,14 @@ export default function rzCalendar() {
                 ...eventHandlers
             };
 
+            // CaptionLayout: dropdowns replace the month and year labels. The library rebuilds its header on
+            // update, so they are added again then.
+            if (rawConfig.caption) {
+                this.caption = rawConfig.caption;
+                options.onInit = (self) => this.renderCaptionDropdowns(self);
+                options.onUpdate = (self) => this.renderCaptionDropdowns(self);
+            }
+
             // Initialize VCP
             if (window.VanillaCalendarPro) {
                 this.calendar = new VanillaCalendarPro.Calendar(this.$refs.calendarEl, options);
@@ -121,6 +131,169 @@ export default function rzCalendar() {
             } else {
                 console.error("RzCalendar: VanillaCalendar global not found.");
             }
+        },
+
+        /**
+         * Builds the month and year dropdowns of a dropdown caption into the calendar's header, hiding the labels
+         * they replace. Each is a native select laid transparent over a label, as in shadcn/ui's calendar.
+         * @param {any} self The vanilla-calendar-pro instance.
+         */
+        renderCaptionDropdowns(self) {
+            const caption = this.caption;
+            const content = self?.context?.mainElement?.querySelector('[data-vc-header="content"]');
+            if (!caption || !content) return;
+
+            const withMonths = caption.layout !== 'dropdown-years';
+            const withYears = caption.layout !== 'dropdown-months';
+
+            let row = content.querySelector('[data-slot="dropdowns"]');
+            if (!row) {
+                row = document.createElement('div');
+                row.dataset.slot = 'dropdowns';
+                row.className = caption.styles.dropdowns ?? '';
+                content.prepend(row);
+
+                const month = content.querySelector('[data-vc="month"]');
+                const year = content.querySelector('[data-vc="year"]');
+                if (withMonths && month) month.hidden = true;
+                if (withYears && year) year.hidden = true;
+                // A remaining label goes in the row, beside the dropdown.
+                if (!withMonths && month) row.prepend(month);
+                if (!withYears && year) row.append(year);
+
+                if (withMonths) row.insertBefore(this._captionDropdown('month', caption.monthLabel, self), year && !withYears ? year : null);
+                if (withYears) row.append(this._captionDropdown('year', caption.yearLabel, self));
+            }
+
+            this.syncCaptionDropdowns(self);
+        },
+
+        /**
+         * Creates one dropdown of a dropdown caption: its frame, the native select and its visible label.
+         * @param {'month'|'year'} kind Which dropdown.
+         * @param {string} label The select's accessible name.
+         * @param {any} self The vanilla-calendar-pro instance.
+         * @returns {HTMLElement} The dropdown's frame.
+         */
+        _captionDropdown(kind, label, self) {
+            const styles = this.caption.styles;
+            const root = document.createElement('span');
+            root.dataset.slot = 'dropdown-root';
+            root.className = styles.dropdownRoot ?? '';
+
+            const select = document.createElement('select');
+            select.dataset.slot = 'dropdown';
+            select.dataset.rzCalendarDropdown = kind;
+            select.className = styles.dropdown ?? '';
+            select.setAttribute('aria-label', label);
+            select.addEventListener('change', () => this._onCaptionChange(self, kind, Number(select.value)));
+
+            const text = document.createElement('span');
+            text.dataset.slot = 'caption-label';
+            text.className = styles.captionLabel ?? '';
+            text.setAttribute('aria-hidden', 'true');
+            const value = document.createElement('span');
+            text.append(value, this._chevron());
+
+            root.append(select, text);
+            return root;
+        },
+
+        _chevron() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '2');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.setAttribute('aria-hidden', 'true');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'm6 9 6 6 6-6');
+            svg.append(path);
+            return svg;
+        },
+
+        // The years a dropdown offers: the calendar's min and max dates, or 100 years either side of this year.
+        _captionYears(self) {
+            const ctx = self.context;
+            const now = new Date().getFullYear();
+            const min = Math.max(Number(String(ctx.dateMin).slice(0, 4)) || now - 100, now - 100);
+            const max = Math.min(Number(String(ctx.dateMax).slice(0, 4)) || now + 100, now + 100);
+            const selected = ctx.selectedYear;
+            return { min: Math.min(min, selected), max: Math.max(max, selected) };
+        },
+
+        /**
+         * Brings the dropdowns in line with the month and year the calendar shows: options, selection and labels.
+         * @param {any} self The vanilla-calendar-pro instance.
+         */
+        syncCaptionDropdowns(self) {
+            const root = self?.context?.mainElement;
+            if (!this.caption || !root) return;
+            const ctx = self.context;
+            const month = ctx.selectedMonth;
+            const year = ctx.selectedYear;
+            const monthNames = ctx.locale?.months?.short ?? [];
+            const longNames = ctx.locale?.months?.long ?? monthNames;
+            const minDate = String(ctx.dateMin ?? '');
+            const maxDate = String(ctx.dateMax ?? '');
+
+            root.querySelectorAll('select[data-rz-calendar-dropdown]').forEach((select) => {
+                const kind = select.dataset.rzCalendarDropdown;
+                const options = [];
+                if (kind === 'month') {
+                    for (let m = 0; m < 12; m++) {
+                        const key = `${year}-${String(m + 1).padStart(2, '0')}`;
+                        const outside = (minDate && key < minDate.slice(0, 7)) || (maxDate && key > maxDate.slice(0, 7));
+                        options.push({ value: m, text: monthNames[m] ?? String(m + 1), label: longNames[m], disabled: !!outside });
+                    }
+                } else {
+                    const { min, max } = this._captionYears(self);
+                    for (let y = min; y <= max; y++) options.push({ value: y, text: String(y) });
+                }
+
+                const signature = options.map(o => `${o.value}:${o.disabled ? 1 : 0}`).join(',');
+                if (select.dataset.rzOptions !== signature) {
+                    select.replaceChildren(...options.map(o => {
+                        const option = document.createElement('option');
+                        option.value = String(o.value);
+                        option.textContent = o.label ?? o.text;
+                        option.disabled = !!o.disabled;
+                        return option;
+                    }));
+                    select.dataset.rzOptions = signature;
+                }
+
+                const current = kind === 'month' ? month : year;
+                select.value = String(current);
+                const shown = options.find(o => o.value === current);
+                const label = select.parentElement?.querySelector('[data-slot="caption-label"] > span');
+                if (label) label.textContent = shown?.text ?? String(current);
+            });
+        },
+
+        // Moves the calendar to the chosen month or year, keeping the selected dates.
+        _onCaptionChange(self, kind, value) {
+            const ctx = self.context;
+            let month = kind === 'month' ? value : ctx.selectedMonth;
+            const year = kind === 'year' ? value : ctx.selectedYear;
+
+            // Keep the month within the min and max dates when the year changes.
+            const key = m => `${year}-${String(m + 1).padStart(2, '0')}`;
+            const minMonth = String(ctx.dateMin ?? '').slice(0, 7);
+            const maxMonth = String(ctx.dateMax ?? '').slice(0, 7);
+            if (minMonth && key(month) < minMonth) month = Number(minMonth.slice(5, 7)) - 1;
+            if (maxMonth && key(month) > maxMonth) month = Number(maxMonth.slice(5, 7)) - 1;
+
+            self.set({ selectedMonth: month, selectedYear: year }, { dates: false, month: true, year: true, time: false, locale: false });
+            this.syncCaptionDropdowns(self);
+            this.dispatchCalendarEvent(kind === 'month' ? 'click-month' : 'click-year', {
+                event: null,
+                month: self.context.selectedMonth,
+                year: self.context.selectedYear
+            });
         },
 
         /**

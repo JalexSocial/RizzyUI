@@ -9,7 +9,7 @@
                  class="@SlotClasses.GetBase()"
                  aria-label="@EffectiveAriaLabel"
                  data-orientation="@Orientation.ToString().ToLowerInvariant()"
-                 data-viewport="false"
+                 data-viewport="@(Viewport ? "true" : "false")"
                  dir="ltr"
                  x-data="rzNavigationMenu" x-load="@LoadStrategyOrNull"
                  data-alpine-root="@Id"
@@ -17,6 +17,20 @@
                  x-on:keydown.escape.window="closeMenu($event)">
         <div class="relative" x-on:mouseleave="scheduleClose">
             @ChildContent
+            @if (Indicator)
+            {
+                <div class="@SlotClasses.GetIndicator()" data-slot="@RzNavigationMenu.SlotNames.NameOf(SlotTypes.Indicator)"
+                     data-state="hidden" aria-hidden="true" hidden x-ref="indicator">
+                    <div class="@SlotClasses.GetIndicatorArrow()" data-slot="@RzNavigationMenu.SlotNames.NameOf(SlotTypes.IndicatorArrow)"></div>
+                </div>
+            }
+            @if (Viewport)
+            {
+                <div class="@SlotClasses.GetViewportWrapper()" data-slot="@RzNavigationMenu.SlotNames.NameOf(SlotTypes.ViewportWrapper)">
+                    <div class="@SlotClasses.GetViewport()" data-slot="@RzNavigationMenu.SlotNames.NameOf(SlotTypes.Viewport)"
+                         id="@ViewportId" data-state="closed" hidden x-ref="viewport"></div>
+                </div>
+            }
         </div>
     </HtmlElement>
 </CascadingValue>

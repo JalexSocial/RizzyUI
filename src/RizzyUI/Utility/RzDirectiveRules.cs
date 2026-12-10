@@ -132,7 +132,9 @@ internal static partial class RzDirectiveRules
                 {
                     var map = Result();
                     map.Remove(key);
-                    map[shorthand] = value;
+                    // The x-ref check above reads value?.ToString(), so the compiler treats it as maybe null; it is
+                    // the caller's own value, moved under its shorthand name unchanged.
+                    map[shorthand] = value!;
                 }
             }
         }

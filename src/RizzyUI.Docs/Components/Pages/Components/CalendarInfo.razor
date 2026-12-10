@@ -171,6 +171,31 @@
                 </RzCodeViewer>
             </section>
 
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Month and Year Dropdowns" class="scroll-mt-20">
+                    Month and Year Dropdowns
+                </RzHeading>
+                <RzParagraph>
+                    Set <code>CaptionLayout</code> to <code>Dropdown</code> to replace the month and year in the header with dropdown lists, for jumping straight to another month or year.
+                    <code>DropdownMonths</code> and <code>DropdownYears</code> give a list for one of them and keep the other as a label.
+                    The year list runs from <code>MinDate</code> to <code>MaxDate</code>, or 100 years either side of the current year where those are not set.
+                    Dropdowns apply to a calendar that shows one month.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto flex justify-center items-center p-8 min-h-60">
+                        <RzCalendar Mode="SelectionDatesMode.Single"
+                                    Value="_selectedDate"
+                                    CaptionLayout="CalendarCaptionLayout.Dropdown" />
+                    </div>
+                </RzBrowser>
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzCalendar Mode="SelectionDatesMode.Single"
+            Value="_selectedDate"
+            CaptionLayout="CalendarCaptionLayout.Dropdown" /&gt;
+                </RzCodeViewer>
+            </section>
+
             <!-- API Reference -->
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Component Parameters" class="scroll-mt-20">
@@ -230,6 +255,12 @@
                                 <td class="p-4 text-zinc-600 dark:text-zinc-400">View type: <code>Default</code> (Month), <code>Multiple</code> (Multi-Month), <code>Month</code>, or <code>Year</code>.</td>
                             </tr>
                             <tr>
+                                <td class="p-4 font-mono text-sky-700">CaptionLayout</td>
+                                <td class="p-4 font-mono text-violet-600">CalendarCaptionLayout</td>
+                                <td class="p-4 font-mono">Label</td>
+                                <td class="p-4 text-zinc-600 dark:text-zinc-400">How the header shows the month and year: <code>Label</code> (select one to switch to a grid of months or years), <code>Dropdown</code>, <code>DropdownMonths</code> or <code>DropdownYears</code>. Each dropdown is a native list with a localized accessible name ("Choose the month", "Choose the year"), so it works with the keyboard and screen readers like any select.</td>
+                            </tr>
+                            <tr>
                                 <td class="p-4 font-mono text-sky-700">Options</td>
                                 <td class="p-4 font-mono text-violet-600">VanillaCalendarOptions</td>
                                 <td class="p-4 font-mono">null</td>
@@ -273,12 +304,12 @@
                             <tr>
                                 <td class="p-4 font-mono text-sky-700">rz:calendar:click-month</td>
                                 <td class="p-4 font-mono text-xs">{ month, event }</td>
-                                <td class="p-4 text-zinc-600 dark:text-zinc-400">Fired when a month is selected in the header.</td>
+                                <td class="p-4 text-zinc-600 dark:text-zinc-400">Fired when a month is selected in the header, or chosen in the month dropdown (then <code>event</code> is <code>null</code> and <code>year</code> is included).</td>
                             </tr>
                              <tr>
                                 <td class="p-4 font-mono text-sky-700">rz:calendar:click-year</td>
                                 <td class="p-4 font-mono text-xs">{ year, event }</td>
-                                <td class="p-4 text-zinc-600 dark:text-zinc-400">Fired when a year is selected in the header.</td>
+                                <td class="p-4 text-zinc-600 dark:text-zinc-400">Fired when a year is selected in the header, or chosen in the year dropdown (then <code>event</code> is <code>null</code> and <code>month</code> is included).</td>
                             </tr>
                         </tbody>
                     </table>

@@ -24,6 +24,49 @@ public class RzCalendarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     }
 
     [Fact]
+    public void RzCalendar_WithTheDefaultCaption_LeavesTheHeaderToTheLibrary()
+    {
+        var cut = Render<global::RizzyUI.RzCalendar>();
+
+        using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
+
+        Assert.False(config.RootElement.TryGetProperty("caption", out _));
+    }
+
+    [Theory]
+    [InlineData(CalendarCaptionLayout.Dropdown, "dropdown")]
+    [InlineData(CalendarCaptionLayout.DropdownMonths, "dropdown-months")]
+    [InlineData(CalendarCaptionLayout.DropdownYears, "dropdown-years")]
+    public void RzCalendar_WithADropdownCaption_GivesTheScriptItsLayoutLabelsAndClasses(CalendarCaptionLayout layout, string expected)
+    {
+        var cut = Render<global::RizzyUI.RzCalendar>(p => p.Add(x => x.CaptionLayout, layout));
+
+        using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
+        var caption = config.RootElement.GetProperty("caption");
+        var styles = caption.GetProperty("styles");
+
+        Assert.Equal(expected, caption.GetProperty("layout").GetString());
+        Assert.Equal("Choose the month", caption.GetProperty("monthLabel").GetString());
+        Assert.Equal("Choose the year", caption.GetProperty("yearLabel").GetString());
+        Assert.Contains("opacity-0", styles.GetProperty("dropdown").GetString());
+        Assert.Contains("relative", styles.GetProperty("dropdownRoot").GetString());
+        Assert.False(string.IsNullOrEmpty(styles.GetProperty("dropdowns").GetString()));
+        Assert.False(string.IsNullOrEmpty(styles.GetProperty("captionLabel").GetString()));
+    }
+
+    [Fact]
+    public void RzCalendar_WithSeveralMonths_KeepsItsLabelsEvenWithADropdownCaption()
+    {
+        var cut = Render<global::RizzyUI.RzCalendar>(p => p
+            .Add(x => x.CaptionLayout, CalendarCaptionLayout.Dropdown)
+            .Add(x => x.Type, CalendarType.Multiple));
+
+        using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
+
+        Assert.False(config.RootElement.TryGetProperty("caption", out _));
+    }
+
+    [Fact]
     public void RzCalendar_StylesTheWeekdayRowUnderVanillaCalendarProKeys()
     {
         var cut = Render<global::RizzyUI.RzCalendar>();
