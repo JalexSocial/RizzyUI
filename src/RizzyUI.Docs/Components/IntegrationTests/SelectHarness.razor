@@ -1,0 +1,41 @@
+@page "/_tests/select"
+@layout HarnessLayout
+
+<PageTitle>Select harness</PageTitle>
+
+<div class="space-y-8 p-6 max-w-xl">
+    <h1 class="text-2xl font-semibold">Select harness</h1>
+
+    <form id="select-form" class="space-y-2">
+        <label for="fruit-trigger" class="text-sm font-medium">Fruit</label>
+        <RzSelect Id="fruit" Name="Fruit" Placeholder="Choose a fruit">
+            <SelectTrigger class="w-48">
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    <SelectLabel>Fruits</SelectLabel>
+                    <SelectItem Value="apple">Apple</SelectItem>
+                    <SelectItem Value="banana">Banana</SelectItem>
+                    <SelectItem Value="blueberry">Blueberry</SelectItem>
+                    <SelectItem Value="grapes" Disabled="true">Grapes</SelectItem>
+                    <SelectItem Value="pineapple">Pineapple</SelectItem>
+                </SelectGroup>
+            </SelectContent>
+        </RzSelect>
+    </form>
+
+    <section class="space-y-2">
+        <label for="size-trigger" class="text-sm font-medium">Size</label>
+        <RzSelect Id="size" Name="Size" Value="m" Placeholder="Size">
+            <SelectTrigger class="w-48">
+                <SelectValue>Medium</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem Value="s">Small</SelectItem>
+                <SelectItem Value="m">Medium</SelectItem>
+                <SelectItem Value="l">Large</SelectItem>
+            </SelectContent>
+        </RzSelect>
+    </section>
+</div>
