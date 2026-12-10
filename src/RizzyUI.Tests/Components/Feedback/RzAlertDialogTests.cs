@@ -41,4 +41,18 @@ public class RzAlertDialogTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         var templateHtml = cut.Find("template").ToHtml() ?? string.Empty;
         Assert.Contains("x-ref=\"rzModalPanel\"", templateHtml);
     }
+
+    [Fact]
+    public void AlertDialogMedia_RendersInTheHeader()
+    {
+        var cut = Render<AlertDialogHeader>(p => p
+            .AddChildContent<AlertDialogMedia>(m => m.AddChildContent("<svg></svg>"))
+            .AddChildContent<AlertDialogTitle>(t => t.AddChildContent("Share this project?")));
+
+        var header = cut.Find("[data-slot='alert-dialog-header']");
+        Assert.Contains("has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr]", header.ClassName);
+        var media = header.QuerySelector("div[data-slot='alert-dialog-media']");
+        Assert.NotNull(media);
+        Assert.Contains("size-16", media!.ClassName);
+    }
 }

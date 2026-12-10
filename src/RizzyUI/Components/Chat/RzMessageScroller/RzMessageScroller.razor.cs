@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class RzMessageScroller : RzComponent<RzMessageScroller.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzMessageScroller component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

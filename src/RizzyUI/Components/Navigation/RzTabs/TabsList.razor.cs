@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -9,22 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class TabsList : RzComponent<TabsList.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the TabsList component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/tabs-list bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]",
-        variants: new()
-        {
-            // A vertical list is as tall as its triggers, not as tall as the panel next to it.
-            [c => ((TabsList)c).Orientation] = new Variant<Orientation, Slots>
-            {
-                [Orientation.Horizontal] = "",
-                [Orientation.Vertical] = "h-auto flex-col items-stretch justify-start self-start"
-            }
-        }
-    );
-
     /// <summary>
     /// The content of the list, which should be a series of <see cref="TabsTrigger"/> components.
     /// </summary>
@@ -37,12 +21,29 @@ public partial class TabsList : RzComponent<TabsList.Slots>
     [Parameter]
     public string? AriaLabel { get; set; }
 
+    [CascadingParameter]
+    private RzTabs? ParentTabs { get; set; }
+
     /// <summary>
-    /// The orientation of the tab list, affecting keyboard navigation.
-    /// Defaults to <see cref="Orientation.Horizontal"/>.
+    /// The orientation of the tab list, which decides the arrow keys that move between tabs. Leave it unset to
+    /// follow <see cref="RzTabs.Orientation"/>; set the orientation on <see cref="RzTabs"/>, which also lays the
+    /// list out beside or above the panels.
     /// </summary>
     [Parameter]
-    public Orientation Orientation { get; set; } = Orientation.Horizontal;
+    public Orientation? Orientation { get; set; }
+
+    /// <summary>
+    /// The list's look: <see cref="TabsListVariant.Default"/> draws the tabs as segments on a muted background,
+    /// <see cref="TabsListVariant.Line"/> underlines the active tab. Rendered as <c>data-variant</c>.
+    /// </summary>
+    [Parameter]
+    public TabsListVariant Variant { get; set; } = TabsListVariant.Default;
+
+    /// <summary>The list's orientation: its own, or the tabs' orientation.</summary>
+    public Orientation EffectiveOrientation => Orientation ?? ParentTabs?.Orientation ?? RizzyUI.Orientation.Horizontal;
+
+    /// <summary>The variant name rendered as <c>data-variant</c>: <c>default</c> or <c>line</c>.</summary>
+    public string DataVariant => Variant == TabsListVariant.Line ? "line" : "default";
 
     /// <inheritdoc/>
     protected override string DefaultElement => "div";

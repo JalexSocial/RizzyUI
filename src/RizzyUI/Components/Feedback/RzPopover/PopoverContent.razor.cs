@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class PopoverContent : RzComponent<PopoverContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PopoverContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none"
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="RzPopover"/> component.
     /// </summary>
     [CascadingParameter]

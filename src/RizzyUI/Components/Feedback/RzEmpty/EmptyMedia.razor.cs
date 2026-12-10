@@ -10,21 +10,6 @@ namespace RizzyUI;
 public partial class EmptyMedia : RzComponent<EmptyMedia.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the EmptyMedia component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex shrink-0 items-center justify-center mb-2 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        variants: new()
-        {
-            [c => ((EmptyMedia)c).Variant] = new Variant<EmptyMediaVariant, Slots>
-            {
-                [EmptyMediaVariant.Icon] = "bg-muted text-foreground flex size-10 text-2xl shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6",
-                [EmptyMediaVariant.Default] = "bg-transparent"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered, typically an icon or image.
     /// </summary>
     [Parameter]

@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class CardAction : RzComponent<CardAction.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the CardAction component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "col-start-2 row-span-2 row-start-1 self-start justify-self-end"
-    );
-
     /// <summary> The buttons or other action elements to be rendered within this container. </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }

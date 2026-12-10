@@ -10,18 +10,6 @@ namespace RizzyUI;
 public partial class MenubarSubTrigger : RzComponent<MenubarSubTrigger.Slots>
 {
     /// <summary>
-    /// Defines the default styling for <see cref="MenubarSubTrigger"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-        slots: new()
-        {
-            [s => s.Icon] = "mr-2 size-4",
-            [s => s.Chevron] = "ml-auto size-4"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets trigger content.
     /// </summary>
     [Parameter, EditorRequired]

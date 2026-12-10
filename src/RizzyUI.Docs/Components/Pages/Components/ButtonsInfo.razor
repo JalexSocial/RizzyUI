@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/buttons"
 @using RizzyUI
 
@@ -52,6 +52,7 @@
                         <RzButton Variant=ThemeVariant.Warning>Warning</RzButton>
                         <RzButton Variant=ThemeVariant.Success>Success</RzButton>
                         <RzButton Variant=ThemeVariant.Ghost>Ghost</RzButton>
+                        <RzButton Variant=ThemeVariant.Link>Link</RzButton>
                     </div>
                 </RzBrowser>
 
@@ -65,6 +66,7 @@
 &lt;RzButton Variant=ThemeVariant.Warning&gt;Warning&lt;/RzButton&gt;
 &lt;RzButton Variant=ThemeVariant.Success&gt;Success&lt;/RzButton&gt;
 &lt;RzButton Variant=ThemeVariant.Ghost&gt;Ghost&lt;/RzButton&gt;
+&lt;RzButton Variant=ThemeVariant.Link&gt;Link&lt;/RzButton&gt;
                 </RzCodeViewer>
             </section>
 
@@ -133,25 +135,67 @@
                 </RzCodeViewer>
             </section>
 
-            <!-- Disabled Animation Demo -->
+            <!-- Icon Buttons Demo -->
             <section class="my-8 py-2">
-                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="No Animation Button" class="scroll-mt-20">
-                    No Animation Button
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Icon Buttons" class="scroll-mt-20">
+                    Icon Buttons
                 </RzHeading>
                 <RzParagraph TextColor="SemanticColor.Foreground">
-                    This example demonstrates a Button with disabled animation by setting <code>Animate</code> to <code>false</code>.
+                    Set <code>IconOnly</code> for a button that holds only an icon. It is square, at the height of its <code>Size</code>. Give it an <code>AssistiveLabel</code>, since it has no text for assistive technology to read.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="text-base mx-auto flex min-h-[10rem] flex-wrap items-center justify-center gap-4 rounded-xl p-8">
+                        <RzButton IconOnly Size="Size.ExtraSmall" AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                        <RzButton IconOnly Size="Size.Small" AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                        <RzButton IconOnly AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                        <RzButton IconOnly Size="Size.Large" AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                        <RzButton IconOnly Variant="ThemeVariant.Primary" AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                        <RzButton IconOnly Variant="ThemeVariant.Ghost" AssistiveLabel="Bookmark"><Blazicon Svg="Lucide.Bookmark" /></RzButton>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language=@CodeLanguage.Razor class="mb-10">
+&lt;RzButton IconOnly Size="Size.Small" AssistiveLabel="Bookmark"&gt;&lt;Blazicon Svg="Lucide.Bookmark" /&gt;&lt;/RzButton&gt;
+&lt;RzButton IconOnly AssistiveLabel="Bookmark"&gt;&lt;Blazicon Svg="Lucide.Bookmark" /&gt;&lt;/RzButton&gt;
+&lt;RzButton IconOnly Variant="ThemeVariant.Ghost" AssistiveLabel="Bookmark"&gt;&lt;Blazicon Svg="Lucide.Bookmark" /&gt;&lt;/RzButton&gt;
+                </RzCodeViewer>
+            </section>
+
+            <!-- Press Animation Demo -->
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Press Animation" class="scroll-mt-20">
+                    Press Animation
+                </RzHeading>
+                <RzParagraph TextColor="SemanticColor.Foreground">
+                    Every button moves down a pixel while it is pressed. Set <code>Animate</code> to <code>true</code> to also shrink it slightly. The shrink is skipped for people who ask for reduced motion.
                 </RzParagraph>
 
                 <RzBrowser Layout="typeof(PreviewLayout)">
                     <div class="grid-cols-1 text-base mx-auto grid min-h-[10rem] place-content-evenly place-items-center gap-4 rounded-xl p-8">
-                        <RzButton Variant=ThemeVariant.Primary Animate="false">
-                            Primary (No Animation)
+                        <RzButton Variant=ThemeVariant.Primary Animate="true">
+                            Press me
                         </RzButton>
                     </div>
                 </RzBrowser>
 
                 <RzCodeViewer Language=@CodeLanguage.Razor class="mb-10">
-&lt;RzButton Variant=ThemeVariant.Primary Animate="false"&gt;Primary (No Animation)&lt;/RzButton&gt;
+&lt;RzButton Variant=ThemeVariant.Primary Animate="true"&gt;Press me&lt;/RzButton&gt;
+                </RzCodeViewer>
+            </section>
+
+            <!-- Styling Hooks -->
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Styling Hooks" class="scroll-mt-20">
+                    Styling Hooks
+                </RzHeading>
+                <RzParagraph TextColor="SemanticColor.Foreground">
+                    The button renders <code>data-slot="button"</code>, <code>data-variant</code> and <code>data-size</code> with shadcn/ui's names, so CSS and parent components can select it as they would a shadcn/ui button. <code>data-variant</code> is <code>outline</code> for the default and outlined buttons, <code>default</code> for <code>Primary</code>, and the lowercase variant name otherwise. <code>data-size</code> is <code>xs</code>, <code>sm</code>, <code>default</code>, <code>lg</code> or <code>xl</code>, or <code>icon-xs</code> to <code>icon-xl</code> (<code>icon</code> for the medium size) for an <code>IconOnly</code> button.
+                </RzParagraph>
+
+                <RzCodeViewer Language=@CodeLanguage.Razor class="mb-10">
+&lt;!-- &lt;RzButton Variant="ThemeVariant.Primary" Size="Size.Small"&gt; renders: --&gt;
+&lt;button data-slot="button" data-variant="default" data-size="sm" ...&gt;
                 </RzCodeViewer>
             </section>
 
@@ -230,7 +274,7 @@
                             </tr>
                             <tr class="align-top">
                                 <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Variant</code></td>
-                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>ThemeVariant</code> – Determines the button style. Options: <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Primary</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Secondary</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Accent</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Inverse</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Information</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Destructive</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Warning</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Success</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Ghost</code>.</td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>ThemeVariant</code> – Determines the button style. Options: <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Primary</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Secondary</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Accent</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Inverse</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Information</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Destructive</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Warning</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Success</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Ghost</code>, <code class="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">Link</code>.</td>
                                 <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">ThemeVariant</code></td>
                                 <td class="px-4 py-4 text-zinc-500"><code class="font-mono">ThemeVariant.Primary</code></td>
                             </tr>
@@ -248,9 +292,15 @@
                             </tr>
                             <tr class="align-top">
                                 <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Animate</code></td>
-                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>bool</code> – Controls whether the button animations (such as active scaling) are enabled.</td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>bool</code> – Shrinks the button slightly while it is pressed, unless reduced motion is requested. Every button already moves down a pixel when pressed.</td>
                                 <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td>
-                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">IconOnly</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>bool</code> – Makes a square button for a single icon, at the height of its <code>Size</code>. Set <code>AssistiveLabel</code> with it.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td>
                             </tr>
                             <tr class="align-top">
                                 <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Label</code></td>

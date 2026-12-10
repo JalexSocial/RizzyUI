@@ -1,4 +1,4 @@
-// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
+﻿// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
 // See THIRD-PARTY-NOTICES.md at the repository root.
 
 using System.Linq.Expressions;
@@ -43,19 +43,31 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
             kv => kv.Key,
             kv => new StringBuilder(kv.Value));
 
+        // Variants inherited from a descriptor whose base slot has another name add to it by that name.
+        var aliases = generic.BaseSlotAliases;
+        Action<string, string> add = aliases.Count == 0
+            ? (slot, value) => AddClass<TSlots>(builders, slot, value)
+            : (slot, value) => AddClass<TSlots>(builders, aliases.Contains(slot) ? generic.BaseSlot : slot, value);
+
         // 3. Apply variants
-        ApplyVariants<TOwner, TSlots>(owner, builders, generic.Variants, factory);
+        ApplyVariants<TOwner, TSlots>(owner, generic.Variants, add, factory);
 
         // 4. Apply compound variants
-        ApplyCompoundVariants<TOwner, TSlots>(owner, builders, generic.CompoundVariants, factory);
+        ApplyCompoundVariants<TOwner, TSlots>(owner, generic.CompoundVariants, add, factory);
 
-        // 5. Apply per-instance slot overrides (Classes property)
+        // 5. Apply the descriptor's overrides, which replace classes the variants added
+        foreach (var (slot, classes) in generic.Overrides)
+        {
+            AddClass<TSlots>(builders, slot, classes);
+        }
+
+        // 6. Apply per-instance slot overrides (Classes property)
         ApplySlotsOverrides<TOwner, TSlots>(owner, builders);
 
-        // 6. Apply 'class' attribute overrides
+        // 7. Apply 'class' attribute overrides
         ApplyClassOverride<TOwner, TSlots>(owner, builders);
 
-        // 7. Build final map
+        // 8. Build final map
         // Build the final map by trimming any leading or trailing whitespace prior to merging.
         return builders.ToDictionary(
             kv => kv.Key,
@@ -105,7 +117,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
     }
 
     private static void ApplyCompoundVariants<TOwner, TSlots>(
-        TOwner owner, Dictionary<string, StringBuilder> builders, IReadOnlyCollection<ICompiledCompoundVariant>? compounds, ILoggerFactory factory)
+        TOwner owner, IReadOnlyCollection<ICompiledCompoundVariant>? compounds, Action<string, string> add, ILoggerFactory factory)
         where TSlots : ISlots, new()
         where TOwner : ISlottable<TSlots>
     {
@@ -116,7 +128,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
 
         foreach (var cv in compounds)
         {
-            cv.Apply(owner, (slot, value) => AddClass<TSlots>(builders, slot, value), factory);
+            cv.Apply(owner, add, factory);
         }
     }
 
@@ -138,7 +150,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
     }
 
     private static void ApplyVariants<TOwner, TSlots>(
-        TOwner owner, Dictionary<string, StringBuilder> builders, IReadOnlyCollection<ICompiledVariant>? variants, ILoggerFactory factory)
+        TOwner owner, IReadOnlyCollection<ICompiledVariant>? variants, Action<string, string> add, ILoggerFactory factory)
         where TSlots : ISlots, new()
         where TOwner : ISlottable<TSlots>
     {
@@ -149,7 +161,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
 
         foreach (var variant in variants)
         {
-            variant.Apply(owner, (slot, value) => AddClass<TSlots>(builders, slot, value), factory);
+            variant.Apply(owner, add, factory);
         }
     }
 

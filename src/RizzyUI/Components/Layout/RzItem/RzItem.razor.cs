@@ -11,27 +11,6 @@ namespace RizzyUI;
 public partial class RzItem : RzAsChildComponent<RzItem.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/item flex items-center border border-transparent text-sm rounded-md transition-colors [a]:hover:bg-accent/50 [a]:transition-colors duration-100 flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
-        variants: new()
-        {
-            [i => ((RzItem)i).Variant] = new Variant<ItemVariant, Slots>
-            {
-                [ItemVariant.Outline] = "border-border",
-                [ItemVariant.Muted] = "bg-muted/50",
-                [ItemVariant.Default] = "bg-transparent"
-            },
-            [i => ((RzItem)i).Size] = new Variant<Size, Slots>
-            {
-                [Size.Small] = "py-3 px-4 gap-2.5",
-                [Size.Medium] = "p-4 gap-4"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the item.
     /// </summary>
     [Parameter]
@@ -66,7 +45,7 @@ public partial class RzItem : RzAsChildComponent<RzItem.Slots>
             ["class"] = SlotClasses.GetBase(),
             ["data-slot"] = "item",
             ["data-variant"] = Variant.ToString().ToKebabCase(),
-            ["data-size"] = Size == Size.Small ? "sm" : "default"
+            ["data-size"] = Size switch { Size.ExtraSmall => "xs", Size.Small => "sm", _ => "default" }
         };
         // SF-038: an item in an RzItemGroup (role="list") is a list item, unless the caller set a role.
         if (ParentGroup is not null && !attributes.ContainsKey("role"))

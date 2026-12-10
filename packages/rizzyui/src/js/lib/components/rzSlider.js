@@ -202,6 +202,11 @@ export default function rzSlider() {
 
         syncDom() {
             const normalized = this.values.map((value) => this.valueToPercent(value));
+            // One thumb fills the range from the slider's start (its end when inverted) to the thumb, as Radix does;
+            // several thumbs fill the range between the outermost two.
+            if (normalized.length === 1) {
+                normalized.push(this.inverted ? 100 : 0);
+            }
             const minPercent = Math.min(...normalized);
             const maxPercent = Math.max(...normalized);
 

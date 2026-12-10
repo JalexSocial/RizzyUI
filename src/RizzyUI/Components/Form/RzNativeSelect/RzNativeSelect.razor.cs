@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using System.Diagnostics.CodeAnalysis;
 using RizzyUI.Variants;
@@ -75,6 +75,20 @@ public partial class RzNativeSelect<TValue> : InputBase<TValue, RzNativeSelectSl
         value = null;
         return false;
     }
+
+    /// <summary>
+    /// Gets or sets the select's size. <see cref="Size.Small"/> and <see cref="Size.ExtraSmall"/> make a shorter
+    /// select (rendered as <c>data-size="sm"</c>); every other size is the default height.
+    /// </summary>
+    [Parameter]
+    public Size Size { get; set; } = Size.Medium;
+
+    /// <summary>
+    /// Gets the size name rendered as <c>data-size</c> on the wrapper and the select, in shadcn/ui's terms:
+    /// <c>sm</c> or <c>default</c>.
+    /// </summary>
+    public string DataSize => Size is Size.Small or Size.ExtraSmall ? "sm" : "default";
+
     /// <inheritdoc/>
     protected override TvDescriptor<RzComponent<RzNativeSelectSlots>, RzNativeSelectSlots> GetDescriptor() => Theme.RzNativeSelect;
 }

@@ -1,16 +1,12 @@
-
+﻿
 @namespace RizzyUI
 @using Blazicons
 @inherits RzComponent<RzBadge.Slots>
 
-<HtmlElement Element="@EffectiveElement" data-slot="badge" @attributes="AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()">
-    <span class="@SlotClasses.GetInnerSpan()" data-slot="badge-inner-span">
-	    <span class="flex items-center gap-1"> 
-		    @if (Icon != null)
-		    {
-			    <Blazicon Svg="Icon"/>
-		    }
-		    @ChildContent @Label
-	    </span>
-	</span>
+<HtmlElement Element="@EffectiveElement" data-slot="badge" data-variant="@DataVariant" @attributes="AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()">
+    @if (Icon != null)
+    {
+        <Blazicon Svg="Icon" data-icon="inline-start" />
+    }
+    @ChildContent @Label
 </HtmlElement>

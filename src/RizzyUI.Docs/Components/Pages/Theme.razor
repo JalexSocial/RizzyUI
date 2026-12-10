@@ -1,5 +1,6 @@
 ﻿@page "/themes"
 
+
 <PageTitle>Themes</PageTitle>
 
 <RzQuickReferenceContainer>
@@ -448,6 +449,83 @@ config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
 Use this for choices a design makes everywhere, such as a compact default size. Combined with descriptors that
 [extend the theme's own](/docs/styling-engine/extending), a set of changes can be packaged as a theme style.
 
+## Theme Styles
+
+A theme style packages these changes: descriptors that extend the theme's own, settings such as `Radius`, and
+component defaults. It changes how components look, not their colors, so one style works with any theme. RizzyUI
+ships the eight styles of shadcn/ui, generated from its source and tested against it class for class:
+
+| Style | Look | Fonts shadcn/ui pairs with it |
+| --- | --- | --- |
+| `RzStyles.Vega` | Clean, neutral and familiar: the default | Inter |
+| `RzStyles.Nova` | Reduced padding and margins | Geist |
+| `RzStyles.Maia` | Rounded, with generous spacing | Figtree |
+| `RzStyles.Lyra` | Boxy and sharp, for mono fonts | JetBrains Mono |
+| `RzStyles.Mira` | Made for compact interfaces | Inter |
+| `RzStyles.Luma` | Fluid, luminous and soft | Inter |
+| `RzStyles.Rhea` | Like Luma, but compact | Inter |
+| `RzStyles.Sera` | Editorial and typographic | Noto Sans, with Playfair Display headings |
+
+```csharp
+config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Lyra);
+```
+
+Vega is RizzyUI's default look, so applying it restores the defaults.
+
+The [Styles gallery](/styles) shows all eight side by side, each in an `RzThemeScope` with its fonts.
+
+### Stylesheets
+
+A style's Tailwind classes aren't in the main safelist, so apps that don't use it don't generate them. With a
+Tailwind build, import the style's stylesheet after `rizzyui-plugin.css`; it only points Tailwind at the classes the
+style adds (18 to 65 of them):
+
+```css
+@@import "@@jalexsocial/rizzyui/dist/css/rizzyui-plugin.css";
+@@import "@@jalexsocial/rizzyui/dist/css/rizzyui-style-lyra.css";
+```
+
+Without a Tailwind build, link the prebuilt `rizzyui.&lt;style&gt;.min.css` in place of `rizzyui.min.css`: it is the same
+stylesheet with the style's classes added.
+
+```html
+&lt;link rel="stylesheet" href="_content/RizzyUI/css/rizzyui.lyra.min.css" /&gt;
+```
+
+### Fonts
+
+Each shadcn/ui style comes with its own fonts. `RzStyles.Fonts` sets them on the theme (`FontSans`, and
+`FontHeading` for the titles shadcn/ui sets in its heading font), and `css/fonts/rizzyui-font-&lt;style&gt;.css` loads them
+from Google Fonts. Both are optional: the style works with any font.
+
+```csharp
+config.DefaultTheme = RzTheme.VercelTheme.With(RzStyles.Sera).With(RzStyles.Fonts.Sera);
+```
+
+```html
+&lt;link rel="stylesheet" href="_content/RizzyUI/css/fonts/rizzyui-font-sera.css" /&gt;
+```
+
+Allow `fonts.googleapis.com` in `style-src` and `fonts.gstatic.com` in `font-src` if your Content Security Policy is
+strict, or self-host the fonts and leave the stylesheet out.
+
+            </RzMarkdown>
+            <div class="not-prose my-6 grid gap-6 md:grid-cols-2">
+                <div>
+                    <p class="mb-2 text-sm font-medium text-muted-foreground">Default</p>
+                    <ThemeStylePreview />
+                </div>
+                <div>
+                    <p class="mb-2 text-sm font-medium text-muted-foreground">Lyra</p>
+                    <RzThemeScope Configure="RzStyles.Lyra">
+                        <ThemeStylePreview />
+                    </RzThemeScope>
+                </div>
+            </div>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+The Lyra preview is an [`RzThemeScope`](/components/theme-scope): it applies the style, and its radius, to the
+components inside it only.
+
 ## Runtime Theme Switching &amp; Dark Mode
 
 RizzyUI handles dark mode toggling automatically, but switching entire theme definitions (e.g. Blue vs Red) requires explicit state management in SSR.
@@ -510,3 +588,4 @@ Thanks for reading—now go build something beautiful!
         </MainContent>
     </RzArticle>
 </RzQuickReferenceContainer>
+

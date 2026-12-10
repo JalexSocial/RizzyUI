@@ -7,13 +7,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzItemSeparator : RzComponent<RzItemSeparator.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzItemSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "my-0"
-    );
-
     /// <inheritdoc/>
     protected override TvDescriptor<RzComponent<Slots>, Slots> GetDescriptor() => Theme.RzItemSeparator;
 

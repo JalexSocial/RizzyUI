@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class DataTableRowSelectCheckbox : RzComponent<DataTableRowSelectCheckbox.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the <see cref="DataTableRowSelectCheckbox"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "size-4 rounded border-border align-middle"
-    );
-
-    /// <summary>
     /// Gets or sets the Alpine expression that resolves to the TanStack row object.
     /// </summary>
     [Parameter, EditorRequired]

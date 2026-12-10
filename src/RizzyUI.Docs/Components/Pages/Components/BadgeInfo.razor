@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/badge"
 @using RizzyUI
 
@@ -30,6 +30,9 @@
             <RzParagraph>
                 Badges are versatile components used to display labels, counts, or statuses. They can be styled with various variants, sizes, and icons to convey different meanings and actions within the user interface.
             </RzParagraph>
+            <RzParagraph>
+                A badge renders <code>data-variant</code> with shadcn/ui's names: <code>outline</code> for the default badge, <code>default</code> for <code>Primary</code>, and the lowercase variant name otherwise. Its icon is marked <code>data-icon="inline-start"</code>, which tightens the padding on that side.
+            </RzParagraph>
 
             <!-- Default Badge Section -->
             <section class="my-8 py-2">
@@ -49,6 +52,7 @@
                         <RzBadge Variant="ThemeVariant.Destructive">Badge</RzBadge>
                         <RzBadge Variant="ThemeVariant.Warning">Badge</RzBadge>
                         <RzBadge Variant="ThemeVariant.Success">Badge</RzBadge>
+                        <RzBadge Variant="ThemeVariant.Link">Badge</RzBadge>
                     </div>
                 </RzBrowser>
 
@@ -61,6 +65,7 @@
 &lt;RzBadge Variant=&quot;ThemeVariant.Destructive&quot;&gt;Badge&lt;/RzBadge&gt;
 &lt;RzBadge Variant=&quot;ThemeVariant.Warning&quot;&gt;Badge&lt;/RzBadge&gt;
 &lt;RzBadge Variant=&quot;ThemeVariant.Success&quot;&gt;Badge&lt;/RzBadge&gt;
+&lt;RzBadge Variant=&quot;ThemeVariant.Link&quot;&gt;Badge&lt;/RzBadge&gt;
                 </RzCodeViewer>
 
             </section>

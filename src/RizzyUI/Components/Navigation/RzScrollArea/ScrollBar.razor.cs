@@ -9,25 +9,6 @@ namespace RizzyUI;
 public partial class ScrollBar : RzComponent<ScrollBar.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ScrollBar component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex touch-none p-px transition-colors select-none",
-        slots: new()
-        {
-            [s => s.Thumb] = "bg-border relative flex-1 rounded-full"
-        },
-        variants: new()
-        {
-            [s => ((ScrollBar)s).Orientation] = new Variant<Orientation, Slots>
-            {
-                [Orientation.Vertical] = "h-full w-2.5 border-l border-l-transparent",
-                [Orientation.Horizontal] = "h-2.5 flex-col border-t border-t-transparent"
-            }
-        }
-    );
-
-    /// <summary>
     /// The scrollbar orientation.
     /// </summary>
     [Parameter]

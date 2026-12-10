@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/alert"
 @using RizzyUI
 
@@ -29,6 +29,9 @@
             <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="RzAlert" class="scroll-mt-20">RzAlert</RzHeading>
             <RzParagraph>
 	            RzAlert renders inline feedback for important page messages, validation outcomes, and saved-status confirmations. It uses Alpine for optional dismissal only; the component remains SSR-rendered and does not require Blazor runtime interactivity.
+            </RzParagraph>
+            <RzParagraph>
+                The alert is a grid, as in shadcn/ui: the icon fills the first column and the title and description sit beside it, so put <code>AlertTitle</code> and <code>AlertDescription</code> directly inside the alert. The root renders <code>data-variant</code> with the variant's lowercase name. The <code>Information</code>, <code>Success</code> and <code>Warning</code> alerts tint the background and color the icon and border, and keep the text in the foreground color so it stays readable.
             </RzParagraph>
 			
             <section class="my-8 py-2">
@@ -168,6 +171,35 @@
 	            </RzCodeViewer>
             </section>
 			
+            <section class="my-8 py-2">
+	            <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alert Action" class="scroll-mt-20">Alert Action</RzHeading>
+	            <RzParagraph TextColor="SemanticColor.Foreground">
+		            Put an <code>AlertAction</code> in an alert for a button in its top-right corner, as in shadcn/ui. The alert pads its content so the text clears the action.
+	            </RzParagraph>
+
+	            <RzBrowser Layout="typeof(PreviewLayout)">
+		            <div class="mx-auto flex flex-col items-start justify-center gap-4 rounded-md p-8">
+			            <RzAlert Variant="ThemeVariant.Default" LiveRegionMode="RzAlertLiveRegionMode.Status">
+				            <AlertTitle>Draft saved</AlertTitle>
+				            <AlertDescription>Your changes were saved as a draft.</AlertDescription>
+				            <AlertAction>
+					            <RzButton Size="Size.ExtraSmall">Undo</RzButton>
+				            </AlertAction>
+			            </RzAlert>
+		            </div>
+	            </RzBrowser>
+
+	            <RzCodeViewer Language=@CodeLanguage.Razor class="mb-10">
+                    &lt;RzAlert LiveRegionMode=&quot;RzAlertLiveRegionMode.Status&quot;&gt;
+                        &lt;AlertTitle&gt;Draft saved&lt;/AlertTitle&gt;
+                        &lt;AlertDescription&gt;Your changes were saved as a draft.&lt;/AlertDescription&gt;
+                        &lt;AlertAction&gt;
+                            &lt;RzButton Size=&quot;Size.ExtraSmall&quot;&gt;Undo&lt;/RzButton&gt;
+                        &lt;/AlertAction&gt;
+                    &lt;/RzAlert&gt;
+	            </RzCodeViewer>
+            </section>
+
             <section class="my-8 py-2">
 
 	            <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Pulsed RzAlert" class="scroll-mt-20">Pulsed RzAlert</RzHeading>
@@ -333,6 +365,32 @@
             </section>
 
             <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="AlertAction Parameters" class="scroll-mt-20">
+                    AlertAction Component Parameters
+                </RzHeading>
+                  <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr>
+                                <th scope="col" class="w-1/5 px-4 py-3">Property</th>
+                                <th scope="col" class="w-2/5 px-4 py-3">Description</th>
+                                <th scope="col" class="w-1/5 px-4 py-3">Type</th>
+                                <th scope="col" class="px-4 py-3">Default</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>RenderFragment?</code> – The action, such as a button, placed in the alert's top-right corner.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">
                     Accessibility
                 </RzHeading>
@@ -356,7 +414,9 @@
                     Alpine API
                 </RzHeading>
                 <RzParagraph>
-                    This page uses the <code>rzAlert</code> Alpine <code>x-data</code> component.
+                    This page uses the <code>rzAlert</code> Alpine <code>x-data</code> component, on the alert's root element.
+                    Dismissing fades the alert out (<code>data-state="closed"</code>) and then hides it with the <code>hidden</code> attribute.
+                    The alert does not use <code>x-show</code>, so an application can show and hide it with its own <code>x-show</code> and <code>x-transition</code>.
                 </RzParagraph>
                 <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                     <table class="w-full text-sm">

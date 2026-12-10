@@ -16,27 +16,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class RzCodeViewer : RzComponent<RzCodeViewer.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzCodeViewer component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mt-2 overflow-auto card p-0 rounded-lg",
-        slots: new()
-        {
-            [s => s.Header] = "border-b-0 border-outline bg-secondary flex flex-row items-start justify-between gap-4 rounded-md rounded-b-none border px-4 py-1 text-sm text-secondary-foreground items-center gap-2",
-            [s => s.HeaderTitle] = "text-foreground",
-            [s => s.CodeContainer] = "border-outline w-full overflow-y-auto transition-all !rounded-b-none rounded-b-xl border",
-            [s => s.CopyButtonContainer] = "flex justify-between",
-            [s => s.CopyButton] = "my-auto ml-auto mr-2 overflow-hidden rounded-full p-1 hover:bg-background/10 focus:outline-none focus:outline-offset-0 focus-visible:outline-2 active:-outline-offset-2",
-            [s => s.CopyIconDefault] = "text-foreground font-bold size-6 cursor-pointer",
-            [s => s.CopyIconCopied] = "size-6 text-success",
-            [s => s.PreWrapper] = "relative overflow-y-auto",
-            [s => s.PreElement] = "not-prose text-sm overflow-x-auto p-8 m-0 border-none",
-            [s => s.ExpandButton] = "border-t-0 border-outline bg-secondary text-foreground flex w-full items-center justify-center gap-2 rounded-md rounded-t-none border p-2 focus:outline-none focus-visible:rounded-t-none focus-visible:border-2 focus-visible:border-primary dark:focus-visible:border-primary",
-            [s => s.ExpandIcon] = "rotate-0 h-5 w-5 transition"
-        }
-    );
-
     private string _assets = string.Empty;
     private string CodeId => $"{Id}-code";
     private string CodeContent { get; set; } = string.Empty;

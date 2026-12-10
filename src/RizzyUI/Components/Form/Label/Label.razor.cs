@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class Label : RzComponent<Label.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the Label component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the label.
     /// </summary>
     [Parameter]

@@ -59,6 +59,7 @@ Apply every row that matches what the component does.
 | Keyboard / APG pattern | Browser: every documented key, orientation, disabled items, focus restoration |
 | Teleported content | Browser: the logical owner receives its events; ownership with two instances |
 | Code-behind | JS (`mountCodeBehind`) and browser: `ready()` after children, never after removal |
+| Styled from shadcn/ui (styling §8) | `DescriptorParityTests` (every style, every variant case, from the generated manifest) and `StyleCoverageTests`; check the docs Styles gallery |
 
 ### 11.4 Harness pages
 
@@ -188,3 +189,17 @@ only: bUnit verifies rendered markup and server-side behavior, never client inte
 * **Output Format:**
 
   * In copy/paste delivery, include requested test files in the output block (`docs/agents/output.md`); with direct repository access, add them in place.
+
+### 11.6 Notes on the tools
+
+* **Teleported markup in bUnit.** Content inside `<template x-teleport>` is not reached by `cut.Find`;
+  query the template's content: `((IHtmlTemplateElement)cut.Find("template")).Content.QuerySelector(…)`
+  (`RzSelectTests`), or assert on `cut.Find("template").ToHtml()`.
+* **Real Alpine under happy-dom.** `packages/rizzyui/tests/helpers/mountAlpine.mjs` mounts server-shaped
+  markup with the real Alpine and a component's factory (`mount`, `key`, `collect`, `wait`), as
+  `rzSelect.test.mjs` and `rzMessageScroller.test.mjs` do. happy-dom has no layout, so fake the geometry a
+  test depends on. Under happy-dom an `x-bind` on an attribute that the markup also renders statically may
+  not replace it; leave the static attribute out of the test markup and assert the bound value.
+* **`$el` in methods.** A factory method run from a handler on a child element sees that element as
+  `this.$el`. Keep the root from `init()` (`this._root = this.$el`) for root lookups; a test that drives the
+  component only through `Alpine.$data(root)` will not catch this, so drive it through the markup's handlers.

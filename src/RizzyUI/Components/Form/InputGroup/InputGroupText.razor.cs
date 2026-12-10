@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class InputGroupText : RzComponent<InputGroupText.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the InputGroupText component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground flex items-center gap-2 text-sm [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered, typically text or an icon.
     /// </summary>
     [Parameter]

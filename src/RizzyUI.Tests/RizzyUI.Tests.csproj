@@ -1,4 +1,4 @@
-
+﻿
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
@@ -11,20 +11,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="coverlet.collector" Version="8.0.0">
+        <PackageReference Include="coverlet.collector" Version="10.1.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
-        <PackageReference Include="Moq" Version="4.20.72" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+        <PackageReference Include="Moq" Version="4.21.0" />
         <PackageReference Include="xunit" Version="2.9.3" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Alba" Version="8.4.0" />
+        <PackageReference Include="Alba" Version="9.0.0" />
         <PackageReference Include="bunit" Version="2.15.2" />
-        <PackageReference Include="AwesomeAssertions" Version="9.4.0" />
+        <!-- bUnit brings Microsoft.Extensions.Validation 10.0.13 (GHSA-rqwp-67g9-2w53); use the patched release. -->
+        <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
+        <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
         <PackageReference Include="AwesomeAssertions.Analyzers" Version="9.0.8">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
@@ -37,6 +39,13 @@
 
     <ItemGroup>
       <ProjectReference Include="..\RizzyUI\RizzyUI.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="Parity\shadcn-reference.json" CopyToOutputDirectory="PreserveNewest" />
+      <None Update="Parity\parity-manifest.json" CopyToOutputDirectory="PreserveNewest" />
+      <None Update="Parity\style-coverage.json" CopyToOutputDirectory="PreserveNewest" />
+      <None Update="Parity\unported-hooks.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-
+﻿
 @namespace RizzyUI
 @inherits RzComponent<RzButton.Slots>
 
@@ -10,7 +10,7 @@
 else
 {
     <HtmlElement Element="@EffectiveElement"
-                 data-slot="button" @attributes="AdditionalAttributes"
+                 data-slot="button" data-variant="@DataVariant" data-size="@DataSize" @attributes="AdditionalAttributes"
                  id="@Id"
                  class="@SlotClasses.GetBase()"
                  aria-label="@EffectiveAssistiveLabel">

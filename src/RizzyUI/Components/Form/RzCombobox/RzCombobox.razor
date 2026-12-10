@@ -16,6 +16,11 @@
          data-alpine-root="@Id"
          data-config-id="@ConfigScriptId"
          data-select-id="@SelectId"
+         data-control-class="@SlotClasses.GetControl()"
+         data-dropdown-class="@SlotClasses.GetDropdown()"
+         data-list-class="@SlotClasses.GetList()"
+         data-option-class="@SlotClasses.GetOption()"
+         data-item-class="@(Multiple ? SlotClasses.GetChip() : null)"
          data-assets="@_assets"
          data-nonce="@Nonce">
 

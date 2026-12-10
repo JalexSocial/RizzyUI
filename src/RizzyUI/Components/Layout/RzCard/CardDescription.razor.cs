@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class CardDescription : RzComponent<CardDescription.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the CardDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground text-sm"
-    );
-
     /// <summary> The text or content to be rendered as the card description. </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }

@@ -1,0 +1,18 @@
+@namespace RizzyUI
+@inherits RzComponent<SelectValue.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="select-value"
+             @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             x-text="label">
+    @if (ChildContent is not null && ParentSelect.HasValue)
+    {
+        @ChildContent
+    }
+    else
+    {
+        @ParentSelect.Placeholder
+    }
+</HtmlElement>

@@ -1,4 +1,4 @@
-
+﻿
 using Bunit;
 
 namespace RizzyUI.Tests.Components.Form;
@@ -20,13 +20,14 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         // Assert
         var btn = cut.Find("button[data-slot='button']");
         Assert.Contains("Click Me", btn.TextContent);
-        // Default variant
-        Assert.Contains("bg-input", btn.ClassList); // Default variant style
+        Assert.Contains("bg-background", btn.ClassList); // the default variant is shadcn's outline button
+        Assert.Equal("outline", btn.GetAttribute("data-variant"));
+        Assert.Equal("default", btn.GetAttribute("data-size"));
     }
 
     [Theory]
     [InlineData(ThemeVariant.Primary, "bg-primary")]
-    [InlineData(ThemeVariant.Destructive, "bg-destructive")]
+    [InlineData(ThemeVariant.Destructive, "bg-destructive/10")]
     public void VariantParameter_AppliesCorrectClasses(ThemeVariant variant, string expectedClass)
     {
         // Act
@@ -37,6 +38,33 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         // Assert
         var btn = cut.Find("button");
         Assert.Contains(expectedClass, btn.ClassList);
+    }
+
+    [Fact]
+    public void Destructive_TextIsDarkerThanTheTintForContrast()
+    {
+        // shadcn's text-destructive on bg-destructive/10 is 3.98:1; the darker mix replaces it in light mode.
+        var cut = Render<RzButton>(parameters => parameters.Add(p => p.Variant, ThemeVariant.Destructive));
+
+        var classes = cut.Find("button").ClassList;
+        Assert.Contains("text-[color:color-mix(in_oklab,var(--destructive)_85%,black)]", classes);
+        Assert.DoesNotContain("text-destructive", classes);
+        Assert.Contains("dark:text-destructive", classes);
+    }
+
+    [Theory]
+    [InlineData(ThemeVariant.Primary, "primary")]
+    [InlineData(ThemeVariant.Information, "info")]
+    [InlineData(ThemeVariant.Success, "success")]
+    [InlineData(ThemeVariant.Warning, "warning")]
+    public void SolidVariants_HoverAtNinetyPercentForContrast(ThemeVariant variant, string color)
+    {
+        // shadcn's hover:bg-primary/80 left light text at 4.37:1 on a mid-tone primary (Summit's violet).
+        var cut = Render<RzButton>(parameters => parameters.Add(p => p.Variant, variant));
+
+        var classes = cut.Find("button").ClassList;
+        Assert.Contains($"hover:bg-{color}/90", classes);
+        Assert.DoesNotContain($"hover:bg-{color}/80", classes);
     }
 
     [Theory]
@@ -54,6 +82,23 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Contains(expectedClass, btn.ClassList);
     }
 
+    [Theory]
+    [InlineData(Size.ExtraSmall, "icon-xs", "size-6")]
+    [InlineData(Size.Medium, "icon", "size-9")]
+    [InlineData(Size.Large, "icon-lg", "size-10")]
+    public void IconOnly_RendersASquareButton(Size size, string dataSize, string expectedClass)
+    {
+        var cut = Render<RzButton>(p => p
+            .Add(x => x.Size, size)
+            .Add(x => x.IconOnly, true)
+            .Add(x => x.AssistiveLabel, "Settings"));
+
+        var btn = cut.Find("button");
+        Assert.Equal(dataSize, btn.GetAttribute("data-size"));
+        Assert.Contains(expectedClass, btn.ClassList);
+        Assert.DoesNotContain("h-9", btn.ClassList);
+    }
+
     [Fact]
     public void OutlineParameter_AppliesOutlineClasses()
     {
@@ -66,7 +111,9 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         // Assert
         var btn = cut.Find("button");
         Assert.Contains("border-primary", btn.ClassList);
-        Assert.Contains("bg-transparent", btn.ClassList);
+        Assert.Contains("text-primary", btn.ClassList);
+        Assert.DoesNotContain("bg-primary", btn.ClassList);
+        Assert.Equal("outline", btn.GetAttribute("data-variant"));
     }
 
     [Fact]
@@ -125,7 +172,8 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Equal("true", link.GetAttribute("hx-boost"));
         Assert.Contains("bg-primary", link.ClassList);
         Assert.Contains("px-8", link.ClassList); // the child's class wins the padding conflict
-        Assert.DoesNotContain("px-4", link.ClassList);
+        Assert.DoesNotContain("px-2.5", link.ClassList);
+        Assert.Equal("default", link.GetAttribute("data-variant"));
         Assert.False(link.HasAttribute("aschild"));
     }
 

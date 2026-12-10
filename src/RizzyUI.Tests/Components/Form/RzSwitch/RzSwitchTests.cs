@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 
@@ -29,8 +29,13 @@ public class RzSwitchTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         // No default aria-label: it would replace the switch's visible label for screen readers.
         Assert.Null(input.GetAttribute("aria-label"));
 
-        Assert.NotNull(cut.Find("label"));
-        Assert.NotNull(cut.Find("label > span"));
+        Assert.Equal("switch", input.GetAttribute("data-slot"));
+        Assert.Equal("default", input.GetAttribute("data-size"));
+        Assert.Contains("appearance-none", input.ClassList);
+
+        // The thumb follows the input, so data-checked: on it matches the input's :checked state.
+        var thumb = cut.Find("input[type='checkbox'] + [data-slot='switch-thumb']");
+        Assert.Equal("true", thumb.GetAttribute("aria-hidden"));
     }
 
     [Fact]

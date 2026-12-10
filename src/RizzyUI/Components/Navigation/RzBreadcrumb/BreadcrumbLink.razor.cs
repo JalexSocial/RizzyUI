@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class BreadcrumbLink : RzComponent<BreadcrumbLink.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BreadcrumbLink component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "transition-colors hover:text-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the URL the link navigates to.
     /// </summary>
     [Parameter]

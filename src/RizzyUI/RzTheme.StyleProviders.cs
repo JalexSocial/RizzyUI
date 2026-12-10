@@ -1,4 +1,4 @@
-using RizzyUI.Variants;
+﻿using RizzyUI.Variants;
 
 namespace RizzyUI;
 
@@ -117,6 +117,10 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<AlertDialogFooter.Slots>, AlertDialogFooter.Slots> AlertDialogFooter { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogHeader"/> component. </summary>
     public virtual TvDescriptor<RzComponent<AlertDialogHeader.Slots>, AlertDialogHeader.Slots> AlertDialogHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogMedia"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AlertDialogMedia.Slots>, AlertDialogMedia.Slots> AlertDialogMedia { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertAction"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AlertAction.Slots>, AlertAction.Slots> AlertAction { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogTitle"/> component. </summary>
     public virtual TvDescriptor<RzComponent<AlertDialogTitle.Slots>, AlertDialogTitle.Slots> AlertDialogTitle { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogTrigger"/> component. </summary>
@@ -149,6 +153,12 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<EmptyTitle.Slots>, EmptyTitle.Slots> EmptyTitle { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverContent"/> component. </summary>
     public virtual TvDescriptor<RzComponent<PopoverContent.Slots>, PopoverContent.Slots> PopoverContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverHeader"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverHeader.Slots>, PopoverHeader.Slots> PopoverHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverTitle.Slots>, PopoverTitle.Slots> PopoverTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverDescription.Slots>, PopoverDescription.Slots> PopoverDescription { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverTrigger"/> component. </summary>
     public virtual TvDescriptor<RzAsChildComponent<PopoverTrigger.Slots>, PopoverTrigger.Slots> PopoverTrigger { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzAlert"/> component. </summary>
@@ -238,6 +248,38 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<RzToggle.Slots>, RzToggle.Slots> RzToggle { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzNativeSelect{TValue}"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzNativeSelectSlots>, RzNativeSelectSlots> RzNativeSelect { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzSelect"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzSelect.Slots>, RzSelect.Slots> RzSelect { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectTrigger.Slots>, SelectTrigger.Slots> SelectTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectValue"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectValue.Slots>, SelectValue.Slots> SelectValue { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectContent.Slots>, SelectContent.Slots> SelectContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectGroup"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectGroup.Slots>, SelectGroup.Slots> SelectGroup { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectLabel"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectLabel.Slots>, SelectLabel.Slots> SelectLabel { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectItem"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectItem.Slots>, SelectItem.Slots> SelectItem { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SelectSeparator"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<SelectSeparator.Slots>, SelectSeparator.Slots> SelectSeparator { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzDrawer"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzDrawer.Slots>, RzDrawer.Slots> RzDrawer { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerTrigger"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<DrawerTrigger.Slots>, DrawerTrigger.Slots> DrawerTrigger { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerContent"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DrawerContent.Slots>, DrawerContent.Slots> DrawerContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerHeader"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DrawerHeader.Slots>, DrawerHeader.Slots> DrawerHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerFooter"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DrawerFooter.Slots>, DrawerFooter.Slots> DrawerFooter { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DrawerTitle.Slots>, DrawerTitle.Slots> DrawerTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<DrawerDescription.Slots>, DrawerDescription.Slots> DrawerDescription { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.DrawerClose"/> component. </summary>
+    public virtual TvDescriptor<RzAsChildComponent<DrawerClose.Slots>, DrawerClose.Slots> DrawerClose { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzFieldSet"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzFieldSet.Slots>, RzFieldSet.Slots> RzFieldSet { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.FieldLegend"/> component. </summary>
@@ -256,9 +298,6 @@ public partial class RzTheme
 
     /// <summary> Gets or sets the style definitions for the <c>RzInput</c> component. </summary>
     public virtual TvDescriptor<RzComponent<FormInputSlots>, FormInputSlots> RzInput { get; set; }
-
-    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputText"/> component. </summary>
-    public virtual TvDescriptor<RzComponent<RzInputText.Slots>, RzInputText.Slots> RzInputText { get; set; }
 
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputTextArea"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzInputTextArea.Slots>, RzInputTextArea.Slots> RzInputTextArea { get; set; }
@@ -290,8 +329,6 @@ public partial class RzTheme
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CheckboxGroupItemIndicator"/> component. </summary>
     public virtual TvDescriptor<RzComponent<CheckboxGroupItemIndicator.Slots>, CheckboxGroupItemIndicator.Slots> CheckboxGroupItemIndicator { get; set; }
 
-    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputNumber{TValue}"/> component. </summary>
-    public virtual TvDescriptor<RzComponent<RzInputNumberSlots>, RzInputNumberSlots> RzInputNumber { get; set; }
 
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzRadioGroup{TValue}"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzRadioGroupSlots>, RzRadioGroupSlots> RzRadioGroup { get; set; }
@@ -541,10 +578,6 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<SidebarSeparator.Slots>, SidebarSeparator.Slots> SidebarSeparator { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SidebarTrigger"/> component. </summary>
     public virtual TvDescriptor<RzComponent<SidebarTrigger.Slots>, SidebarTrigger.Slots> SidebarTrigger { get; set; }
-    /// <summary>
-    /// Gets or sets the styling descriptor for the SidebarInput component.
-    /// </summary>
-    public virtual TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots> SidebarInput { get; set; }
 
     /// <summary>
     /// Gets or sets the styling descriptor for the SidebarGroupAction component.
@@ -781,4 +814,6 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<QuestionnaireNext.Slots>, QuestionnaireNext.Slots> QuestionnaireNext { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireSubmit"/> component. </summary>
     public virtual TvDescriptor<RzComponent<QuestionnaireSubmit.Slots>, QuestionnaireSubmit.Slots> QuestionnaireSubmit { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzThemeScope"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzThemeScope.Slots>, RzThemeScope.Slots> RzThemeScope { get; set; }
 }

@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarGroupContent : RzComponent<SidebarGroupContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarGroupContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "w-full text-sm"
-    );
-
-    /// <summary>
     /// The content to display inside the group.
     /// </summary>
     [Parameter]

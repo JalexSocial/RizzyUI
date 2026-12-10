@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class BubbleGroup : RzComponent<BubbleGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BubbleGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex min-w-0 flex-col gap-2"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

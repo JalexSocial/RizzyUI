@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class QuestionnaireChoices : RzComponent<QuestionnaireChoices.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the QuestionnaireChoices component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/questionnaire-choices grid min-w-0 gap-3"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

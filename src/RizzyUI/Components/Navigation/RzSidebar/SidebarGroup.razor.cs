@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class SidebarGroup : RzComponent<SidebarGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex w-full min-w-0 flex-col p-2"
-    );
-
-    /// <summary>
     /// Internal ID used to link the group to its label for accessibility.
     /// </summary>
     public string LabelId => $"{Id}-label";

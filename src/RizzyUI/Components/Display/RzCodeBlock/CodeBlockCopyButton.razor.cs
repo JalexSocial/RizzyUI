@@ -12,19 +12,6 @@ namespace RizzyUI;
 public partial class CodeBlockCopyButton : RzComponent<CodeBlockCopyButton.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CodeBlockCopyButton component (a ghost, extra-small icon button).
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/button inline-flex size-6 shrink-0 items-center justify-center rounded-[min(var(--radius-md),8px)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-muted/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
-        slots: new()
-        {
-            [s => s.CopyIcon] = "in-data-copied:hidden",
-            [s => s.CopiedIcon] = "hidden in-data-copied:block",
-            [s => s.Status] = "sr-only"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the text to copy. When null, the button copies the text of the nearest code block.
     /// </summary>
     [Parameter]

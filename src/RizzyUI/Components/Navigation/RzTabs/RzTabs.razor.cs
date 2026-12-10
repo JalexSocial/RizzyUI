@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -35,13 +35,6 @@ public partial class RzTabs : RzComponent<RzTabs.Slots>
     }
 
     /// <summary>
-    /// Defines the default styling for the RzTabs component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-2"
-    );
-
-    /// <summary>
     /// The value of the tab that should be active when the component is first rendered.
     /// If not provided, the first tab will be selected.
     /// </summary>
@@ -53,6 +46,14 @@ public partial class RzTabs : RzComponent<RzTabs.Slots>
     /// </summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; } = default!;
+
+    /// <summary>
+    /// The orientation of the tabs: <see cref="Orientation.Horizontal"/> (the default) puts the list above the panels,
+    /// <see cref="Orientation.Vertical"/> beside them. Rendered as <c>data-orientation</c>, and the list's
+    /// orientation unless the <see cref="TabsList"/> sets its own.
+    /// </summary>
+    [Parameter]
+    public Orientation Orientation { get; set; } = Orientation.Horizontal;
 
     /// <inheritdoc />
     protected override TvDescriptor<RzComponent<Slots>, Slots> GetDescriptor() => Theme.RzTabs;

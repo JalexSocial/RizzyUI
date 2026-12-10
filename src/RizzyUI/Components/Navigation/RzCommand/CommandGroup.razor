@@ -8,9 +8,10 @@
          x-data="rzCommandGroup" x-load="@LoadStrategyOrNull"
          data-alpine-root="@Id"
          data-heading="@Heading"
+         data-group-class="@SlotClasses.GetBase()"
          data-template-id="@HeadingTemplateId">
         <template id="@HeadingTemplateId" data-heading-id="@HeadingId">
-            <div class="@SlotClasses.GetHeading()" id="@HeadingId" data-slot="command-group-heading">@Heading</div>
+            <div class="@SlotClasses.GetHeading()" id="@HeadingId" data-slot="command-group-heading" cmdk-group-heading="">@Heading</div>
         </template>
         @ChildContent
     </div>

@@ -1,11 +1,12 @@
-
+﻿
 @namespace RizzyUI
 @inherits RzComponent<RzTabs.Slots>
 
 <CascadingValue Value="this" IsFixed="true">
     <HtmlElement Element="@EffectiveElement" 
                  data-slot="@RzTabs.SlotNames.NameOf(SlotTypes.Base)" @attributes="@AdditionalAttributes" 
-                 id="@Id" 
+                 id="@Id"
+                 data-orientation="@Orientation.ToString().ToLowerInvariant()"
                  class="@SlotClasses.GetBase()">
         <div x-data="rzTabs" x-load="@LoadStrategyOrNull"
              data-alpine-root="@Id"

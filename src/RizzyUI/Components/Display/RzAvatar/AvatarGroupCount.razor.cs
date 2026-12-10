@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AvatarGroupCount : RzComponent<AvatarGroupCount.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AvatarGroupCount component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "bg-muted text-muted-foreground ring-background relative flex size-10 shrink-0 items-center justify-center rounded-full text-sm ring-2 [&>svg]:size-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content displayed in the count element.
     /// </summary>
     [Parameter]

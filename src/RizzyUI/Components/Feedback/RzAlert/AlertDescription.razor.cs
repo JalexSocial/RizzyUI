@@ -11,13 +11,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class AlertDescription : RzComponent<AlertDescription.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the AlertDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-sm text-foreground [&_p]:leading-relaxed [&_ul]:list-inside [&_ul]:list-disc"
-    );
-
     /// <summary> The descriptive content to be rendered. </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 

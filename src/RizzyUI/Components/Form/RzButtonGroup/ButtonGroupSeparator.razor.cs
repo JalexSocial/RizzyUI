@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class ButtonGroupSeparator : RzComponent<ButtonGroupSeparator.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ButtonGroupSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "bg-input relative !m-0 self-stretch data-[orientation=vertical]:h-auto"
-    );
-
-    /// <summary>
     /// Gets or sets the orientation of the separator. Defaults to Vertical.
     /// </summary>
     [Parameter]

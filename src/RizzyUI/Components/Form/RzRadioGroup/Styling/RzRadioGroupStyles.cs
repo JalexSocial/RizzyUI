@@ -28,20 +28,6 @@ public sealed partial class RzRadioGroupSlots : ISlots
 /// <summary>
 /// Default style configuration for <see cref="RzRadioGroup{TValue}"/>.
 /// </summary>
-public static class RzRadioGroupStyles
+public static partial class RzRadioGroupStyles
 {
-    /// <summary>
-    /// Gets the default Tailwind Variants descriptor for radio groups.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<RzRadioGroupSlots>, RzRadioGroupSlots> DefaultDescriptor = new(
-        @base: "gap-2",
-        variants: new()
-        {
-            [c => ((IHasRadioGroupStylingProperties)c).Orientation] = new Variant<Orientation, RzRadioGroupSlots>
-            {
-                [Orientation.Horizontal] = new() { [s => s.Base] = "flex flex-row space-x-4" },
-                [Orientation.Vertical] = new() { [s => s.Base] = "grid" },
-            }
-        }
-    );
 }

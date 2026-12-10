@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class RzBreadcrumb : RzComponent<RzBreadcrumb.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzBreadcrumb component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-sm"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the breadcrumb container,
     /// which should be a <see cref="BreadcrumbList"/> component.
     /// </summary>

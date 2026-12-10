@@ -12,44 +12,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzSlider : RzComponent<RzSlider.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the <see cref="RzSlider"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex w-full touch-none select-none items-center data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
-        slots: new()
-        {
-            [s => s.Track] = "bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
-            [s => s.Range] = "bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
-            [s => s.Thumb] = "border-primary ring-ring/50 block size-4 shrink-0 rounded-full border bg-background shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50",
-            [s => s.Input] = "hidden"
-        },
-        variants: new()
-        {
-            [c => ((RzSlider)c).Orientation] = new Variant<SliderOrientation, Slots>
-            {
-                [SliderOrientation.Horizontal] = new()
-                {
-                    [s => s.Base] = "flex-row",
-                    [s => s.Track] = "h-1.5 w-full"
-                },
-                [SliderOrientation.Vertical] = new()
-                {
-                    [s => s.Base] = "h-full min-h-44 w-auto flex-col",
-                    [s => s.Track] = "h-full w-1.5"
-                }
-            },
-            [c => ((RzSlider)c).Disabled] = new Variant<bool, Slots>
-            {
-                [true] = new()
-                {
-                    [s => s.Base] = "pointer-events-none opacity-50",
-                    [s => s.Thumb] = "pointer-events-none"
-                }
-            }
-        }
-    );
-
     private string _assets = "[]";
     private string _serializedValues = "[]";
 

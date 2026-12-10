@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class ItemTitle : RzComponent<ItemTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-fit items-center gap-2 text-sm leading-snug font-medium"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered as the title.
     /// </summary>
     [Parameter]

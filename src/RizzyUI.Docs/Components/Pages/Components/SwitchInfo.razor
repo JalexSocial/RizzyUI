@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/switch"
 @namespace RizzyUI.Docs.Components.Pages.Components
 
@@ -34,6 +34,9 @@
             <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Switch" class="scroll-mt-20">Switch</RzHeading>
             <RzParagraph>
                 A control that allows the user to toggle between checked and not checked states.
+            </RzParagraph>
+            <RzParagraph>
+                The switch is a native checkbox input with <code>role="switch"</code>, drawn as the track with shadcn/ui's switch classes, and the thumb is the element after it. Their <code>data-checked:</code> classes match the input's checked state, so the switch works without a script and submits like any checkbox. Set <code>Size="Size.Small"</code> for the smaller switch.
             </RzParagraph>
 
             <section class="my-8 py-2">
@@ -119,6 +122,12 @@
                             <tr class="align-top"><td class="p-4"><code>Value</code></td><td class="p-4"><code>bool?</code></td><td class="p-4"><code>null</code></td><td class="p-4">Whether the switch is on. When omitted, the switch shows the current value of the field named by <code>For</code>; a value passed here takes precedence.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>DisplayName</code></td><td class="p-4"><code>string?</code></td><td class="p-4"><code>null</code></td><td class="p-4">The display name for the input, used for validation messages and labels if not otherwise specified.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>AriaLabel</code></td><td class="p-4"><code>string?</code></td><td class="p-4">"Toggle switch"</td><td class="p-4">The accessible label for the switch, announced by screen readers.</td></tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Size</code> – <code>Small</code> or <code>ExtraSmall</code> makes a smaller switch (<code>data-size="sm"</code>); other sizes are the default switch.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">Size.Medium</code></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

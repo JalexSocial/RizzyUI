@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AttachmentContent : RzComponent<AttachmentContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AttachmentContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "max-w-full min-w-0 flex-1 leading-tight group-data-[orientation=vertical]/attachment:px-1"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

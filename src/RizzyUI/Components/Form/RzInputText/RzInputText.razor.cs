@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
 namespace RizzyUI;
@@ -12,7 +12,14 @@ public partial class RzInputText : InputBase<string, RzInputText.Slots>
     /// Gets the default descriptor used for text input styling.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor =
-        new(extends: FormInputStyles.DefaultDescriptor);
+        FromInput(FormInputStyles.DefaultDescriptor);
+
+    /// <summary>
+    /// Builds the text input's descriptor on an input descriptor, such as a theme's <see cref="RzTheme.RzInput"/>.
+    /// </summary>
+    /// <param name="input">The input descriptor to extend.</param>
+    /// <returns>A descriptor that extends <paramref name="input"/>.</returns>
+    public static TvDescriptor<RzComponent<Slots>, Slots> FromInput(ITvDescriptor input) => new(extends: input);
 
     private RzInputTextBase? _elem;
 

@@ -9,30 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class ToggleGroupItem : RzComponent<ToggleGroupItem.Slots>
 {
-    private const string ToggleBase = "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium hover:bg-muted hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap";
-
-    /// <summary>
-    /// Defines the default styling for the ToggleGroupItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: ToggleBase + " w-auto shrink-0 focus:z-10 focus-visible:z-10 data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-l-md group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-r-md group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-md group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-md group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
-        variants: new()
-        {
-            [c => ((ToggleGroupItem)c).EffectiveVariant] = new Variant<ToggleVariant, Slots>
-            {
-                [ToggleVariant.Default] = "bg-transparent",
-                [ToggleVariant.Outline] = "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground"
-            },
-            // The toggle's sizes, then the item's own min-w-0 and px-3 (shadcn adds them after the variants).
-            [c => ((ToggleGroupItem)c).EffectiveSize] = new Variant<ToggleSize, Slots>
-            {
-                [ToggleSize.Default] = "h-9 min-w-0 px-3",
-                [ToggleSize.Small] = "h-8 min-w-0 px-3",
-                [ToggleSize.Large] = "h-10 min-w-0 px-3"
-            }
-        }
-    );
-
     [CascadingParameter]
     private RzToggleGroup? Group { get; set; }
 

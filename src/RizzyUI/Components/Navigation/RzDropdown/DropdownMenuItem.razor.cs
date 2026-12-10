@@ -11,17 +11,6 @@ namespace RizzyUI;
 public partial class DropdownMenuItem : RzComponent<DropdownMenuItem.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DropdownMenuItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex cursor-default select-none w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4 text-xl"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content of the menu item, typically text. Required.
     /// </summary>
     [Parameter, EditorRequired]

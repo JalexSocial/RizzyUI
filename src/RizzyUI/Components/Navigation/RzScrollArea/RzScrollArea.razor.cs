@@ -9,38 +9,6 @@ namespace RizzyUI;
 public partial class RzScrollArea : RzComponent<RzScrollArea.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzScrollArea component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative overflow-hidden",
-        slots: new()
-        {
-            [s => s.Viewport] = "size-full rounded-[inherit] focus-visible:ring-ring/50 transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1",
-            [s => s.ViewportContent] = "min-w-full table",
-            [s => s.Scrollbar] = "absolute flex touch-none select-none p-px transition-opacity duration-200 data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100",
-            [s => s.ScrollbarVertical] = "top-0 right-0 h-full w-2.5 border-l border-l-transparent",
-            [s => s.ScrollbarHorizontal] = "left-0 bottom-0 h-2.5 w-full flex-col border-t border-t-transparent",
-            [s => s.Thumb] = "bg-border relative flex-1 rounded-full",
-            [s => s.Corner] = "bg-background absolute right-0 bottom-0"
-        },
-        variants: new()
-        {
-            [s => ((RzScrollArea)s).Orientation] = new Variant<Orientation, Slots>
-            {
-                [Orientation.Vertical] = new() { [s => s.Viewport] = "overflow-y-scroll overflow-x-hidden" },
-                [Orientation.Horizontal] = new() { [s => s.Viewport] = "overflow-x-scroll overflow-y-hidden whitespace-nowrap" }
-            },
-            [s => ((RzScrollArea)s).Type] = new Variant<ScrollAreaType, Slots>
-            {
-                [ScrollAreaType.Always] = new() { [s => s.Scrollbar] = "pointer-events-auto" },
-                [ScrollAreaType.Hover] = new() { [s => s.Scrollbar] = "pointer-events-auto" },
-                [ScrollAreaType.Scroll] = new() { [s => s.Scrollbar] = "pointer-events-auto" },
-                [ScrollAreaType.Auto] = new() { [s => s.Scrollbar] = "pointer-events-auto" }
-            }
-        }
-    );
-
-    /// <summary>
     /// The content rendered inside the scroll area viewport.
     /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }

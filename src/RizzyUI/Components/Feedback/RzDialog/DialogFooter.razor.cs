@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class DialogFooter : RzComponent<DialogFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DialogFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the footer.
     /// </summary>
     [Parameter]

@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarContent : RzComponent<SidebarContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden"
-    );
-
-    /// <summary>
     /// The content inside the scrollable area.
     /// </summary>
     [Parameter]

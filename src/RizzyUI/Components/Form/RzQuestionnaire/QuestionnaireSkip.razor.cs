@@ -8,13 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class QuestionnaireSkip : RzComponent<QuestionnaireSkip.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the QuestionnaireSkip component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 h-9 gap-1.5 px-2.5 row-start-1 min-h-11 sm:min-h-0 border-border bg-background shadow-xs hover:bg-muted hover:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 col-start-2 justify-self-end"
-    );
-
     [CascadingParameter]
     internal RzQuestionnaire? Questionnaire { get; set; }
 

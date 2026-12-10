@@ -1,4 +1,4 @@
-
+﻿
 namespace RizzyUI;
 
 /// <summary>
@@ -34,7 +34,13 @@ public enum ThemeVariant
     Success,
 
     /// <summary>Ghost button for minimal and subtle interactions.</summary>
-    Ghost
+    Ghost,
+
+    /// <summary>
+    ///     Link styling: primary-colored text, underlined on hover. Buttons and badges support it, as in shadcn/ui;
+    ///     other components have no link styling.
+    /// </summary>
+    Link
 }
 
 /// <summary>

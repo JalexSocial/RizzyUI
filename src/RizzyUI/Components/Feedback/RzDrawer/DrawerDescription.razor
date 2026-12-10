@@ -1,0 +1,6 @@
+@namespace RizzyUI
+@inherits RzComponent<DrawerDescription.Slots>
+
+<HtmlElement Element="@EffectiveElement" data-slot="drawer-description" @attributes="@AdditionalAttributes" id="@(ParentDrawer?.AriaDescriptionId ?? Id)" class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

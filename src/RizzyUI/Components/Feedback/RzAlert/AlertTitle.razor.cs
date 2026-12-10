@@ -10,29 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class AlertTitle : RzComponent<AlertTitle.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the AlertTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "font-medium tracking-tight line-clamp-1",
-        variants: new()
-        {
-            [c => ((AlertTitle)c).EffectiveVariant] = new Variant<ThemeVariant, Slots>
-            {
-                [ThemeVariant.Default] = "text-inherit",
-                [ThemeVariant.Inverse] = "text-inherit",
-                [ThemeVariant.Accent] = "text-accent-foreground",
-                [ThemeVariant.Primary] = "text-primary",
-                [ThemeVariant.Secondary] = "text-secondary-foreground",
-                [ThemeVariant.Information] = "text-info",
-                [ThemeVariant.Success] = "text-success",
-                [ThemeVariant.Warning] = "text-warning",
-                [ThemeVariant.Destructive] = "text-destructive",
-                [ThemeVariant.Ghost] = "text-foreground"
-            }
-        }
-    );
-
     /// <summary> Gets the parent <see cref="RzAlert" /> component to determine the variant. </summary>
     [CascadingParameter]
     public RzAlert? AlertParent { get; set; }

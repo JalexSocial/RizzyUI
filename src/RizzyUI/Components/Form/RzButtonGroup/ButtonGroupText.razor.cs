@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class ButtonGroupText : RzAsChildComponent<ButtonGroupText.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ButtonGroupText component.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "bg-muted flex items-center gap-2 rounded-md border px-4 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the text component.
     /// </summary>
     [Parameter]

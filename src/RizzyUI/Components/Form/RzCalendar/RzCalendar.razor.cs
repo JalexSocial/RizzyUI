@@ -21,80 +21,6 @@ namespace RizzyUI;
 /// </remarks>
 public partial class RzCalendar : RzComponent<RzCalendar.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzCalendar component.
-    /// Matches shadcn/ui calendar styles by overriding VCP class names and targeting VCP data attributes.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "p-3",
-        slots: new()
-        {
-            // Root container
-            // Use !important to override VCP's default theme styles since we are hijacking them with CSS vars
-            [s => s.Root] = "w-fit !bg-card border !border-border rounded-md shadow-sm p-3 !text-card-foreground",
-
-            // Header & Navigation
-            [s => s.Header] = "flex justify-center pt-1 relative items-center gap-1 mb-4",
-            [s => s.HeaderContent] = "text-sm font-medium",
-            [s => s.Month] = "text-sm font-medium hover:bg-accent hover:text-accent-foreground rounded-md px-2 py-1 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            [s => s.Year] = "text-sm font-medium hover:bg-accent hover:text-accent-foreground rounded-md px-2 py-1 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-
-            // Arrows (Absolute positioning to match Shadcn)
-            [s => s.ArrowPrev] = $"absolute left-1 top-0 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 flex items-center justify-center rounded-md border border-input hover:bg-accent hover:text-accent-foreground transition-colors z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rizzy-vc-arrow",
-            [s => s.ArrowNext] = $"absolute right-1 top-0 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 flex items-center justify-center rounded-md border border-input hover:bg-accent hover:text-accent-foreground transition-colors z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rizzy-vc-arrow",
-
-            // Grid Layouts
-            [s => s.Grid] = "w-full border-collapse space-y-1",
-            [s => s.Weekdays] = "flex",
-            // SF-077: important, over vanilla-calendar-pro's own (unlayered) weekend color.
-            [s => s.Weekday] = "text-muted-foreground! rounded-md w-9 font-normal text-[0.8rem] flex justify-center items-center",
-            [s => s.Dates] = "grid grid-cols-7 gap-y-1 w-full",
-            [s => s.Months] = "grid grid-cols-3 gap-2 w-full sm:w-64",
-            [s => s.Years] = "grid grid-cols-4 gap-2 w-full sm:w-64",
-
-            // Day Cell (Wrapper)
-            // 'group' class allows the button to style itself based on this cell's attributes (e.g. data-vc-date-today)
-            [s => s.DayCell] = "group relative p-0 text-center text-sm focus-within:relative focus-within:z-20", // " [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md",
-
-            // Day Button (Interactive)
-            // We use group-data-* modifiers to target the attributes VCP applies to the parent DayCell or self
-            [s => s.DayButton] =
-                // Base
-                "h-9 w-9 p-0 font-normal aria-selected:opacity-100 inline-flex items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 " +
-                // Hover (when not selected)
-                "hover:bg-accent hover:text-accent-foreground " +
-                // Today (parent has data-vc-date-today)
-                "group-data-[vc-date-today]:bg-accent group-data-[vc-date-today]:text-accent-foreground " +
-                // Selected (self has aria-selected="true")
-                "aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:hover:bg-primary aria-selected:hover:text-primary-foreground aria-selected:focus:bg-primary aria-selected:focus:text-primary-foreground " +
-                // Outside Month (parent has data-vc-date-month="prev" or "next")
-                // (SF-077: no opacity, the muted color alone meets 4.5:1)
-                "group-data-[vc-date-month=prev]:text-muted-foreground! " +
-                "group-data-[vc-date-month=next]:text-muted-foreground! " +
-                // Disabled
-                "group-data-[vc-date-disabled]:text-muted-foreground group-data-[vc-date-disabled]:opacity-50 group-data-[vc-date-disabled]:line-through " +
-                // Range Middle
-                "group-data-[vc-date-selected=middle]:bg-accent group-data-[vc-date-selected=middle]:text-accent-foreground group-data-[vc-date-selected=middle]:rounded-none " +
-                // Range Start/End
-                "group-data-[vc-date-selected=first]:bg-primary group-data-[vc-date-selected=first]:text-primary-foreground group-data-[vc-date-selected=first]:rounded-l-md group-data-[vc-date-selected=first]:rounded-r-none " +
-                "group-data-[vc-date-selected=last]:bg-primary group-data-[vc-date-selected=last]:text-primary-foreground group-data-[vc-date-selected=last]:rounded-r-md group-data-[vc-date-selected=last]:rounded-l-none " +
-                "group-data-[vc-date-selected=first-and-last]:rounded-md",
-
-            // Months/Years View Items
-            [s => s.MonthsMonth] = "flex items-center justify-center p-2 rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-sm aria-selected:bg-primary aria-selected:text-primary-foreground",
-            [s => s.YearsYear] = "flex items-center justify-center p-2 rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-sm aria-selected:bg-primary aria-selected:text-primary-foreground",
-
-            // Time Picker
-            [s => s.Time] = "flex flex-col items-center justify-center border-t border-border mt-3 pt-3 gap-2",
-            [s => s.TimeContent] = "flex items-center gap-1",
-            [s => s.TimeHour] = "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none",
-            [s => s.TimeMinute] = "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none",
-            [s => s.TimeKeeping] = "ml-2 px-2 py-1 rounded-md bg-secondary text-secondary-foreground text-xs font-medium cursor-pointer hover:bg-secondary/80",
-            [s => s.TimeRanges] = "w-full space-y-2",
-            [s => s.TimeRange] = "w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
-        }
-    );
-
     private string _serializedConfig = "{}";
     private string _assets = "[]";
 
@@ -267,8 +193,8 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
             { "arrowPrev", SlotClasses.GetArrowPrev() },
             { "arrowNext", SlotClasses.GetArrowNext() },
             { "grid", SlotClasses.GetGrid() },
-            { "weekdays", SlotClasses.GetWeekdays() },
-            { "weekday", SlotClasses.GetWeekday() },
+            { "week", SlotClasses.GetWeekdays() },
+            { "weekDay", SlotClasses.GetWeekday() },
             { "dates", SlotClasses.GetDates() }, // Renamed from Days to Dates to match VCP
             { "date", SlotClasses.GetDayCell() },
             { "dateBtn", SlotClasses.GetDayButton() },

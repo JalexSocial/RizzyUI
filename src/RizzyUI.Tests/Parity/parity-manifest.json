@@ -1,0 +1,7142 @@
+[
+  {
+    "property": "RzAlert",
+    "type": "RizzyUI.RzAlert",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAlert+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert"
+        ],
+        "extra": "not-prose has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none"
+      },
+      "IconContainer": {
+        "keys": [],
+        "extra": "relative row-span-2 inline-flex self-start translate-y-0.5 [&>svg]:size-4"
+      },
+      "IconPulse": {
+        "keys": [],
+        "extra": "absolute inset-0 animate-ping rounded-full bg-current/15 motion-reduce:animate-none"
+      },
+      "CloseButton": {
+        "keys": [],
+        "extra": "absolute top-2.5 right-3 cursor-pointer rounded-full p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      },
+      "CloseButtonIcon": {
+        "keys": [],
+        "extra": "size-4 shrink-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-alert-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-alert-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Primary": {
+            "set": {
+              "Variant": "Primary"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Information": {
+            "set": {
+              "Variant": "Information"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Success": {
+            "set": {
+              "Variant": "Success"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Warning": {
+            "set": {
+              "Variant": "Warning"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Secondary": {
+            "set": {
+              "Variant": "Secondary"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Accent": {
+            "set": {
+              "Variant": "Accent"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Inverse": {
+            "set": {
+              "Variant": "Inverse"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Ghost": {
+            "set": {
+              "Variant": "Ghost"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AlertTitle",
+    "type": "RizzyUI.AlertTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDescription",
+    "type": "RizzyUI.AlertDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertAction",
+    "type": "RizzyUI.AlertAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzButton",
+    "type": "RizzyUI.RzButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": [
+      {
+        "property": "Animate",
+        "values": {
+          "true": {
+            "set": {
+              "Animate": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "active:scale-95 motion-reduce:active:scale-100"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "EffectiveVariant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Primary": {
+            "set": {
+              "Variant": "Primary"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Secondary": {
+            "set": {
+              "Variant": "Secondary"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-secondary"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Ghost": {
+            "set": {
+              "Variant": "Ghost"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Link": {
+            "set": {
+              "Variant": "Link"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-link"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Accent": {
+            "set": {
+              "Variant": "Accent"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Inverse": {
+            "set": {
+              "Variant": "Inverse"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Information": {
+            "set": {
+              "Variant": "Information"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Warning": {
+            "set": {
+              "Variant": "Warning"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Success": {
+            "set": {
+              "Variant": "Success"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      },
+      {
+        "property": "DataSize",
+        "values": {
+          "xs": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "sm": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "default": {
+            "set": {
+              "Size": "Medium"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "lg": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-lg"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "xl": {
+            "set": {
+              "Size": "ExtraLarge"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "icon-xs": {
+            "set": {
+              "Size": "ExtraSmall",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-icon-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-sm": {
+            "set": {
+              "Size": "Small",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-icon-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon": {
+            "set": {
+              "Size": "Medium",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-icon"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-lg": {
+            "set": {
+              "Size": "Large",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-size-icon-lg"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "icon-xl": {
+            "set": {
+              "Size": "ExtraLarge",
+              "IconOnly": "true"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzBadge",
+    "type": "RizzyUI.RzBadge",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzBadge+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-badge"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-badge-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Primary": {
+            "set": {
+              "Variant": "Primary"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Secondary": {
+            "set": {
+              "Variant": "Secondary"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-badge-variant-secondary"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Ghost": {
+            "set": {
+              "Variant": "Ghost"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-badge-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Link": {
+            "set": {
+              "Variant": "Link"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-badge-variant-link"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Accent": {
+            "set": {
+              "Variant": "Accent"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Inverse": {
+            "set": {
+              "Variant": "Inverse"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Information": {
+            "set": {
+              "Variant": "Information"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Warning": {
+            "set": {
+              "Variant": "Warning"
+            },
+            "slots": {
+              "Base": null
+            }
+          },
+          "Success": {
+            "set": {
+              "Variant": "Success"
+            },
+            "slots": {
+              "Base": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzCard",
+    "type": "RizzyUI.RzCard",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCard+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardHeader",
+    "type": "RizzyUI.CardHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardTitle",
+    "type": "RizzyUI.CardTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardDescription",
+    "type": "RizzyUI.CardDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardAction",
+    "type": "RizzyUI.CardAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardContent",
+    "type": "RizzyUI.CardContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CardFooter",
+    "type": "RizzyUI.CardFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CardFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-card-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzSkeleton",
+    "type": "RizzyUI.RzSkeleton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzSkeleton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-skeleton"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzKbd",
+    "type": "RizzyUI.RzKbd",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzKbd+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-kbd"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzKbdGroup",
+    "type": "RizzyUI.RzKbdGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzKbdGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-kbd-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "Label",
+    "type": "RizzyUI.Label",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.Label+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputText",
+    "type": "RizzyUI.RzInputText",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputText+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputTextArea",
+    "type": "RizzyUI.RzInputTextArea",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputTextArea+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-textarea"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzNativeSelect",
+    "type": "RizzyUI.RzNativeSelect`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzNativeSelectSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-native-select-wrapper"
+        ],
+        "extra": ""
+      },
+      "Select": {
+        "keys": [
+          "cn-native-select"
+        ],
+        "extra": "bg-none"
+      },
+      "Icon": {
+        "keys": [
+          "cn-native-select-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCheckbox",
+    "type": "RizzyUI.RzInputCheckbox",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputCheckbox+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-checkbox"
+        ],
+        "extra": "appearance-none bg-none cursor-pointer"
+      },
+      "Wrapper": {
+        "keys": [],
+        "extra": "peer relative inline-flex shrink-0 align-middle"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-checkbox-indicator"
+        ],
+        "extra": "pointer-events-none absolute inset-0 text-primary-foreground invisible data-checked:visible peer-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzSwitch",
+    "type": "RizzyUI.RzSwitch",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzSwitchSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "group/switch relative inline-flex shrink-0 items-center align-middle"
+      },
+      "Input": {
+        "keys": [
+          "cn-switch"
+        ],
+        "extra": "appearance-none bg-none cursor-pointer"
+      },
+      "Thumb": {
+        "keys": [
+          "cn-switch-thumb"
+        ],
+        "extra": "absolute top-1/2 left-px -translate-y-1/2 peer-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzRadioGroup",
+    "type": "RizzyUI.RzRadioGroup`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzRadioGroupSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-radio-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "flex flex-row flex-wrap"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RadioGroupItemIndicator",
+    "type": "RizzyUI.RadioGroupItemIndicator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RadioGroupItemIndicator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-radio-group-item"
+        ],
+        "extra": "items-center justify-center group-has-[input:focus-visible]:border-ring group-has-[input:focus-visible]:ring-3 group-has-[input:focus-visible]:ring-ring/50"
+      },
+      "Dot": {
+        "keys": [
+          "cn-radio-group-indicator-icon"
+        ],
+        "extra": "pointer-events-none invisible group-has-[input:checked]:visible"
+      },
+      "CustomContentWrapper": {
+        "keys": [],
+        "extra": "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzTabs",
+    "type": "RizzyUI.RzTabs",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTabs+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TabsList",
+    "type": "RizzyUI.TabsList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-tabs-list-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Line": {
+            "set": {
+              "Variant": "Line"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-tabs-list-variant-line"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TabsTrigger",
+    "type": "RizzyUI.TabsTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-trigger"
+        ],
+        "extra": "cursor-pointer text-muted-foreground group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TabsContent",
+    "type": "RizzyUI.TabsContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TabsContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tabs-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzProgress",
+    "type": "RizzyUI.RzProgress",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzProgress+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-progress"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ProgressIndicator",
+    "type": "RizzyUI.ProgressIndicator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ProgressIndicator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-progress-indicator"
+        ],
+        "extra": "h-full w-full -translate-x-full duration-300 ease-out motion-reduce:transition-none in-data-[state=indeterminate]:w-1/3 in-data-[state=indeterminate]:animate-progress-indeterminate in-data-[state=indeterminate]:transition-none motion-reduce:in-data-[state=indeterminate]:animate-none motion-reduce:in-data-[state=indeterminate]:w-full motion-reduce:in-data-[state=indeterminate]:translate-x-0 motion-reduce:in-data-[state=indeterminate]:opacity-60"
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Secondary": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-secondary-foreground"
+              }
+            }
+          },
+          "Success": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-success"
+              }
+            }
+          },
+          "Info": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-info"
+              }
+            }
+          },
+          "Warning": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-warning"
+              }
+            }
+          },
+          "Destructive": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-destructive"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzAccordion",
+    "type": "RizzyUI.RzAccordion",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAccordion+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-accordion"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AccordionItem",
+    "type": "RizzyUI.AccordionItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AccordionItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-accordion-item"
+        ],
+        "extra": ""
+      },
+      "Header": {
+        "keys": [],
+        "extra": "m-0 flex"
+      },
+      "Button": {
+        "keys": [
+          "cn-accordion-trigger"
+        ],
+        "extra": "w-full cursor-pointer"
+      },
+      "ChevronIcon": {
+        "keys": [
+          "hook:cn-accordion-trigger-icon"
+        ],
+        "extra": "pointer-events-none shrink-0 transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180"
+      },
+      "ChevronIconExpanded": {
+        "keys": [],
+        "extra": "rotate-180"
+      },
+      "ContentContainerWrapper": {
+        "keys": [
+          "cn-accordion-content"
+        ],
+        "extra": ""
+      },
+      "ContentContainer": {
+        "keys": [
+          "cn-accordion-content-inner"
+        ],
+        "extra": "h-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogContent",
+    "type": "RizzyUI.DialogContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-content"
+        ],
+        "extra": ""
+      },
+      "Backdrop": {
+        "keys": [
+          "cn-dialog-overlay"
+        ],
+        "extra": ""
+      },
+      "CloseButton": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-icon-sm",
+          "hook:cn-dialog-close"
+        ],
+        "extra": "cursor-pointer"
+      },
+      "CloseButtonIcon": {
+        "keys": [],
+        "extra": "pointer-events-none shrink-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xs"
+              }
+            }
+          },
+          "Small": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-sm"
+              }
+            }
+          },
+          "Medium": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-md"
+              }
+            }
+          },
+          "Large": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-lg"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xl"
+              }
+            }
+          },
+          "TwoXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-2xl"
+              }
+            }
+          },
+          "ThreeXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-3xl"
+              }
+            }
+          },
+          "FourXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-4xl"
+              }
+            }
+          },
+          "FiveXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-5xl"
+              }
+            }
+          },
+          "SixXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-6xl"
+              }
+            }
+          },
+          "SevenXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-7xl"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "DialogHeader",
+    "type": "RizzyUI.DialogHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogFooter",
+    "type": "RizzyUI.DialogFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogTitle",
+    "type": "RizzyUI.DialogTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DialogDescription",
+    "type": "RizzyUI.DialogDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DialogDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dialog-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogContent",
+    "type": "RizzyUI.AlertDialogContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-content"
+        ],
+        "extra": ""
+      },
+      "Backdrop": {
+        "keys": [
+          "cn-alert-dialog-overlay"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xs"
+              }
+            }
+          },
+          "Small": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-sm"
+              }
+            }
+          },
+          "Medium": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-md"
+              }
+            }
+          },
+          "Large": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-lg"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-xl"
+              }
+            }
+          },
+          "TwoXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-2xl"
+              }
+            }
+          },
+          "ThreeXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-3xl"
+              }
+            }
+          },
+          "FourXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-4xl"
+              }
+            }
+          },
+          "FiveXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-5xl"
+              }
+            }
+          },
+          "SixXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-6xl"
+              }
+            }
+          },
+          "SevenXL": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sm:max-w-7xl"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AlertDialogHeader",
+    "type": "RizzyUI.AlertDialogHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogMedia",
+    "type": "RizzyUI.AlertDialogMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogFooter",
+    "type": "RizzyUI.AlertDialogFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogTitle",
+    "type": "RizzyUI.AlertDialogTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogDescription",
+    "type": "RizzyUI.AlertDialogDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogAction",
+    "type": "RizzyUI.AlertDialogAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-default",
+          "hook:cn-button-size-default",
+          "hook:cn-alert-dialog-action"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AlertDialogCancel",
+    "type": "RizzyUI.AlertDialogCancel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogCancel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-outline",
+          "hook:cn-button-size-default",
+          "hook:cn-alert-dialog-cancel"
+        ],
+        "extra": "cursor-pointer"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetContent",
+    "type": "RizzyUI.SheetContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-content"
+        ],
+        "extra": ""
+      },
+      "Overlay": {
+        "keys": [
+          "cn-sheet-overlay"
+        ],
+        "extra": ""
+      },
+      "CloseButton": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-icon-sm",
+          "hook:cn-sheet-close"
+        ],
+        "extra": "cursor-pointer"
+      },
+      "CloseButtonIcon": {
+        "keys": [],
+        "extra": "pointer-events-none shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetHeader",
+    "type": "RizzyUI.SheetHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetFooter",
+    "type": "RizzyUI.SheetFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetTitle",
+    "type": "RizzyUI.SheetTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SheetDescription",
+    "type": "RizzyUI.SheetDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SheetDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sheet-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverContent",
+    "type": "RizzyUI.PopoverContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-content"
+        ],
+        "extra": "transition-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverHeader",
+    "type": "RizzyUI.PopoverHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverTitle",
+    "type": "RizzyUI.PopoverTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverDescription",
+    "type": "RizzyUI.PopoverDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TooltipContent",
+    "type": "RizzyUI.TooltipContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TooltipContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-tooltip-content"
+        ],
+        "extra": "absolute data-[state=closed]:hidden"
+      },
+      "Arrow": null
+    },
+    "variants": []
+  },
+  {
+    "property": "HoverCardContent",
+    "type": "RizzyUI.HoverCardContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.HoverCardContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-hover-card-content"
+        ],
+        "extra": "absolute top-0 left-0 origin-(--rz-hover-card-transform-origin) transition-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuContent",
+    "type": "RizzyUI.DropdownMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-content"
+        ],
+        "extra": "absolute mt-1 transition-none"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuItem",
+    "type": "RizzyUI.DropdownMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground data-[variant=destructive]:hover:bg-destructive/10 data-[variant=destructive]:hover:text-destructive"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "inline-flex shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuCheckboxItem",
+    "type": "RizzyUI.DropdownMenuCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-checkbox-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-dropdown-menu-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuRadioItem",
+    "type": "RizzyUI.DropdownMenuRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-radio-item"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-dropdown-menu-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuLabel",
+    "type": "RizzyUI.DropdownMenuLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSeparator",
+    "type": "RizzyUI.DropdownMenuSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuShortcut",
+    "type": "RizzyUI.DropdownMenuShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSubTrigger",
+    "type": "RizzyUI.DropdownMenuSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-sub-trigger"
+        ],
+        "extra": "w-full hover:bg-accent hover:text-accent-foreground"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "inline-flex shrink-0"
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DropdownMenuSubContent",
+    "type": "RizzyUI.DropdownMenuSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DropdownMenuSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-dropdown-menu-sub-content"
+        ],
+        "extra": "absolute transition-none"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzTable",
+    "type": "RizzyUI.RzTable",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTableSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-container"
+        ],
+        "extra": ""
+      },
+      "Table": {
+        "keys": [
+          "cn-table"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Border",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "rounded-lg border"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "relative overflow-y-auto"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableHeader",
+    "type": "RizzyUI.TableHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableHeaderSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sticky top-0 z-10 bg-card"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableBody",
+    "type": "RizzyUI.TableBody",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableBodySlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-body"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableFooter",
+    "type": "RizzyUI.TableFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableFooterSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sticky bottom-0 z-10"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableRow",
+    "type": "RizzyUI.TableRow",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableRowSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-row"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Hoverable",
+        "values": {
+          "false": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "hover:bg-transparent"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "IsSelected",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-muted hover:bg-muted"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableHeaderCell",
+    "type": "RizzyUI.TableHeaderCell",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableHeaderCellSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-head"
+        ],
+        "extra": ""
+      },
+      "TitleSpan": {
+        "keys": [],
+        "extra": "flex-grow"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableCell",
+    "type": "RizzyUI.TableCell",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableCellSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-cell"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableCaption",
+    "type": "RizzyUI.TableCaption",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableCaptionSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-caption"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzAvatar",
+    "type": "RizzyUI.RzAvatar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAvatar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar"
+        ],
+        "extra": ""
+      },
+      "Image": {
+        "keys": [
+          "cn-avatar-image"
+        ],
+        "extra": ""
+      },
+      "InitialsContainer": {
+        "keys": [
+          "cn-avatar-fallback"
+        ],
+        "extra": ""
+      },
+      "PlaceholderContainer": {
+        "keys": [
+          "cn-avatar-fallback"
+        ],
+        "extra": ""
+      },
+      "PlaceholderIcon": {
+        "keys": [],
+        "extra": "size-3/5"
+      }
+    },
+    "variants": [
+      {
+        "property": "Shape",
+        "values": {
+          "Square": {
+            "set": {
+              "Shape": "Square"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "rounded-lg after:rounded-lg"
+              },
+              "Image": {
+                "keys": [],
+                "extra": "rounded-lg"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "rounded-lg"
+              },
+              "PlaceholderContainer": {
+                "keys": [],
+                "extra": "rounded-lg"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "size-5"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "text-xs"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": {
+              "Size": "ExtraLarge"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "size-12"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "text-base"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Border",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "border-2 border-background ring-2 ring-border"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AvatarBadge",
+    "type": "RizzyUI.AvatarBadge",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarBadge+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-badge"
+        ],
+        "extra": "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2 group-data-[size=xs]/avatar:size-2 group-data-[size=xs]/avatar:[&>svg]:hidden group-data-[size=xl]/avatar:size-3.5 group-data-[size=xl]/avatar:[&>svg]:size-2.5"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AvatarGroup",
+    "type": "RizzyUI.AvatarGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AvatarGroupCount",
+    "type": "RizzyUI.AvatarGroupCount",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarGroupCount+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-group-count"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzBreadcrumb",
+    "type": "RizzyUI.RzBreadcrumb",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzBreadcrumb+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbList",
+    "type": "RizzyUI.BreadcrumbList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbItem",
+    "type": "RizzyUI.BreadcrumbItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbLink",
+    "type": "RizzyUI.BreadcrumbLink",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbLink+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-link"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbPage",
+    "type": "RizzyUI.BreadcrumbPage",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbPage+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-page"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbSeparator",
+    "type": "RizzyUI.BreadcrumbSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-separator"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbEllipsis",
+    "type": "RizzyUI.BreadcrumbEllipsis",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbEllipsis+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-ellipsis"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "Field",
+    "type": "RizzyUI.Field",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-vertical"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-horizontal"
+                ],
+                "extra": "has-[>[data-slot=field-content]]:[&>[data-slot=checkbox-wrapper]]:mt-px"
+              }
+            }
+          },
+          "Responsive": {
+            "set": {
+              "Orientation": "Responsive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-field-orientation-responsive"
+                ],
+                "extra": "@md/field-group:has-[>[data-slot=field-content]]:[&>[data-slot=checkbox-wrapper]]:mt-px"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "FieldLabel",
+    "type": "RizzyUI.FieldLabel`1",
+    "typeArguments": [
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.FieldLabelSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-label",
+          "cn-field-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldContent",
+    "type": "RizzyUI.FieldContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldDescription",
+    "type": "RizzyUI.FieldDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldError",
+    "type": "RizzyUI.FieldError",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldError+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-error"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldLegend",
+    "type": "RizzyUI.FieldLegend",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldLegend+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-legend"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldTitle",
+    "type": "RizzyUI.FieldTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldSeparator",
+    "type": "RizzyUI.FieldSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.FieldSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-separator"
+        ],
+        "extra": ""
+      },
+      "Separator": {
+        "keys": [],
+        "extra": "absolute inset-0 top-1/2"
+      },
+      "Content": {
+        "keys": [
+          "cn-field-separator-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "FieldGroup",
+    "type": "RizzyUI.RzFieldGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzFieldGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzFieldSet",
+    "type": "RizzyUI.RzFieldSet",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzFieldSet+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-field-set"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzToggle",
+    "type": "RizzyUI.RzToggle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzToggle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-toggle"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-toggle-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Outline": {
+            "set": {
+              "Variant": "Outline"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-toggle-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "Default": {
+            "set": {
+              "Size": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-toggle-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-toggle-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Large": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-toggle-size-lg"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzToggleGroup",
+    "type": "RizzyUI.RzToggleGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzToggleGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-toggle-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "SpacingStep",
+        "values": {
+          "S0": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-0"
+              }
+            }
+          },
+          "S1": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-1"
+              }
+            }
+          },
+          "S2": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-2"
+              }
+            }
+          },
+          "S3": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-3"
+              }
+            }
+          },
+          "S4": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-4"
+              }
+            }
+          },
+          "S5": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-5"
+              }
+            }
+          },
+          "S6": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-6"
+              }
+            }
+          },
+          "S8": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "gap-8"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzButtonGroup",
+    "type": "RizzyUI.RzButtonGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzButtonGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-group-orientation-horizontal"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-button-group-orientation-vertical"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "ButtonGroupSeparator",
+    "type": "RizzyUI.ButtonGroupSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ButtonGroupSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button-group-separator"
+        ],
+        "extra": "m-0 shrink-0 border-0 data-horizontal:h-px data-vertical:w-px"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ButtonGroupText",
+    "type": "RizzyUI.ButtonGroupText",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ButtonGroupText+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button-group-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzEmpty",
+    "type": "RizzyUI.RzEmpty",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzEmpty+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "EmptyHeader",
+    "type": "RizzyUI.EmptyHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.EmptyHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "EmptyMedia",
+    "type": "RizzyUI.EmptyMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.EmptyMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-empty-media-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Icon": {
+            "set": {
+              "Variant": "Icon"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-empty-media-icon"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "EmptyTitle",
+    "type": "RizzyUI.EmptyTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.EmptyTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "EmptyDescription",
+    "type": "RizzyUI.EmptyDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.EmptyDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "EmptyContent",
+    "type": "RizzyUI.EmptyContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.EmptyContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-empty-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzItem",
+    "type": "RizzyUI.RzItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Outline": {
+            "set": {
+              "Variant": "Outline"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Muted": {
+            "set": {
+              "Variant": "Muted"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-variant-muted"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Medium": {
+            "set": {
+              "Size": "Medium"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Large": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": {
+              "Size": "ExtraLarge"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzItemGroup",
+    "type": "RizzyUI.RzItemGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzItemGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzItemSeparator",
+    "type": "RizzyUI.RzItemSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzItemSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemMedia",
+    "type": "RizzyUI.ItemMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-media-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Icon": {
+            "set": {
+              "Variant": "Icon"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-media-variant-icon"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Image": {
+            "set": {
+              "Variant": "Image"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-item-media-variant-image"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "ItemContent",
+    "type": "RizzyUI.ItemContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemTitle",
+    "type": "RizzyUI.ItemTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemDescription",
+    "type": "RizzyUI.ItemDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemActions",
+    "type": "RizzyUI.ItemActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemHeader",
+    "type": "RizzyUI.ItemHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ItemFooter",
+    "type": "RizzyUI.ItemFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ItemFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-item-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzPagination",
+    "type": "RizzyUI.RzPagination",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzPagination+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-pagination"
+        ],
+        "extra": "not-prose"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PaginationList",
+    "type": "RizzyUI.PaginationList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-pagination-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PaginationItem",
+    "type": "RizzyUI.PaginationItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PaginationLink",
+    "type": "RizzyUI.PaginationLink",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationLink+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-size-icon",
+          "cn-pagination-link"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "IsActive",
+        "values": {
+          "true": {
+            "set": {
+              "IsActive": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "false": {
+            "set": {
+              "IsActive": "false"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "PaginationPrevious",
+    "type": "RizzyUI.PaginationPrevious",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationPrevious+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-default",
+          "cn-pagination-previous"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      },
+      "Label": {
+        "keys": [
+          "cn-pagination-previous-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PaginationNext",
+    "type": "RizzyUI.PaginationNext",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationNext+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "hook:cn-button-variant-ghost",
+          "hook:cn-button-size-default",
+          "cn-pagination-next"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      },
+      "Label": {
+        "keys": [
+          "cn-pagination-next-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PaginationEllipsis",
+    "type": "RizzyUI.PaginationEllipsis",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PaginationEllipsis+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-pagination-ellipsis"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      },
+      "SrOnly": {
+        "keys": [],
+        "extra": "sr-only"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputGroup",
+    "type": "RizzyUI.RzInputGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupAddon",
+    "type": "RizzyUI.InputGroupAddon",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupAddonSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-addon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Align",
+        "values": {
+          "InlineStart": {
+            "set": {
+              "Align": "InlineStart"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-inline-start"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "InlineEnd": {
+            "set": {
+              "Align": "InlineEnd"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-inline-end"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "BlockStart": {
+            "set": {
+              "Align": "BlockStart"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-block-start"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "BlockEnd": {
+            "set": {
+              "Align": "BlockEnd"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "cn-input-group-addon-align-block-end"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "InputGroupButton",
+    "type": "RizzyUI.InputGroupButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupButtonSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-button"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "IconExtraSmall": {
+            "set": {
+              "Size": "IconExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-icon-xs"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "IconSmall": {
+            "set": {
+              "Size": "IconSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-input-group-button-size-icon-sm"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "InputGroupText",
+    "type": "RizzyUI.InputGroupText",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupText+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupInput",
+    "type": "RizzyUI.InputGroupInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-input"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputGroupTextarea",
+    "type": "RizzyUI.InputGroupTextarea",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputGroupTextarea+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-group-textarea"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzInputOTP",
+    "type": "RizzyUI.RzInputOTP",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputOTP+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp"
+        ],
+        "extra": "relative"
+      },
+      "Control": {
+        "keys": [],
+        "extra": "contents"
+      },
+      "Input": {
+        "keys": [
+          "cn-input-otp-input"
+        ],
+        "extra": "pointer-events-none absolute size-px border-0 p-0 opacity-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPGroup",
+    "type": "RizzyUI.InputOTPGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPSlot",
+    "type": "RizzyUI.InputOTPSlot",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPSlot+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-slot"
+        ],
+        "extra": ""
+      },
+      "Character": {
+        "keys": [],
+        "extra": ""
+      },
+      "CaretWrapper": {
+        "keys": [
+          "cn-input-otp-caret"
+        ],
+        "extra": ""
+      },
+      "Caret": {
+        "keys": [
+          "cn-input-otp-caret-line"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPSeparator",
+    "type": "RizzyUI.InputOTPSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-separator"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzSlider",
+    "type": "RizzyUI.RzSlider",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzSlider+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-slider"
+        ],
+        "extra": "data-[disabled=true]:pointer-events-none"
+      },
+      "Track": {
+        "keys": [
+          "cn-slider-track"
+        ],
+        "extra": ""
+      },
+      "Range": {
+        "keys": [
+          "cn-slider-range"
+        ],
+        "extra": ""
+      },
+      "Thumb": {
+        "keys": [
+          "cn-slider-thumb"
+        ],
+        "extra": "aria-disabled:pointer-events-none"
+      },
+      "Input": {
+        "keys": [],
+        "extra": "hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuTrigger",
+    "type": "RizzyUI.ContextMenuTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuContent",
+    "type": "RizzyUI.ContextMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-content"
+        ],
+        "extra": "transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSubContent",
+    "type": "RizzyUI.ContextMenuSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-sub-content"
+        ],
+        "extra": "transition-none fixed top-0 left-0 max-h-(--rz-context-menu-content-available-height) origin-(--rz-context-menu-content-transform-origin) overflow-y-auto outline-hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuItem",
+    "type": "RizzyUI.ContextMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuCheckboxItem",
+    "type": "RizzyUI.ContextMenuCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-checkbox-item"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-context-menu-item-indicator"
+        ],
+        "extra": "flex items-center justify-center [[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuRadioItem",
+    "type": "RizzyUI.ContextMenuRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-radio-item"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-context-menu-item-indicator"
+        ],
+        "extra": "flex items-center justify-center [[data-state=unchecked]>&]:hidden"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": "size-2 fill-current"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuLabel",
+    "type": "RizzyUI.ContextMenuLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSeparator",
+    "type": "RizzyUI.ContextMenuSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuShortcut",
+    "type": "RizzyUI.ContextMenuShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ContextMenuSubTrigger",
+    "type": "RizzyUI.ContextMenuSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ContextMenuSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-context-menu-sub-trigger"
+        ],
+        "extra": "data-disabled:pointer-events-none data-disabled:opacity-50"
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzMenubar",
+    "type": "RizzyUI.RzMenubar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMenubar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarTrigger",
+    "type": "RizzyUI.MenubarTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarContent",
+    "type": "RizzyUI.MenubarContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-content"
+        ],
+        "extra": "absolute overflow-visible transition-none"
+      },
+      "InnerContainer": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSubContent",
+    "type": "RizzyUI.MenubarSubContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSubContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-sub-content"
+        ],
+        "extra": "absolute top-0 left-full transition-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarItem",
+    "type": "RizzyUI.MenubarItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-item"
+        ],
+        "extra": "w-full"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarCheckboxItem",
+    "type": "RizzyUI.MenubarCheckboxItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarCheckboxItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-checkbox-item"
+        ],
+        "extra": "w-full data-disabled:opacity-50"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-menubar-checkbox-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarRadioItem",
+    "type": "RizzyUI.MenubarRadioItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarRadioItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-radio-item"
+        ],
+        "extra": "w-full"
+      },
+      "Indicator": {
+        "keys": [
+          "cn-menubar-radio-item-indicator"
+        ],
+        "extra": "[[data-state=unchecked]>&]:hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarLabel",
+    "type": "RizzyUI.MenubarLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSeparator",
+    "type": "RizzyUI.MenubarSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarShortcut",
+    "type": "RizzyUI.MenubarShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MenubarSubTrigger",
+    "type": "RizzyUI.MenubarSubTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MenubarSubTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-menubar-sub-trigger"
+        ],
+        "extra": "w-full"
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "ml-auto"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCommand",
+    "type": "RizzyUI.RzCommand",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCommand+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandInput",
+    "type": "RizzyUI.CommandInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-input-wrapper"
+        ],
+        "extra": ""
+      },
+      "Group": {
+        "keys": [
+          "cn-input-group",
+          "cn-command-input-group"
+        ],
+        "extra": "has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring/50"
+      },
+      "Addon": {
+        "keys": [
+          "cn-input-group-addon",
+          "cn-input-group-addon-align-inline-start"
+        ],
+        "extra": "pl-2!"
+      },
+      "Icon": {
+        "keys": [
+          "cn-command-input-icon"
+        ],
+        "extra": ""
+      },
+      "Input": {
+        "keys": [
+          "cn-input",
+          "cn-input-group-input",
+          "cn-command-input"
+        ],
+        "extra": "placeholder:text-muted-foreground"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandList",
+    "type": "RizzyUI.CommandList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandEmpty",
+    "type": "RizzyUI.CommandEmpty",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandEmpty+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-empty"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandGroup",
+    "type": "RizzyUI.CommandGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-group"
+        ],
+        "extra": ""
+      },
+      "Heading": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandItem",
+    "type": "RizzyUI.CommandItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-item"
+        ],
+        "extra": "aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandItemTemplate",
+    "type": "RizzyUI.CommandItemTemplate",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandItemTemplate+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-item"
+        ],
+        "extra": "aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandSeparator",
+    "type": "RizzyUI.CommandSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CommandShortcut",
+    "type": "RizzyUI.CommandShortcut",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CommandShortcut+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCommandDialog",
+    "type": "RizzyUI.RzCommandDialog",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCommandDialog+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-command-dialog"
+        ],
+        "extra": ""
+      },
+      "Command": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzNavigationMenu",
+    "type": "RizzyUI.RzNavigationMenu",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzNavigationMenu+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuList",
+    "type": "RizzyUI.NavigationMenuList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuItem",
+    "type": "RizzyUI.NavigationMenuItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuTrigger",
+    "type": "RizzyUI.NavigationMenuTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-trigger"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-navigation-menu-trigger-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuContent",
+    "type": "RizzyUI.NavigationMenuContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-content"
+        ],
+        "extra": "absolute z-50 w-auto min-w-[8rem] group-data-[viewport=false]/navigation-menu:mt-0 transition-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "NavigationMenuLink",
+    "type": "RizzyUI.NavigationMenuLink",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.NavigationMenuLink+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-navigation-menu-link"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzScrollArea",
+    "type": "RizzyUI.RzScrollArea",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzScrollArea+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "relative overflow-hidden"
+      },
+      "Viewport": {
+        "keys": [],
+        "extra": "size-full rounded-[inherit] focus-visible:ring-ring/50 transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1"
+      },
+      "ViewportContent": {
+        "keys": [],
+        "extra": "min-w-full table"
+      },
+      "Scrollbar": {
+        "keys": [
+          "cn-scroll-area-scrollbar"
+        ],
+        "extra": "absolute transition-opacity duration-200 data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100"
+      },
+      "ScrollbarVertical": {
+        "keys": [],
+        "extra": "top-0 right-0"
+      },
+      "ScrollbarHorizontal": {
+        "keys": [],
+        "extra": "bottom-0 left-0 w-full"
+      },
+      "Thumb": {
+        "keys": [
+          "cn-scroll-area-thumb"
+        ],
+        "extra": ""
+      },
+      "Corner": {
+        "keys": [],
+        "extra": "bg-background absolute right-0 bottom-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Orientation",
+        "values": {
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Viewport": {
+                "keys": [],
+                "extra": "overflow-y-scroll overflow-x-hidden"
+              }
+            }
+          },
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Viewport": {
+                "keys": [],
+                "extra": "overflow-x-scroll overflow-y-hidden whitespace-nowrap"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "ScrollBar",
+    "type": "RizzyUI.ScrollBar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ScrollBar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-scroll-area-scrollbar"
+        ],
+        "extra": ""
+      },
+      "Thumb": {
+        "keys": [
+          "cn-scroll-area-thumb"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "ResizableHandle",
+    "type": "RizzyUI.ResizableHandle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.ResizableHandle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-resizable-handle"
+        ],
+        "extra": "shrink-0 touch-none aria-[orientation=vertical]:cursor-ew-resize aria-[orientation=horizontal]:cursor-ns-resize data-[disabled]:cursor-default"
+      },
+      "Grip": {
+        "keys": [
+          "cn-resizable-handle-icon"
+        ],
+        "extra": ""
+      },
+      "GripIcon": {
+        "keys": [],
+        "extra": "hidden"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CarouselPrevious",
+    "type": "RizzyUI.CarouselPrevious",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CarouselPrevious+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-icon-sm",
+          "cn-carousel-previous"
+        ],
+        "extra": "top-1/2 -left-12 -translate-y-1/2 group-data-[orientation=vertical]/carousel:-top-12 group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0 group-data-[orientation=vertical]/carousel:rotate-90"
+      },
+      "ButtonIcon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CarouselNext",
+    "type": "RizzyUI.CarouselNext",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CarouselNext+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-icon-sm",
+          "cn-carousel-next"
+        ],
+        "extra": "top-1/2 -right-12 -translate-y-1/2 group-data-[orientation=vertical]/carousel:top-auto group-data-[orientation=vertical]/carousel:-bottom-12 group-data-[orientation=vertical]/carousel:right-auto group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:translate-y-0 group-data-[orientation=vertical]/carousel:rotate-90"
+      },
+      "ButtonIcon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "Sidebar",
+    "type": "RizzyUI.Sidebar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.Sidebar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "group peer text-sidebar-foreground hidden md:block"
+      },
+      "Gap": {
+        "keys": [
+          "cn-sidebar-gap"
+        ],
+        "extra": "group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180"
+      },
+      "DesktopContainer": {
+        "keys": [],
+        "extra": "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex"
+      },
+      "DesktopInner": {
+        "keys": [
+          "cn-sidebar-inner"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Floating": {
+            "set": {
+              "Variant": "Floating"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
+              }
+            }
+          },
+          "Inset": {
+            "set": {
+              "Variant": "Inset"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
+              }
+            }
+          },
+          "Sidebar": {
+            "set": {
+              "Variant": "Sidebar"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Side",
+        "values": {
+          "Left": {
+            "set": {
+              "Side": "Left"
+            },
+            "slots": {
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
+              },
+              "DesktopInner": {
+                "keys": [],
+                "extra": "group-data-[variant=sidebar]:border-r"
+              }
+            }
+          },
+          "Right": {
+            "set": {
+              "Side": "Right"
+            },
+            "slots": {
+              "Gap": {
+                "keys": [],
+                "extra": "order-last"
+              },
+              "DesktopContainer": {
+                "keys": [],
+                "extra": "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]"
+              },
+              "DesktopInner": {
+                "keys": [],
+                "extra": "group-data-[variant=sidebar]:border-l"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarInset",
+    "type": "RizzyUI.SidebarInset",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarInset+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-inset"
+        ],
+        "extra": "min-w-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarHeader",
+    "type": "RizzyUI.SidebarHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-header"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarFooter",
+    "type": "RizzyUI.SidebarFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-footer"
+        ],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarSeparator",
+    "type": "RizzyUI.SidebarSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarContent",
+    "type": "RizzyUI.SidebarContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroup",
+    "type": "RizzyUI.SidebarGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupLabel",
+    "type": "RizzyUI.SidebarGroupLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupAction",
+    "type": "RizzyUI.SidebarGroupAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarGroupContent",
+    "type": "RizzyUI.SidebarGroupContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarGroupContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-group-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenu",
+    "type": "RizzyUI.SidebarMenu",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenu+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuButton",
+    "type": "RizzyUI.SidebarMenuButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-button"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Outline": {
+            "set": {
+              "Variant": "Outline"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Medium": {
+            "set": {
+              "Size": "Medium"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Large": {
+            "set": {
+              "Size": "Large"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-sidebar-menu-button-size-lg"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarMenuAction",
+    "type": "RizzyUI.SidebarMenuAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null
+    },
+    "variants": [
+      {
+        "property": "ShowOnHover",
+        "values": {
+          "true": {
+            "set": {
+              "ShowOnHover": "true"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "peer-data-active/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 aria-expanded:opacity-100 md:opacity-0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "SidebarMenuBadge",
+    "type": "RizzyUI.SidebarMenuBadge",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuBadge+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-badge"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSkeleton",
+    "type": "RizzyUI.SidebarMenuSkeleton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSkeleton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-skeleton"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-sidebar-menu-skeleton-icon"
+        ],
+        "extra": ""
+      },
+      "Text": {
+        "keys": [
+          "cn-sidebar-menu-skeleton-text"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSub",
+    "type": "RizzyUI.SidebarMenuSub",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSub+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-sub"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarMenuSubButton",
+    "type": "RizzyUI.SidebarMenuSubButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarMenuSubButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-menu-sub-button"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarRail",
+    "type": "RizzyUI.SidebarRail",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarRail+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-sidebar-rail"
+        ],
+        "extra": "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize [[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize hover:group-data-[collapsible=offcanvas]:bg-sidebar group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full [[data-side=left][data-collapsible=offcanvas]_&]:-right-2 [[data-side=right][data-collapsible=offcanvas]_&]:-left-2"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SidebarTrigger",
+    "type": "RizzyUI.SidebarTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SidebarTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-sm",
+          "cn-sidebar-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzBubble",
+    "type": "RizzyUI.RzBubble",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzBubble+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-bubble"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Secondary": {
+            "set": {
+              "Variant": "Secondary"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-secondary"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Muted": {
+            "set": {
+              "Variant": "Muted"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-muted"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Tinted": {
+            "set": {
+              "Variant": "Tinted"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-tinted"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Outline": {
+            "set": {
+              "Variant": "Outline"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-outline"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Ghost": {
+            "set": {
+              "Variant": "Ghost"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "BubbleContent",
+    "type": "RizzyUI.BubbleContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BubbleContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-bubble-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BubbleGroup",
+    "type": "RizzyUI.BubbleGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BubbleGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-bubble-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BubbleReactions",
+    "type": "RizzyUI.BubbleReactions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BubbleReactions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-bubble-reactions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Side",
+        "values": {
+          "Top": {
+            "set": {
+              "Side": "Top"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-reactions-side-top"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Bottom": {
+            "set": {
+              "Side": "Bottom"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-reactions-side-bottom"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Align",
+        "values": {
+          "Start": {
+            "set": {
+              "Align": "Start"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-reactions-align-start"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "End": {
+            "set": {
+              "Align": "End"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-bubble-reactions-align-end"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "RzMessage",
+    "type": "RizzyUI.RzMessage",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMessage+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageAvatar",
+    "type": "RizzyUI.MessageAvatar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageAvatar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-avatar"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageContent",
+    "type": "RizzyUI.MessageContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageHeader",
+    "type": "RizzyUI.MessageHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageFooter",
+    "type": "RizzyUI.MessageFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageGroup",
+    "type": "RizzyUI.MessageGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzMarker",
+    "type": "RizzyUI.RzMarker",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMarker+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-marker"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-marker-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Separator": {
+            "set": {
+              "Variant": "Separator"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-marker-variant-separator"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Border": {
+            "set": {
+              "Variant": "Border"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-marker-variant-border"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "MarkerContent",
+    "type": "RizzyUI.MarkerContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MarkerContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-marker-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MarkerIcon",
+    "type": "RizzyUI.MarkerIcon",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MarkerIcon+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-marker-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerContent",
+    "type": "RizzyUI.MessageScrollerContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller-content"
+        ],
+        "extra": ""
+      },
+      "Spacer": {
+        "keys": [],
+        "extra": "shrink-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzAttachment",
+    "type": "RizzyUI.RzAttachment",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAttachment+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Size",
+        "values": {
+          "Default": {
+            "set": {
+              "Size": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Small": {
+            "set": {
+              "Size": "Small"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-sm"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-size-xs"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Orientation",
+        "values": {
+          "Horizontal": {
+            "set": {
+              "Orientation": "Horizontal"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-orientation-horizontal"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Vertical": {
+            "set": {
+              "Orientation": "Vertical"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-orientation-vertical"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AttachmentMedia",
+    "type": "RizzyUI.AttachmentMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Icon": {
+            "set": {
+              "Variant": "Icon"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-media-variant-icon"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Image": {
+            "set": {
+              "Variant": "Image"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-attachment-media-variant-image"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AttachmentContent",
+    "type": "RizzyUI.AttachmentContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentTitle",
+    "type": "RizzyUI.AttachmentTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentDescription",
+    "type": "RizzyUI.AttachmentDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentActions",
+    "type": "RizzyUI.AttachmentActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentAction",
+    "type": "RizzyUI.AttachmentAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-xs",
+          "cn-attachment-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentGroup",
+    "type": "RizzyUI.AttachmentGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AttachmentTrigger",
+    "type": "RizzyUI.AttachmentTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-attachment-trigger"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzTrace",
+    "type": "RizzyUI.RzTrace",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTrace+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceLine",
+    "type": "RizzyUI.TraceLine",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceLine+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-line"
+        ],
+        "extra": "data-[status=pending]:opacity-100 data-[status=pending]:**:data-[slot=trace-icon]:opacity-60"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceIcon",
+    "type": "RizzyUI.TraceIcon",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceIcon+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceTitle",
+    "type": "RizzyUI.TraceTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceDescription",
+    "type": "RizzyUI.TraceDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-description"
+        ],
+        "extra": "text-muted-foreground"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsible",
+    "type": "RizzyUI.TraceCollapsible",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsible+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsibleTrigger",
+    "type": "RizzyUI.TraceCollapsibleTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsibleTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible-trigger"
+        ],
+        "extra": ""
+      },
+      "Chevron": {
+        "keys": [],
+        "extra": "transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TraceCollapsibleContent",
+    "type": "RizzyUI.TraceCollapsibleContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TraceCollapsibleContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-trace-collapsible-content-inner"
+        ],
+        "extra": ""
+      },
+      "Content": {
+        "keys": [
+          "cn-trace-collapsible-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzMessageScroller",
+    "type": "RizzyUI.RzMessageScroller",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMessageScroller+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerViewport",
+    "type": "RizzyUI.MessageScrollerViewport",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerViewport+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller-viewport"
+        ],
+        "extra": "outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-autoscrolling:scrollbar-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerItem",
+    "type": "RizzyUI.MessageScrollerItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerButton",
+    "type": "RizzyUI.MessageScrollerButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-secondary",
+          "cn-button-size-icon-sm",
+          "cn-message-scroller-button"
+        ],
+        "extra": "border-border bg-background text-foreground hover:bg-muted hover:text-foreground"
+      },
+      "Label": {
+        "keys": [],
+        "extra": "sr-only"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCodeBlock",
+    "type": "RizzyUI.RzCodeBlock",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCodeBlock+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Destructive": {
+            "set": {
+              "Variant": "Destructive"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "CodeBlockHeader",
+    "type": "RizzyUI.CodeBlockHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockTitle",
+    "type": "RizzyUI.CodeBlockTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockFooter",
+    "type": "RizzyUI.CodeBlockFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockActions",
+    "type": "RizzyUI.CodeBlockActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockContent",
+    "type": "RizzyUI.CodeBlockContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-content"
+        ],
+        "extra": "[counter-reset:line]"
+      },
+      "Code": {
+        "keys": [
+          "cn-code-block-code"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "CodeBlockLine",
+    "type": "RizzyUI.CodeBlockLine",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockLine+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-code-block-line"
+        ],
+        "extra": ""
+      },
+      "Content": {
+        "keys": [],
+        "extra": "min-w-0"
+      }
+    },
+    "variants": [
+      {
+        "property": "Variant",
+        "values": {
+          "Default": {
+            "set": {
+              "Variant": "Default"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-default"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Added": {
+            "set": {
+              "Variant": "Added"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-added"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Removed": {
+            "set": {
+              "Variant": "Removed"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-removed"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Highlighted": {
+            "set": {
+              "Variant": "Highlighted"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-code-block-line-variant-highlighted"
+                ],
+                "extra": ""
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "CodeBlockCopyButton",
+    "type": "RizzyUI.CodeBlockCopyButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.CodeBlockCopyButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-xs",
+          "cn-code-block-copy-button"
+        ],
+        "extra": ""
+      },
+      "CopyIcon": {
+        "keys": [],
+        "extra": "in-data-copied:hidden"
+      },
+      "CopiedIcon": {
+        "keys": [],
+        "extra": "hidden in-data-copied:block"
+      },
+      "Status": {
+        "keys": [],
+        "extra": "sr-only"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzQuestionnaire",
+    "type": "RizzyUI.RzQuestionnaire",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzQuestionnaire+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireItem",
+    "type": "RizzyUI.QuestionnaireItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireTitle",
+    "type": "RizzyUI.QuestionnaireTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireDescription",
+    "type": "RizzyUI.QuestionnaireDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireError",
+    "type": "RizzyUI.QuestionnaireError",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireError+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-error"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireProgress",
+    "type": "RizzyUI.QuestionnaireProgress",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireProgress+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-progress"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoices",
+    "type": "RizzyUI.QuestionnaireChoices",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoices+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choices"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoice",
+    "type": "RizzyUI.QuestionnaireChoice",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoice+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choice"
+        ],
+        "extra": ""
+      },
+      "Input": {
+        "keys": [
+          "cn-questionnaire-choice-input"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-questionnaire-choice-indicator"
+        ],
+        "extra": ""
+      },
+      "IndicatorDot": {
+        "keys": [
+          "cn-questionnaire-choice-indicator-dot"
+        ],
+        "extra": ""
+      },
+      "IndicatorCheck": {
+        "keys": [
+          "cn-questionnaire-choice-indicator-check"
+        ],
+        "extra": ""
+      },
+      "Label": {
+        "keys": [
+          "cn-questionnaire-choice-label"
+        ],
+        "extra": ""
+      },
+      "Shortcut": {
+        "keys": [
+          "cn-questionnaire-choice-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoiceDescription",
+    "type": "RizzyUI.QuestionnaireChoiceDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoiceDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choice-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireInput",
+    "type": "RizzyUI.QuestionnaireInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-input"
+        ],
+        "extra": ""
+      },
+      "Wrapper": {
+        "keys": [
+          "cn-questionnaire-input-wrapper"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireActions",
+    "type": "RizzyUI.QuestionnaireActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnairePrevious",
+    "type": "RizzyUI.QuestionnairePrevious",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnairePrevious+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-default",
+          "cn-questionnaire-previous"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireSkip",
+    "type": "RizzyUI.QuestionnaireSkip",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireSkip+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-default",
+          "cn-questionnaire-skip"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireNext",
+    "type": "RizzyUI.QuestionnaireNext",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireNext+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-default",
+          "cn-button-size-default",
+          "cn-questionnaire-next"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireSubmit",
+    "type": "RizzyUI.QuestionnaireSubmit",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireSubmit+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-default",
+          "cn-button-size-default",
+          "cn-questionnaire-submit"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCalendar",
+    "type": "RizzyUI.RzCalendar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCalendar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "w-fit"
+      },
+      "Root": {
+        "keys": [
+          "cn-calendar"
+        ],
+        "extra": "w-fit rounded-lg border text-foreground"
+      },
+      "Header": {
+        "keys": [],
+        "extra": "relative flex h-(--cell-size) w-full items-center justify-center px-(--cell-size) mb-4"
+      },
+      "HeaderContent": {
+        "keys": [
+          "cn-calendar-caption"
+        ],
+        "extra": "flex items-center justify-center gap-1 text-sm font-medium select-none"
+      },
+      "Month": {
+        "keys": [
+          "cn-calendar-caption-label"
+        ],
+        "extra": "rounded-(--cell-radius) px-1 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      },
+      "Year": {
+        "keys": [
+          "cn-calendar-caption-label"
+        ],
+        "extra": "rounded-(--cell-radius) px-1 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      },
+      "ArrowPrev": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost"
+        ],
+        "extra": "absolute top-0 left-0 z-10 size-(--cell-size) p-0 select-none aria-disabled:opacity-50 rizzy-vc-arrow"
+      },
+      "ArrowNext": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost"
+        ],
+        "extra": "absolute top-0 right-0 z-10 size-(--cell-size) p-0 select-none aria-disabled:opacity-50 rizzy-vc-arrow"
+      },
+      "Grid": {
+        "keys": [],
+        "extra": "w-full"
+      },
+      "Weekdays": {
+        "keys": [],
+        "extra": "flex w-full"
+      },
+      "Weekday": {
+        "keys": [],
+        "extra": "flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground! select-none"
+      },
+      "Dates": {
+        "keys": [],
+        "extra": "mt-2 grid w-full grid-cols-7 gap-y-2"
+      },
+      "DayCell": {
+        "keys": [],
+        "extra": "group/day group relative aspect-square size-full p-0 text-center select-none focus-within:z-20 data-[vc-date-selected=first]:rounded-l-(--cell-radius) data-[vc-date-selected=first]:bg-muted data-[vc-date-selected=middle]:bg-muted data-[vc-date-selected=last]:rounded-r-(--cell-radius) data-[vc-date-selected=last]:bg-muted data-[vc-date-selected=first-and-last]:bg-transparent"
+      },
+      "DayButton": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-calendar-day-button"
+        ],
+        "extra": "rounded-(--cell-radius) border-0 p-0 text-sm font-normal group-data-[vc-date-today]:bg-muted group-data-[vc-date-today]:text-foreground group-data-[vc-date-selected='']:bg-primary! group-data-[vc-date-selected='']:text-primary-foreground! group-data-[vc-date-month=prev]:text-muted-foreground! group-data-[vc-date-month=next]:text-muted-foreground! group-data-[vc-date-disabled]:text-muted-foreground group-data-[vc-date-disabled]:opacity-50 group-data-[vc-date-selected=middle]:rounded-none group-data-[vc-date-selected=middle]:bg-muted! group-data-[vc-date-selected=middle]:text-foreground! group-data-[vc-date-selected=first]:bg-primary! group-data-[vc-date-selected=first]:text-primary-foreground! group-data-[vc-date-selected=last]:bg-primary! group-data-[vc-date-selected=last]:text-primary-foreground! group-data-[vc-date-selected=first-and-last]:bg-primary! group-data-[vc-date-selected=first-and-last]:text-primary-foreground!"
+      },
+      "Months": {
+        "keys": [],
+        "extra": "grid grid-cols-3 gap-2 w-full sm:w-64"
+      },
+      "MonthsMonth": {
+        "keys": [],
+        "extra": "flex items-center justify-center rounded-(--cell-radius) p-2 text-sm hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-primary aria-selected:text-primary-foreground"
+      },
+      "Years": {
+        "keys": [],
+        "extra": "grid grid-cols-4 gap-2 w-full sm:w-64"
+      },
+      "YearsYear": {
+        "keys": [],
+        "extra": "flex items-center justify-center rounded-(--cell-radius) p-2 text-sm hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-primary aria-selected:text-primary-foreground"
+      },
+      "Time": {
+        "keys": [],
+        "extra": "flex flex-col items-center justify-center border-t border-border mt-3 pt-3 gap-2"
+      },
+      "TimeContent": {
+        "keys": [],
+        "extra": "flex items-center gap-1"
+      },
+      "TimeHour": {
+        "keys": [],
+        "extra": "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none"
+      },
+      "TimeMinute": {
+        "keys": [],
+        "extra": "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none"
+      },
+      "TimeKeeping": {
+        "keys": [],
+        "extra": "ml-2 px-2 py-1 rounded-md bg-secondary text-secondary-foreground text-xs font-medium cursor-pointer hover:bg-secondary/80"
+      },
+      "TimeRanges": {
+        "keys": [],
+        "extra": "w-full space-y-2"
+      },
+      "TimeRange": {
+        "keys": [],
+        "extra": "w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzCombobox",
+    "type": "RizzyUI.RzCombobox`2",
+    "typeArguments": [
+      "System.String",
+      "System.String"
+    ],
+    "slotsType": "RizzyUI.RzComboboxSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "w-full relative group/combobox has-[select[aria-invalid=true]]:[&_.ts-control]:border-destructive has-[select[aria-invalid=true]]:[&_.ts-control]:ring-3 has-[select[aria-invalid=true]]:[&_.ts-control]:ring-destructive/20"
+      },
+      "Select": {
+        "keys": [],
+        "extra": "w-full"
+      },
+      "Control": {
+        "keys": [
+          "cn-combobox-chips"
+        ],
+        "extra": "relative w-full cursor-text in-[.single]:pr-8 in-[.multi]:has-[.item]:px-1.5"
+      },
+      "Chip": {
+        "keys": [
+          "cn-combobox-chip"
+        ],
+        "extra": ""
+      },
+      "Dropdown": {
+        "keys": [
+          "hook:cn-combobox-content"
+        ],
+        "extra": "absolute top-[calc(100%+4px)] left-0 z-50 w-full"
+      },
+      "List": {
+        "keys": [
+          "hook:cn-combobox-list"
+        ],
+        "extra": "max-h-72 overflow-y-auto overscroll-contain"
+      },
+      "Option": {
+        "keys": [
+          "cn-combobox-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectTrigger",
+    "type": "RizzyUI.SelectTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-trigger"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-select-trigger-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectContent",
+    "type": "RizzyUI.SelectContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-content"
+        ],
+        "extra": "transition-none"
+      },
+      "Viewport": {
+        "keys": [],
+        "extra": "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectGroup",
+    "type": "RizzyUI.SelectGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectLabel",
+    "type": "RizzyUI.SelectLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectItem",
+    "type": "RizzyUI.SelectItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null,
+      "Indicator": {
+        "keys": [
+          "cn-select-item-indicator"
+        ],
+        "extra": "invisible in-aria-selected:visible"
+      },
+      "IndicatorIcon": {
+        "keys": [],
+        "extra": "pointer-events-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectSeparator",
+    "type": "RizzyUI.SelectSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerContent",
+    "type": "RizzyUI.DrawerContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-content"
+        ],
+        "extra": "outline-none data-open:animate-in data-closed:animate-out duration-300 data-[vaul-drawer-direction=bottom]:data-open:slide-in-from-bottom data-[vaul-drawer-direction=bottom]:data-closed:slide-out-to-bottom data-[vaul-drawer-direction=top]:data-open:slide-in-from-top data-[vaul-drawer-direction=top]:data-closed:slide-out-to-top data-[vaul-drawer-direction=left]:data-open:slide-in-from-left data-[vaul-drawer-direction=left]:data-closed:slide-out-to-left data-[vaul-drawer-direction=right]:data-open:slide-in-from-right data-[vaul-drawer-direction=right]:data-closed:slide-out-to-right fixed"
+      },
+      "Overlay": {
+        "keys": [
+          "cn-drawer-overlay"
+        ],
+        "extra": "duration-300"
+      },
+      "Handle": {
+        "keys": [
+          "cn-drawer-handle"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerHeader",
+    "type": "RizzyUI.DrawerHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerFooter",
+    "type": "RizzyUI.DrawerFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerTitle",
+    "type": "RizzyUI.DrawerTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerDescription",
+    "type": "RizzyUI.DrawerDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  }
+]

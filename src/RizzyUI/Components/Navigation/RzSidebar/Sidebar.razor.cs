@@ -10,52 +10,6 @@ namespace RizzyUI;
 public partial class Sidebar : RzComponent<Sidebar.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the Sidebar component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group peer text-sidebar-foreground hidden md:block",
-        slots: new()
-        {
-            [s => s.Gap] = "relative w-[var(--sidebar-width)] bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180",
-            [s => s.DesktopContainer] = "fixed inset-y-0 z-10 hidden h-svh w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear md:flex",
-            [s => s.DesktopInner] = "bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
-        },
-        variants: new()
-        {
-            [s => ((Sidebar)s).Variant] = new Variant<SidebarVariant, Slots>
-            {
-                [SidebarVariant.Floating] = new()
-                {
-                    [s => s.Gap] = "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]",
-                    [s => s.DesktopContainer] = "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
-                },
-                [SidebarVariant.Inset] = new()
-                {
-                    [s => s.Gap] = "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]",
-                    [s => s.DesktopContainer] = "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]"
-                },
-                [SidebarVariant.Sidebar] = new()
-                {
-                    [s => s.Gap] = "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)]",[s => s.DesktopContainer] = "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)]"
-                }
-            },
-            [s => ((Sidebar)s).Side] = new Variant<SidebarSide, Slots>
-            {
-                [SidebarSide.Left] = new()
-                {
-                    [s => s.DesktopContainer] = "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]",
-                    [s => s.DesktopInner] = "group-data-[side=left]:border-r"
-                },
-                [SidebarSide.Right] = new()
-                {
-                    [s => s.Gap] = "order-last",[s => s.DesktopContainer] = "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
-                    [s => s.DesktopInner] = "group-data-[side=right]:border-l"
-                }
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets the parent provider context.
     /// </summary>
     [CascadingParameter]

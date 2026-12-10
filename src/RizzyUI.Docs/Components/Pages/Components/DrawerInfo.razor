@@ -1,0 +1,259 @@
+@page "/components/drawer"
+@namespace RizzyUI.Pages
+@using RizzyUI
+@using Rizzy.Htmx
+@inherits RzComponent
+
+<PageTitle>Drawer</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Drawer</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Drawer" class="scroll-mt-20">Drawer</RzHeading>
+
+            <RzParagraph>
+                <code>RzDrawer</code> is a panel that slides up from the bottom of the screen, with a handle, or in from another
+                edge, styled like shadcn/ui's Drawer in every theme style. <code>DrawerTrigger</code> opens
+                <code>DrawerContent</code>, which usually holds a <code>DrawerHeader</code> (with <code>DrawerTitle</code> and
+                <code>DrawerDescription</code>) and a <code>DrawerFooter</code>; <code>DrawerClose</code> closes it. It runs on
+                the same <code>rzSheet</code> Alpine component as <a href="/components/sheet">Sheet</a>, so it opens, closes and
+                manages focus the same way.
+            </RzParagraph>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic Usage" class="scroll-mt-20">
+                    Basic Usage
+                </RzHeading>
+                <RzParagraph>
+                    A drawer slides up from the bottom by default. Put its content in a centered, width-limited container, as
+                    shadcn/ui's examples do.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-center min-h-96">
+                        <RzDrawer>
+                            <DrawerTrigger AsChild>
+                                <RzButton Outline="true">Open Drawer</RzButton>
+                            </DrawerTrigger>
+                            <DrawerContent>
+                                <div class="mx-auto w-full max-w-sm">
+                                    <DrawerHeader>
+                                        <DrawerTitle>Move Goal</DrawerTitle>
+                                        <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+                                    </DrawerHeader>
+                                    <div class="p-4 pb-0">
+                                        <div class="text-center">
+                                            <div class="text-7xl font-bold tracking-tighter">350</div>
+                                            <div class="text-[0.70rem] text-muted-foreground uppercase">Calories/day</div>
+                                        </div>
+                                    </div>
+                                    <DrawerFooter>
+                                        <RzButton>Submit</RzButton>
+                                        <DrawerClose AsChild>
+                                            <RzButton Outline="true" type="button">Cancel</RzButton>
+                                        </DrawerClose>
+                                    </DrawerFooter>
+                                </div>
+                            </DrawerContent>
+                        </RzDrawer>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzDrawer&gt;
+    &lt;DrawerTrigger AsChild&gt;
+        &lt;RzButton Outline="true"&gt;Open Drawer&lt;/RzButton&gt;
+    &lt;/DrawerTrigger&gt;
+    &lt;DrawerContent&gt;
+        &lt;div class="mx-auto w-full max-w-sm"&gt;
+            &lt;DrawerHeader&gt;
+                &lt;DrawerTitle&gt;Move Goal&lt;/DrawerTitle&gt;
+                &lt;DrawerDescription&gt;Set your daily activity goal.&lt;/DrawerDescription&gt;
+            &lt;/DrawerHeader&gt;
+            &lt;div class="p-4 pb-0"&gt;
+                &lt;div class="text-center"&gt;
+                    &lt;div class="text-7xl font-bold tracking-tighter"&gt;350&lt;/div&gt;
+                    &lt;div class="text-[0.70rem] text-muted-foreground uppercase"&gt;Calories/day&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;DrawerFooter&gt;
+                &lt;RzButton&gt;Submit&lt;/RzButton&gt;
+                &lt;DrawerClose AsChild&gt;
+                    &lt;RzButton Outline="true" type="button"&gt;Cancel&lt;/RzButton&gt;
+                &lt;/DrawerClose&gt;
+            &lt;/DrawerFooter&gt;
+        &lt;/div&gt;
+    &lt;/DrawerContent&gt;
+&lt;/RzDrawer&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Direction" class="scroll-mt-20">
+                    Direction
+                </RzHeading>
+                <RzParagraph>
+                    <code>Direction</code> on <code>RzDrawer</code> picks the edge. Only a bottom drawer shows the handle; a left
+                    or right drawer takes three quarters of the width, up to <code>max-w-sm</code> on larger screens.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex flex-wrap justify-center items-center gap-4 min-h-60">
+                        @foreach (var direction in Enum.GetValues<DrawerDirection>())
+                        {
+                            <RzDrawer Direction="direction">
+                                <DrawerTrigger AsChild>
+                                    <RzButton Outline="true">@direction</RzButton>
+                                </DrawerTrigger>
+                                <DrawerContent>
+                                    <DrawerHeader>
+                                        <DrawerTitle>From the @direction.ToString().ToLowerInvariant()</DrawerTitle>
+                                        <DrawerDescription>This drawer slides in from the @direction.ToString().ToLowerInvariant() edge.</DrawerDescription>
+                                    </DrawerHeader>
+                                    <DrawerFooter>
+                                        <DrawerClose AsChild>
+                                            <RzButton Outline="true" type="button">Close</RzButton>
+                                        </DrawerClose>
+                                    </DrawerFooter>
+                                </DrawerContent>
+                            </RzDrawer>
+                        }
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzDrawer Direction="DrawerDirection.Right"&gt;
+    &lt;DrawerTrigger AsChild&gt;
+        &lt;RzButton Outline="true"&gt;Right&lt;/RzButton&gt;
+    &lt;/DrawerTrigger&gt;
+    &lt;DrawerContent&gt;
+        &lt;DrawerHeader&gt;
+            &lt;DrawerTitle&gt;From the right&lt;/DrawerTitle&gt;
+            &lt;DrawerDescription&gt;This drawer slides in from the right edge.&lt;/DrawerDescription&gt;
+        &lt;/DrawerHeader&gt;
+        &lt;DrawerFooter&gt;
+            &lt;DrawerClose AsChild&gt;
+                &lt;RzButton Outline="true" type="button"&gt;Close&lt;/RzButton&gt;
+            &lt;/DrawerClose&gt;
+        &lt;/DrawerFooter&gt;
+    &lt;/DrawerContent&gt;
+&lt;/RzDrawer&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">
+                    Accessibility
+                </RzHeading>
+                <RzParagraph>
+                    A modal drawer (the default) follows the WAI-ARIA Authoring Practices <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">modal dialog</a> pattern:
+                    the panel has <code>role="dialog"</code> and <code>aria-modal="true"</code>, is labelled by its
+                    <code>DrawerTitle</code> and described by its <code>DrawerDescription</code> (or <code>AriaLabel</code>,
+                    <code>AriaLabelledBy</code> and <code>AriaDescribedBy</code> on <code>DrawerContent</code>), traps focus while open
+                    and returns it to the trigger when it closes. A non-modal drawer (<code>Modal="false"</code>) has
+                    <code>role="complementary"</code> and does not trap focus. The handle is decorative and hidden from assistive
+                    technology. The drawer makes no live-region announcements: moving focus into the dialog announces it.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/4 px-4 py-3">Key</th><th scope="col" class="px-4 py-3">Effect</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Enter</code>, <code class="font-mono">Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">On the trigger, opens the drawer and moves focus into it (to <code>InitialFocus</code> or the first focusable element). On a <code>DrawerClose</code>, closes it.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Tab</code>, <code class="font-mono">Shift+Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">In a modal drawer, cycles through the drawer's focusable elements.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Escape</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the top-most drawer and returns focus to its trigger.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzParagraph>
+                    Known limitation: shadcn/ui's drawer (vaul) can be dragged closed; RzDrawer can't, so give it a
+                    <code>DrawerClose</code> or rely on Escape and a click outside.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Component Parameters" class="scroll-mt-20">
+                    Component Parameters
+                </RzHeading>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">RzDrawer</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">A <code>DrawerTrigger</code> and a <code>DrawerContent</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment</code></td><td class="px-4 py-4"><span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">Required</span></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Direction</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The edge the drawer slides in from: <code>Top</code>, <code>Right</code>, <code>Bottom</code> or <code>Left</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">DrawerDirection</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Bottom</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DefaultOpen</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Renders the drawer open.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Modal</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the drawer is a modal dialog that traps focus.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">DismissOnOutsideClick</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether a click outside closes the drawer.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">true</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">EventTriggerName</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">A window event that opens the drawer (from <code>HX-Trigger</code> or <code>$dispatch</code>); with <code>{ id }</code> in its detail only the drawer with that id.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">CloseEventName</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The window event that closes the drawer: every open drawer, or with <code>{ id }</code> only that one.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">rz:drawer-close</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">InitialFocus</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">A CSS selector, inside the drawer, for the element that takes focus when it opens.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">DrawerContent</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The panel's content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabel</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The panel's accessible name when it has no <code>DrawerTitle</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaLabelledBy</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The id of the element that names the panel.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500">the title's id</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">AriaDescribedBy</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The id of the element that describes the panel.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500">the description's id</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">DrawerTrigger &amp; DrawerClose</RzHeading>
+                <RzParagraph>
+                    Both take <code>ChildContent</code> (required) and <code>AsChild</code>, which puts their behavior on their single
+                    child instead of rendering a <code>&lt;button&gt;</code>. As with <code>SheetClose</code>, a
+                    <code>DrawerClose</code> child keeps the native button type, so give a cancel button <code>type="button"</code> inside a form.
+                </RzParagraph>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription</RzHeading>
+                <RzParagraph>These take <code>ChildContent</code> and pass through other attributes.</RzParagraph>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">Events</RzHeading>
+                <RzParagraph>
+                    Because it uses the sheet's runtime, the drawer dispatches <code>rz:sheet:open</code> and
+                    <code>rz:sheet:close</code> (bubbling, <code>detail: { id }</code>) when it opens and closes.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The drawer uses the <code>rzSheet</code> Alpine component; see <a href="/components/sheet">Sheet</a> for its
+                    state (<code>open</code>, writable) and methods (<code>show</code>, <code>close</code>, <code>toggle</code>).
+                </RzParagraph>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

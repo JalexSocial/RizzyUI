@@ -170,6 +170,10 @@ export default function rzCommandList() {
 
                 if (isNamedGroup) {
                     const groupTemplate = groups.get(groupName);
+                    // The group's own classes: the rendered group replaces the CommandGroup element.
+                    if (groupTemplate?.className) {
+                        groupContainer.className = groupTemplate.className;
+                    }
                     if (groupTemplate?.templateContent) {
                         const headingClone = groupTemplate.templateContent.cloneNode(true);
                         if (groupTemplate.headingId) {

@@ -37,7 +37,8 @@ public TvDescriptor(
     ClassValue? @@base = null,
     SlotCollection&lt;TSlots&gt;? slots = null,
     VariantCollection&lt;TOwner, TSlots&gt;? variants = null,
-    CompoundVariantCollection&lt;TOwner, TSlots&gt;? compoundVariants = null)
+    CompoundVariantCollection&lt;TOwner, TSlots&gt;? compoundVariants = null,
+    SlotCollection&lt;TSlots&gt;? overrides = null)
 ```
 
 | Member | Description |
@@ -47,10 +48,11 @@ public TvDescriptor(
 | `Slots` | The other slots' classes, as passed to the constructor. |
 | `Variants` | The variants, as passed to the constructor. |
 | `CompoundVariants` | The compound variants, as passed to the constructor. |
+| `Overrides` | Classes for each slot applied after the variants and compound variants, as passed to the constructor. |
 
 The constructor compiles the expressions and combines the parent chain once, so build descriptors once and reuse them. A descriptor is not changed by rendering.
 
-`ITvDescriptor` is its non-generic interface. It exposes `Extends` and the combined `Slots`, `Variants` and `CompoundVariants` that the engine uses.
+`ITvDescriptor` is its non-generic interface. It exposes `Extends` and the combined `Slots`, `Variants`, `CompoundVariants` and `Overrides` that the engine uses.
 
 ## TwVariants
 

@@ -1,0 +1,25 @@
+@namespace RizzyUI
+@inherits RzComponent<SelectContent.Slots>
+
+<template x-teleport="body">
+    <div data-slot="select-content"
+         @attributes="@AdditionalAttributes"
+         id="@ParentSelect.ContentId"
+         class="@SlotClasses.GetBase()"
+         role="listbox"
+         aria-labelledby="@ParentSelect.TriggerId"
+         tabindex="-1"
+         data-side="bottom"
+         x-bind:data-side="side"
+         data-state="closed"
+         x-bind:data-state="dataState"
+         x-show="open"
+         x-cloak
+         x-bind:style="contentStyle"
+         x-on:mousedown="keepTriggerFocus"
+         data-select-content="">
+        <div class="@SlotClasses.GetViewport()" data-slot="@SelectContent.SlotNames.NameOf(SlotTypes.Viewport)" data-position="popper" role="presentation">
+            @ChildContent
+        </div>
+    </div>
+</template>

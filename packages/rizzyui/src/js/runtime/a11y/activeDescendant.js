@@ -6,7 +6,7 @@ function normalizeOptions(options) {
     wrap: options.wrap ?? false,
     orientation: options.orientation ?? 'vertical',
     typeahead: options.typeahead ?? null,
-    scrollBehavior: options.scrollBehavior ?? 'nearest',
+    scrollBehavior: options.scrollBehavior ?? 'auto',
     scrollBlock: options.scrollBlock ?? 'nearest',
     getOptionId: options.getOptionId ?? ((option) => option?.id ?? ''),
   };

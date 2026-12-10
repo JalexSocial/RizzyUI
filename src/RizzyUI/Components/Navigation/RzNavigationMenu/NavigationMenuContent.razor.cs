@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class NavigationMenuContent : RzComponent<NavigationMenuContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the NavigationMenuContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "absolute left-0 top-full z-50 mt-1.5 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg will-change-[opacity,transform] data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion=fade-in]:animate-in data-[motion=fade-in]:fade-in-0 data-[motion=fade-out]:animate-out data-[motion=fade-out]:fade-out-0 duration-200"
-    );
-
-    /// <summary>
     /// Cascading parent NavigationMenuItem.
     /// </summary>
     [CascadingParameter]

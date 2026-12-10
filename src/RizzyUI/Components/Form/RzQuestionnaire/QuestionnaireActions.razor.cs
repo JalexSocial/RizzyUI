@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class QuestionnaireActions : RzComponent<QuestionnaireActions.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the QuestionnaireActions component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-9"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

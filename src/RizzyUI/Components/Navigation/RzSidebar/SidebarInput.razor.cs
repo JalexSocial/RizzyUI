@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -12,8 +12,16 @@ public partial class SidebarInput : InputBase<string, SidebarInput.Slots>
     /// <summary>
     /// Defines the default styling and variations for the SidebarInput component.
     /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        extends: FormInputStyles.DefaultDescriptor,
+    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor =
+        FromInput(FormInputStyles.DefaultDescriptor);
+
+    /// <summary>
+    /// Builds the sidebar input's descriptor on an input descriptor, such as a theme's <see cref="RzTheme.RzInput"/>.
+    /// </summary>
+    /// <param name="input">The input descriptor to extend.</param>
+    /// <returns>A descriptor that extends <paramref name="input"/> with the sidebar input's classes.</returns>
+    public static TvDescriptor<RzComponent<Slots>, Slots> FromInput(ITvDescriptor input) => new(
+        extends: input,
         @base: "bg-background h-8 w-full shadow-none"
     );
 

@@ -17,12 +17,6 @@ public sealed partial class TableCaptionSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the TableCaption component.
 /// </summary>
-public static class TableCaptionStyles
+public static partial class TableCaptionStyles
 {
-    /// <summary>
-    /// The default descriptor for table caption styling.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<TableCaptionSlots>, TableCaptionSlots> DefaultDescriptor = new(
-        @base: "text-muted-foreground mt-4 text-sm"
-    );
 }

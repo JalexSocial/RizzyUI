@@ -11,13 +11,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class ProgressLabel : RzComponent<ProgressLabel.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the ProgressLabel component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-foreground pointer-events-none absolute inset-0 flex items-center justify-center text-xs leading-none font-medium tabular-nums"
-    );
-
     /// <summary> The progress bar this label belongs to. </summary>
     [CascadingParameter]
     public RzProgress? ParentProgress { get; set; }

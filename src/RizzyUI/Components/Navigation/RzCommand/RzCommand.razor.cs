@@ -26,13 +26,6 @@ public enum FetchTrigger
 /// </summary>
 public partial class RzCommand : RzComponent<RzCommand.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzCommand component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground"
-    );
-
     private string _serializedItems = "[]";
 
     /// <summary>

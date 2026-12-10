@@ -30,7 +30,8 @@ the pull request.
       `data-slot="@….SlotNames.NameOf(…)"`.
 - [ ] **B5** `Slots` class (`public sealed partial class Slots : ISlots`, or `{Name}Slots` in
       `Styling/{Name}Styles.cs` for generics) has a `[Slot("kebab-name")]` property for every slot used.
-- [ ] **B6** `DefaultDescriptor` covers every slot; variants on non-base slots use
+- [ ] **B6** `DefaultDescriptor` covers every slot (generated, or hand-written only where shadcn/ui has no
+      counterpart; styling §8); variants on non-base slots use
       `new() { [s => s.Slot] = "…" }`; nullable enum parameters use the non-nullable type in `Variant<T, …>`;
       generic components cast to their `IHas…StylingProperties` interface.
 - [ ] **B7** `GetDescriptor() => Theme.ComponentName`; theme registration added in `RzTheme.cs` /
@@ -38,6 +39,11 @@ the pull request.
 - [ ] **B8** Public members have XML docs; localized defaults are read-only `Effective…` properties.
 - [ ] **B9** Only root-level components are prefixed `Rz`.
 - [ ] **B10** No Blazor interactivity (`@on…`, `@bind`, `EventCallback` for browser interaction).
+- [ ] **B11 shadcn styles.** A component with a shadcn/ui counterpart is mapped in
+      `tools/shadcn-reference/mapping/`; `node tools/shadcn-reference/generate-styles.mjs` was run and its
+      output committed; the hooks it now maps are removed from `unported-hooks.txt`; `DescriptorParityTests`
+      and `StyleCoverageTests` pass; the component looks right in every style in the docs Styles gallery
+      (styling §8).
 
 ### Part C · Client behavior (any component with `x-data`)
 

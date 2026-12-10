@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class ItemActions : RzComponent<ItemActions.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemActions component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex items-center gap-2"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered, typically one or more buttons.
     /// </summary>
     [Parameter]

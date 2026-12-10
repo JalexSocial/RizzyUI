@@ -88,4 +88,20 @@ public class RzPopoverTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.DoesNotContain("aria-modal", cut.Markup);
         Assert.Contains("Popup Content", cut.Markup);
     }
+
+    [Fact]
+    public void PopoverHeader_RendersTitleAndDescriptionWithTheirSlotsAndElements()
+    {
+        var cut = Render<PopoverHeader>(p => p
+            .AddChildContent<PopoverTitle>(t => t.AddChildContent("Dimensions"))
+            .AddChildContent<PopoverDescription>(d => d.AddChildContent("Set the dimensions.")));
+
+        var header = cut.Find("div[data-slot='popover-header']");
+        Assert.Contains("flex-col", header.ClassName);
+        var title = header.QuerySelector("div[data-slot='popover-title']");
+        Assert.Equal("Dimensions", title!.TextContent.Trim());
+        Assert.Contains("font-medium", title.ClassName);
+        var description = header.QuerySelector("p[data-slot='popover-description']");
+        Assert.Contains("text-muted-foreground", description!.ClassName);
+    }
 }

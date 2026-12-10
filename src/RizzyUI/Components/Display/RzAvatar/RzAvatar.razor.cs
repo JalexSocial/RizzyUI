@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -12,52 +12,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzAvatar : RzComponent<RzAvatar.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzAvatar component and its children slots.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/avatar relative inline-flex items-center justify-center shrink-0 aspect-square object-cover align-middle",
-        slots: new()
-        {
-            [s => s.Image] = "inline-block aspect-square object-cover w-full h-full",
-            [s => s.InitialsContainer] = "inline-flex items-center justify-center bg-muted text-foreground w-full h-full",
-            [s => s.PlaceholderContainer] = "inline-flex items-center justify-center bg-muted text-muted-foreground w-full h-full",
-            [s => s.PlaceholderIcon] = "inline-block"
-        },
-        variants: new()
-        {
-            [a => ((RzAvatar)a).Shape] = new Variant<AvatarShape, Slots>
-            {
-                [AvatarShape.Circle] = new()
-                {
-                    [s => s.Base] = "rounded-full",
-                    [s => s.Image] = "rounded-full",
-                    [s => s.InitialsContainer] = "rounded-full",
-                    [s => s.PlaceholderContainer] = "rounded-full"
-                },
-                [AvatarShape.Square] = new()
-                {
-                    [s => s.Base] = "rounded-lg",
-                    [s => s.Image] = "rounded-lg",
-                    [s => s.InitialsContainer] = "rounded-lg",
-                    [s => s.PlaceholderContainer] = "rounded-lg"
-                }
-            },
-            [a => ((RzAvatar)a).Size] = new Variant<Size, Slots>
-            {
-                [Size.ExtraSmall] = new() { [s => s.Base] = "size-6", [s => s.InitialsContainer] = "text-xs", [s => s.PlaceholderIcon] = "size-3/5" },
-                [Size.Small] = new() { [s => s.Base] = "size-8", [s => s.InitialsContainer] = "text-sm", [s => s.PlaceholderIcon] = "size-3/5" },
-                [Size.Medium] = new() { [s => s.Base] = "size-10", [s => s.InitialsContainer] = "text-base", [s => s.PlaceholderIcon] = "size-3/5" },
-                [Size.Large] = new() { [s => s.Base] = "size-12", [s => s.InitialsContainer] = "text-lg", [s => s.PlaceholderIcon] = "size-3/5" },
-                [Size.ExtraLarge] = new() { [s => s.Base] = "size-16", [s => s.InitialsContainer] = "text-xl", [s => s.PlaceholderIcon] = "size-3/5" }
-            },
-            [a => ((RzAvatar)a).Border] = new Variant<bool, Slots>
-            {
-                [true] = "border-2 border-background ring-2 ring-border"
-            }
-        }
-    );
-
     private bool _hasImage;
 
     /// <summary>
@@ -69,6 +23,20 @@ public partial class RzAvatar : RzComponent<RzAvatar.Slots>
     /// Gets or sets the size of the avatar. Defaults to <see cref="Size.Medium"/>.
     /// </summary>
     [Parameter] public Size Size { get; set; } = Size.Medium;
+
+    /// <summary>
+    /// Gets the size name rendered as <c>data-size</c>, in shadcn/ui's terms: <c>sm</c>, <c>default</c> and <c>lg</c>
+    /// for <see cref="Size.Small"/>, <see cref="Size.Medium"/> and <see cref="Size.Large"/>, and <c>xs</c> and
+    /// <c>xl</c> for RizzyUI's extra sizes.
+    /// </summary>
+    public string DataSize => Size switch
+    {
+        Size.ExtraSmall => "xs",
+        Size.Small => "sm",
+        Size.Large => "lg",
+        Size.ExtraLarge => "xl",
+        _ => "default",
+    };
 
     /// <summary>
     /// Gets or sets a value indicating whether the avatar has a border.

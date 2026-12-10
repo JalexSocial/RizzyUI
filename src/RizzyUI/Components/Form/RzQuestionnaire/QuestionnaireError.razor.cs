@@ -8,13 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class QuestionnaireError : RzComponent<QuestionnaireError.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the QuestionnaireError component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-sm text-destructive"
-    );
-
     [CascadingParameter]
     internal QuestionnaireItem? Item { get; set; }
 

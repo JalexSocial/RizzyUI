@@ -18,7 +18,7 @@ public class RzCardTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         );
 
         // Assert
-        var card = cut.Find("[data-slot='card-card']");
+        var card = cut.Find("[data-slot='card']");
         Assert.NotNull(card);
         Assert.Contains("bg-card", card.ClassList);
         Assert.Contains("rounded-xl", card.ClassList);

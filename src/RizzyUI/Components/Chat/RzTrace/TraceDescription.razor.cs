@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class TraceDescription : RzComponent<TraceDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the TraceDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "shrink-0 text-muted-foreground tabular-nums"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

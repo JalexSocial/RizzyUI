@@ -1,0 +1,161 @@
+@using System.ComponentModel.DataAnnotations
+
+<div class="grid gap-6" data-style-specimen="@Name">
+    <RzCard>
+        <CardHeader>
+            <CardTitle>Create project</CardTitle>
+            <CardDescription>Deploy your new project in one click.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <EditForm Model="_model" FormName="@($"specimen-{Name}")">
+                <div class="grid gap-4">
+                    <Field>
+                        <FieldLabel For="@(() => _model.Name)">Name</FieldLabel>
+                        <RzInputText For="@(() => _model.Name)" Placeholder="Name of your project" />
+                    </Field>
+                    <Field>
+                        <FieldLabel For="@(() => _model.Framework)">Framework</FieldLabel>
+                        <RzNativeSelect For="@(() => _model.Framework)">
+                            <RzNativeSelectOption Value="@("blazor")">Blazor</RzNativeSelectOption>
+                            <RzNativeSelectOption Value="@("htmx")">htmx</RzNativeSelectOption>
+                            <RzNativeSelectOption Value="@("alpine")">Alpine.js</RzNativeSelectOption>
+                        </RzNativeSelect>
+                    </Field>
+                    <Field Orientation="FieldOrientation.Horizontal">
+                        <RzInputCheckbox For="@(() => _model.Public)" />
+                        <FieldLabel For="@(() => _model.Public)" class="font-normal">Make it public</FieldLabel>
+                    </Field>
+                    <div class="flex items-center gap-2">
+                        <RzSwitch For="@(() => _model.Notify)" Id="@($"specimen-{Name}-notify")" />
+                        <Label for="@($"specimen-{Name}-notify")">Email me on deploy</Label>
+                    </div>
+                </div>
+            </EditForm>
+        </CardContent>
+        <CardFooter class="flex justify-between gap-2">
+            <RzButton Outline="true">Cancel</RzButton>
+            <RzButton Variant="ThemeVariant.Primary">Deploy</RzButton>
+        </CardFooter>
+    </RzCard>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <RzButton Variant="ThemeVariant.Primary" Size="Size.Small">Small</RzButton>
+        <RzButton Variant="ThemeVariant.Secondary">Secondary</RzButton>
+        <RzButton Variant="ThemeVariant.Destructive">Delete</RzButton>
+        <RzBadge Variant="ThemeVariant.Primary">Badge</RzBadge>
+        <RzBadge Variant="ThemeVariant.Secondary">Secondary</RzBadge>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+        <RzFileInput Variant="FileInputVariant.Button" class="w-auto" Id="@($"specimen-{Name}-files")" Name="@($"specimen-{Name}-files")" />
+        <RzColorSwatch Value="#7c3aed" />
+        <RzDarkModeToggle />
+    </div>
+
+    <RzTabs DefaultValue="overview">
+        <TabsList>
+            <TabsTrigger Value="overview">Overview</TabsTrigger>
+            <TabsTrigger Value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger Value="reports">Reports</TabsTrigger>
+        </TabsList>
+        <TabsContent Value="overview">
+            <p class="text-sm text-muted-foreground">Requests are up 12% this week.</p>
+            <RzProgress Value="66" aria-label="Build progress" class="mt-3" />
+        </TabsContent>
+        <TabsContent Value="analytics">
+            <p class="text-sm text-muted-foreground">Analytics are being collected.</p>
+        </TabsContent>
+        <TabsContent Value="reports">
+            <p class="text-sm text-muted-foreground">No reports yet.</p>
+        </TabsContent>
+    </RzTabs>
+
+    <RzAlert Variant="ThemeVariant.Information">
+        <AlertTitle>Heads up</AlertTitle>
+        <AlertDescription>The preview build passed all checks.</AlertDescription>
+    </RzAlert>
+
+    <div class="flex flex-wrap items-center gap-4">
+        <RzToggleGroup Type="ToggleGroupType.Multiple" Variant="ToggleVariant.Outline" AriaLabel="Text formatting">
+            <ToggleGroupItem Value="bold" AriaLabel="Toggle bold"><Blazicon Svg="Lucide.LetterB" /></ToggleGroupItem>
+            <ToggleGroupItem Value="italic" AriaLabel="Toggle italic"><Blazicon Svg="Lucide.Italic" /></ToggleGroupItem>
+            <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
+        </RzToggleGroup>
+        <RzSlider Name="@($"specimen-{Name}-volume")" DefaultValue="@(new double[] { 35 })" Min="0" Max="100" Step="1" aria-label="Volume" class="w-40" />
+        <RzSelect Value="light" Placeholder="Theme">
+            <SelectTrigger class="w-32" aria-label="Theme">
+                <SelectValue>Light</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    <SelectItem Value="light">Light</SelectItem>
+                    <SelectItem Value="dark">Dark</SelectItem>
+                    <SelectItem Value="system">System</SelectItem>
+                </SelectGroup>
+            </SelectContent>
+        </RzSelect>
+    </div>
+
+    <RzItem Variant="ItemVariant.Outline">
+        <ItemContent>
+            <ItemTitle>Two-factor authentication</ItemTitle>
+            <ItemDescription>Verify via email or phone number.</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+            <RzButton Outline="true" Size="Size.Small">Enable</RzButton>
+        </ItemActions>
+    </RzItem>
+
+    <RzPagination>
+        <PaginationList>
+            <PaginationItem><PaginationPrevious Href="#" /></PaginationItem>
+            <PaginationItem><PaginationLink Href="#">1</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationLink Href="#" IsActive="true">2</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationEllipsis /></PaginationItem>
+            <PaginationItem><PaginationNext Href="#" /></PaginationItem>
+        </PaginationList>
+    </RzPagination>
+
+    <MessageGroup>
+        <RzMessage>
+            <MessageAvatar>
+                <RzAvatar Size="Size.Small"><AvatarFallback>AI</AvatarFallback></RzAvatar>
+            </MessageAvatar>
+            <MessageContent>
+                <RzBubble Variant="BubbleVariant.Muted">
+                    <BubbleContent>Want a summary of yesterday's deploy?</BubbleContent>
+                </RzBubble>
+            </MessageContent>
+        </RzMessage>
+        <RzMessage Align="MessageAlign.End">
+            <MessageContent>
+                <RzBubble>
+                    <BubbleContent>Yes, just the API changes.</BubbleContent>
+                </RzBubble>
+            </MessageContent>
+        </RzMessage>
+    </MessageGroup>
+
+    <RzCalendar Mode="SelectionDatesMode.MultipleRanged" Range="_range" />
+</div>
+
+@code {
+    /// <summary>The style's name, used to keep each specimen's form and ids distinct.</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = string.Empty;
+
+    private readonly SpecimenModel _model = new();
+
+    private readonly CalendarDateRange _range = new()
+    {
+        From = DateTime.Today.AddDays(-2),
+        To = DateTime.Today.AddDays(3)
+    };
+
+    private sealed class SpecimenModel
+    {
+        [Display(Name = "Name")] public string? Name { get; set; }
+        [Display(Name = "Framework")] public string Framework { get; set; } = "blazor";
+        [Display(Name = "Make it public")] public bool Public { get; set; } = true;
+        [Display(Name = "Email me on deploy")] public bool Notify { get; set; } = true;
+    }
+}

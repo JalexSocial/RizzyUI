@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class CodeBlockFooter : RzComponent<CodeBlockFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CodeBlockFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex min-w-0 shrink-0 items-center gap-2 px-4 pb-4 text-muted-foreground group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pb-3"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

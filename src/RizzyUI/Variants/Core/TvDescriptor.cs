@@ -1,4 +1,4 @@
-// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
+﻿// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
 // See THIRD-PARTY-NOTICES.md at the repository root.
 
 using RizzyUI.Variants.Models;
@@ -32,6 +32,26 @@ public interface ITvDescriptor
     /// Gets the collection of compiled variants that define individual style variations.
     /// </summary>
     IReadOnlyCollection<ICompiledVariant>? Variants { get; }
+
+    /// <summary>
+    /// Gets the computed slot-to-CSS class mappings applied after variants and compound variants,
+    /// including inherited overrides.
+    /// </summary>
+    IReadOnlyDictionary<string, string> Overrides => EmptyOverrides;
+
+    /// <summary>
+    /// Gets the name of the base slot.
+    /// </summary>
+    string BaseSlot => "base";
+
+    /// <summary>
+    /// Gets the names of ancestors' base slots that differ from <see cref="BaseSlot"/>. Classes an ancestor gives its
+    /// base slot go to this descriptor's base slot.
+    /// </summary>
+    IReadOnlyCollection<string> BaseSlotAliases => [];
+
+    private static readonly IReadOnlyDictionary<string, string> EmptyOverrides =
+        new Dictionary<string, string>(StringComparer.Ordinal);
 }
 
 /// <summary>
@@ -44,6 +64,9 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     where TOwner : ISlottable<TSlots>
 {
     private IReadOnlyCollection<ICompiledCompoundVariant>? _compounds;
+    private IReadOnlyDictionary<string, string> _overrides = default!;
+    private string _baseSlot = default!;
+    private HashSet<string> _baseSlotAliases = default!;
     private IReadOnlyDictionary<string, string> _slots = default!;
     private IReadOnlyCollection<ICompiledVariant>? _variants;
 
@@ -60,13 +83,15 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
         ClassValue? @base = null,
         SlotCollection<TSlots>? slots = null,
         VariantCollection<TOwner, TSlots>? variants = null,
-        CompoundVariantCollection<TOwner, TSlots>? compoundVariants = null)
+        CompoundVariantCollection<TOwner, TSlots>? compoundVariants = null,
+        SlotCollection<TSlots>? overrides = null)
     {
         Extends = extends;
         Base = @base;
         Slots = slots;
         Variants = variants;
         CompoundVariants = compoundVariants;
+        Overrides = overrides;
 
         Precompute();
     }
@@ -96,6 +121,13 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     /// </summary>
     public VariantCollection<TOwner, TSlots>? Variants { get; }
 
+    /// <summary>
+    /// Gets the classes applied to each slot after the variants and compound variants, before the component's
+    /// own <c>Classes</c> and <c>class</c>. Use them to replace classes a variant adds, such as a shadow every
+    /// color variant sets: a slot's base classes come before the variants, so they lose to them.
+    /// </summary>
+    public SlotCollection<TSlots>? Overrides { get; }
+
     #region Explicit Implementations
 
     /// <summary>
@@ -117,6 +149,12 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     /// </summary>
     IReadOnlyCollection<ICompiledVariant>? ITvDescriptor.Variants => _variants;
 
+    IReadOnlyDictionary<string, string> ITvDescriptor.Overrides => _overrides;
+
+    string ITvDescriptor.BaseSlot => _baseSlot;
+
+    IReadOnlyCollection<string> ITvDescriptor.BaseSlotAliases => _baseSlotAliases;
+
     #endregion Explicit Implementations
 
     #region Precompute helpers
@@ -127,9 +165,61 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 
     private void Precompute()
     {
+        PrecomputeBaseSlot();
         _slots = PrecomputeBaseAndTopLevelSlots();
         _variants = PrecomputeVariantDefinitions();
         _compounds = PrecomputeCompoundVariantsDefinitions();
+        _overrides = PrecomputeOverrides();
+    }
+
+    // A parent's base slot may have another name, such as "input" under "sidebar-input". The parent's base classes
+    // belong to this descriptor's base slot, so its name and its ancestors' base slot names are aliases for it.
+    private void PrecomputeBaseSlot()
+    {
+        _baseSlot = GetSlot<TSlots>(s => s.Base);
+        _baseSlotAliases = new HashSet<string>(StringComparer.Ordinal);
+
+        if (Extends is null)
+        {
+            return;
+        }
+
+        _baseSlotAliases.Add(Extends.BaseSlot);
+        _baseSlotAliases.UnionWith(Extends.BaseSlotAliases);
+        _baseSlotAliases.Remove(_baseSlot);
+    }
+
+    // Returns the inherited classes with an ancestor's base slot renamed to this descriptor's.
+    private Dictionary<string, string> Inherited(IReadOnlyDictionary<string, string> inherited)
+    {
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (name, classes) in inherited)
+        {
+            var slot = _baseSlotAliases.Contains(name) ? _baseSlot : name;
+            map[slot] = map.TryGetValue(slot, out var existing) ? JoinClasses(existing, classes) : classes;
+        }
+
+        return map;
+    }
+
+    private IReadOnlyDictionary<string, string> PrecomputeOverrides()
+    {
+        var inherited = Extends?.Overrides is { Count: > 0 } parentOverrides ? Inherited(parentOverrides) : null;
+        if (Overrides is null)
+        {
+            return inherited ?? new Dictionary<string, string>(StringComparer.Ordinal);
+        }
+
+        var map = inherited ?? new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var (key, value) in Overrides)
+        {
+            var name = GetSlot(key);
+            var classes = value.ToString();
+            map[name] = map.TryGetValue(name, out var parentClasses) ? JoinClasses(parentClasses, classes) : classes;
+        }
+
+        return map;
     }
 
     private Dictionary<string, string> PrecomputeBaseAndTopLevelSlots()
@@ -154,7 +244,7 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
             return own;
         }
 
-        var map = new Dictionary<string, string>(inherited, StringComparer.Ordinal);
+        var map = Inherited(inherited);
         foreach (var (name, classes) in own)
         {
             map[name] = map.TryGetValue(name, out var parentClasses)

@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AttachmentDescription : RzComponent<AttachmentDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AttachmentDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mt-0.5 block min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80 max-w-full"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

@@ -9,21 +9,6 @@ namespace RizzyUI;
 public partial class PaginationLink : RzComponent<PaginationLink.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PaginationLink component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex size-9 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-        variants: new()
-        {
-            [c => ((PaginationLink)c).IsActive] = new Variant<bool, Slots>
-            {
-                [true] = new() { [s => s.Base] = "bg-accent text-accent-foreground" },
-                [false] = new() { [s => s.Base] = "bg-background text-foreground" }
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the URL for the pagination link.
     /// </summary>
     [Parameter]

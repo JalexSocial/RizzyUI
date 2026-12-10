@@ -1,4 +1,4 @@
-
+﻿
 @page "/components/native-select"
 @namespace RizzyUI.Docs.Components.Pages.Components
 
@@ -227,6 +227,12 @@
                             <tr class="align-top"><td class="p-4"><code>Value</code></td><td class="p-4"><code>TValue?</code></td><td class="p-4"><code>default</code></td><td class="p-4">The selected value. When omitted, the select shows the current value of the field named by <code>For</code>; a value passed here takes precedence.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>ChildContent</code></td><td class="p-4"><code>RenderFragment</code></td><td class="p-4"><code>null</code></td><td class="p-4">The options to display within the select element.</td></tr>
                             <tr class="align-top"><td class="p-4"><code>AriaDescribedBy</code></td><td class="p-4"><code>string?</code></td><td class="p-4"><code>null</code></td><td class="p-4">Appends additional description ids to the inner select's <code>aria-describedby</code> without removing consumer-provided values.</td></tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Size</code> – <code>Small</code> or <code>ExtraSmall</code> makes a shorter select (<code>data-size="sm"</code> on the wrapper and the select); other sizes are the default height.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Size</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">Size.Medium</code></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

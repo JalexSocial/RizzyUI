@@ -18,12 +18,6 @@ public sealed partial class TableBodySlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the TableBody component.
 /// </summary>
-public static class TableBodyStyles
+public static partial class TableBodyStyles
 {
-    /// <summary>
-    /// The default TvDescriptor for the TableBody component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<TableBodySlots>, TableBodySlots> DefaultDescriptor = new(
-        @base: "[&_tr:last-child]:border-0"
-    );
 }

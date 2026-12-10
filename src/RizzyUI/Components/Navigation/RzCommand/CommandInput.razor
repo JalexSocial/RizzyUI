@@ -4,7 +4,10 @@
 @inherits RzComponent<CommandInput.Slots>
 
 <div data-slot="command-input-wrapper" class="@SlotClasses.GetBase()">
-    <Blazicon Svg="Lucide.Search" class="@SlotClasses.GetIcon()" />
+    <div class="@SlotClasses.GetGroup()" data-slot="@CommandInput.SlotNames.NameOf(SlotTypes.Group)">
+    <span class="@SlotClasses.GetAddon()" data-slot="@CommandInput.SlotNames.NameOf(SlotTypes.Addon)" data-align="inline-start">
+        <Blazicon Svg="Lucide.Search" class="@SlotClasses.GetIcon()" aria-hidden="true" />
+    </span>
     <input data-slot="command-input" role="combobox" @attributes="AdditionalAttributes"
            id="@Id"
            class="@SlotClasses.GetInput()"
@@ -15,4 +18,5 @@
            aria-controls="rz-command-list-@ParentCommand?.Id"
            x-bind:aria-activedescendant="activeDescendantId"
            autocomplete="off" />
+    </div>
 </div>

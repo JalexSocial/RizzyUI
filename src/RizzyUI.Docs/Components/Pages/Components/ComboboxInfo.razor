@@ -435,6 +435,23 @@ private ComboboxOptions _clearButtonOptions = new()
             </section>
 
             <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Styling" class="scroll-mt-20">
+                    Styling
+                </RzHeading>
+                <RzParagraph>
+                    Tom Select renders the control, the dropdown and its options, and RzCombobox gives each of them the classes of a
+                    slot in the theme's <code>RzCombobox</code> descriptor, so every style draws shadcn/ui's combobox in its own way.
+                    The slots are <code>Control</code> (<code>.ts-control</code>), <code>Chip</code> (a selected item in a multiple
+                    combobox), <code>Dropdown</code> (<code>.ts-dropdown</code>), <code>List</code> (<code>.ts-dropdown-content</code>)
+                    and <code>Option</code>. The option under the keyboard or pointer carries <code>data-highlighted</code>, and a
+                    single combobox marks its selected option with a check.
+                </RzParagraph>
+                <RzParagraph>
+                    The combobox shows its invalid state when its <code>&lt;select&gt;</code> has <code>aria-invalid="true"</code>.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Component Parameters" class="scroll-mt-20">
                     Component Parameters
                 </RzHeading>

@@ -56,12 +56,10 @@
                             </PopoverTrigger>
                             <PopoverContent>
                                 <div class="grid gap-4">
-                                    <div class="space-y-2">
-                                        <h4 class="font-medium leading-none">Dimensions</h4>
-                                        <p class="text-sm text-muted-foreground">
-                                            Set the dimensions for the layer.
-                                        </p>
-                                    </div>
+                                    <PopoverHeader>
+                                        <PopoverTitle>Dimensions</PopoverTitle>
+                                        <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+                                    </PopoverHeader>
                                     <form class="form grid gap-2">
                                         <div class="grid grid-cols-3 items-center gap-4">
                                             <label for="width">Width</label>
@@ -93,12 +91,10 @@
     &lt;/PopoverTrigger&gt;
     &lt;PopoverContent&gt;
         &lt;div class="grid gap-4"&gt;
-            &lt;div class="space-y-2"&gt;
-                &lt;h4 class="font-medium leading-none"&gt;Dimensions&lt;/h4&gt;
-                &lt;p class="text-sm text-muted-foreground"&gt;
-                    Set the dimensions for the layer.
-                &lt;/p&gt;
-            &lt;/div&gt;
+            &lt;PopoverHeader&gt;
+                &lt;PopoverTitle&gt;Dimensions&lt;/PopoverTitle&gt;
+                &lt;PopoverDescription&gt;Set the dimensions for the layer.&lt;/PopoverDescription&gt;
+            &lt;/PopoverHeader&gt;
             &lt;div class="grid gap-2"&gt;
                 &lt;div class="grid grid-cols-3 items-center gap-4"&gt;
                     &lt;label for="width"&gt;Width&lt;/label&gt;
@@ -214,6 +210,44 @@
                 </div>
             </section>
 
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Popover Header" class="scroll-mt-20">
+                    Popover Header
+                </RzHeading>
+                <RzParagraph>
+                    <code>PopoverHeader</code> stacks a <code>PopoverTitle</code> and a <code>PopoverDescription</code> at the top of the content, as in shadcn/ui, styled by the active theme style. Each takes <code>ChildContent</code>, <code>Element</code> to change its tag, and <code>class</code> or other attributes.
+                </RzParagraph>
+
+                <div class="not-prose mt-6 mb-8 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr>
+                                <th scope="col" class="w-1/4 px-4 py-3">Component</th>
+                                <th scope="col" class="px-4 py-3">Purpose</th>
+                                <th scope="col" class="w-1/6 px-4 py-3">Default element</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">PopoverHeader</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Stacks the title and description.</td>
+                                <td class="px-4 py-4"><code class="font-mono">div</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">PopoverTitle</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The popover's title, in medium weight.</td>
+                                <td class="px-4 py-4"><code class="font-mono">div</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">PopoverDescription</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Supporting text, in muted color.</td>
+                                <td class="px-4 py-4"><code class="font-mono">p</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">

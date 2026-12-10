@@ -416,7 +416,6 @@ export function rzDropdownSubmenu() {
 
             this.$watch('open', (value) => {
                 if (value) {
-                    this._lastNavAt = 0;
                     this.parentDropdown.isSubmenuActive = true;
                     this.$nextTick(() => {
                         this.contentEl = document.getElementById(`${this.selfId}-subcontent`);

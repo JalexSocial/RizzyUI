@@ -8,13 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class MessageScrollerViewport : RzComponent<MessageScrollerViewport.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the MessageScrollerViewport component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-autoscrolling:scrollbar-none data-pending-scroll:invisible"
-    );
-
     [CascadingParameter]
     internal RzMessageScroller? Scroller { get; set; }
 

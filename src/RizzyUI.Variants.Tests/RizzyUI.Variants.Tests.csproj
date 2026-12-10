@@ -20,14 +20,16 @@
 
     <ItemGroup>
         <PackageReference Include="bunit" Version="2.15.2" />
-        <PackageReference Include="coverlet.collector" Version="8.0.0">
+        <!-- bUnit brings Microsoft.Extensions.Validation 10.0.13 (GHSA-rqwp-67g9-2w53); use the patched release. -->
+        <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
+        <PackageReference Include="coverlet.collector" Version="10.1.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
         <PackageReference Include="xunit" Version="2.9.3" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
         </PackageReference>

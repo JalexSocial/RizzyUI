@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AttachmentTrigger : RzAsChildComponent<AttachmentTrigger.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AttachmentTrigger component.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "absolute inset-0 z-10 outline-none"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

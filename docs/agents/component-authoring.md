@@ -220,6 +220,15 @@ public partial class RzFancyThing : RzComponent<RzFancyThing.Slots>
 }
 ```
 
+The skeleton writes its `DefaultDescriptor` by hand. **When the component has a shadcn/ui counterpart, do not:**
+its descriptors are generated from shadcn's classes (`docs/agents/styling.md` §8). Then the class is
+`partial`, the `.razor.cs` keeps only the `Slots` class, parameters and `GetDescriptor()`, and a mapping in
+`tools/shadcn-reference/mapping/` names the shadcn class string for each slot; `node
+tools/shadcn-reference/generate-styles.mjs` writes `RzFancyThing.Default.g.cs` with its `StructureDescriptor`
+and `DefaultDescriptor`, and each theme style's descriptor. Name slots after shadcn's `data-slot` values
+(`[Slot("select-item-indicator")]`), and render the attributes shadcn's classes select on (`data-size`,
+`data-side`, `data-state`) instead of rewriting the classes.
+
 Important for the LLM:
 
 * Start with `/// <summary>...</summary>` for the class.

@@ -2,7 +2,7 @@
 @import "../js/lib/aspnet-client-validation/style.css";
 @import "../js/lib/highlightjs/highlightjs.css";
 @import "../js/lib/flatpickr/flatpickr.css";
-@import "../js/lib/tom-select/tom-select.rizzy.css";
+@import "../js/lib/tom-select/tom-select.rizzy.css" layer(components);
 @import "tw-animate-css";
 @import "./rizzyui-utilities.css";
 
@@ -153,11 +153,17 @@
     --font-sans: var(--font-sans);
     --font-mono: var(--font-mono);
     --font-serif: var(--font-serif);
+    /* Headings use the theme's heading font, set as --font-heading (RzTheme.FontHeading), or else the sans font. */
+    --font-heading: var(--font-heading, var(--font-sans));
 
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
+    /* shadcn/ui's radius scale (MIT): every step is relative to --radius, so a theme's radius rounds all of them. */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
 
     --shadow-2xs: var(--shadow-2xs);
     --shadow-xs: var(--shadow-xs);
@@ -444,6 +450,83 @@
 /* SF-077: vanilla-calendar-pro colors weekend headers itself (unlayered CSS), below 4.5:1. */
 .vc-week__day[data-vc-week-day-off] {
     color: var(--muted-foreground) !important;
+}
+
+/* vanilla-calendar-pro sizes its parts in unlayered CSS, which beats every utility class. Inside RzCalendar,
+   revert-layer hands those properties back to the calendar's own classes (the theme's calendar style). The
+   repeated attributes only raise specificity above the library's selectors. */
+[data-slot=calendar] [data-vc=calendar] {
+    min-width: revert-layer;
+    padding: revert-layer;
+    border-radius: revert-layer;
+}
+
+[data-slot=calendar] [data-vc=calendar] :is(button, [tabindex="0"]):focus-visible,
+[data-slot=calendar] [data-vc=calendar]:focus-visible {
+    border-radius: revert-layer;
+    outline-style: revert-layer;
+    outline-width: revert-layer;
+    outline-offset: revert-layer;
+}
+
+[data-slot=calendar] [data-vc=header] {
+    margin-bottom: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-header=content] {
+    padding-left: revert-layer;
+    padding-right: revert-layer;
+}
+
+[data-slot=calendar] :is([data-vc=month], [data-vc=year]) {
+    padding: revert-layer;
+    border-radius: revert-layer;
+    font-size: revert-layer;
+    line-height: revert-layer;
+    font-weight: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-arrow] {
+    position: revert-layer;
+    display: revert-layer;
+    width: revert-layer;
+    height: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-arrow]::before {
+    inset: 0;
+    margin: auto;
+    width: 1rem;
+    height: 1rem;
+}
+
+[data-slot=calendar] [data-vc=week] {
+    margin-bottom: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-week-day] {
+    min-width: revert-layer;
+    min-height: revert-layer;
+    font-size: revert-layer;
+    line-height: revert-layer;
+    font-weight: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-date] {
+    padding-top: revert-layer;
+    padding-bottom: revert-layer;
+}
+
+[data-slot=calendar] [data-vc-date][data-vc-date][data-vc-date] [data-vc-date-btn][data-vc-date-btn] {
+    width: revert-layer;
+    min-width: revert-layer;
+    height: revert-layer;
+    min-height: revert-layer;
+    padding: revert-layer;
+    border-radius: revert-layer;
+    font-size: revert-layer;
+    line-height: revert-layer;
+    font-weight: revert-layer;
 }
 
 /* Color picker */
@@ -1025,10 +1108,14 @@ body {
     display: none !important;
 }
 
-svg[blazicon] {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
+/* Icons default to the text size. In the base layer, so a size utility on the icon or a parent's [&_svg]:size-4
+   (as shadcn/ui components set) takes precedence. */
+@layer base {
+    svg[blazicon] {
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+    }
 }
 
 pre:has(> code) {

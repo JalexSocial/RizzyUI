@@ -312,14 +312,16 @@ export default function rzCommand() {
          * @param {string} name The group name.
          * @param {DocumentFragment} templateContent The template content.
          * @param {string} headingId The heading identifier.
+         * @param {string} [className] The classes of the rendered group container.
          * @returns {void}
          */
-        registerGroupTemplate(name, templateContent, headingId) {
+        registerGroupTemplate(name, templateContent, headingId, className = '') {
             if (!name || !templateContent || this.groupTemplates.has(name)) {
                 return;
             }
 
             this.groupTemplates.set(name, {
+                className,
                 headingId,
                 templateContent
             });

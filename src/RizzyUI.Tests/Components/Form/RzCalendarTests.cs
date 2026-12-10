@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 
 namespace RizzyUI.Tests.Components.Form;
 
@@ -21,6 +21,20 @@ public class RzCalendarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         var config = cut.Find($"script#{cut.Instance.Id}-config");
         Assert.Equal("application/json", config.GetAttribute("type"));
         Assert.NotNull(cut.Find("[x-ref='calendarEl']"));
+    }
+
+    [Fact]
+    public void RzCalendar_StylesTheWeekdayRowUnderVanillaCalendarProKeys()
+    {
+        var cut = Render<global::RizzyUI.RzCalendar>();
+
+        using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
+        var styles = config.RootElement.GetProperty("styles");
+
+        Assert.True(styles.TryGetProperty("week", out _));
+        Assert.True(styles.TryGetProperty("weekDay", out _));
+        Assert.False(styles.TryGetProperty("weekdays", out _));
+        Assert.False(styles.TryGetProperty("weekday", out _));
     }
 
     [Fact]

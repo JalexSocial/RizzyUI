@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class NavigationMenuList : RzComponent<NavigationMenuList.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the NavigationMenuList component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group flex flex-1 list-none items-center justify-center gap-1"
-    );
-
-    /// <summary>
     /// The parent RzNavigationMenu component.
     /// </summary>
     [CascadingParameter]

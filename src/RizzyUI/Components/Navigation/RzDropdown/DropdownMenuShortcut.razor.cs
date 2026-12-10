@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class DropdownMenuShortcut : RzComponent<DropdownMenuShortcut.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DropdownMenuShortcut component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "ml-auto text-xs tracking-widest text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the shortcut, e.g., "⌘S". Required.
     /// </summary>
     [Parameter, EditorRequired]

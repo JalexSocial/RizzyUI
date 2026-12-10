@@ -30,10 +30,12 @@
          x-on:pointercancel.window="handlePointerUp">
         <div class="@SlotClasses.GetTrack()"
              data-slot="@RzSlider.SlotNames.NameOf(SlotTypes.Track)"
+             data-orientation="@Orientation.ToString().ToKebabCase()"
              x-ref="track"
              x-on:pointerdown="handleTrackPointerDown">
             <div class="@SlotClasses.GetRange()"
                  data-slot="@RzSlider.SlotNames.NameOf(SlotTypes.Range)"
+                 data-orientation="@Orientation.ToString().ToKebabCase()"
                  x-ref="range"></div>
         </div>
 
@@ -41,6 +43,7 @@
         {
             <div class="@SlotClasses.GetThumb()"
                  data-slot="@RzSlider.SlotNames.NameOf(SlotTypes.Thumb)"
+                 data-orientation="@Orientation.ToString().ToKebabCase()"
                  data-thumb-index="@index"
                  x-ref="thumbs"
                  role="slider"

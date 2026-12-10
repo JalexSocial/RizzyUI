@@ -9,13 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class TabsContent : RzComponent<TabsContent.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the TabsContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex-1 outline-none"
-    );
-
     [CascadingParameter]
     private RzTabs? ParentTabs { get; set; }
 

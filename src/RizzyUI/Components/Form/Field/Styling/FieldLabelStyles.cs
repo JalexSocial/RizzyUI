@@ -23,12 +23,6 @@ public sealed partial class FieldLabelSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the FieldLabel component.
 /// </summary>
-public static class FieldLabelStyles
+public static partial class FieldLabelStyles
 {
-    /// <summary>
-    /// The default TvDescriptor for the FieldLabel component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<FieldLabelSlots>, FieldLabelSlots> DefaultDescriptor = new(
-        @base: "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-    );
 }

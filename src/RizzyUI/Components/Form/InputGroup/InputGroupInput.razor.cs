@@ -14,13 +14,6 @@ public partial class InputGroupInput : RzComponent<InputGroupInput.Slots>
     protected internal override bool AcceptsXModel => true;
 
     /// <summary>
-    /// Defines the default styling for the InputGroupInput component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
-    );
-
-    /// <summary>
     /// Gets or sets the expression that identifies the bound value. This is a required parameter.
     /// </summary>
     [Parameter, EditorRequired]

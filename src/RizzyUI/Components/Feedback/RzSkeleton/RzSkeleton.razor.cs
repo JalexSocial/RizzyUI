@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class RzSkeleton : RzComponent<RzSkeleton.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzSkeleton component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "bg-accent animate-pulse rounded-md"
-    );
-
-    /// <summary>
     /// Optional content rendered inside the skeleton container.
     /// </summary>
     [Parameter]

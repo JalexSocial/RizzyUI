@@ -11,30 +11,6 @@ public partial class RzColorSwatch : RzComponent<RzColorSwatch.Slots>
     /// <inheritdoc />
     protected internal override bool AcceptsXModel => true;
 
-    /// <summary>
-    /// Defines the default styling for <see cref="RzColorSwatch"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex align-middle",
-        slots: new()
-        {
-            [s => s.Swatch] = "box-border rounded-sm border border-border shadow-sm [background-clip:padding-box] forced-color-adjust-none"
-        },
-        variants: new()
-        {
-            [c => ((RzColorSwatch)c).Size] = new Variant<ColorSwatchSize, Slots>
-            {
-                [ColorSwatchSize.Default] = new() { [s => s.Swatch] = "size-8" },
-                [ColorSwatchSize.Small] = new() { [s => s.Swatch] = "size-6" },
-                [ColorSwatchSize.Large] = new() { [s => s.Swatch] = "size-12" }
-            },
-            [c => ((RzColorSwatch)c).Disabled] = new Variant<bool, Slots>
-            {
-                [true] = new() { [s => s.Swatch] = "pointer-events-none opacity-50" }
-            }
-        }
-    );
-
     private string? SwatchModelBinding { get; set; }
 
     /// <summary>

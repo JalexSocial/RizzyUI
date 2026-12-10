@@ -506,7 +506,8 @@ export default function rzInputOTP() {
                 const index = Number(slotElement.dataset.index || '0');
                 const state = this.slots[index] || { char: '', isActive: false, hasFakeCaret: false, isSelected: false };
 
-                slotElement.dataset.active = state.isActive ? 'true' : 'false';
+                // As in input-otp (shadcn/ui), a selected slot is active too while the input has focus.
+                slotElement.dataset.active = state.isActive || (this.isFocused && state.isSelected) ? 'true' : 'false';
                 slotElement.dataset.focused = this.isFocused ? 'true' : 'false';
                 slotElement.dataset.selected = state.isSelected ? 'true' : 'false';
                 slotElement.dataset.focusable = this.canFocusIndex(index) ? 'true' : 'false';

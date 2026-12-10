@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 
 namespace RizzyUI.Tests.Components.Feedback;
 
@@ -15,7 +15,7 @@ public class RzSkeletonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         var skeleton = cut.Find("[data-slot='skeleton']");
         Assert.Contains("animate-pulse", skeleton.ClassList);
-        Assert.Contains("bg-accent", skeleton.ClassList);
+        Assert.Contains("bg-muted", skeleton.ClassList);
         Assert.Contains("Loading", skeleton.TextContent);
     }
 

@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class BreadcrumbList : RzComponent<BreadcrumbList.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BreadcrumbList component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5 text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the list, which should be a sequence of
     /// <see cref="BreadcrumbItem"/> and <see cref="BreadcrumbSeparator"/> components.
     /// </summary>

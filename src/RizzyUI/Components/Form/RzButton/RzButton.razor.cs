@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Variants;
 
@@ -9,55 +9,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzButton : RzComponent<RzButton.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzButton component.
-    /// This is used by themes as the base definition and can be overridden.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer rounded-md",
-        variants: new()
-        {
-            [b => ((RzButton)b).EffectiveVariant] = new Variant<ThemeVariant, Slots>
-            {
-                [ThemeVariant.Default] = "bg-input text-foreground border border-input shadow-xs hover:bg-accent hover:text-accent-foreground",
-                [ThemeVariant.Primary] = "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-                [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/90",
-                [ThemeVariant.Destructive] = "bg-destructive text-white shadow-xs hover:bg-destructive/90",
-                [ThemeVariant.Ghost] = "shadow-none hover:bg-accent hover:text-accent-foreground",
-                [ThemeVariant.Accent] = "bg-accent text-accent-foreground shadow-xs hover:bg-accent/90",
-                [ThemeVariant.Inverse] = "bg-foreground text-background shadow-xs hover:bg-foreground/90",
-                [ThemeVariant.Information] = "bg-info text-info-foreground shadow-xs hover:bg-info/90",
-                [ThemeVariant.Warning] = "bg-warning text-warning-foreground shadow-xs hover:bg-warning/90",
-                [ThemeVariant.Success] = "bg-success text-success-foreground shadow-xs hover:bg-success/90"
-            },
-            [b => ((RzButton)b).Size] = new Variant<Size, Slots>
-            {
-                [Size.ExtraSmall] = "gap-1 h-7 px-2.5 text-xs",
-                [Size.Small] = "gap-1.5 h-8 px-3",
-                [Size.Medium] = "gap-2 h-9 px-4 py-2",
-                [Size.Large] = "gap-2 h-10 px-6",
-                [Size.ExtraLarge] = "gap-2.5 h-12 px-8 text-lg"
-            },
-            [b => ((RzButton)b).Animate] = new Variant<bool, Slots>
-            {
-                [true] = "transform active:scale-95 motion-reduce:transition-none transition-transform"
-            }
-        },
-        compoundVariants: new()
-        {
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Default) { Class = "border border-input text-foreground bg-transparent hover:bg-accent hover:text-accent-foreground" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Primary) { Class = "border border-primary text-primary bg-transparent hover:bg-primary/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Secondary) { Class = "border border-secondary text-foreground bg-transparent hover:bg-secondary/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Destructive) { Class = "border border-destructive text-destructive bg-transparent hover:bg-destructive/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Accent) { Class = "border border-accent text-foreground bg-transparent hover:bg-accent/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Inverse) { Class = "border border-foreground text-foreground bg-transparent hover:bg-foreground/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Information) { Class = "border border-info text-info bg-transparent hover:bg-info/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Warning) { Class = "border border-warning text-warning bg-transparent hover:bg-warning/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Success) { Class = "border border-success text-success bg-transparent hover:bg-success/10" },
-            new(b => ((RzButton)b).Outline && ((RzButton)b).EffectiveVariant == ThemeVariant.Ghost) { Class = "border border-transparent" }
-        }
-    );
-
     /// <summary>
     /// Gets the variant cascaded from a parent RzButtonGroup, if any.
     /// </summary>
@@ -103,10 +54,18 @@ public partial class RzButton : RzComponent<RzButton.Slots>
     public string Label { get; set; } = string.Empty;
 
     /// <summary>
-    /// Gets or sets a value indicating whether to enable the button's click animation. Defaults to true.
+    /// Gets or sets a value indicating whether the button shrinks slightly while pressed. Defaults to false: every
+    /// style already nudges a pressed button down by a pixel.
     /// </summary>
     [Parameter]
-    public bool Animate { get; set; } = true;
+    public bool Animate { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the button holds only an icon. It is then square, at the height of its <see cref="Size"/>.
+    /// Give it an <see cref="AssistiveLabel"/>, since it has no text of its own.
+    /// </summary>
+    [Parameter]
+    public bool IconOnly { get; set; }
 
     /// <summary>
     /// Gets or sets the optional content to be rendered inside the button element. Overrides the <see cref="Label"/> property.
@@ -144,6 +103,37 @@ public partial class RzButton : RzComponent<RzButton.Slots>
     /// </summary>
     public ThemeVariant EffectiveVariant => Variant ?? GroupVariant ?? ThemeVariant.Default;
 
+    /// <summary>
+    /// Gets the variant name rendered as <c>data-variant</c>, in shadcn/ui's terms: <c>outline</c> for
+    /// <see cref="ThemeVariant.Default"/> and outlined buttons, <c>default</c> for <see cref="ThemeVariant.Primary"/>,
+    /// and the variant's lowercase name otherwise.
+    /// </summary>
+    public string DataVariant => Outline ? "outline" : EffectiveVariant switch
+    {
+        ThemeVariant.Default => "outline",
+        ThemeVariant.Primary => "default",
+        var variant => variant.ToString().ToLowerInvariant()
+    };
+
+    /// <summary>
+    /// Gets the size name rendered as <c>data-size</c>, in shadcn/ui's terms: <c>xs</c>, <c>sm</c>, <c>default</c>,
+    /// <c>lg</c> or <c>xl</c>, prefixed with <c>icon</c> for an <see cref="IconOnly"/> button (<c>icon</c> for
+    /// <see cref="Size.Medium"/>). Styles select the size's classes with it.
+    /// </summary>
+    public string DataSize => (IconOnly, Size) switch
+    {
+        (false, Size.ExtraSmall) => "xs",
+        (false, Size.Small) => "sm",
+        (false, Size.Large) => "lg",
+        (false, Size.ExtraLarge) => "xl",
+        (false, _) => "default",
+        (true, Size.ExtraSmall) => "icon-xs",
+        (true, Size.Small) => "icon-sm",
+        (true, Size.Large) => "icon-lg",
+        (true, Size.ExtraLarge) => "icon-xl",
+        (true, _) => "icon"
+    };
+
     /// <inheritdoc/>
     protected override string DefaultElement => "button";
 
@@ -171,6 +161,8 @@ public partial class RzButton : RzComponent<RzButton.Slots>
 
         var attributes = CopyAdditionalAttributes();
         attributes["data-slot"] = "button";
+        attributes["data-variant"] = DataVariant;
+        attributes["data-size"] = DataSize;
         attributes["class"] = SlotClasses.GetBase();
         if (!string.IsNullOrWhiteSpace(EffectiveAssistiveLabel))
             attributes["aria-label"] = EffectiveAssistiveLabel;

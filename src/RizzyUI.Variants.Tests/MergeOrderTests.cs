@@ -1,4 +1,4 @@
-namespace RizzyUI.Variants.Tests;
+﻿namespace RizzyUI.Variants.Tests;
 
 /// <summary>
 /// Pins down the order in which <see cref="TwVariants.Invoke{TOwner, TSlots}"/> adds classes, because
@@ -151,5 +151,77 @@ public class MergeOrderTests : BunitContext
 
         slotsOverride.ShouldEqual(s => s.Base, "rounded-md px-5");
         classOverride.ShouldEqual(s => s.Base, "rounded-md px-6");
+    }
+
+    [Fact]
+    public void AnOverride_BeatsAVariant()
+    {
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: Parent,
+            @base: "px-1",
+            overrides: new() { [s => s.Base] = "px-4" });
+
+        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-4");
+    }
+
+    [Fact]
+    public void AChildOverride_BeatsAParentOverride_AndTheirOtherClassesStay()
+    {
+        var parent = new TvDescriptor<ButtonComponent, ButtonSlots>(
+            extends: Parent,
+            overrides: new() { [s => s.Base] = "px-4 shadow-none" });
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: parent,
+            overrides: new() { [s => s.Base] = "px-5" });
+
+        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md shadow-none px-5");
+    }
+
+    [Fact]
+    public void TheComponentsClass_BeatsAnOverride()
+    {
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(
+            extends: Parent,
+            overrides: new() { [s => s.Base] = "px-4" });
+
+        var result = Tv.Invoke(new GhostButtonComponent { Size = "medium", Class = "px-6" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-6");
+    }
+
+    [Fact]
+    public void Overrides_AreEmptyByDefault_AndInherited()
+    {
+        var withOverride = new TvDescriptor<ButtonComponent, ButtonSlots>(overrides: new() { [s => s.Base] = "px-4" });
+        var child = new TvDescriptor<GhostButtonComponent, GhostButtonSlots>(extends: withOverride);
+
+        Assert.Empty(((ITvDescriptor)Parent).Overrides);
+        Assert.Equal("px-4", ((ITvDescriptor)child).Overrides["base"]);
+    }
+
+    [Fact]
+    public void AParentsBaseClasses_GoToAChildsDifferentlyNamedBaseSlot()
+    {
+        var parent = new TvDescriptor<ButtonComponent, ButtonSlots>(
+            @base: "rounded-md px-2",
+            slots: new() { [s => s.Icon] = "size-4" },
+            variants: new()
+            {
+                [b => b.Size] = new Variant<string, ButtonSlots> { ["medium"] = "h-9" }
+            },
+            compoundVariants: [new(b => b.Size == "medium") { Class = "gap-2" }],
+            overrides: new() { [s => s.Base] = "shadow-none" });
+        var child = new TvDescriptor<SearchButtonComponent, SearchButtonSlots>(extends: parent, @base: "px-4");
+
+        var result = Tv.Invoke(new SearchButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-4 h-9 gap-2 shadow-none");
+        result.ShouldEqual(s => s.Icon, "size-4");
+        Assert.DoesNotContain("base", ((ITvDescriptor)child).Slots.Keys);
+        Assert.Equal("search-button", ((ITvDescriptor)child).BaseSlot);
     }
 }

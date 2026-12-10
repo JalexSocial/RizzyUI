@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class InputOTPGroup : RzComponent<InputOTPGroup.Slots>
 {
     /// <summary>
-    /// Defines default styling for the <see cref="InputOTPGroup"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex items-center"
-    );
-
-    /// <summary>
     /// Gets or sets the grouped slot content.
     /// </summary>
     [Parameter]

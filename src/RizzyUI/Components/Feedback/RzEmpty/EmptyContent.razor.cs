@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class EmptyContent : RzComponent<EmptyContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the EmptyContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered.
     /// </summary>
     [Parameter]

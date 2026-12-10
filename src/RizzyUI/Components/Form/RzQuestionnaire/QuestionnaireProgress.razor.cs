@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class QuestionnaireProgress : RzComponent<QuestionnaireProgress.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the QuestionnaireProgress component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums"
-    );
-
-    /// <summary>
     /// Gets or sets custom content. When null, the text follows <see cref="Format"/>.
     /// </summary>
     [Parameter]

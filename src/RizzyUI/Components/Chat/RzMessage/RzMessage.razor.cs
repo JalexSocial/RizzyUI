@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class RzMessage : RzComponent<RzMessage.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzMessage component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/message relative flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

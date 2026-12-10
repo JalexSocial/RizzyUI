@@ -1,0 +1,3 @@
+/* RizzyUI Vega style (RzStyles.Vega): the Tailwind classes it uses beyond the core safelist.
+   Import this after rizzyui-plugin.css in an app that uses the style. */
+@source "../js/safelist-vega.js";

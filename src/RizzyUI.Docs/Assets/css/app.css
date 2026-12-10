@@ -1,5 +1,12 @@
 @import "tailwindcss";
 @import "../../../../packages/rizzyui/dist/css/rizzyui-plugin.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-luma.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-lyra.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-maia.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-mira.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-nova.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-rhea.css";
+@import "../../../../packages/rizzyui/dist/css/rizzyui-style-sera.css";
 
 @plugin "@tailwindcss/forms";
 

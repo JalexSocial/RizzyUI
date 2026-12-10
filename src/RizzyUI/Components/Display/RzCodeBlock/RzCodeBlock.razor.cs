@@ -9,21 +9,6 @@ namespace RizzyUI;
 public partial class RzCodeBlock : RzComponent<RzCodeBlock.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzCodeBlock component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
-        variants: new()
-        {
-            [c => ((RzCodeBlock)c).Variant] = new Variant<CodeBlockVariant, Slots>
-            {
-                [CodeBlockVariant.Default] = "border border-input text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring dark:bg-input/30",
-                [CodeBlockVariant.Destructive] = "border border-destructive/30 text-destructive dark:border-destructive/40"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

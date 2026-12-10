@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </xmldoc>
 public partial class CardContent : RzComponent<CardContent.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the CardContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "px-6"
-    );
-
     /// <summary> The content to be rendered inside the card body. </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }

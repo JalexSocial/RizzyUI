@@ -126,30 +126,9 @@ public class RzThemeProvider : ComponentBase
     {
         var sb = new StringBuilder();
 
-        // --- Light Theme (:root) ---
-        sb.AppendLine(":root {");
-
-        // Global theme properties
-        if (theme.AdditionalProperties != null)
-        {
-            foreach (var kvp in theme.AdditionalProperties)
-            {
-                sb.AppendLine($"  --{kvp.Key.ToKebabCase()}: {kvp.Value};");
-            }
-        }
-        // All variables from the Light variant
-        AppendVariantVariables(sb, theme.Light);
-        AppendThemeSettings(sb, theme);
-        sb.AppendLine("}");
-
-        // --- Dark Theme (.dark) ---
-        sb.AppendLine();
         // Scope dark variables to the document root to prevent accidental variable overrides
         // from nested elements that may use a "dark" class for other purposes.
-        sb.AppendLine(":root.dark {");
-        AppendVariantVariables(sb, theme.Dark);
-        AppendThemeSettings(sb, theme);
-        sb.AppendLine("}");
+        AppendThemeBlocks(sb, theme, ":root", ":root.dark");
 
         // Base page styling to ensure the earliest paint uses the tokenized background/foreground.
         // This helps prevent a flash of white when the page is intended to start in dark mode.
@@ -163,15 +142,42 @@ public class RzThemeProvider : ComponentBase
     }
 
     /// <summary>
+    ///     Writes a theme's variables as two rules: the light variant under <paramref name="lightSelector" /> and the
+    ///     dark variant under <paramref name="darkSelector" />, each followed by the theme's own settings. Used for the
+    ///     page (<c>:root</c>) and for an <see cref="RzThemeScope" />.
+    /// </summary>
+    internal static void AppendThemeBlocks(StringBuilder sb, RzTheme theme, string lightSelector, string darkSelector)
+    {
+        sb.AppendLine($"{lightSelector} {{");
+        if (theme.AdditionalProperties != null)
+        {
+            foreach (var kvp in theme.AdditionalProperties)
+            {
+                sb.AppendLine($"  --{kvp.Key.ToKebabCase()}: {kvp.Value};");
+            }
+        }
+        AppendVariantVariables(sb, theme.Light);
+        AppendThemeSettings(sb, theme);
+        sb.AppendLine("}");
+
+        sb.AppendLine();
+        sb.AppendLine($"{darkSelector} {{");
+        AppendVariantVariables(sb, theme.Dark);
+        AppendThemeSettings(sb, theme);
+        sb.AppendLine("}");
+    }
+
+    /// <summary>
     ///     Writes the theme's mode-independent settings after a variant's variables, so they apply in both light and
     ///     dark mode over the variant's own radius and fonts. Settings that are not set are left out.
     /// </summary>
-    private static void AppendThemeSettings(StringBuilder sb, RzTheme theme)
+    internal static void AppendThemeSettings(StringBuilder sb, RzTheme theme)
     {
         AppendIfSet(sb, "radius", theme.Radius);
         AppendIfSet(sb, "font-sans", theme.FontSans);
         AppendIfSet(sb, "font-serif", theme.FontSerif);
         AppendIfSet(sb, "font-mono", theme.FontMono);
+        AppendIfSet(sb, "font-heading", theme.FontHeading);
         AppendIfSet(sb, "spacing", theme.Spacing);
     }
 
@@ -183,7 +189,7 @@ public class RzThemeProvider : ComponentBase
         }
     }
 
-    private void AppendVariantVariables(StringBuilder sb, RzThemeVariant variant)
+    internal static void AppendVariantVariables(StringBuilder sb, RzThemeVariant variant)
     {
         // Colors
         sb.AppendLine($"  --background: {variant.Background.ToCssColorString()};");

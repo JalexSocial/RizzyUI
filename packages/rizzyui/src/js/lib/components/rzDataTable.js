@@ -710,6 +710,7 @@ export default function rzDataTable() {
         isEmpty: true,
         selectedRowCount: 0,
         _stateVersion: 0,
+        _rowObserver: null,
         _flex: flex,
         sort: null,
         selection: null,

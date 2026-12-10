@@ -23,7 +23,14 @@ class FakeElement {
   getAttribute(name) { return this.attributes.has(name) ? this.attributes.get(name) : null; }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
   removeAttribute(name) { this.attributes.delete(name); }
-  scrollIntoView() { this.scrolled = true; }
+  scrollIntoView(options) {
+    // Chrome throws for a behavior other than auto, instant or smooth.
+    if (options?.behavior !== undefined && !['auto', 'instant', 'smooth'].includes(options.behavior)) {
+      throw new TypeError(`The provided value '${options.behavior}' is not a valid enum value of type ScrollBehavior.`);
+    }
+    this.scrolled = true;
+    this.scrollOptions = options;
+  }
   focus() { this.ownerDocument.activeElement = this; }
 }
 
@@ -103,6 +110,18 @@ test('scrolls active option into view on navigation', () => {
 
   active.first();
   assert.equal(one.scrolled, true);
+
+  active.destroy();
+});
+
+test('scrolls the active option into view with a valid scroll behavior by default', () => {
+  const { input, one, two, three } = createSetup();
+  const active = createActiveDescendant(input, [one, two, three], { container: input.parentElement });
+
+  active.setActiveIndex(2);
+
+  assert.equal(three.scrolled, true);
+  assert.deepEqual(three.scrollOptions, { behavior: 'auto', block: 'nearest', inline: 'nearest' });
 
   active.destroy();
 });

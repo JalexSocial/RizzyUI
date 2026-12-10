@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SheetHeader : RzComponent<SheetHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the SheetHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-1.5 p-4 text-center sm:text-left"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the header.
     /// </summary>
     [Parameter]

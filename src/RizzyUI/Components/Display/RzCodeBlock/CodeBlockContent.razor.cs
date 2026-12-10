@@ -12,17 +12,6 @@ namespace RizzyUI;
 public partial class CodeBlockContent : RzComponent<CodeBlockContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the CodeBlockContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto px-4 py-4 text-start font-mono leading-relaxed outline-none [counter-reset:line] group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:scroll-fade-y data-wrap:wrap-anywhere data-wrap:whitespace-pre-wrap",
-        slots: new()
-        {
-            [s => s.Code] = "grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the code as plain text. When set, it is rendered instead of <see cref="ChildContent"/>.
     /// </summary>
     [Parameter]

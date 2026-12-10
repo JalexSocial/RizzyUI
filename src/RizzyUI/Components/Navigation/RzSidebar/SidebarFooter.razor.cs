@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class SidebarFooter : RzComponent<SidebarFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling and variations for the SidebarFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-2 p-2 shrink-0"
-    );
-
-    /// <summary>
     /// The content of the footer.
     /// </summary>
     [Parameter]

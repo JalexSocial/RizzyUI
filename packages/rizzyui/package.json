@@ -47,6 +47,7 @@
     "build:highlightjs": "node ./build/build-highlightjs.mjs",
     "build:css": "node ./build/build-css.mjs",
     "build:safelist": "node ./build/parse-tailwind-css.js",
+    "build:styles": "node ./build/build-style-safelists.mjs",
     "build:copy": "node ./build/copy-dist.mjs",
     "dev": "vite",
     "preview": "vite preview --outDir dist",

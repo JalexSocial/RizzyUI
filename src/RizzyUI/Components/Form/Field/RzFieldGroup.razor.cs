@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class RzFieldGroup : RzComponent<RzFieldGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzFieldGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/field-group @container/field-group flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the group, typically one or more `Field` components.
     /// </summary>
     [Parameter]

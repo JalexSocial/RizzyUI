@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class ItemDescription : RzComponent<ItemDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground line-clamp-2 text-sm leading-normal font-normal text-balance [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered as the description.
     /// </summary>
     [Parameter]

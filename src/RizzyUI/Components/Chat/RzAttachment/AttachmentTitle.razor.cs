@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AttachmentTitle : RzComponent<AttachmentTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AttachmentTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "block max-w-full min-w-0 truncate font-medium group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

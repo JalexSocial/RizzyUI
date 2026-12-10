@@ -18,6 +18,9 @@ export const downstreamWwwrootRoot = path.resolve(packageRoot, '../../src/RizzyU
 export const downstreamJsRoot = path.resolve(downstreamWwwrootRoot, 'js');
 export const downstreamCssRoot = path.resolve(downstreamWwwrootRoot, 'css');
 
+// Theme styles (RzStyles.*), one folder each. Kept out of the core CSS and safelist; see build-style-safelists.mjs.
+export const rizzyStylesRoot = path.resolve(packageRoot, '../../src/RizzyUI/Styles');
+
 export const generatedJsEntryFiles = [
     'rizzyui.js',
     'rizzyui.min.js',

@@ -52,7 +52,7 @@ builder.Services.AddRizzyUI(config =&gt; config.DefaultTheme = new PillTheme());
 
 Inside a theme, `RzButton` means the theme's property, so the component class needs its full name, `RizzyUI.RzButton`.
 
-The button keeps all of its variants and compound variants: sizes, theme colors and outline styles still work. Only the classes you add change. Because the child's base classes come after the parent's, `rounded-full` replaces the default `rounded-md`.
+The button keeps all of its variants and compound variants: sizes, theme colors and outline styles still work. Only the classes you add change. Because the child's base classes come after the parent's, `rounded-full` replaces the default `rounded-md`. The extra-small and small sizes set a rounding of their own, and a variant comes after the base, so give those sizes a variant too if they should be pills.
 
 RizzyUI does the same thing internally. For example, `RzInputText` extends the shared form-input descriptor.
 
@@ -65,7 +65,9 @@ The parent's classes always come first and the child's last, so the **child wins
 | Base and slots | Both apply: the parent's classes, then the child's. A child can also style a slot the parent doesn't. |
 | Variants | Both apply: the parent's, then the child's. The child can add values to a parameter the parent styles, or style a new one. |
 | Compound variants | Both apply: the parent's, then the child's. All compound variants come after all variants. |
+| Overrides | Both apply: the parent's, then the child's. All overrides come after all compound variants. |
 | Chains | A child can extend a descriptor that extends another. The farthest ancestor comes first, and each ancestor is included once. |
+| Base slot | The base slot can have another name in the child, such as `sidebar-input` extending an `input`. The parent's base classes, and its variants' base classes, go to the child's base slot. |
 
 This is the same rule as the JavaScript library tailwind-variants, where the child's options are applied last.
 
@@ -74,7 +76,7 @@ This is the same rule as the JavaScript library tailwind-variants, where the chi
 To change what the parent sets for one state, give the child a variant for that state. Only the classes that conflict are replaced:
 
 ```csharp
-// Size.Medium is "h-9 px-4 py-2" in the default descriptor. This replaces h-9 and keeps px-4 py-2.
+// A medium button is "h-9 gap-1.5 px-2.5 ..." in the default descriptor. This replaces h-9 and keeps the rest.
 RzButton = new(
     extends: RizzyUI.RzButton.DefaultDescriptor,
     variants: new()
@@ -96,6 +98,22 @@ RzButton = new(
         new(b =&gt; ((RizzyUI.RzButton)b).Size == Size.Medium) { Class = "h-11" }
     ]);
 ```
+
+## Overriding what every variant sets
+
+A child's base classes come before every variant, so they can't replace a class the variants add. Each color variant of `RzButton` sets `shadow-xs`, for example, and `@@base: "shadow-none"` loses to it. Put the class in `overrides:` instead. Overrides are applied after the variants and compound variants, and before the component's own `Classes` and `class`:
+
+```csharp
+// Removes the shadow from every button variant, and makes every button's text smaller.
+RzButton = new(
+    extends: RizzyUI.RzButton.DefaultDescriptor,
+    overrides: new()
+    {
+        [s =&gt; s.Base] = "shadow-none text-xs"
+    });
+```
+
+Use overrides sparingly: a class in one beats every variant, so a variant can no longer change it.
 
 ## Writing a theme style
 

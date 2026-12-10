@@ -1,4 +1,4 @@
-using Bunit;
+﻿using Bunit;
 using Microsoft.AspNetCore.Components;
 
 namespace RizzyUI.Tests.Components;
@@ -182,7 +182,7 @@ public class Phase3RegressionTests : BunitAlbaContext, IClassFixture<WebAppFixtu
         var alert = cut.Find("[data-slot='alert']");
         Assert.Equal("status", alert.GetAttribute("role"));
         Assert.Equal("polite", alert.GetAttribute("aria-live"));
-        Assert.Equal("true", alert.FirstElementChild?.GetAttribute("aria-atomic"));
+        Assert.Equal("true", alert.GetAttribute("aria-atomic"));
 
         var dismiss = cut.Find("[data-slot='alert-close-button']");
         Assert.Equal("button", dismiss.GetAttribute("type"));

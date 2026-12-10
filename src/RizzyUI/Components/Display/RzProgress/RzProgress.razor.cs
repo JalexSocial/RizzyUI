@@ -18,13 +18,6 @@ namespace RizzyUI;
 public partial class RzProgress : RzComponent<RzProgress.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzProgress component (the track).
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full"
-    );
-
-    /// <summary>
     /// The current value, between <see cref="Min"/> and <see cref="Max"/>. <c>null</c> means the
     /// progress is not known: the bar is indeterminate and has no <c>aria-valuenow</c>.
     /// </summary>

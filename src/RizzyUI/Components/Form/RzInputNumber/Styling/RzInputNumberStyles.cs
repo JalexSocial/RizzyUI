@@ -1,4 +1,4 @@
-using RizzyUI.Variants;
+﻿using RizzyUI.Variants;
 
 namespace RizzyUI;
 
@@ -27,7 +27,14 @@ public static class RzInputNumberStyles
     /// <summary>
     /// Gets the default Tailwind Variants descriptor for number inputs.
     /// </summary>
-    public static readonly TvDescriptor<RzComponent<RzInputNumberSlots>, RzInputNumberSlots> DefaultDescriptor = new(
-        extends: FormInputStyles.DefaultDescriptor
-    );
+    public static readonly TvDescriptor<RzComponent<RzInputNumberSlots>, RzInputNumberSlots> DefaultDescriptor =
+        FromInput(FormInputStyles.DefaultDescriptor);
+
+    /// <summary>
+    /// Builds the number input's descriptor on an input descriptor, such as a theme's <see cref="RzTheme.RzInput"/>.
+    /// </summary>
+    /// <param name="input">The input descriptor to extend.</param>
+    /// <returns>A descriptor that extends <paramref name="input"/>.</returns>
+    public static TvDescriptor<RzComponent<RzInputNumberSlots>, RzInputNumberSlots> FromInput(ITvDescriptor input) =>
+        new(extends: input);
 }

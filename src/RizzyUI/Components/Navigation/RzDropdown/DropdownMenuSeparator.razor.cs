@@ -7,13 +7,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class DropdownMenuSeparator : RzComponent<DropdownMenuSeparator.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the DropdownMenuSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "-mx-1 my-1 h-px bg-border"
-    );
-
     /// <inheritdoc/>
     protected override string DefaultElement => "hr";
 

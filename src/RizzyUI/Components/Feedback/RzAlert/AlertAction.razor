@@ -1,0 +1,6 @@
+@namespace RizzyUI
+@inherits RzComponent<AlertAction.Slots>
+
+<HtmlElement Element="@EffectiveElement" data-slot="alert-action" @attributes="@AdditionalAttributes" class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

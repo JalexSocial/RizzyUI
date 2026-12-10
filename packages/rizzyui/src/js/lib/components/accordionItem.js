@@ -45,6 +45,9 @@ export default function accordionItem() {
         getAriaExpanded() {
             return this.open ? 'true' : 'false';
         },
+        getDataState() {
+            return this.open ? 'open' : 'closed';
+        },
         handleKeydown(event) {
             if (!event || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
                 return;

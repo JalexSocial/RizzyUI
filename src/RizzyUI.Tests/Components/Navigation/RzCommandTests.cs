@@ -1,4 +1,5 @@
-using Bunit;
+﻿using Bunit;
+using Microsoft.AspNetCore.Components;
 
 namespace RizzyUI.Tests.Components.Navigation;
 
@@ -50,5 +51,39 @@ public class RzCommandTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Empty(cut.FindAll($"script#{cut.Instance.Id}-data"));
         var root = cut.Find("[data-slot='command']");
         Assert.Equal("/api/commands", root.GetAttribute("data-items-url"));
+    }
+
+    [Fact]
+    public void CommandInput_FramesTheSearchIconAndInputInAnInputGroup()
+    {
+        var cut = Render<global::RizzyUI.RzCommand>(p => p
+            .Add(x => x.ChildContent, (RenderFragment)(builder =>
+            {
+                builder.OpenComponent<CommandInput>(0);
+                builder.CloseComponent();
+            })));
+
+        var group = cut.Find("[data-slot='command-input-wrapper'] > [data-slot='input-group']");
+        var addon = group.QuerySelector("[data-slot='input-group-addon']");
+        Assert.NotNull(addon);
+        Assert.Equal("inline-start", addon!.GetAttribute("data-align"));
+        Assert.NotNull(addon.QuerySelector("svg"));
+        Assert.NotNull(group.QuerySelector("input[data-slot='command-input'][role='combobox']"));
+    }
+
+    [Fact]
+    public void CommandGroup_GivesItsClassesAndACmdkHeadingToTheRenderedGroup()
+    {
+        var cut = Render<global::RizzyUI.RzCommand>(p => p
+            .Add(x => x.ChildContent, (RenderFragment)(builder =>
+            {
+                builder.OpenComponent<CommandGroup>(0);
+                builder.AddComponentParameter(1, nameof(CommandGroup.Heading), "Suggestions");
+                builder.CloseComponent();
+            })));
+
+        var group = cut.Find("[data-slot='command-group']");
+        Assert.Contains("overflow-hidden", group.GetAttribute("data-group-class"));
+        Assert.Matches("<div[^>]*data-slot=\"command-group-heading\"[^>]*cmdk-group-heading", cut.Markup);
     }
 }

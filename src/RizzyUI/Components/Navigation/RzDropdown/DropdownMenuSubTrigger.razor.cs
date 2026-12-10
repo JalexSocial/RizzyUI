@@ -12,18 +12,6 @@ namespace RizzyUI;
 public partial class DropdownMenuSubTrigger : RzComponent<DropdownMenuSubTrigger.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DropdownMenuSubTrigger component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex cursor-default select-none w-full items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent hover:bg-accent hover:text-accent-foreground",
-        slots: new()
-        {
-            [s => s.Icon] = "mr-2 size-4 text-xl",
-            [s => s.Chevron] = "ml-auto size-4"
-        }
-    );
-
-    /// <summary>
     /// Gets the parent <see cref="DropdownMenuSub"/> component.
     /// </summary>
     [CascadingParameter]

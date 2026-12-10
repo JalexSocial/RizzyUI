@@ -1,7 +1,8 @@
 
-/* 
-   RizzyUI - Tom Select Shadcn/UI Theme (Tailwind v4)
-   COMPLETE implementation covering base states + common plugins.
+/*
+   RizzyUI - Tom Select behavior and plugin styles (Tailwind v4).
+   The control, dropdown, list, options and chips take the theme's RzCombobox slot classes (shadcn's combobox
+   in each style), which rzCombobox passes to Tom Select. This file keeps what those classes don't cover.
 */
 
 /* --- Wrapper & Layout --- */
@@ -9,19 +10,11 @@
     @apply relative w-full;
 }
 
-/* The main input container (looks like Shadcn Input) */
+/* The main input container: its look comes from the RzCombobox Control slot. */
 .ts-control {
-    @apply flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent dark:bg-input/30 px-3 py-2 text-sm ring-offset-background transition-colors shadow-xs;
-
-    /* Handle overflow for long items */
     box-sizing: border-box;
     position: relative;
     z-index: 1;
-}
-
-/* Focus State - Mimic Shadcn Input Focus */
-.ts-wrapper.focus .ts-control {
-    @apply outline-none ring-[3px] ring-ring/50 border-ring;
 }
 
 /* Disabled State */
@@ -57,11 +50,8 @@
     margin: 0 !important;
 }
 
-/* --- Selected Items (Multi-Select Badges) --- */
+/* --- Selected Items: chips in a multiple combobox take the RzCombobox Chip slot --- */
 .ts-control > div.item {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-medium transition-colors;
-
-    /* Ensure items don't break layout */
     vertical-align: baseline;
 }
 
@@ -70,39 +60,30 @@
     @apply bg-ring text-primary-foreground;
 }
 
-/* --- Dropdown Menu (Popover) --- */
+/* --- Dropdown (Dropdown and List slots) --- */
 .ts-dropdown {
-    @apply text-popover-foreground bg-popover animate-in fade-in-0 zoom-in-95 absolute left-0 top-[calc(100%+4px)] z-50 w-full min-w-[8rem] overflow-hidden rounded-md border border-border shadow-md;
-
-    /* Reset Tom Select positioning */
+    @apply animate-in fade-in-0 zoom-in-95;
     margin: 0;
     box-sizing: border-box;
 }
 
 .ts-dropdown-content {
-    @apply max-h-[300px] overflow-y-auto overflow-x-hidden p-1;
+    overflow-x: hidden;
     scroll-behavior: smooth;
 }
 
-/* --- Dropdown Options --- */
-.ts-dropdown .option {
-    @apply relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-2 text-sm outline-none;
-}
-
-/* Hover / Active / Selected States */
-.ts-dropdown .option.active,
-.ts-dropdown .option:hover {
-    @apply bg-accent text-accent-foreground;
-}
-
+/* --- Dropdown Options (Option slot; the highlighted option carries data-highlighted) --- */
 .ts-dropdown .option[data-selectable] {
     @apply cursor-pointer;
 }
 
-.ts-dropdown .option.selected {
-    @apply text-accent-foreground font-medium;
-    /* Optional: Add checkmark icon logic via pseudo-element if desired, 
-       but Tom Select standard behavior usually just bolds or highlights */
+/* A single combobox marks its selected option with a check, where shadcn puts the item indicator. */
+.ts-wrapper.single .ts-dropdown .option.selected::after {
+    @apply pointer-events-none absolute right-2 size-4;
+    content: "";
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .ts-dropdown .option[data-disabled] {
@@ -116,18 +97,18 @@
 
 /* --- Grouping (Optgroups) --- */
 .ts-dropdown .optgroup-header {
-    @apply text-foreground px-2 py-1.5 text-xs font-bold;
+    @apply text-muted-foreground px-2 py-1.5 text-xs;
 }
 .ts-dropdown .optgroup .option {
     @apply pl-6;
 }
-.ts-dropdown .optgroup:not(:first-child) .optgroup-header {
-    @apply border-t border-border mt-1;
+.ts-dropdown .optgroup:not(:first-child) {
+    @apply border-t border-border mt-1 pt-1;
 }
 
 /* --- Special States: No Results & Create --- */
 .ts-dropdown .no-results {
-    @apply text-muted-foreground px-2 py-4 text-center text-sm;
+    @apply text-muted-foreground w-full py-2 text-center text-sm;
 }
 
 .ts-dropdown .create {
@@ -135,16 +116,16 @@
 }
 .ts-dropdown .create:hover,
 .ts-dropdown .create.active {
-    @apply bg-accent text-accent-foreground;
+    @apply bg-accent text-accent-foreground rounded-sm;
 }
 
 /* --- Plugin: Remove Button (The 'x' on items) --- */
 .ts-wrapper.plugin-remove_button .item {
-    @apply pr-1; /* Adjust padding to accommodate the close button */
+    @apply pr-0;
 }
 
 .ts-wrapper.plugin-remove_button .item .remove {
-    @apply text-muted-foreground hover:text-foreground border-l-secondary-foreground/20 ml-1 flex h-4 w-4 cursor-pointer items-center justify-center border-l pl-1 transition-colors;
+    @apply flex size-5 cursor-pointer items-center justify-center rounded-sm opacity-50 transition-opacity hover:opacity-100;
     font-size: 1em;
 }
 

@@ -1,7 +1,7 @@
-
+﻿
 @namespace RizzyUI
 @inherits RzComponent<RzCard.Slots>
 
-<HtmlElement Element="@EffectiveElement" data-slot="card-card" @attributes="@AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()">
+<HtmlElement Element="@EffectiveElement" data-slot="card" data-size="@DataSize" @attributes="@AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()">
     @ChildContent
 </HtmlElement>

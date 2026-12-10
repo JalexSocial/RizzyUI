@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class ItemContent : RzComponent<ItemContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-1 flex-col gap-1 [&+[data-slot=item-content]]:flex-none"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered.
     /// </summary>
     [Parameter]

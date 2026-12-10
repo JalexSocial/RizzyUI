@@ -1,0 +1,6 @@
+@namespace RizzyUI
+@inherits RzComponent<PopoverTitle.Slots>
+
+<HtmlElement Element="@EffectiveElement" data-slot="popover-title" @attributes="@AdditionalAttributes" class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

@@ -1,0 +1,23 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<SelectItem.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="select-item"
+             @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             role="option"
+             aria-selected="@(IsSelected ? "true" : "false")"
+             aria-disabled="@(Disabled ? "true" : null)"
+             data-disabled="@(Disabled ? string.Empty : null)"
+             data-value="@Value"
+             data-label="@TextValue"
+             data-select-item=""
+             x-on:click="selectFromPointer"
+             x-on:pointermove="highlightFromPointer">
+    <span class="@SlotClasses.GetIndicator()" data-slot="@SelectItem.SlotNames.NameOf(SlotTypes.Indicator)">
+        <Blazicon Svg="Lucide.Check" class="@SlotClasses.GetIndicatorIcon()" data-slot="@SelectItem.SlotNames.NameOf(SlotTypes.IndicatorIcon)" aria-hidden="true" />
+    </span>
+    <span class="@SlotClasses.GetText()" data-slot="@SelectItem.SlotNames.NameOf(SlotTypes.Text)">@ChildContent</span>
+</HtmlElement>

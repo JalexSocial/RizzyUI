@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class EmptyTitle : RzComponent<EmptyTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the EmptyTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-lg font-medium tracking-tight"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered as the title.
     /// </summary>
     [Parameter]

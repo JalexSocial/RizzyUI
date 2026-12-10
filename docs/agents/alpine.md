@@ -160,6 +160,12 @@ Components **do not** hardcode asset URLs. Instead, they declare their dependenc
   writing state or dispatching events. For overlapping requests a live instance is not enough: number
   each request and drop any answer that is not the latest. The full contract, with examples, is in
   `docs/agents/htmx-lifetime.md` §2; `tests/lateAssetConformance.test.mjs` checks every asset adapter.
+* **Declare every field you assign.** A field set with `this.x = ...` that the returned object does not
+  declare is written by Alpine to the **outermost** enclosing `x-data` scope, not to this component, so
+  every instance on the page shares it (each docs preview once shared one resize callback, and only one
+  preview resized). Declare it in the returned object (`observer: null`), or keep it in the closure.
+  Writing to an enclosing component on purpose (`accordionItem` sets its accordion's `selected`) must be
+  listed in `src/js/lib/components/__tests__/declaredFields.test.mjs`, which checks every component.
 * Keep third-party widget instances in the factory **closure**, not in the returned data object:
   Alpine wraps returned data in a reactive proxy, and some libraries (Chart.js) break when proxied.
 * Keep the state root in the closure (`let root; init() { root = this.$el; }`) when a method may run

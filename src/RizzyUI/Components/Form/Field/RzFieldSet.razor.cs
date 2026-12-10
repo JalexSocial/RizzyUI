@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class RzFieldSet : RzComponent<RzFieldSet.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzFieldSet component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-col gap-6 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the fieldset, which can include a `FieldLegend` and multiple `RzFieldGroup` or `Field` components.
     /// </summary>
     [Parameter]

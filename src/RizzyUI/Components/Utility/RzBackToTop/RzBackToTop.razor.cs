@@ -9,36 +9,6 @@ namespace RizzyUI;
 public partial class RzBackToTop : RzAsChildComponent<RzBackToTop.Slots>
 {
     /// <summary>
-    /// Defines the default styling for <see cref="RzBackToTop"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzAsChildComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "fixed bottom-8 right-8 z-50 inline-flex items-center justify-center rounded-full shadow-md transition-all hover:shadow-lg focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
-        slots: new()
-        {
-            [s => s.Icon] = "shrink-0"
-        },
-        variants: new()
-        {
-            [c => ((RzBackToTop)c).Variant] = new Variant<ThemeVariant, Slots>
-            {
-                [ThemeVariant.Default] = "bg-primary text-primary-foreground hover:bg-primary/90",
-                [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-                [ThemeVariant.Ghost] = "shadow-none hover:bg-accent hover:text-accent-foreground"
-            },
-            [c => ((RzBackToTop)c).Size] = new Variant<Size, Slots>
-            {
-                [Size.Small] = new() { [s => s.Base] = "h-8 w-8", [s => s.Icon] = "size-4" },
-                [Size.Medium] = new() { [s => s.Base] = "h-10 w-10", [s => s.Icon] = "size-5" },
-                [Size.Large] = new() { [s => s.Base] = "h-12 w-12", [s => s.Icon] = "size-6" }
-            }
-        },
-        compoundVariants: new()
-        {
-            new(c => ((RzBackToTop)c).Outline) { Class = "border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground" }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the scroll threshold, in pixels, before the control becomes visible.
     /// </summary>
     [Parameter]

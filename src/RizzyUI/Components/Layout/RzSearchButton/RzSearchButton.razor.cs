@@ -12,18 +12,6 @@ namespace RizzyUI;
 public partial class RzSearchButton : RzComponent<RzSearchButton.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzSearchButton component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-full cursor-pointer items-center justify-between border-outline bg-secondary p-2 px-4 font-light transition-all duration-200 rounded-md border",
-        slots: new()
-        {
-            [s => s.InnerContainer] = "flex items-center gap-2",
-            [s => s.IconSpan] = "text-xl"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the text label displayed on the button and used for the aria-label.
     /// Defaults to a localized "Search" value.
     /// </summary>

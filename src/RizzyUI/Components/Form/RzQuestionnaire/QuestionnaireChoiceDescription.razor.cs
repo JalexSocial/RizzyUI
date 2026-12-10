@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class QuestionnaireChoiceDescription : RzComponent<QuestionnaireChoiceDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the QuestionnaireChoiceDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

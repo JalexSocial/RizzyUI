@@ -1,0 +1,103 @@
+@page "/styles"
+
+<PageTitle>Styles</PageTitle>
+
+@foreach (var style in _styles)
+{
+    <link rel="stylesheet" href="@($"_content/RizzyUI/css/fonts/rizzyui-font-{style.Key}.css")" />
+}
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference /></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Styles</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Styles" class="scroll-mt-20">Styles</RzHeading>
+            <RzParagraph>
+                The eight shadcn/ui styles, side by side. Each one is an <a href="/components/theme-scope">RzThemeScope</a>
+                with the style and the fonts shadcn/ui pairs with it: <code>Configure</code> applies
+                <code>RzStyles.&lt;Style&gt;</code> and then <code>RzStyles.Fonts.&lt;Style&gt;</code>. The colors are the
+                page's theme in every one. See <a href="/themes">Themes</a> for how to apply a style to an app.
+            </RzParagraph>
+            <RzParagraph>
+                Components shadcn/ui doesn't have follow the style too: they take their look from the nearest shadcn/ui
+                control. The file input, color swatch and dark mode toggle below are examples: the toggle is the style's
+                outline icon button, and the swatch has the radius of its inputs.
+            </RzParagraph>
+
+            <div class="not-prose my-8 grid gap-10 xl:grid-cols-2">
+                @foreach (var style in _styles)
+                {
+                    <section id="@($"style-{style.Key}")" class="scroll-mt-20">
+                        <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="@style.Title" class="mb-1 text-xl font-semibold">@style.Title</RzHeading>
+                        <p class="mb-4 text-sm text-muted-foreground">@style.Description</p>
+                        <RzThemeScope Configure="style.Configure" class="rounded-xl border border-dashed p-6">
+                            <StyleSpecimen Name="@style.Key" />
+                        </RzThemeScope>
+                    </section>
+                }
+            </div>
+
+            <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Coverage" class="scroll-mt-20">Coverage</RzHeading>
+            <RzParagraph>
+                shadcn/ui styles each component through named hooks such as <code>cn-button</code>, which every style
+                defines. RizzyUI's descriptors are generated from them and tested against them class for class. The
+                table shows, for each shadcn/ui component, how many of its hooks RizzyUI maps so far
+                (@_mapped of @_total).
+            </RzParagraph>
+            <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                <table class="w-full text-sm">
+                    <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">shadcn/ui component</th>
+                            <th scope="col" class="px-4 py-3">Hooks mapped</th>
+                            <th scope="col" class="w-1/2 px-4 py-3"><span class="sr-only">Progress</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                        @foreach (var entry in StyleCoverage.Components)
+                        {
+                            <tr>
+                                <td class="px-4 py-2 font-mono">@entry.Component</td>
+                                <td class="px-4 py-2 tabular-nums">@entry.Mapped / @entry.Hooks</td>
+                                <td class="px-4 py-2">
+                                    <RzProgress Value="@(entry.Hooks == 0 ? 0 : 100.0 * entry.Mapped / entry.Hooks)" aria-label="@($"{entry.Component} coverage")" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private sealed record StyleEntry(string Key, string Title, string Description, Action<RzTheme> Configure);
+
+    private static readonly StyleEntry[] _styles =
+    [
+        new("vega", "Vega", "Clean, neutral and familiar: RizzyUI's default.", t => { RzStyles.Vega(t); RzStyles.Fonts.Vega(t); }),
+        new("nova", "Nova", "Reduced padding and margins.", t => { RzStyles.Nova(t); RzStyles.Fonts.Nova(t); }),
+        new("maia", "Maia", "Rounded, with generous spacing.", t => { RzStyles.Maia(t); RzStyles.Fonts.Maia(t); }),
+        new("lyra", "Lyra", "Boxy and sharp, for mono fonts.", t => { RzStyles.Lyra(t); RzStyles.Fonts.Lyra(t); }),
+        new("mira", "Mira", "Made for compact interfaces.", t => { RzStyles.Mira(t); RzStyles.Fonts.Mira(t); }),
+        new("luma", "Luma", "Fluid, luminous and soft.", t => { RzStyles.Luma(t); RzStyles.Fonts.Luma(t); }),
+        new("rhea", "Rhea", "Like Luma, but compact.", t => { RzStyles.Rhea(t); RzStyles.Fonts.Rhea(t); }),
+        new("sera", "Sera", "Editorial and typographic, with Playfair Display headings.", t => { RzStyles.Sera(t); RzStyles.Fonts.Sera(t); }),
+    ];
+
+    private static readonly int _mapped = StyleCoverage.Components.Sum(c => c.Mapped);
+    private static readonly int _total = StyleCoverage.Components.Sum(c => c.Hooks);
+}

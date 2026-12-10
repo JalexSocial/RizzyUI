@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class DialogTitle : RzComponent<DialogTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the DialogTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-lg leading-none font-semibold"
-    );
-
-    /// <summary>
     /// Gets or sets the parent <see cref="RzDialog"/> component.
     /// </summary>
     [CascadingParameter]

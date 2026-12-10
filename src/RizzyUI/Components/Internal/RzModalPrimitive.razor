@@ -1,4 +1,4 @@
-@namespace RizzyUI
+﻿@namespace RizzyUI
 @inherits RzComponent
 
 <template x-teleport="body">
@@ -17,7 +17,7 @@
         </div>
 
         <HtmlElement Element="div"
-                     role="@Role" data-slot="@ContentDataSlot" @attributes="AdditionalAttributes"
+                     role="@Role" data-slot="@ContentDataSlot" data-size="@ContentDataSize" @attributes="AdditionalAttributes"
                      x-cloak
                      x-show="modalOpen"
                      x-transition:enter="ease-out duration-300"

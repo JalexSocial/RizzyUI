@@ -9,17 +9,6 @@ namespace RizzyUI;
 public partial class InputOTPSeparator : RzComponent<InputOTPSeparator.Slots>
 {
     /// <summary>
-    /// Defines default styling for <see cref="InputOTPSeparator"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets optional separator content.
     /// </summary>
     [Parameter]

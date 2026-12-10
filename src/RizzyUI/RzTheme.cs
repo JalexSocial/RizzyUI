@@ -1,4 +1,4 @@
-
+﻿
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
 using System.Reflection;
@@ -35,6 +35,7 @@ public partial class RzTheme
         RzAlert = RizzyUI.RzAlert.DefaultDescriptor;
         AlertTitle = RizzyUI.AlertTitle.DefaultDescriptor;
         AlertDescription = RizzyUI.AlertDescription.DefaultDescriptor;
+        AlertAction = RizzyUI.AlertAction.DefaultDescriptor;
         RzToastProvider = RizzyUI.RzToastProviderStyles.DefaultDescriptor;
 
         // RzArticle Family
@@ -176,6 +177,7 @@ public partial class RzTheme
         RzAlertDialog = RizzyUI.RzAlertDialog.DefaultDescriptor;
         AlertDialogContent = RizzyUI.AlertDialogContent.DefaultDescriptor;
         AlertDialogHeader = RizzyUI.AlertDialogHeader.DefaultDescriptor;
+        AlertDialogMedia = RizzyUI.AlertDialogMedia.DefaultDescriptor;
         AlertDialogFooter = RizzyUI.AlertDialogFooter.DefaultDescriptor;
         AlertDialogTitle = RizzyUI.AlertDialogTitle.DefaultDescriptor;
         AlertDialogDescription = RizzyUI.AlertDialogDescription.DefaultDescriptor;
@@ -255,10 +257,8 @@ public partial class RzTheme
 
         // RzInput Family
         RzInput = RizzyUI.FormInputStyles.DefaultDescriptor;
-        RzInputText = RizzyUI.RzInputText.DefaultDescriptor;
         RzInputTextArea = RizzyUI.RzInputTextArea.DefaultDescriptor;
         RzFileInput = RizzyUI.RzFileInput.DefaultDescriptor;
-        RzInputNumber = RizzyUI.RzInputNumberStyles.DefaultDescriptor;
         RzInputOTP = RizzyUI.RzInputOTP.DefaultDescriptor;
         InputOTPGroup = RizzyUI.InputOTPGroup.DefaultDescriptor;
         InputOTPSlot = RizzyUI.InputOTPSlot.DefaultDescriptor;
@@ -293,6 +293,26 @@ public partial class RzTheme
         // RzNativeSelect Family
         RzNativeSelect = RizzyUI.RzNativeSelectStyles.DefaultDescriptor;
 
+        // RzSelect Family
+        RzSelect = RizzyUI.RzSelect.DefaultDescriptor;
+        SelectTrigger = RizzyUI.SelectTrigger.DefaultDescriptor;
+        SelectValue = RizzyUI.SelectValue.DefaultDescriptor;
+        SelectContent = RizzyUI.SelectContent.DefaultDescriptor;
+        SelectGroup = RizzyUI.SelectGroup.DefaultDescriptor;
+        SelectLabel = RizzyUI.SelectLabel.DefaultDescriptor;
+        SelectItem = RizzyUI.SelectItem.DefaultDescriptor;
+        SelectSeparator = RizzyUI.SelectSeparator.DefaultDescriptor;
+
+        // RzDrawer Family
+        RzDrawer = RizzyUI.RzDrawer.DefaultDescriptor;
+        DrawerTrigger = RizzyUI.DrawerTrigger.DefaultDescriptor;
+        DrawerContent = RizzyUI.DrawerContent.DefaultDescriptor;
+        DrawerHeader = RizzyUI.DrawerHeader.DefaultDescriptor;
+        DrawerFooter = RizzyUI.DrawerFooter.DefaultDescriptor;
+        DrawerTitle = RizzyUI.DrawerTitle.DefaultDescriptor;
+        DrawerDescription = RizzyUI.DrawerDescription.DefaultDescriptor;
+        DrawerClose = RizzyUI.DrawerClose.DefaultDescriptor;
+
         // RzNavigationMenu Family
         RzNavigationMenu = RizzyUI.RzNavigationMenu.DefaultDescriptor;
         NavigationMenuContent = RizzyUI.NavigationMenuContent.DefaultDescriptor;
@@ -307,6 +327,9 @@ public partial class RzTheme
         RzPopover = RizzyUI.RzPopover.DefaultDescriptor;
         PopoverTrigger = RizzyUI.PopoverTrigger.DefaultDescriptor;
         PopoverContent = RizzyUI.PopoverContent.DefaultDescriptor;
+        PopoverHeader = RizzyUI.PopoverHeader.DefaultDescriptor;
+        PopoverTitle = RizzyUI.PopoverTitle.DefaultDescriptor;
+        PopoverDescription = RizzyUI.PopoverDescription.DefaultDescriptor;
 
         // RzTooltip Family
         RzTooltip = RizzyUI.RzTooltip.DefaultDescriptor;
@@ -366,7 +389,6 @@ public partial class RzTheme
         SidebarRail = RizzyUI.SidebarRail.DefaultDescriptor;
         SidebarSeparator = RizzyUI.SidebarSeparator.DefaultDescriptor;
         SidebarTrigger = RizzyUI.SidebarTrigger.DefaultDescriptor;
-        SidebarInput = RizzyUI.SidebarInput.DefaultDescriptor;
         SidebarGroupAction = RizzyUI.SidebarGroupAction.DefaultDescriptor;
         SidebarMenuSkeleton = RizzyUI.SidebarMenuSkeleton.DefaultDescriptor;
         SidebarMenuSubItem = RizzyUI.SidebarMenuSubItem.DefaultDescriptor;
@@ -521,6 +543,9 @@ public partial class RzTheme
         QuestionnaireNext = RizzyUI.QuestionnaireNext.DefaultDescriptor;
         QuestionnaireSubmit = RizzyUI.QuestionnaireSubmit.DefaultDescriptor;
 
+        // RzThemeScope Family
+        RzThemeScope = RizzyUI.RzThemeScope.DefaultDescriptor;
+
         // Typography Family
         RzAnimatedGradientText = RizzyUI.RzAnimatedGradientText.DefaultDescriptor;
         RzHeading = RizzyUI.RzHeading.DefaultDescriptor;
@@ -550,6 +575,7 @@ public partial class RzTheme
         FontSans = source.FontSans;
         FontSerif = source.FontSerif;
         FontMono = source.FontMono;
+        FontHeading = source.FontHeading;
         Spacing = source.Spacing;
         Defaults = source.Defaults.Copy();
         Light = source.Light?.Copy()!;
@@ -562,6 +588,8 @@ public partial class RzTheme
         {
             property.SetValue(this, property.GetValue(source));
         }
+
+        CopyDerivedStyles(source);
     }
 
     /// <summary>
@@ -594,7 +622,8 @@ public partial class RzTheme
     private static readonly PropertyInfo[] StyleProviderProperties = typeof(RzTheme)
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)
         .Where(property => property is { CanRead: true, CanWrite: true, PropertyType.IsGenericType: true }
-                           && property.PropertyType.GetGenericTypeDefinition() == typeof(TvDescriptor<,>))
+                           && property.PropertyType.GetGenericTypeDefinition() == typeof(TvDescriptor<,>)
+                           && !IsDerivedStyle(property))
         .ToArray();
 
     /// <summary>
@@ -646,6 +675,14 @@ public partial class RzTheme
     ///     <see cref="RzThemeVariant.FontMono" />. Leave it <see langword="null" /> to use the variants' values.
     /// </summary>
     public string? FontMono { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the font family for headings: card, dialog and alert titles and other elements shadcn/ui sets in
+    ///     its heading font (the <c>font-heading</c> utility). It maps to <c>--font-heading</c> and applies in light and
+    ///     dark mode. Leave it <see langword="null" /> for headings in the sans font. The font itself must be loaded by
+    ///     the page.
+    /// </summary>
+    public string? FontHeading { get; set; }
 
     /// <summary>
     ///     Gets or sets Tailwind's spacing unit (<c>--spacing</c>, <c>0.25rem</c> by default). Every padding, margin,

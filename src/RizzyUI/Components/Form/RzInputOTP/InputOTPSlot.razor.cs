@@ -9,19 +9,6 @@ namespace RizzyUI;
 public partial class InputOTPSlot : RzComponent<InputOTPSlot.Slots>
 {
     /// <summary>
-    /// Defines default styling for <see cref="InputOTPSlot"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "aria-invalid:border-destructive dark:bg-input/30 border-input relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[focused=true]:data-[active=true]:border-ring data-[focused=true]:data-[active=true]:ring-ring/50 data-[focused=true]:data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[focused=true]:data-[active=true]:aria-invalid:ring-destructive/40 data-[focused=true]:data-[active=true]:aria-invalid:border-destructive data-[focused=true]:data-[active=true]:z-10 data-[focused=true]:data-[active=true]:ring-[3px] data-[focused=true]:data-[selected=true]:border-ring data-[focused=true]:data-[selected=true]:ring-ring/50 data-[focused=true]:data-[selected=true]:z-10 data-[focused=true]:data-[selected=true]:ring-[3px]",
-        slots: new()
-        {
-            [s => s.Character] = "text-foreground",
-            [s => s.CaretWrapper] = "pointer-events-none absolute inset-0 flex items-center justify-center",
-            [s => s.Caret] = "animate-caret-blink bg-foreground h-4 w-px duration-1000"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the zero-based slot index.
     /// </summary>
     [Parameter, EditorRequired]
@@ -32,6 +19,9 @@ public partial class InputOTPSlot : RzComponent<InputOTPSlot.Slots>
 
     /// <inheritdoc/>
     protected override TvDescriptor<RzComponent<Slots>, Slots> GetDescriptor() => Theme.InputOTPSlot;
+
+    // The caret starts hidden; rzInputOTP shows it on the active slot.
+    private string CaretWrapperClass => string.Join(' ', SlotClasses.GetCaretWrapper(), "hidden");
 
     private string GetSlotClasses() => string.IsNullOrWhiteSpace(Class) ? (SlotClasses.GetBase() ?? string.Empty) : $"{SlotClasses.GetBase()} {Class}";
 

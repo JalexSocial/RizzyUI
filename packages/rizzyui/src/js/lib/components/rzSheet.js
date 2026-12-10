@@ -15,6 +15,9 @@ export default function rzSheet() {
         // dialog: the panel is teleported to <body>, outside the dialog's trap.
         nestedTrapActive: false,
         _returnFocus: null,
+        _onOpenEvent: null,
+        _onCloseEvent: null,
+        _eventNames: null,
 
         init() {
             this.open = this.$el.dataset.defaultOpen === 'true';

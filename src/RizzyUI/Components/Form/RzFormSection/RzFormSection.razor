@@ -6,7 +6,7 @@
 	<div class="@SlotClasses.GetDescriptionContainer()">
 		@if (!string.IsNullOrEmpty(Title))
 		{
-			<h2 class="@SlotClasses.GetTitle()">@Title</h2>
+			<h2 class="@SlotClasses.GetTitle()" data-variant="legend">@Title</h2>
 		}
 		@if (Description != null)
 		{
