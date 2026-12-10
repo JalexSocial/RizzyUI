@@ -926,7 +926,9 @@
         "extra": "pointer-events-none invisible group-has-[input:checked]:visible"
       },
       "CustomContentWrapper": {
-        "keys": [],
+        "keys": [
+          "cn-radio-group-indicator"
+        ],
         "extra": "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100"
       }
     },
@@ -6917,7 +6919,8 @@
       },
       "Dropdown": {
         "keys": [
-          "hook:cn-combobox-content"
+          "hook:cn-combobox-content",
+          "hook:cn-combobox-content-logical"
         ],
         "extra": "absolute top-[calc(100%+4px)] left-0 z-50 w-full"
       },
@@ -6930,6 +6933,46 @@
       "Option": {
         "keys": [
           "cn-combobox-item"
+        ],
+        "extra": ""
+      },
+      "ItemIndicator": {
+        "keys": [
+          "cn-combobox-item-indicator"
+        ],
+        "extra": "invisible in-[.selected]:visible"
+      },
+      "Label": {
+        "keys": [
+          "cn-combobox-label"
+        ],
+        "extra": ""
+      },
+      "Separator": {
+        "keys": [
+          "cn-combobox-separator"
+        ],
+        "extra": "in-[.optgroup:first-child]:hidden"
+      },
+      "Empty": null,
+      "ChipRemove": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-xs",
+          "cn-combobox-chip-remove"
+        ],
+        "extra": ""
+      },
+      "Trigger": {
+        "keys": [
+          "cn-combobox-trigger"
+        ],
+        "extra": "pointer-events-none absolute top-1/2 right-3 z-2 flex -translate-y-1/2 items-center"
+      },
+      "TriggerIcon": {
+        "keys": [
+          "cn-combobox-trigger-icon"
         ],
         "extra": ""
       }
@@ -6969,11 +7012,23 @@
         "keys": [
           "cn-select-content"
         ],
-        "extra": "transition-none"
+        "extra": "transition-none scroll-py-6"
       },
       "Viewport": {
         "keys": [],
         "extra": "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
+      },
+      "ScrollUpButton": {
+        "keys": [
+          "cn-select-scroll-up-button"
+        ],
+        "extra": "sticky top-0"
+      },
+      "ScrollDownButton": {
+        "keys": [
+          "cn-select-scroll-down-button"
+        ],
+        "extra": "sticky bottom-0"
       }
     },
     "variants": []

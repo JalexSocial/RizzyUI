@@ -12,20 +12,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzChart : RzComponent<RzChart.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzChart component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "h-full w-full",
-        slots: new()
-        {
-            // SF-061: the chart fills a parent with a height; without one, height:100% is auto and
-            // the 2:1 aspect ratio (Chart.js's default) applies instead.
-            [s => s.Container] = "relative aspect-[2/1] h-full w-full",
-            [s => s.Canvas] = "h-full w-full"
-        }
-    );
-
     private string _assets = "[]";
     private string _serializedConfig = "{}";
 
@@ -116,5 +102,41 @@ public partial class RzChart : RzComponent<RzChart.Slots>
         /// </summary>
         [Slot("chart-canvas")]
         public string? Canvas { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for the tooltip shown over a hovered point, which replaces Chart.js's canvas tooltip.
+        /// </summary>
+        [Slot("chart-tooltip")]
+        public string? Tooltip { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for the tooltip's heading, such as the hovered category.
+        /// </summary>
+        [Slot("chart-tooltip-label")]
+        public string? TooltipLabel { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for a row of the tooltip, one per hovered series.
+        /// </summary>
+        [Slot("chart-tooltip-item")]
+        public string? TooltipItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for a row's swatch in the series' color.
+        /// </summary>
+        [Slot("chart-tooltip-indicator")]
+        public string? TooltipIndicator { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for a row's series name.
+        /// </summary>
+        [Slot("chart-tooltip-item-label")]
+        public string? TooltipItemLabel { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for a row's value.
+        /// </summary>
+        [Slot("chart-tooltip-item-value")]
+        public string? TooltipItemValue { get; set; }
     }
 }

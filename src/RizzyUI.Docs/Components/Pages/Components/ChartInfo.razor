@@ -99,6 +99,17 @@
                     so a chart follows dark mode without being re-rendered. A chart removed from the page, for example by
                     an htmx swap, destroys its Chart.js instance.
                 </RzParagraph>
+                <RzParagraph>
+                    Hovering a point shows the theme's tooltip, shadcn/ui's chart tooltip for the style, in place of the one
+                    Chart.js draws on the canvas: the hovered label, then a row per series with its color, name and value.
+                    Its slots are <code>Tooltip</code>, <code>TooltipLabel</code>, <code>TooltipItem</code>,
+                    <code>TooltipIndicator</code>, <code>TooltipItemLabel</code> and <code>TooltipItemValue</code>. A
+                    <code>label</code> callback sets a row's whole text. The tooltip repeats what the pointer is over, so it
+                    is hidden from assistive technology; describe the chart with <code>AriaLabel</code>. To keep Chart.js's
+                    canvas tooltip, for example to style it with its color and font options, set
+                    <code>.Tooltip(t =&gt; t.Enabled(true))</code>; <code>Enabled(false)</code> or an <code>External</code>
+                    handler also leave the tooltip to Chart.js.
+                </RzParagraph>
             </section>
         </MainContent>
     </RzArticle>

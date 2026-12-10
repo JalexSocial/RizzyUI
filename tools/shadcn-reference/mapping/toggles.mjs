@@ -62,7 +62,11 @@ export const radio = [
         description: 'the radio item\'s circle',
         slotSpecs: {
             Dot: { literal: 'cn-radio-group-indicator-icon', add: 'pointer-events-none invisible group-has-[input:checked]:visible' },
-            CustomContentWrapper: { structure: 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100' },
+            // Custom indicator content sits where shadcn's indicator does, centered in the circle.
+            CustomContentWrapper: [
+                { literal: 'cn-radio-group-indicator' },
+                { structure: 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-has-[input:checked]:opacity-100' },
+            ],
         },
     }),
 ];

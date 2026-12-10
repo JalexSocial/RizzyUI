@@ -133,9 +133,20 @@ export const combobox = [
             Select: { structure: 'w-full' },
             Control: [{ literal: 'cn-combobox-chips' }, { classes: 'relative w-full cursor-text in-[.single]:pr-8 in-[.multi]:has-[.item]:px-1.5' }],
             Chip: { literal: 'cn-combobox-chip' },
-            Dropdown: ['cn-combobox-content', { classes: 'absolute top-[calc(100%+4px)] left-0 z-50 w-full' }],
+            Dropdown: ['cn-combobox-content', 'cn-combobox-content-logical', { classes: 'absolute top-[calc(100%+4px)] left-0 z-50 w-full' }],
             List: ['cn-combobox-list', { classes: 'max-h-72 overflow-y-auto overscroll-contain' }],
             Option: { literal: 'cn-combobox-item' },
+            // Tom Select marks the selected option .selected; the check shows on it.
+            ItemIndicator: [{ literal: 'cn-combobox-item-indicator' }, { classes: 'invisible in-[.selected]:visible' }],
+            Label: { literal: 'cn-combobox-label' },
+            // rzCombobox puts a separator at the top of each group; the first group has nothing above it.
+            Separator: [{ literal: 'cn-combobox-separator' }, { structure: 'in-[.optgroup:first-child]:hidden' }],
+            // Tom Select renders the message only when nothing matches, so it shows instead of waiting for data-empty.
+            Empty: { from: 'cn-combobox-empty', drop: ['hidden', 'group-data-empty'], add: 'flex' },
+            ChipRemove: [{ literal: 'cn-button' }, { literal: 'cn-button-variant-ghost' }, { literal: 'cn-button-size-icon-xs' }, { literal: 'cn-combobox-chip-remove' }],
+            // A single combobox's chevron, where shadcn's input group puts its trigger button.
+            Trigger: [{ literal: 'cn-combobox-trigger' }, { structure: 'pointer-events-none absolute top-1/2 right-3 z-2 flex -translate-y-1/2 items-center' }],
+            TriggerIcon: { literal: 'cn-combobox-trigger-icon' },
         },
     }),
 ];

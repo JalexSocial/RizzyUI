@@ -94,6 +94,9 @@
                 <RzParagraph>
                     Separate groups with <code>SelectSeparator</code>. A long list scrolls inside the space below (or above)
                     the trigger, and the highlighted item scrolls into view as the keyboard moves. A disabled item is skipped.
+                    While the list can scroll further up or down, a chevron shows at that end, and resting the pointer on it
+                    scrolls the list, as in shadcn/ui. The chevrons are for the pointer only and hidden from assistive
+                    technology: the keyboard scrolls the list by moving the highlight.
                 </RzParagraph>
 
                 <RzBrowser Layout="typeof(PreviewLayout)">
@@ -290,7 +293,8 @@
                     <code>data-placeholder</code> while the placeholder shows and <code>data-state</code> while open, and the list
                     <code>data-side</code> for the side it opened on. <code>SelectItem</code>'s slots are <code>Base</code>,
                     <code>Indicator</code>, <code>IndicatorIcon</code> and <code>Text</code>; <code>SelectTrigger</code>'s are
-                    <code>Base</code> and <code>Icon</code>; <code>SelectContent</code>'s are <code>Base</code> and <code>Viewport</code>.
+                    <code>Base</code> and <code>Icon</code>; <code>SelectContent</code>'s are <code>Base</code>, <code>Viewport</code>,
+                    <code>ScrollUpButton</code> and <code>ScrollDownButton</code>.
                 </RzParagraph>
             </section>
 
@@ -377,6 +381,7 @@
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">open</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the list is open.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">value</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The selected value, or an empty string.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">label</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text the trigger shows.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">canScrollUp</code>, <code class="font-mono font-medium text-sky-700 dark:text-sky-400">canScrollDown</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the open list can scroll further up or down; the scroll buttons show while they are true.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">show()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the selected item.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">hide()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the list.</td></tr>
                             <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">toggle()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens or closes the list.</td></tr>

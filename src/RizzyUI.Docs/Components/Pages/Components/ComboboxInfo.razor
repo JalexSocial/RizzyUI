@@ -442,9 +442,13 @@ private ComboboxOptions _clearButtonOptions = new()
                     Tom Select renders the control, the dropdown and its options, and RzCombobox gives each of them the classes of a
                     slot in the theme's <code>RzCombobox</code> descriptor, so every style draws shadcn/ui's combobox in its own way.
                     The slots are <code>Control</code> (<code>.ts-control</code>), <code>Chip</code> (a selected item in a multiple
-                    combobox), <code>Dropdown</code> (<code>.ts-dropdown</code>), <code>List</code> (<code>.ts-dropdown-content</code>)
-                    and <code>Option</code>. The option under the keyboard or pointer carries <code>data-highlighted</code>, and a
-                    single combobox marks its selected option with a check.
+                    combobox) and <code>ChipRemove</code> (its remove button, with the <code>remove_button</code> plugin),
+                    <code>Dropdown</code> (<code>.ts-dropdown</code>), <code>List</code> (<code>.ts-dropdown-content</code>),
+                    <code>Option</code> and <code>ItemIndicator</code> (the check a selected option shows, when there is no
+                    <code>OptionTemplate</code>), <code>Label</code> and <code>Separator</code> (a group's heading and the line
+                    above it), <code>Empty</code> (the message when nothing matches the search, localized as
+                    <code>RzCombobox.NoResults</code>), and <code>Trigger</code> and <code>TriggerIcon</code> (a single
+                    combobox's chevron). The option under the keyboard or pointer carries <code>data-highlighted</code>.
                 </RzParagraph>
                 <RzParagraph>
                     The combobox shows its invalid state when its <code>&lt;select&gt;</code> has <code>aria-invalid="true"</code>.

@@ -52,6 +52,24 @@ public class RzThemeDerivedStylesTests : BunitAlbaContext, IClassFixture<WebAppF
     }
 
     [Fact]
+    public void SidebarInput_FollowsTheThemesSidebarInputAdditions()
+    {
+        var additions = new TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots>(@base: "bg-muted h-7");
+        var theme = new ArcticTheme().With(t =>
+        {
+            t.RzInput = SquareInput;
+            t.SidebarInputAdditions = additions;
+        });
+
+        var result = BaseClasses(theme.SidebarInput);
+
+        Assert.Same(SquareInput, ((ITvDescriptor)theme.SidebarInput).Extends);
+        Assert.Contains("rounded-none", result);
+        Assert.Contains("bg-muted", result);
+        Assert.Equal("h-7", result.Last(c => c.StartsWith("h-")));
+    }
+
+    [Fact]
     public void ASetDefinition_StopsFollowing()
     {
         var own = new TvDescriptor<RzComponent<RzInputText.Slots>, RzInputText.Slots>(@base: "h-12");

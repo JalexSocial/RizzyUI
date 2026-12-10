@@ -51,5 +51,17 @@ public partial class SelectContent : RzComponent<SelectContent.Slots>
         /// </summary>
         [Slot("select-viewport")]
         public string? Viewport { get; set; }
+
+        /// <summary>
+        /// The button at the top of a list that scrolls, which scrolls it up while the pointer is over it.
+        /// </summary>
+        [Slot("select-scroll-up-button")]
+        public string? ScrollUpButton { get; set; }
+
+        /// <summary>
+        /// The button at the bottom of a list that scrolls, which scrolls it down while the pointer is over it.
+        /// </summary>
+        [Slot("select-scroll-down-button")]
+        public string? ScrollDownButton { get; set; }
     }
 }

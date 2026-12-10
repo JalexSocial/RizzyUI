@@ -10,9 +10,10 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzTheme
 {
-    private readonly DerivedStyle<RizzyUI.RzInputText.Slots> _rzInputText = new(RizzyUI.RzInputText.FromInput);
-    private readonly DerivedStyle<RzInputNumberSlots> _rzInputNumber = new(RzInputNumberStyles.FromInput);
-    private readonly DerivedStyle<RizzyUI.SidebarInput.Slots> _sidebarInput = new(RizzyUI.SidebarInput.FromInput);
+    private readonly DerivedStyle<RizzyUI.RzInputText.Slots> _rzInputText = new((input, _) => RizzyUI.RzInputText.FromInput(input));
+    private readonly DerivedStyle<RzInputNumberSlots> _rzInputNumber = new((input, _) => RzInputNumberStyles.FromInput(input));
+    private readonly DerivedStyle<RizzyUI.SidebarInput.Slots> _sidebarInput = new((input, additions) =>
+        RizzyUI.SidebarInput.FromInput(input, (TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots>?)additions));
 
     /// <summary>
     /// Gets or sets the style definitions for the <see cref="RizzyUI.RzInputText"/> component. Until set, it is
@@ -38,12 +39,12 @@ public partial class RzTheme
 
     /// <summary>
     /// Gets or sets the styling descriptor for the <see cref="RizzyUI.SidebarInput"/> component. Until set, it is
-    /// <see cref="RzInput"/> with the sidebar's own classes, so it changes with <see cref="RzInput"/>.
+    /// <see cref="RzInput"/> with <see cref="SidebarInputAdditions"/>, so it changes with either.
     /// </summary>
     [DerivedStyle]
     public virtual TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots> SidebarInput
     {
-        get => _sidebarInput.Get(RzInput);
+        get => _sidebarInput.Get(RzInput, SidebarInputAdditions);
         set => _sidebarInput.Explicit = value;
     }
 
@@ -61,17 +62,17 @@ public partial class RzTheme
 
     private static bool IsDerivedStyle(PropertyInfo property) => property.IsDefined(typeof(DerivedStyleAttribute));
 
-    private sealed class DerivedStyle<TSlots>(Func<ITvDescriptor, TvDescriptor<RzComponent<TSlots>, TSlots>> derive)
+    private sealed class DerivedStyle<TSlots>(Func<ITvDescriptor, ITvDescriptor?, TvDescriptor<RzComponent<TSlots>, TSlots>> derive)
         where TSlots : class, ISlots, new()
     {
         // One reference, so a reader never sees a value paired with another parent.
-        private sealed record Cache(ITvDescriptor Parent, TvDescriptor<RzComponent<TSlots>, TSlots> Value);
+        private sealed record Cache(ITvDescriptor Parent, ITvDescriptor? Layer, TvDescriptor<RzComponent<TSlots>, TSlots> Value);
 
         private Cache? _cache;
 
         public TvDescriptor<RzComponent<TSlots>, TSlots>? Explicit { get; set; }
 
-        public TvDescriptor<RzComponent<TSlots>, TSlots> Get(ITvDescriptor parent)
+        public TvDescriptor<RzComponent<TSlots>, TSlots> Get(ITvDescriptor parent, ITvDescriptor? layer = null)
         {
             if (Explicit is not null)
             {
@@ -79,9 +80,9 @@ public partial class RzTheme
             }
 
             var cache = _cache;
-            if (cache is null || !ReferenceEquals(cache.Parent, parent))
+            if (cache is null || !ReferenceEquals(cache.Parent, parent) || !ReferenceEquals(cache.Layer, layer))
             {
-                cache = new Cache(parent, derive(parent));
+                cache = new Cache(parent, layer, derive(parent, layer));
                 _cache = cache;
             }
 

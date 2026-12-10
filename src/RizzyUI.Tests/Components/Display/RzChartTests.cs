@@ -38,6 +38,23 @@ public class RzChartTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     }
 
     [Fact]
+    public void TheThemedTooltipIsHiddenUntilAPointIsHovered()
+    {
+        var cut = Render<RzChart>(p => p.Add(x => x.Configure, c => c
+            .Data(d => d.Labels("A").Datasets(ds => ds.Bar().Data(1)))));
+
+        var tooltip = cut.Find("[data-slot='chart-tooltip']");
+        Assert.True(tooltip.HasAttribute("hidden"));
+        // The canvas already has an accessible name; the tooltip repeats the hovered values visually.
+        Assert.Equal("true", tooltip.GetAttribute("aria-hidden"));
+        Assert.Equal("tooltip", tooltip.GetAttribute("x-ref"));
+        Assert.Contains("min-w-32", tooltip.ClassList);
+        Assert.Contains("bg-background", tooltip.ClassList);
+        Assert.Contains("rounded-[2px]", tooltip.GetAttribute("data-indicator-class"));
+        Assert.Contains("tabular-nums", tooltip.GetAttribute("data-item-value-class"));
+    }
+
+    [Fact]
     public void TheChartFillsItsParentOrKeepsATwoToOneRatio()
     {
         // Summit SF-061: no fixed min-height that overflows a shorter parent.

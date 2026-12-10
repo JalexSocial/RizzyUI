@@ -29,6 +29,23 @@ const peerCheckbox = {
 
 export default [
     // Dark mode toggle <- shadcn's outline icon button.
+    // Chart <- shadcn chart. Chart.js draws on a canvas; rzChart replaces its canvas tooltip with the Tooltip slots,
+    // shadcn's ChartTooltipContent: the hook for the box, its own classes for the rows.
+    simple('Display/RzChart', 'RzChart', { structure: 'h-full w-full' }, derived({
+        description: 'the chart',
+        slotSpecs: {
+            // The chart fills a parent with a height; without one, height:100% is auto and the 2:1 aspect ratio
+            // (Chart.js's default) applies instead.
+            Container: { structure: 'relative aspect-[2/1] h-full w-full' },
+            Canvas: { structure: 'h-full w-full' },
+            Tooltip: [{ literal: 'cn-chart-tooltip' }, { structure: 'pointer-events-none absolute top-0 left-0 z-10 transition-[opacity,transform] duration-100' }],
+            TooltipLabel: { structure: 'font-medium' },
+            TooltipItem: { structure: 'flex w-full items-center gap-2' },
+            TooltipIndicator: { structure: 'size-2.5 shrink-0 rounded-[2px]' },
+            TooltipItemLabel: { structure: 'text-muted-foreground' },
+            TooltipItemValue: { structure: 'text-foreground ml-auto font-mono font-medium tabular-nums' },
+        },
+    })),
     simple('Theme/RzDarkMode', 'RzDarkModeToggle', button('outline', 'icon'), derived({
         description: 'the dark mode toggle',
         slotSpecs: { Icon: { structure: 'size-5 transition-transform duration-300 ease-out' } },
@@ -341,4 +358,21 @@ export default [
             ExpandIcon: { structure: 'h-5 w-5 rotate-0 transition' },
         },
     })),
+
+    // Sidebar input <- shadcn sidebar-input, which adds its classes to the input's. RzTheme.SidebarInput extends the
+    // theme's RzInput with these (SidebarInputAdditions), so it follows both the input and the style.
+    {
+        property: 'SidebarInputAdditions',
+        type: 'SidebarInput',
+        memberPrefix: 'Additions',
+        structureRef: 'SidebarInput.AdditionsStructureDescriptor',
+        defaultRef: 'SidebarInput.AdditionsDefaultDescriptor',
+        description: 'the classes the sidebar input adds to the input',
+        file: 'src/RizzyUI/Components/Navigation/RzSidebar/SidebarInput.Default.g.cs',
+        declaration: 'public partial class SidebarInput',
+        slots: 'SidebarInput.Slots',
+        owner: 'RzComponent<SidebarInput.Slots>',
+        base: 'cn-sidebar-input',
+        skipParity: true,
+    },
 ];

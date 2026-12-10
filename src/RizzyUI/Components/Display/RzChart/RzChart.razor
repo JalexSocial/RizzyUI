@@ -18,5 +18,15 @@
                 role="img"
                 class="@SlotClasses.GetCanvas()"
                 data-slot="@RzChart.SlotNames.NameOf(SlotTypes.Canvas)"></canvas>
+        <div x-ref="tooltip"
+             class="@SlotClasses.GetTooltip()"
+             data-slot="@RzChart.SlotNames.NameOf(SlotTypes.Tooltip)"
+             data-label-class="@SlotClasses.GetTooltipLabel()"
+             data-item-class="@SlotClasses.GetTooltipItem()"
+             data-indicator-class="@SlotClasses.GetTooltipIndicator()"
+             data-item-label-class="@SlotClasses.GetTooltipItemLabel()"
+             data-item-value-class="@SlotClasses.GetTooltipItemValue()"
+             aria-hidden="true"
+             hidden></div>
     </div>
 </HtmlElement>

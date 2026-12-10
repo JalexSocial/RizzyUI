@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -382,6 +382,10 @@
   <data name="RzCombobox.DefaultPlaceholder" xml:space="preserve">
   <value>Select option</value>
     <comment>Default ARIA placeholder for RzCombobox</comment>
+</data>
+  <data name="RzCombobox.NoResults" xml:space="preserve">
+  <value>No results found.</value>
+    <comment>Shown in RzCombobox's dropdown when no option matches the search</comment>
 </data>
   <data name="RzCalendar.DefaultAriaLabel" xml:space="preserve">
     <value>Calendar</value>

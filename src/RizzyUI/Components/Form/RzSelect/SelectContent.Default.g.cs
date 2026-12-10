@@ -14,10 +14,12 @@ public partial class SelectContent
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<SelectContent.Slots>, SelectContent.Slots> StructureDescriptor = new(
-        @base: "relative z-50 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none transition-none",
+        @base: "relative z-50 max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none transition-none scroll-py-6",
         slots: new()
         {
-            [s => s.Viewport] = "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
+            [s => s.Viewport] = "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",
+            [s => s.ScrollUpButton] = "sticky top-0",
+            [s => s.ScrollDownButton] = "sticky bottom-0"
         });
 
     /// <summary>
@@ -26,5 +28,10 @@ public partial class SelectContent
     /// </summary>
     public static readonly TvDescriptor<RzComponent<SelectContent.Slots>, SelectContent.Slots> DefaultDescriptor = new(
         extends: StructureDescriptor,
-        @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100");
+        @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100",
+        slots: new()
+        {
+            [s => s.ScrollUpButton] = "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4",
+            [s => s.ScrollDownButton] = "bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4"
+        });
 }

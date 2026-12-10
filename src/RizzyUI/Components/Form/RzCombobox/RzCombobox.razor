@@ -1,10 +1,11 @@
-
+﻿
 @namespace RizzyUI
 @typeparam TItem
 @typeparam TValue
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Mvc.Rendering
 @using RizzyUI.Extensions
+@using Blazicons
 @inherits InputBase<TValue, RzComboboxSlots>
 
 <HtmlElement Element="@EffectiveElement" data-slot="@RzComboboxSlotNames.NameOf(RzComboboxSlotTypes.Base)" @attributes="@AdditionalAttributes"
@@ -21,6 +22,12 @@
          data-list-class="@SlotClasses.GetList()"
          data-option-class="@SlotClasses.GetOption()"
          data-item-class="@(Multiple ? SlotClasses.GetChip() : null)"
+         data-indicator-class="@SlotClasses.GetItemIndicator()"
+         data-label-class="@SlotClasses.GetLabel()"
+         data-separator-class="@SlotClasses.GetSeparator()"
+         data-empty-class="@SlotClasses.GetEmpty()"
+         data-empty-text="@Localizer["RzCombobox.NoResults"]"
+         data-remove-class="@(Multiple ? SlotClasses.GetChipRemove() : null)"
          data-assets="@_assets"
          data-nonce="@Nonce">
 
@@ -89,6 +96,13 @@
              }
         </select>
     </div>
+
+    @if (!Multiple)
+    {
+        <span class="@SlotClasses.GetTrigger()" data-slot="@RzComboboxSlotNames.NameOf(RzComboboxSlotTypes.Trigger)" aria-hidden="true">
+            <Blazicon Svg="Lucide.ChevronDown" class="@SlotClasses.GetTriggerIcon()" data-slot="@RzComboboxSlotNames.NameOf(RzComboboxSlotTypes.TriggerIcon)" />
+        </span>
+    }
 </HtmlElement>
 
 @code {

@@ -102,8 +102,23 @@ public class RzComboboxTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Contains("bg-popover", root.GetAttribute("data-dropdown-class"));
         Assert.Contains("p-1", root.GetAttribute("data-list-class"));
         Assert.Contains("data-highlighted:bg-accent", root.GetAttribute("data-option-class"));
-        // Only a multiple combobox shows its items as chips.
+        // Only a multiple combobox shows its items as chips, with remove buttons.
         Assert.Equal(multiple, root.HasAttribute("data-item-class"));
+        Assert.Equal(multiple, root.HasAttribute("data-remove-class"));
+        Assert.Contains("text-muted-foreground", root.GetAttribute("data-label-class"));
+        Assert.Contains("bg-border", root.GetAttribute("data-separator-class"));
+        Assert.Contains("in-[.selected]:visible", root.GetAttribute("data-indicator-class"));
+        Assert.Contains("justify-center", root.GetAttribute("data-empty-class"));
+        Assert.DoesNotContain("hidden", root.GetAttribute("data-empty-class")!.Split(' '));
+        Assert.Equal("No results found.", root.GetAttribute("data-empty-text"));
+        // A single combobox shows a chevron, hidden from assistive technology like Tom Select's own caret was.
+        var trigger = cut.FindAll("[data-slot='combobox-trigger']");
+        Assert.Equal(multiple ? 0 : 1, trigger.Count);
+        if (!multiple)
+        {
+            Assert.Equal("true", trigger[0].GetAttribute("aria-hidden"));
+            Assert.NotNull(trigger[0].QuerySelector("svg"));
+        }
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 @namespace RizzyUI
+@using Blazicons
 @inherits RzComponent<SelectContent.Slots>
 
 <template x-teleport="body">
@@ -17,9 +18,20 @@
          x-cloak
          x-bind:style="contentStyle"
          x-on:mousedown="keepTriggerFocus"
+         x-on:scroll="updateScrollButtons"
          data-select-content="">
+        <div class="@SlotClasses.GetScrollUpButton()" data-slot="@SelectContent.SlotNames.NameOf(SlotTypes.ScrollUpButton)"
+             aria-hidden="true" x-show="canScrollUp" x-cloak
+             x-on:pointerenter="startScrollUp" x-on:pointerleave="stopScrolling">
+            <Blazicon Svg="Lucide.ChevronUp" />
+        </div>
         <div class="@SlotClasses.GetViewport()" data-slot="@SelectContent.SlotNames.NameOf(SlotTypes.Viewport)" data-position="popper" role="presentation">
             @ChildContent
+        </div>
+        <div class="@SlotClasses.GetScrollDownButton()" data-slot="@SelectContent.SlotNames.NameOf(SlotTypes.ScrollDownButton)"
+             aria-hidden="true" x-show="canScrollDown" x-cloak
+             x-on:pointerenter="startScrollDown" x-on:pointerleave="stopScrolling">
+            <Blazicon Svg="Lucide.ChevronDown" />
         </div>
     </div>
 </template>

@@ -185,3 +185,32 @@ test('a group without a label drops its dangling aria-labelledby', async () => {
     assert.equal(document.getElementById(`${s.id}-g2`).hasAttribute('aria-labelledby'), false);
     s.destroy();
 });
+
+test('the scroll buttons show at the ends a long list can scroll to, and hovering one scrolls it', async () => {
+    const s = await start();
+    key(s.trigger, 'ArrowDown');
+    await wait(20);
+    // happy-dom has no layout: give the list a height it overflows.
+    Object.defineProperty(s.content, 'scrollHeight', { configurable: true, value: 300 });
+    Object.defineProperty(s.content, 'clientHeight', { configurable: true, value: 100 });
+    s.content.scrollTop = 0;
+    s.data.updateScrollButtons();
+    assert.equal(s.data.canScrollUp, false);
+    assert.equal(s.data.canScrollDown, true);
+
+    s.data.startScrollDown();
+    await wait(130);
+    s.data.stopScrolling();
+    assert.ok(s.content.scrollTop > 0);
+    assert.equal(s.data.canScrollUp, true);
+
+    s.content.scrollTop = 200;
+    s.data.updateScrollButtons();
+    assert.equal(s.data.canScrollDown, false);
+
+    key(s.trigger, 'Escape');
+    await wait(10);
+    assert.equal(s.data.canScrollUp, false);
+    assert.equal(s.data.canScrollDown, false);
+    s.destroy();
+});
