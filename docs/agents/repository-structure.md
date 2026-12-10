@@ -60,6 +60,15 @@ Contains MSBuild tasks used for build-time operations, such as computing source 
 * **`tests/accessibility/`**: static-fixture widget contracts and axe; **`tests/consumer-smoke/`**,
   **`tests/template/`**: package and template checks.
 
+### `tools/shadcn-reference/` (shadcn/ui styles)
+
+* `generate.mjs`: rebuilds `src/RizzyUI.Tests/Parity/shadcn-reference.json` from a shadcn/ui checkout.
+* `mapping/*.mjs` (joined in `mapping/index.mjs`, helpers in `mapping/helpers.mjs`): which descriptor and
+  slot takes which shadcn class string or hook.
+* `generate-styles.mjs`: writes each mapped component's `.Default.g.cs` partial, the theme styles in
+  `src/RizzyUI/Styles/<Style>/RzStyles.<Style>.g.cs`, the parity manifest and the coverage files. See
+  `docs/agents/styling.md` §8.
+
 ### `eng/`
 
 * `generate-directive-rules.py`: regenerates `src/RizzyUI/Utility/RzDirectiveRules.g.cs`.

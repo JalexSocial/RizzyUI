@@ -101,8 +101,10 @@ These apply to every change. Each links to the delegate that explains it.
     `src/RizzyUI.Docs/Components/ComponentList.razor`; every modified component's page is updated in the
     same change. → `docs/agents/documentation.md`
 12. **Generated files are generated.** Do not edit `packages/rizzyui/dist`, `src/RizzyUI/wwwroot/js`,
-    `src/RizzyUI/wwwroot/css` or `src/RizzyUI/Utility/RzDirectiveRules.g.cs` by hand. Run
-    `npm run build` in `packages/rizzyui` and `python eng/generate-directive-rules.py`, and commit their
+    `src/RizzyUI/wwwroot/css`, `src/RizzyUI/Utility/RzDirectiveRules.g.cs`, the shadcn-generated
+    `*.Default.g.cs` partials and `src/RizzyUI/Styles/**/*.g.cs` by hand. Run `npm run build` in
+    `packages/rizzyui`, `python eng/generate-directive-rules.py` and
+    `node tools/shadcn-reference/generate-styles.mjs` (`docs/agents/styling.md` §8), and commit their
     output; CI fails when it drifts. JavaScript sources under `packages/rizzyui/src` MUST use LF line
     endings (the bundles' source maps embed them).
 
