@@ -115,6 +115,12 @@ public static partial class RzStyles
         theme.FieldSeparator = FieldSeparator.DefaultDescriptor;
         theme.FieldGroup = RzFieldGroup.DefaultDescriptor;
         theme.RzFieldSet = RzFieldSet.DefaultDescriptor;
+        theme.RzToggle = RzToggle.DefaultDescriptor;
+        theme.RzToggleGroup = RzToggleGroup.DefaultDescriptor;
+        theme.ToggleGroupItem = ToggleGroupItem.DefaultDescriptor;
+        theme.RzButtonGroup = RzButtonGroup.DefaultDescriptor;
+        theme.ButtonGroupSeparator = ButtonGroupSeparator.DefaultDescriptor;
+        theme.ButtonGroupText = ButtonGroupText.DefaultDescriptor;
 
         VegaExtras(theme);
     }

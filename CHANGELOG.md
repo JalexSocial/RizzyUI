@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Toggle, toggle group and button group** generated from shadcn/ui in every style. A pressed toggle is `bg-muted` (was `bg-accent`), joined toggle-group items use `px-2`, and button-group items keep their own shadow.
 - **Field family** (`Field`, `FieldLabel`, `FieldContent`, `FieldDescription`, `FieldError`, `FieldLegend`, `FieldTitle`, `FieldSeparator`, `RzFieldGroup`, `RzFieldSet`) generated from shadcn/ui in every style. `FieldLabel` takes shadcn's label classes too, and highlights a checked control inside it; `FieldDescription` no longer adjusts its margins by position.
 - **Radius scale follows shadcn/ui.** `--radius-sm` to `--radius-4xl` are multiples of `--radius` (0.6, 0.8, 1, 1.4, 1.8, 2.2, 2.6), so `rounded-2xl` to `rounded-4xl` follow the theme's radius too. `rounded-sm` and `rounded-md` are slightly rounder than before at small radii.
 

@@ -139,14 +139,14 @@
   },
   "button-group": {
     "hooks": 5,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-button-group",
       "cn-button-group-orientation-horizontal",
       "cn-button-group-orientation-vertical",
       "cn-button-group-separator",
       "cn-button-group-text"
-    ]
+    ],
+    "unmapped": []
   },
   "calendar": {
     "hooks": 4,
@@ -701,23 +701,23 @@
   },
   "toggle": {
     "hooks": 6,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-toggle",
       "cn-toggle-size-default",
       "cn-toggle-size-lg",
       "cn-toggle-size-sm",
       "cn-toggle-variant-default",
       "cn-toggle-variant-outline"
-    ]
+    ],
+    "unmapped": []
   },
   "toggle-group": {
     "hooks": 2,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-toggle-group",
       "cn-toggle-group-item"
-    ]
+    ],
+    "unmapped": []
   },
   "tooltip": {
     "hooks": 2,

@@ -621,6 +621,80 @@ public static partial class RzStyles
             extends: RzFieldSet.StructureDescriptor,
             @base: "gap-6 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3");
 
+        theme.RzToggle = new(
+            extends: RzToggle.StructureDescriptor,
+            @base: "hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive gap-1.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-colors [&_svg:not([class*='size-'])]:size-3.5",
+            variants: new()
+            {
+                [c => ((RzToggle)c).Variant] = new Variant<ToggleVariant, RzToggle.Slots>
+                {
+                    [ToggleVariant.Default] = "bg-transparent",
+                    [ToggleVariant.Outline] = "border-input hover:bg-muted border bg-transparent"
+                },
+                [c => ((RzToggle)c).Size] = new Variant<ToggleSize, RzToggle.Slots>
+                {
+                    [ToggleSize.Default] = "h-10 min-w-10 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+                    [ToggleSize.Small] = "h-9 min-w-9 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                    [ToggleSize.Large] = "h-11 min-w-11 px-8 has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5"
+                }
+            });
+
+        theme.RzToggleGroup = new(
+            extends: RzToggleGroup.StructureDescriptor,
+            @base: "data-[spacing=0]:data-[variant=outline]:rounded-none",
+            variants: new()
+            {
+                [c => ((RzToggleGroup)c).SpacingStep] = new Variant<ToggleGroupSpacing, RzToggleGroup.Slots>
+                {
+                    [ToggleGroupSpacing.S0] = "gap-0",
+                    [ToggleGroupSpacing.S1] = "gap-1",
+                    [ToggleGroupSpacing.S2] = "gap-2",
+                    [ToggleGroupSpacing.S3] = "gap-3",
+                    [ToggleGroupSpacing.S4] = "gap-4",
+                    [ToggleGroupSpacing.S5] = "gap-5",
+                    [ToggleGroupSpacing.S6] = "gap-6",
+                    [ToggleGroupSpacing.S8] = "gap-8"
+                }
+            });
+
+        theme.ToggleGroupItem = new(
+            extends: ToggleGroupItem.StructureDescriptor,
+            @base: "hover:text-foreground aria-pressed:bg-muted focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive gap-1.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-colors [&_svg:not([class*='size-'])]:size-3.5 data-[state=on]:bg-muted data-[state=on]:text-foreground group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-6 group-data-[spacing=0]/toggle-group:shadow-none group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-none group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-none group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-none group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-4 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-4",
+            variants: new()
+            {
+                [c => ((ToggleGroupItem)c).EffectiveVariant] = new Variant<ToggleVariant, ToggleGroupItem.Slots>
+                {
+                    [ToggleVariant.Default] = "bg-transparent",
+                    [ToggleVariant.Outline] = "border-input hover:bg-muted border bg-transparent"
+                },
+                [c => ((ToggleGroupItem)c).EffectiveSize] = new Variant<ToggleSize, ToggleGroupItem.Slots>
+                {
+                    [ToggleSize.Default] = "h-10 min-w-10 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+                    [ToggleSize.Small] = "h-9 min-w-9 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                    [ToggleSize.Large] = "h-11 min-w-11 px-8 has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5"
+                }
+            });
+
+        theme.RzButtonGroup = new(
+            extends: RzButtonGroup.StructureDescriptor,
+            @base: "*:data-[slot=input]:px-4 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-none has-[>[data-variant=outline]]:[&>input]:border-border has-[>[data-variant=outline]]:[&>input:focus-visible]:border-ring has-[>[data-variant=outline]]:*:data-[slot=input-group]:border-border has-[>[data-variant=outline]]:[&>[data-slot=input-group]:has(:focus-visible)]:border-ring has-[>[data-variant=outline]]:*:data-[slot=select-trigger]:border-border has-[>[data-variant=outline]]:[&>[data-slot=select-trigger]:focus-visible]:border-ring has-[>[data-variant=outline]]:*:data-[slot=input-group]:px-2.5 has-[>[data-variant=outline]]:*:[[role=combobox]]:px-2.5",
+            variants: new()
+            {
+                [c => ((RzButtonGroup)c).Orientation] = new Variant<Orientation, RzButtonGroup.Slots>
+                {
+                    [Orientation.Horizontal] = "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-none!",
+                    [Orientation.Vertical] = "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-none!"
+                }
+            });
+
+        theme.ButtonGroupSeparator = new(
+            extends: ButtonGroupSeparator.StructureDescriptor,
+            @base: "bg-input");
+
+        theme.ButtonGroupText = new(
+            extends: ButtonGroupText.StructureDescriptor,
+            @base: "gap-2 border border-transparent border-b-input bg-transparent px-2.5 text-xs font-semibold [&_svg:not([class*='size-'])]:size-3.5 group-has-[>[data-variant=outline]]/button-group:border-border uppercase");
+
         SeraExtras(theme);
     }
 

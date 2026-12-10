@@ -30,5 +30,6 @@ import menus from './menus.mjs';
 import table from './table.mjs';
 import avatar from './avatar.mjs';
 import field from './field.mjs';
+import groups from './groups.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups];

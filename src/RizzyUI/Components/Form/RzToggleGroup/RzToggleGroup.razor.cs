@@ -13,27 +13,6 @@ namespace RizzyUI;
 public partial class RzToggleGroup : RzComponent<RzToggleGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzToggleGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/toggle-group flex w-fit items-center rounded-md data-[spacing=default]:data-[variant=outline]:shadow-xs data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-        variants: new()
-        {
-            [c => ((RzToggleGroup)c).SpacingStep] = new Variant<ToggleGroupSpacing, Slots>
-            {
-                [ToggleGroupSpacing.S0] = "gap-0",
-                [ToggleGroupSpacing.S1] = "gap-1",
-                [ToggleGroupSpacing.S2] = "gap-2",
-                [ToggleGroupSpacing.S3] = "gap-3",
-                [ToggleGroupSpacing.S4] = "gap-4",
-                [ToggleGroupSpacing.S5] = "gap-5",
-                [ToggleGroupSpacing.S6] = "gap-6",
-                [ToggleGroupSpacing.S8] = "gap-8"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the toggle items.
     /// </summary>
     [Parameter]

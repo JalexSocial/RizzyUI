@@ -47,13 +47,6 @@ cn-bubble-variant-tinted
 [button]
 cn-button-variant-link
 
-[button-group]
-cn-button-group
-cn-button-group-orientation-horizontal
-cn-button-group-orientation-vertical
-cn-button-group-separator
-cn-button-group-text
-
 [calendar]
 cn-calendar
 cn-calendar-caption
@@ -319,18 +312,6 @@ cn-slider
 cn-slider-range
 cn-slider-thumb
 cn-slider-track
-
-[toggle]
-cn-toggle
-cn-toggle-size-default
-cn-toggle-size-lg
-cn-toggle-size-sm
-cn-toggle-variant-default
-cn-toggle-variant-outline
-
-[toggle-group]
-cn-toggle-group
-cn-toggle-group-item
 
 [trace]
 cn-trace
