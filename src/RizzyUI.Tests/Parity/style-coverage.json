@@ -146,11 +146,12 @@
   },
   "calendar": {
     "hooks": 4,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-calendar",
       "cn-calendar-caption",
-      "cn-calendar-caption-label",
+      "cn-calendar-caption-label"
+    ],
+    "unmapped": [
       "cn-calendar-dropdown-root"
     ]
   },

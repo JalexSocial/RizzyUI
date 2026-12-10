@@ -105,3 +105,59 @@ export const codeBlockMappings = [
         },
     }),
 ];
+
+// Calendar <- shadcn calendar. RzCalendar renders vanilla-calendar-pro, so its parts take the classes of
+// shadcn's react-day-picker parts: the root's cell size and radius, ghost navigation buttons, the caption
+// label and the day button. Range state comes from the library's data-vc-date-* attributes.
+const dayState = [
+    'rounded-(--cell-radius) border-0 p-0 text-sm font-normal',
+    'group-data-[vc-date-today]:bg-muted group-data-[vc-date-today]:text-foreground',
+    "group-data-[vc-date-selected='']:bg-primary! group-data-[vc-date-selected='']:text-primary-foreground!",
+    'group-data-[vc-date-month=prev]:text-muted-foreground! group-data-[vc-date-month=next]:text-muted-foreground!',
+    'group-data-[vc-date-disabled]:text-muted-foreground group-data-[vc-date-disabled]:opacity-50',
+    'group-data-[vc-date-selected=middle]:rounded-none group-data-[vc-date-selected=middle]:bg-muted! group-data-[vc-date-selected=middle]:text-foreground!',
+    'group-data-[vc-date-selected=first]:bg-primary! group-data-[vc-date-selected=first]:text-primary-foreground!',
+    'group-data-[vc-date-selected=last]:bg-primary! group-data-[vc-date-selected=last]:text-primary-foreground!',
+    'group-data-[vc-date-selected=first-and-last]:bg-primary! group-data-[vc-date-selected=first-and-last]:text-primary-foreground!',
+].join(' ');
+const arrow = side => [
+    { literal: 'cn-button' },
+    { literal: 'cn-button-variant-ghost' },
+    { classes: `absolute top-0 ${side}-0 z-10 size-(--cell-size) p-0 select-none aria-disabled:opacity-50 rizzy-vc-arrow` },
+];
+const pick = 'flex items-center justify-center rounded-(--cell-radius) p-2 text-sm hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-primary aria-selected:text-primary-foreground';
+const timeInput = 'bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none';
+
+export const calendarMappings = [
+    simple('Form/RzCalendar', 'RzCalendar', { structure: 'w-fit' }, {
+        description: 'the calendar',
+        slotSpecs: {
+            Root: { literal: 'cn-calendar', add: 'w-fit rounded-lg border text-foreground' },
+            Header: { structure: 'relative flex h-(--cell-size) w-full items-center justify-center px-(--cell-size) mb-4' },
+            HeaderContent: [{ literal: 'cn-calendar-caption' }, { classes: 'flex items-center justify-center gap-1 text-sm font-medium select-none' }],
+            Month: [{ literal: 'cn-calendar-caption-label' }, { classes: 'rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50' }],
+            Year: [{ literal: 'cn-calendar-caption-label' }, { classes: 'rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50' }],
+            ArrowPrev: arrow('left'),
+            ArrowNext: arrow('right'),
+            Grid: { structure: 'w-full' },
+            Weekdays: { structure: 'flex w-full' },
+            Weekday: { structure: 'flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground! select-none' },
+            Dates: { structure: 'mt-2 grid w-full grid-cols-7 gap-y-2' },
+            DayCell: {
+                structure: 'group/day group relative aspect-square size-full p-0 text-center select-none focus-within:z-20 data-[vc-date-selected=first]:rounded-l-(--cell-radius) data-[vc-date-selected=first]:bg-muted data-[vc-date-selected=middle]:bg-muted data-[vc-date-selected=last]:rounded-r-(--cell-radius) data-[vc-date-selected=last]:bg-muted data-[vc-date-selected=first-and-last]:bg-transparent',
+            },
+            DayButton: [{ literal: 'cn-button' }, { literal: 'cn-button-variant-ghost' }, { literal: 'cn-calendar-day-button' }, { classes: dayState }],
+            Months: { structure: 'grid grid-cols-3 gap-2 w-full sm:w-64' },
+            MonthsMonth: { structure: pick },
+            Years: { structure: 'grid grid-cols-4 gap-2 w-full sm:w-64' },
+            YearsYear: { structure: pick },
+            Time: { structure: 'flex flex-col items-center justify-center border-t border-border mt-3 pt-3 gap-2' },
+            TimeContent: { structure: 'flex items-center gap-1' },
+            TimeHour: { structure: timeInput },
+            TimeMinute: { structure: timeInput },
+            TimeKeeping: { structure: 'ml-2 px-2 py-1 rounded-md bg-secondary text-secondary-foreground text-xs font-medium cursor-pointer hover:bg-secondary/80' },
+            TimeRanges: { structure: 'w-full space-y-2' },
+            TimeRange: { structure: 'w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer' },
+        },
+    }),
+];

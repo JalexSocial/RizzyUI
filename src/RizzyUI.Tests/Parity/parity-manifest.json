@@ -6691,5 +6691,133 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzCalendar",
+    "type": "RizzyUI.RzCalendar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzCalendar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [],
+        "extra": "w-fit"
+      },
+      "Root": {
+        "keys": [
+          "cn-calendar"
+        ],
+        "extra": "w-fit rounded-lg border text-foreground"
+      },
+      "Header": {
+        "keys": [],
+        "extra": "relative flex h-(--cell-size) w-full items-center justify-center px-(--cell-size) mb-4"
+      },
+      "HeaderContent": {
+        "keys": [
+          "cn-calendar-caption"
+        ],
+        "extra": "flex items-center justify-center gap-1 text-sm font-medium select-none"
+      },
+      "Month": {
+        "keys": [
+          "cn-calendar-caption-label"
+        ],
+        "extra": "rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      },
+      "Year": {
+        "keys": [
+          "cn-calendar-caption-label"
+        ],
+        "extra": "rounded-(--cell-radius) px-1.5 text-sm font-medium cursor-pointer transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      },
+      "ArrowPrev": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost"
+        ],
+        "extra": "absolute top-0 left-0 z-10 size-(--cell-size) p-0 select-none aria-disabled:opacity-50 rizzy-vc-arrow"
+      },
+      "ArrowNext": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost"
+        ],
+        "extra": "absolute top-0 right-0 z-10 size-(--cell-size) p-0 select-none aria-disabled:opacity-50 rizzy-vc-arrow"
+      },
+      "Grid": {
+        "keys": [],
+        "extra": "w-full"
+      },
+      "Weekdays": {
+        "keys": [],
+        "extra": "flex w-full"
+      },
+      "Weekday": {
+        "keys": [],
+        "extra": "flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground! select-none"
+      },
+      "Dates": {
+        "keys": [],
+        "extra": "mt-2 grid w-full grid-cols-7 gap-y-2"
+      },
+      "DayCell": {
+        "keys": [],
+        "extra": "group/day group relative aspect-square size-full p-0 text-center select-none focus-within:z-20 data-[vc-date-selected=first]:rounded-l-(--cell-radius) data-[vc-date-selected=first]:bg-muted data-[vc-date-selected=middle]:bg-muted data-[vc-date-selected=last]:rounded-r-(--cell-radius) data-[vc-date-selected=last]:bg-muted data-[vc-date-selected=first-and-last]:bg-transparent"
+      },
+      "DayButton": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-calendar-day-button"
+        ],
+        "extra": "rounded-(--cell-radius) border-0 p-0 text-sm font-normal group-data-[vc-date-today]:bg-muted group-data-[vc-date-today]:text-foreground group-data-[vc-date-selected='']:bg-primary! group-data-[vc-date-selected='']:text-primary-foreground! group-data-[vc-date-month=prev]:text-muted-foreground! group-data-[vc-date-month=next]:text-muted-foreground! group-data-[vc-date-disabled]:text-muted-foreground group-data-[vc-date-disabled]:opacity-50 group-data-[vc-date-selected=middle]:rounded-none group-data-[vc-date-selected=middle]:bg-muted! group-data-[vc-date-selected=middle]:text-foreground! group-data-[vc-date-selected=first]:bg-primary! group-data-[vc-date-selected=first]:text-primary-foreground! group-data-[vc-date-selected=last]:bg-primary! group-data-[vc-date-selected=last]:text-primary-foreground! group-data-[vc-date-selected=first-and-last]:bg-primary! group-data-[vc-date-selected=first-and-last]:text-primary-foreground!"
+      },
+      "Months": {
+        "keys": [],
+        "extra": "grid grid-cols-3 gap-2 w-full sm:w-64"
+      },
+      "MonthsMonth": {
+        "keys": [],
+        "extra": "flex items-center justify-center rounded-(--cell-radius) p-2 text-sm hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-primary aria-selected:text-primary-foreground"
+      },
+      "Years": {
+        "keys": [],
+        "extra": "grid grid-cols-4 gap-2 w-full sm:w-64"
+      },
+      "YearsYear": {
+        "keys": [],
+        "extra": "flex items-center justify-center rounded-(--cell-radius) p-2 text-sm hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-primary aria-selected:text-primary-foreground"
+      },
+      "Time": {
+        "keys": [],
+        "extra": "flex flex-col items-center justify-center border-t border-border mt-3 pt-3 gap-2"
+      },
+      "TimeContent": {
+        "keys": [],
+        "extra": "flex items-center gap-1"
+      },
+      "TimeHour": {
+        "keys": [],
+        "extra": "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none"
+      },
+      "TimeMinute": {
+        "keys": [],
+        "extra": "bg-transparent p-1 rounded-md border border-input focus:ring-1 focus:ring-ring text-sm w-8 text-center appearance-none"
+      },
+      "TimeKeeping": {
+        "keys": [],
+        "extra": "ml-2 px-2 py-1 rounded-md bg-secondary text-secondary-foreground text-xs font-medium cursor-pointer hover:bg-secondary/80"
+      },
+      "TimeRanges": {
+        "keys": [],
+        "extra": "w-full space-y-2"
+      },
+      "TimeRange": {
+        "keys": [],
+        "extra": "w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
+      }
+    },
+    "variants": []
   }
 ]

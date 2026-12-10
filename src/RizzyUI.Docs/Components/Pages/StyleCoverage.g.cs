@@ -24,7 +24,7 @@ public static class StyleCoverage
         new("bubble", 15, 15),
         new("button", 15, 15),
         new("button-group", 5, 5),
-        new("calendar", 4, 0),
+        new("calendar", 4, 3),
         new("card", 6, 6),
         new("carousel", 2, 2),
         new("chart", 1, 0),

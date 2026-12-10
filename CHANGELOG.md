@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Calendar** generated from shadcn/ui in every style: the style's cell size and radius, ghost navigation buttons, shadcn's caption and day buttons, and a muted band behind a selected range. Inside `RzCalendar`, vanilla-calendar-pro's own sizing (padding, radii, fonts, button sizes) now gives way to the calendar's classes; disabled days are dimmed rather than struck through.
 - **Questionnaire** generated from shadcn/ui in every style; its previous, skip, next and submit buttons are shadcn buttons.
 - **Code block** generated from shadcn/ui in every style; its copy button is shadcn's extra-small ghost icon button.
 - **Attachment** and **Trace** generated from shadcn/ui in every style.
@@ -88,6 +89,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **The Themes page's button examples extend the existing descriptor** instead of copying its base, variants and slots: the component customization example extends `RzButton.DefaultDescriptor`, and the "Copying a Theme" example extends `theme.RzButton` inside `With()`. The old examples dropped the button's compound variants, so outline buttons lost their styling.
 
 ### Fixed
+- `RzCalendar` passed its weekday row classes to vanilla-calendar-pro under the wrong keys (`weekdays`, `weekday` instead of `week`, `weekDay`), so they never applied; and a single selected date was not filled, because the library marks it without `aria-selected`.
 - **Command**: rendered groups take the `CommandGroup` classes; they had none, so a group's padding and heading styles were lost.
 - **Slider**: a single thumb fills the range from the start (the end when inverted) to the thumb; it showed no range.
 - **Input OTP**: the visually hidden native input no longer takes `@tailwindcss/forms` padding.

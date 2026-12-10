@@ -26,7 +26,7 @@ import inputs from './inputs.mjs';
 import toggles, { radio } from './toggles.mjs';
 import { tabs, accordion } from './navigation.mjs';
 import overlays, { popups } from './overlays.mjs';
-import misc, { codeBlockMappings } from './misc.mjs';
+import misc, { codeBlockMappings, calendarMappings } from './misc.mjs';
 import sidebar from './sidebar.mjs';
 import chat, { attachmentAndTrace } from './chat.mjs';
 import menus, { command, contextMenu, menubar, navigationMenu } from './menus.mjs';
@@ -37,4 +37,4 @@ import groups from './groups.mjs';
 import layout from './layout.mjs';
 import inputGroup, { otp, slider, questionnaireMappings } from './inputGroup.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp, ...slider, ...contextMenu, ...menubar, ...command, ...navigationMenu, ...misc, ...sidebar, ...chat, ...attachmentAndTrace, ...codeBlockMappings, ...questionnaireMappings];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp, ...slider, ...contextMenu, ...menubar, ...command, ...navigationMenu, ...misc, ...sidebar, ...chat, ...attachmentAndTrace, ...codeBlockMappings, ...questionnaireMappings, ...calendarMappings];
