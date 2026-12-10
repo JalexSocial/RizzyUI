@@ -125,16 +125,6 @@ cn-drawer-header
 cn-drawer-overlay
 cn-drawer-title
 
-[empty]
-cn-empty
-cn-empty-content
-cn-empty-description
-cn-empty-header
-cn-empty-media
-cn-empty-media-default
-cn-empty-media-icon
-cn-empty-title
-
 [input-group]
 cn-input-group
 cn-input-group-addon
@@ -157,27 +147,6 @@ cn-input-otp-caret-line
 cn-input-otp-group
 cn-input-otp-separator
 cn-input-otp-slot
-
-[item]
-cn-item
-cn-item-actions
-cn-item-content
-cn-item-description
-cn-item-footer
-cn-item-group
-cn-item-header
-cn-item-media
-cn-item-media-variant-default
-cn-item-media-variant-icon
-cn-item-media-variant-image
-cn-item-separator
-cn-item-size-default
-cn-item-size-sm
-cn-item-size-xs
-cn-item-title
-cn-item-variant-default
-cn-item-variant-muted
-cn-item-variant-outline
 
 [marker]
 cn-marker
@@ -225,12 +194,6 @@ cn-navigation-menu-viewport
 
 [other]
 cn-toast
-
-[pagination]
-cn-pagination-content
-cn-pagination-ellipsis
-cn-pagination-next
-cn-pagination-previous
 
 [popover]
 cn-popover-description

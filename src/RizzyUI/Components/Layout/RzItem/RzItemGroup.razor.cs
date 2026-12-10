@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class RzItemGroup : RzComponent<RzItemGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzItemGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "group/item-group flex flex-col"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the item group, which should be a series of <see cref="RzItem"/> components.
     /// </summary>
     [Parameter]

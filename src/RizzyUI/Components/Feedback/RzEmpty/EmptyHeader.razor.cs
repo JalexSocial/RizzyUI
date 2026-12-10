@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class EmptyHeader : RzComponent<EmptyHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the EmptyHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex max-w-sm flex-col items-center gap-2 text-center"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the header.
     /// </summary>
     [Parameter]

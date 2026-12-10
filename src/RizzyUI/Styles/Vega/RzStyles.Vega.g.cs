@@ -121,6 +121,29 @@ public static partial class RzStyles
         theme.RzButtonGroup = RzButtonGroup.DefaultDescriptor;
         theme.ButtonGroupSeparator = ButtonGroupSeparator.DefaultDescriptor;
         theme.ButtonGroupText = ButtonGroupText.DefaultDescriptor;
+        theme.RzEmpty = RzEmpty.DefaultDescriptor;
+        theme.EmptyHeader = EmptyHeader.DefaultDescriptor;
+        theme.EmptyMedia = EmptyMedia.DefaultDescriptor;
+        theme.EmptyTitle = EmptyTitle.DefaultDescriptor;
+        theme.EmptyDescription = EmptyDescription.DefaultDescriptor;
+        theme.EmptyContent = EmptyContent.DefaultDescriptor;
+        theme.RzItem = RzItem.DefaultDescriptor;
+        theme.RzItemGroup = RzItemGroup.DefaultDescriptor;
+        theme.RzItemSeparator = RzItemSeparator.DefaultDescriptor;
+        theme.ItemMedia = ItemMedia.DefaultDescriptor;
+        theme.ItemContent = ItemContent.DefaultDescriptor;
+        theme.ItemTitle = ItemTitle.DefaultDescriptor;
+        theme.ItemDescription = ItemDescription.DefaultDescriptor;
+        theme.ItemActions = ItemActions.DefaultDescriptor;
+        theme.ItemHeader = ItemHeader.DefaultDescriptor;
+        theme.ItemFooter = ItemFooter.DefaultDescriptor;
+        theme.RzPagination = RzPagination.DefaultDescriptor;
+        theme.PaginationList = PaginationList.DefaultDescriptor;
+        theme.PaginationItem = PaginationItem.DefaultDescriptor;
+        theme.PaginationLink = PaginationLink.DefaultDescriptor;
+        theme.PaginationPrevious = PaginationPrevious.DefaultDescriptor;
+        theme.PaginationNext = PaginationNext.DefaultDescriptor;
+        theme.PaginationEllipsis = PaginationEllipsis.DefaultDescriptor;
 
         VegaExtras(theme);
     }

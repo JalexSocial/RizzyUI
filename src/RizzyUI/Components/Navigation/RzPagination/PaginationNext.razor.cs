@@ -9,18 +9,6 @@ namespace RizzyUI;
 public partial class PaginationNext : RzComponent<PaginationNext.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PaginationNext component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4",
-            [s => s.Label] = string.Empty
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the URL for the next-page link.
     /// </summary>
     [Parameter]

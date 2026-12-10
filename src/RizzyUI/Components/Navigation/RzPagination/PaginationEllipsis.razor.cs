@@ -9,18 +9,6 @@ namespace RizzyUI;
 public partial class PaginationEllipsis : RzComponent<PaginationEllipsis.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PaginationEllipsis component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex size-9 items-center justify-center",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4",
-            [s => s.SrOnly] = "sr-only"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the text announced by screen readers.
     /// </summary>
     [Parameter]

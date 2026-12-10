@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class ItemFooter : RzComponent<ItemFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex basis-full items-center justify-between gap-2"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered inside the footer.
     /// </summary>
     [Parameter]

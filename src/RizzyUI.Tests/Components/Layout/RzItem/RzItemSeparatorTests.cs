@@ -15,7 +15,7 @@ public class RzItemSeparatorTests : BunitAlbaContext, IClassFixture<WebAppFixtur
 
         var separator = cut.Find("[data-slot='item-separator']");
         Assert.Equal("separator", separator.GetAttribute("role"));
-        Assert.Contains("my-0", separator.ClassList);
+        Assert.Contains("my-2", separator.ClassList);
     }
 
     [Fact]

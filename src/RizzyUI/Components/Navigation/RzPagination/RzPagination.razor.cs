@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class RzPagination : RzComponent<RzPagination.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the RzPagination component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex not-prose"
-    );
-
-    /// <summary>
     /// Gets or sets the content rendered inside the pagination container.
     /// </summary>
     [Parameter]

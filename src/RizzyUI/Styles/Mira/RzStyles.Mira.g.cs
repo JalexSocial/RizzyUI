@@ -696,6 +696,138 @@ public static partial class RzStyles
             extends: ButtonGroupText.StructureDescriptor,
             @base: "bg-muted gap-2 rounded-md border px-2.5 text-xs/relaxed font-medium [&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzEmpty = new(
+            extends: RzEmpty.StructureDescriptor,
+            @base: "gap-4 rounded-xl border-dashed p-6");
+
+        theme.EmptyHeader = new(
+            extends: EmptyHeader.StructureDescriptor,
+            @base: "gap-1");
+
+        theme.EmptyMedia = new(
+            extends: EmptyMedia.StructureDescriptor,
+            @base: "mb-2",
+            variants: new()
+            {
+                [c => ((EmptyMedia)c).Variant] = new Variant<EmptyMediaVariant, EmptyMedia.Slots>
+                {
+                    [EmptyMediaVariant.Default] = "bg-transparent",
+                    [EmptyMediaVariant.Icon] = "bg-muted text-foreground flex size-8 shrink-0 items-center justify-center rounded-md [&_svg:not([class*='size-'])]:size-4"
+                }
+            });
+
+        theme.EmptyTitle = new(
+            extends: EmptyTitle.StructureDescriptor,
+            @base: "text-sm font-medium tracking-tight font-heading");
+
+        theme.EmptyDescription = new(
+            extends: EmptyDescription.StructureDescriptor,
+            @base: "text-xs/relaxed");
+
+        theme.EmptyContent = new(
+            extends: EmptyContent.StructureDescriptor,
+            @base: "gap-2 text-xs/relaxed");
+
+        theme.RzItem = new(
+            extends: RzItem.StructureDescriptor,
+            @base: "[a]:hover:bg-muted rounded-md border text-xs/relaxed",
+            variants: new()
+            {
+                [i => ((RzItem)i).Variant] = new Variant<ItemVariant, RzItem.Slots>
+                {
+                    [ItemVariant.Default] = "border-transparent",
+                    [ItemVariant.Outline] = "border-border",
+                    [ItemVariant.Muted] = "bg-muted/50 border-transparent"
+                },
+                [i => ((RzItem)i).Size] = new Variant<Size, RzItem.Slots>
+                {
+                    [Size.ExtraSmall] = "gap-2.5 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
+                    [Size.Small] = "gap-2.5 px-3 py-2.5",
+                    [Size.Medium] = "gap-2.5 px-3 py-2.5",
+                    [Size.Large] = "gap-2.5 px-3 py-2.5",
+                    [Size.ExtraLarge] = "gap-2.5 px-3 py-2.5"
+                }
+            });
+
+        theme.RzItemGroup = new(
+            extends: RzItemGroup.StructureDescriptor,
+            @base: "gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2");
+
+        theme.RzItemSeparator = new(
+            extends: RzItemSeparator.StructureDescriptor,
+            @base: "my-2");
+
+        theme.ItemMedia = new(
+            extends: ItemMedia.StructureDescriptor,
+            @base: "gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start",
+            variants: new()
+            {
+                [m => ((ItemMedia)m).Variant] = new Variant<ItemMediaVariant, ItemMedia.Slots>
+                {
+                    [ItemMediaVariant.Default] = "bg-transparent",
+                    [ItemMediaVariant.Icon] = "[&_svg:not([class*='size-'])]:size-4",
+                    [ItemMediaVariant.Image] = "size-8 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover"
+                }
+            });
+
+        theme.ItemContent = new(
+            extends: ItemContent.StructureDescriptor,
+            @base: "gap-1 group-data-[size=xs]/item:gap-0.5");
+
+        theme.ItemTitle = new(
+            extends: ItemTitle.StructureDescriptor,
+            @base: "gap-2 text-xs/relaxed leading-snug font-medium underline-offset-4");
+
+        theme.ItemDescription = new(
+            extends: ItemDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-left text-xs/relaxed");
+
+        theme.ItemActions = new(
+            extends: ItemActions.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.ItemHeader = new(
+            extends: ItemHeader.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.ItemFooter = new(
+            extends: ItemFooter.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.RzPagination = new(
+            extends: RzPagination.StructureDescriptor);
+
+        theme.PaginationList = new(
+            extends: PaginationList.StructureDescriptor,
+            @base: "gap-0.5");
+
+        theme.PaginationItem = new(
+            extends: PaginationItem.StructureDescriptor);
+
+        theme.PaginationLink = new(
+            extends: PaginationLink.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 size-7 [&_svg:not([class*='size-'])]:size-3.5",
+            variants: new()
+            {
+                [c => ((PaginationLink)c).IsActive] = new Variant<bool, PaginationLink.Slots>
+                {
+                    [true] = "border-border dark:bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+                    [false] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground"
+                }
+            });
+
+        theme.PaginationPrevious = new(
+            extends: PaginationPrevious.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground h-7 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5 pl-2!");
+
+        theme.PaginationNext = new(
+            extends: PaginationNext.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground h-7 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5 pr-2!");
+
+        theme.PaginationEllipsis = new(
+            extends: PaginationEllipsis.StructureDescriptor,
+            @base: "size-7 items-center justify-center [&_svg:not([class*='size-'])]:size-3.5");
+
         MiraExtras(theme);
     }
 

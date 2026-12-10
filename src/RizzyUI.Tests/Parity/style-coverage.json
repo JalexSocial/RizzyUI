@@ -309,8 +309,7 @@
   },
   "empty": {
     "hooks": 8,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-empty",
       "cn-empty-content",
       "cn-empty-description",
@@ -319,7 +318,8 @@
       "cn-empty-media-default",
       "cn-empty-media-icon",
       "cn-empty-title"
-    ]
+    ],
+    "unmapped": []
   },
   "field": {
     "hooks": 11,
@@ -385,8 +385,7 @@
   },
   "item": {
     "hooks": 19,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-item",
       "cn-item-actions",
       "cn-item-content",
@@ -406,7 +405,8 @@
       "cn-item-variant-default",
       "cn-item-variant-muted",
       "cn-item-variant-outline"
-    ]
+    ],
+    "unmapped": []
   },
   "kbd": {
     "hooks": 2,
@@ -504,13 +504,13 @@
   },
   "pagination": {
     "hooks": 4,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-pagination-content",
       "cn-pagination-ellipsis",
       "cn-pagination-next",
       "cn-pagination-previous"
-    ]
+    ],
+    "unmapped": []
   },
   "popover": {
     "hooks": 4,

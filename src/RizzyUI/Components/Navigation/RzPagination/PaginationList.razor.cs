@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class PaginationList : RzComponent<PaginationList.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PaginationList component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex flex-row items-center gap-1"
-    );
-
-    /// <summary>
     /// Gets or sets the content rendered inside the pagination list.
     /// </summary>
     [Parameter]

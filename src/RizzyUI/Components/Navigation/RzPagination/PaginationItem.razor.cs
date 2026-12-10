@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class PaginationItem : RzComponent<PaginationItem.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the PaginationItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: string.Empty
-    );
-
-    /// <summary>
     /// Gets or sets the content rendered inside the pagination list item.
     /// </summary>
     [Parameter]

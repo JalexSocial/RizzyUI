@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class EmptyDescription : RzComponent<EmptyDescription.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the EmptyDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content to be rendered as the description.
     /// </summary>
     [Parameter]

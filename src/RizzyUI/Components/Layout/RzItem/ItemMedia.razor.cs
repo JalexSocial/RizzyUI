@@ -10,22 +10,6 @@ namespace RizzyUI;
 public partial class ItemMedia : RzComponent<ItemMedia.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the ItemMedia component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex shrink-0 items-center justify-center gap-2 group-has-[[data-slot=item-description]]/item:self-start [&_svg]:pointer-events-none group-has-[[data-slot=item-description]]/item:translate-y-0.5",
-        variants: new()
-        {
-            [m => ((ItemMedia)m).Variant] = new Variant<ItemMediaVariant, Slots>
-            {
-                [ItemMediaVariant.Icon] = "size-8 border rounded-sm bg-muted [&_svg:not([class*='size-'])]:size-4",
-                [ItemMediaVariant.Image] = "size-10 rounded-sm overflow-hidden [&_img]:size-full [&_img]:object-cover",
-                [ItemMediaVariant.Default] = "bg-transparent"
-            }
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the content of the media container.
     /// </summary>
     [Parameter]
