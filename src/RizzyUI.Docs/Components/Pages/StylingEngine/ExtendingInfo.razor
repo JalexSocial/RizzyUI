@@ -1,0 +1,171 @@
+﻿@page "/docs/styling-engine/extending"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>Extending Descriptors</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Extending Descriptors</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# Extending Descriptors
+
+A descriptor can build on another one with `extends:`. The new descriptor keeps everything from its parent (base, slots, variants and compound variants) and adds its own. Use it to restyle a RizzyUI component without copying its descriptor, or to share a common base between your own components.
+
+## Restyling a RizzyUI component
+
+Every RizzyUI component reads its descriptor from the active theme, for example `RzTheme.RzButton`. To make every button a pill with uppercase text, extend the default descriptor in your theme:
+
+```csharp
+using RizzyUI;
+using RizzyUI.Variants;
+
+public class PillTheme : ArcticTheme
+{
+    public PillTheme()
+    {
+        RzButton = new(
+            extends: RizzyUI.RzButton.DefaultDescriptor,
+            @@base: "rounded-full uppercase tracking-wide");
+    }
+}
+```
+
+```csharp
+builder.Services.AddRizzyUI(config =&gt; config.DefaultTheme = new PillTheme());
+```
+
+Inside a theme, `RzButton` means the theme's property, so the component class needs its full name, `RizzyUI.RzButton`.
+
+The button keeps all of its variants and compound variants: sizes, theme colors and outline styles still work. Only the classes you add change. Because the child's base classes come after the parent's, `rounded-full` replaces the default `rounded-md`.
+
+RizzyUI does the same thing internally. For example, `RzInputText` extends the shared form-input descriptor.
+
+## What a child inherits
+
+The parent's classes always come first and the child's last, so the **child wins** a conflict with its parent.
+
+| Part | Rule |
+|---|---|
+| Base and slots | Both apply: the parent's classes, then the child's. A child can also style a slot the parent doesn't. |
+| Variants | Both apply: the parent's, then the child's. The child can add values to a parameter the parent styles, or style a new one. |
+| Compound variants | Both apply: the parent's, then the child's. All compound variants come after all variants. |
+| Chains | A child can extend a descriptor that extends another. The farthest ancestor comes first, and each ancestor is included once. |
+
+This is the same rule as the JavaScript library tailwind-variants, where the child's options are applied last.
+
+## Changing a parent's variant
+
+To change what the parent sets for one state, give the child a variant for that state. Only the classes that conflict are replaced:
+
+```csharp
+// Size.Medium is "h-9 px-4 py-2" in the default descriptor. This replaces h-9 and keeps px-4 py-2.
+RzButton = new(
+    extends: RizzyUI.RzButton.DefaultDescriptor,
+    variants: new()
+    {
+        [b =&gt; ((RizzyUI.RzButton)b).Size] = new Variant&lt;Size, RizzyUI.RzButton.Slots&gt;
+        {
+            [Size.Medium] = "h-11"
+        }
+    });
+```
+
+Steps still run in order, so a parent's **compound variant** beats a child's **variant**: compound variants come after all variants. If the parent sets a class in a compound variant, change it with a compound variant of your own for the same condition:
+
+```csharp
+RzButton = new(
+    extends: RizzyUI.RzButton.DefaultDescriptor,
+    compoundVariants:
+    [
+        new(b =&gt; ((RizzyUI.RzButton)b).Size == Size.Medium) { Class = "h-11" }
+    ]);
+```
+
+## Writing a theme style
+
+A theme style changes how components look, such as rounder corners or a more compact layout, without touching colors. Write it as an `Action&lt;RzTheme&gt;` that extends the theme's **current** descriptors, and apply it with `With()`:
+
+```csharp
+public static class ThemeStyles
+{
+    public static void Pill(RzTheme t) =&gt;
+        t.RzButton = new(extends: t.RzButton, @@base: "rounded-full");
+
+    public static void Tall(RzTheme t) =&gt;
+        t.RzButton = new(
+            extends: t.RzButton,
+            variants: new()
+            {
+                [b =&gt; ((RizzyUI.RzButton)b).Size] = new Variant&lt;Size, RizzyUI.RzButton.Slots&gt;
+                {
+                    [Size.Medium] = "h-11"
+                }
+            });
+}
+```
+
+```csharp
+var theme = RzTheme.VercelTheme.With(ThemeStyles.Pill).With(ThemeStyles.Tall);
+```
+
+Because each style extends `t.RzButton` rather than `RizzyUI.RzButton.DefaultDescriptor`, styles stack: the second builds on the first, and both build on whatever the theme already changed. A style only needs to name the components and classes it changes. Every other component keeps its descriptor, and `With()` leaves the source theme alone.
+
+## Replacing a descriptor instead
+
+To drop part of the parent, for example its compound variants, build a new descriptor without `extends` and reuse the parts you want:
+
+```csharp
+var defaults = RizzyUI.RzButton.DefaultDescriptor;
+
+RzButton = new(
+    @@base: "inline-flex items-center justify-center rounded-full text-sm font-medium",
+    variants: defaults.Variants);
+```
+
+`Base`, `Slots`, `Variants` and `CompoundVariants` on a descriptor are the collections it was built with, so they can be passed to a new one.
+
+## Sharing a base between your own components
+
+`extends` takes any descriptor, so components can share one:
+
+```csharp
+public static class FieldStyles
+{
+    public static readonly TvDescriptor&lt;RzComponent&lt;FieldSlots&gt;, FieldSlots&gt; Default = new(
+        @@base: "flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm",
+        variants: new()
+        {
+            [f =&gt; ((IField)f).Invalid] = new Variant&lt;bool, FieldSlots&gt; { [true] = "border-destructive" }
+        });
+}
+
+public partial class SearchField : RzComponent&lt;FieldSlots&gt;, IField
+{
+    public static readonly TvDescriptor&lt;RzComponent&lt;FieldSlots&gt;, FieldSlots&gt; DefaultDescriptor =
+        new(extends: FieldStyles.Default, @@base: "pl-8");
+
+    // ...
+}
+```
+
+Here `IField` is an interface of your own that declares `Invalid`, so the shared variant can read it from any component that implements it.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Components;
 using System.Diagnostics.CodeAnalysis;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

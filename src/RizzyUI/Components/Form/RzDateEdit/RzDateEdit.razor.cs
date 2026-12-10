@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

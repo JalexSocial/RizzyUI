@@ -66,6 +66,19 @@
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                         <SidebarMenuButton AsChild>
+                            <span class="font-medium">Styling Engine</span>
+                        </SidebarMenuButton>
+                        <SidebarMenuSub>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/introduction")'><a href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Introduction</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/first-component")'><a href="/docs/styling-engine/first-component" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Your First Styled Component</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/slots")'><a href="/docs/styling-engine/slots" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Slots and the Source Generator</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/variants")'><a href="/docs/styling-engine/variants" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Variants and Compound Variants</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/extending")'><a href="/docs/styling-engine/extending" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Extending Descriptors</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/docs/styling-engine/api-reference")'><a href="/docs/styling-engine/api-reference" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>API Reference</span></a></SidebarMenuButton></SidebarMenuItem>
+                        </SidebarMenuSub>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton AsChild>
                             <a href="#" class="font-medium">Display</a>
                         </SidebarMenuButton>
                         <SidebarMenuSub>

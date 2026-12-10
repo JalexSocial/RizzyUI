@@ -1,0 +1,131 @@
+﻿@page "/docs/styling-engine/slots"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>Slots and the Source Generator</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Slots and the Source Generator</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# Slots and the Source Generator
+
+A slot is a named part of a component that gets its own class string: the root element (`Base`), a title, an icon, a close button. Slots keep a component's styling in one descriptor while the markup stays free of class strings.
+
+## Declaring slots
+
+A slots class implements `ISlots` and has a public `string?` property for each slot. `Base` is required.
+
+```csharp
+public partial class Card : RzComponent&lt;Card.Slots&gt;
+{
+    public sealed partial class Slots : ISlots
+    {
+        [Slot("card")]
+        public string? Base { get; set; }
+
+        [Slot("card-header")]
+        public string? Header { get; set; }
+
+        [Slot("card-body")]
+        public string? Body { get; set; }
+    }
+}
+```
+
+The source generator only processes slots classes that are:
+
+- `partial`
+- declared with a base list (`: ISlots`, or a base class that implements it)
+- given at least one property
+
+It ignores properties that are static, not public or not `string`.
+
+RizzyUI's generic components can't nest their slots class, so they declare it at the top level instead, for example `RzSelectSlots`. That works the same way. Only the generated names differ (see below).
+
+## Slot names
+
+A slot's name is the key the engine stores its classes under. By default it is the property name. `[Slot("card-header")]` sets it explicitly. RizzyUI uses the same names for the `data-slot` attributes in its markup, which gives CSS and tests a stable hook.
+
+## What the generator adds
+
+For a `Slots` class nested in `Card`, the generator adds the following. All of them can be used from your code.
+
+| Generated | Example | Purpose |
+|---|---|---|
+| `GetName(string)` on `Slots` | `Card.Slots.GetName("Header")` returns `"card-header"` | Maps a property name to its slot name. Implements `ISlots.GetName`. |
+| `EnumerateOverrides()` on `Slots` | — | Lists the slots that have a value, so an instance's `Classes` can be applied. |
+| `Card.SlotTypes` enum | `Card.SlotTypes.Header` | One member per slot property, inherited ones included, in ordinal order. |
+| `Card.SlotNames` | `Card.SlotNames.NameOf(Card.SlotTypes.Header)` returns `"card-header"` | `NameOf` gives the slot name. `AllNames` lists the property names. |
+| `CardSlotExtensions` | `SlotClasses.GetHeader()` | A `Get{Slot}()` method for each slot, plus `Get(Card.SlotTypes)`, on `SlotsMap&lt;Card.Slots&gt;`. |
+
+For a top-level class such as `RzSelectSlots`, the enum and the helpers are top-level too, named after the class without `Slots`: `RzSelectSlotTypes`, `RzSelectSlotNames` and `RzSelectSlotExtensions`.
+
+Apps that reference the RizzyUI package get the generator automatically. It ships in the package's `analyzers/dotnet/cs` folder and needs the .NET 10 SDK.
+
+## Reading slot classes
+
+`RzComponent&lt;TSlots&gt;` exposes the results as `SlotClasses`, a `SlotsMap&lt;TSlots&gt;`. There are three ways to read it:
+
+```razor
+&lt;div class="@@SlotClasses.GetHeader()"&gt;...&lt;/div&gt;
+&lt;div class="@@SlotClasses[s =&gt; s.Header]"&gt;...&lt;/div&gt;
+&lt;div class="@@SlotClasses["card-header"]"&gt;...&lt;/div&gt;
+```
+
+Prefer the generated `Get{Slot}()` methods, which the compiler checks. A slot with no classes, or a name that isn't a slot, returns `null`, and Blazor then leaves the `class` attribute out.
+
+## Overriding slots per instance
+
+Every `RzComponent&lt;TSlots&gt;` has three ways to add classes to one instance. All of them are applied after the descriptor, so they win conflicts:
+
+```razor
+@@* 1. class: merged into the base slot. *@@
+&lt;RzFormSection class="max-w-3xl" /&gt;
+
+@@* 2. Classes: a slots object, so any slot can be reached. *@@
+&lt;RzFormSection Classes='@@(new RzFormSection.Slots { Title = "text-lg" })' /&gt;
+
+@@* 3. ConfigureClasses: edits a copy of Classes. Useful in loops and shared helpers. *@@
+&lt;RzFormSection ConfigureClasses='@@(c =&gt; c.ContentContainer = "gap-6")' /&gt;
+```
+
+When `class` and `Classes.Base` are both set, `class` is applied last.
+
+## Inheriting slots
+
+A slots class can derive from another one to add slots. The base class must not be `sealed`.
+
+```csharp
+public partial class ButtonSlots : ISlots
+{
+    public string? Base { get; set; }
+    public string? Icon { get; set; }
+}
+
+public partial class IconButtonSlots : ButtonSlots
+{
+    public string? Badge { get; set; }
+}
+```
+
+`IconButtonSlotTypes` then has `Badge`, `Base` and `Icon`, and the generated `EnumerateOverrides()` includes the inherited slots.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

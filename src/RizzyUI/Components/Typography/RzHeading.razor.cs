@@ -2,7 +2,7 @@
 using RizzyUI.Utility;
 using Microsoft.AspNetCore.Components;
 using Rizzy.Utility;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

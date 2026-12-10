@@ -1,7 +1,7 @@
 
 // src/RizzyUI/Components/Form/RzCheckboxGroup/RzInputCheckbox.razor.cs
 using Microsoft.AspNetCore.Components.Forms;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

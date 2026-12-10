@@ -4,7 +4,7 @@ using Rizzy;
 using Microsoft.Extensions.Options;
 using System.Linq.Expressions;
 using System.Text.Json;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

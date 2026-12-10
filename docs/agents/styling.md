@@ -1,4 +1,4 @@
-## 6. Styling with TailwindVariants.NET
+## 6. Styling with the styling engine (RizzyUI.Variants)
 
 Class precedence for `AsChild` children and caller classes is in `docs/agents/component-authoring.md` §3–§4.
 
@@ -104,7 +104,7 @@ This file MUST contain exactly these three types:
 **Example: `Styling/TableHeaderCellStyles.cs`**
 
 ````csharp
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

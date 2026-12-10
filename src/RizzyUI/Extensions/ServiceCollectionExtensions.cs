@@ -7,6 +7,7 @@ using Rizzy.Htmx;
 using RizzyUI.Localization;
 using RizzyUI.Services.RzToast;
 using RizzyUI.Services.RzToast.Internal;
+using RizzyUI.Variants;
 using TailwindMerge.Extensions;
 
 namespace RizzyUI;
@@ -85,7 +86,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<RizzyUIRegistrationMarker>();
 
         // Register core dependencies used by RizzyUI.
-        services.AddTailwindVariants(); // Add TailwindVariants.NET service
+        services.AddRizzyUIVariants();
         services.AddTailwindMerge();
         services.AddHttpContextAccessor();
         services.TryAddScoped<IRizzyNonceProvider, RizzyNonceProvider>();

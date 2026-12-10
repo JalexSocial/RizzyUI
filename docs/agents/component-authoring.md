@@ -17,7 +17,7 @@
   protected override string DefaultElement => "nav";
   ```
 * `@Id` is required for HTMX, Alpine, and tests.
-* `@SlotClasses.GetBase()` is supplied by the `TailwindVariants.NET` system in the code-behind. It
+* `@SlotClasses.GetBase()` is supplied by the styling engine (`RizzyUI.Variants`) in the code-behind. It
   already merges the caller's `class`.
 * `data-slot="component-name"` is a **mandatory** attribute. The value should be the kebab-case version of the component's name (e.g., `RzFancyThing` becomes `fancy-thing`).
 * **Always** convert enum values used as data- attributes into kebab-case (e.g. MyEnumProperty.ToString().ToKebabCase()).
@@ -42,7 +42,7 @@ component owns.
 
 | Caller supplies | Result | Rule |
 |---|---|---|
-| `class` | Merged with the component's classes (TailwindVariants; the caller wins conflicts) | styling |
+| `class` | Merged with the component's classes (the styling engine; the caller wins conflicts) | styling |
 | `role`, `data-slot`, `type` | The caller's value wins (write these **before** `@attributes`) | D-20 |
 | `id` | Adopted as the component's id; every derived id and ARIA reference uses it | D-26 |
 | any other attribute the component computes (`aria-*` state, `data-state`, `href`, config `data-*`) | The component's value wins (write these **after** `@attributes`) | D-20 |
@@ -162,7 +162,7 @@ Shared primitive references:
 using Microsoft.AspNetCore.Components;
 using RizzyUI.Extensions;
 using Blazicons;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 // Add other necessary using statements
 
 namespace RizzyUI;

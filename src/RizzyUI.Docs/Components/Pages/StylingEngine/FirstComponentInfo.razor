@@ -1,0 +1,160 @@
+﻿@page "/docs/styling-engine/first-component"
+@namespace RizzyUI.Docs.Components.Pages.StylingEngine
+
+<PageTitle>Your First Styled Component</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent><RzQuickReference/></SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/docs/styling-engine/introduction" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Styling Engine</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Your First Styled Component</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+            <RzMarkdown ProseWidth="ProseWidth.UltraWide">
+# Your First Styled Component
+
+This guide builds a `Callout` component: a bordered box with a title and a body, two tones and a compact size. Along the way it uses every part of the styling engine: base classes, slots, variants and a compound variant.
+
+## Step 1: Declare the slots
+
+A slot is a part of the component that gets its own class string. Declare the slots as a `partial` class nested in the component that implements `ISlots`. Every slots class has a `Base` slot, which is the root element.
+
+```csharp
+public sealed partial class Slots : ISlots
+{
+    [Slot("callout")]
+    public string? Base { get; set; }
+
+    [Slot("callout-title")]
+    public string? Title { get; set; }
+
+    [Slot("callout-body")]
+    public string? Body { get; set; }
+}
+```
+
+`[Slot("...")]` names the slot. RizzyUI uses the same names for the `data-slot` attributes in the markup. Because the class is `partial`, the source generator adds `GetBase()`, `GetTitle()` and `GetBody()` for reading the classes later.
+
+## Step 2: Write the descriptor
+
+The descriptor holds all of the component's styling. Build it once, as a `static readonly` field.
+
+```csharp
+using Microsoft.AspNetCore.Components;
+using RizzyUI;
+using RizzyUI.Variants;
+
+namespace MyApp.Components;
+
+public partial class Callout : RzComponent&lt;Callout.Slots&gt;
+{
+    public enum Tones { Info, Warning }
+
+    public static readonly TvDescriptor&lt;RzComponent&lt;Slots&gt;, Slots&gt; DefaultDescriptor = new(
+        @@base: "flex flex-col gap-1 rounded-lg border p-4 text-sm",
+        slots: new()
+        {
+            [s =&gt; s.Title] = "font-semibold",
+            [s =&gt; s.Body] = "text-muted-foreground"
+        },
+        variants: new()
+        {
+            [c =&gt; ((Callout)c).Tone] = new Variant&lt;Tones, Slots&gt;
+            {
+                [Tones.Info] = "border-info/30 bg-info/10",
+                [Tones.Warning] = new()
+                {
+                    [s =&gt; s.Base] = "border-warning/30 bg-warning/10",
+                    [s =&gt; s.Title] = "text-warning"
+                }
+            },
+            [c =&gt; ((Callout)c).Compact] = new Variant&lt;bool, Slots&gt;
+            {
+                [true] = "p-2 text-xs"
+            }
+        },
+        compoundVariants:
+        [
+            new(c =&gt; ((Callout)c).Compact &amp;&amp; ((Callout)c).Tone == Tones.Warning)
+            {
+                [s =&gt; s.Title] = "uppercase"
+            }
+        ]);
+
+    [Parameter] public Tones Tone { get; set; } = Tones.Info;
+
+    [Parameter] public bool Compact { get; set; }
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    protected override TvDescriptor&lt;RzComponent&lt;Slots&gt;, Slots&gt; GetDescriptor() =&gt; DefaultDescriptor;
+
+    // The Slots class from step 1 goes here.
+}
+```
+
+What each part does:
+
+- **`@@base`** is the root element's classes. (`base` is a C# keyword, hence the `@@`.)
+- **`slots`** gives the other slots their classes.
+- **`variants`** maps a parameter to classes. The descriptor's owner type is `RzComponent&lt;Slots&gt;`, so each accessor casts to `Callout` to reach the parameter. A plain string, like the `Info` entry, styles the base slot. `new() { [s =&gt; s.X] = ... }`, like the `Warning` entry, styles several slots at once.
+- **`compoundVariants`** apply when a condition is true. Here a compact warning callout also gets an uppercase title.
+- **`GetDescriptor()`** tells `RzComponent&lt;TSlots&gt;` which descriptor to use. RizzyUI's own components return a property of the active theme here, so a theme can replace them. Return the static field if your component doesn't need that.
+
+## Step 3: Write the markup
+
+`RzComponent&lt;TSlots&gt;` runs the engine before each render and exposes the results as `SlotClasses`.
+
+```razor
+@@inherits RzComponent&lt;Callout.Slots&gt;
+
+&lt;div @@attributes="AdditionalAttributes" data-slot="callout" class="@@SlotClasses.GetBase()"&gt;
+    &lt;p data-slot="callout-title" class="@@SlotClasses.GetTitle()"&gt;@@Title&lt;/p&gt;
+    &lt;div data-slot="callout-body" class="@@SlotClasses.GetBody()"&gt;@@ChildContent&lt;/div&gt;
+&lt;/div&gt;
+```
+
+Put `class` after `@@attributes`. The engine has already merged the caller's `class` attribute into `GetBase()`, so the computed value must be the one that renders.
+
+## Step 4: Use it
+
+```razor
+&lt;Callout Title="Heads up"&gt;Your trial ends in 3 days.&lt;/Callout&gt;
+
+&lt;Callout Tone="Callout.Tones.Warning" Compact Title="Careful"&gt;This can't be undone.&lt;/Callout&gt;
+
+&lt;Callout Title="Custom" class="p-6 shadow-md" Classes='@@(new Callout.Slots { Title = "italic" })'&gt;
+    Per-instance classes win conflicts with the descriptor.
+&lt;/Callout&gt;
+```
+
+- The first callout uses the base classes and the `Info` tone.
+- The second adds the `Warning` and `Compact` variants. `p-2` from the compact variant replaces `p-4` from the base, because Tailwind Merge keeps the later of two conflicting classes. The compound variant adds `uppercase` to the title.
+- The third passes classes for this instance only. `class` goes to the base slot and `Classes` can reach any slot. Both are applied last, so `p-6` replaces `p-4`.
+
+## How it works
+
+On every render, `RzComponent&lt;TSlots&gt;` calls `TwVariants.Invoke(this, GetDescriptor())`. That starts from the base and slot classes, adds the matching variants and compound variants, then the instance's `Classes` and `class`, and merges each slot's classes with Tailwind Merge. [Variants and Compound Variants](/docs/styling-engine/variants) covers the order in detail.
+
+## Next steps
+
+- [Slots and the Source Generator](/docs/styling-engine/slots) explains what is generated and how to override slots per instance.
+- [Extending Descriptors](/docs/styling-engine/extending) shows how to build a variation of a descriptor, yours or RizzyUI's.
+            </RzMarkdown>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

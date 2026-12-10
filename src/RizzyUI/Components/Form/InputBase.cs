@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Http;
 using Rizzy;
 using Rizzy.Htmx;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

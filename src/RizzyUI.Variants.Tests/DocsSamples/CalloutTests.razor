@@ -1,0 +1,57 @@
+@namespace RizzyUI.Variants.Tests.DocsSamples
+@using RizzyUI
+@inherits BunitContext
+
+@code
+{
+    public CalloutTests()
+    {
+        Services.AddRizzyUI();
+        JSInterop.Mode = JSRuntimeMode.Loose;
+    }
+
+    [Fact]
+    public void Defaults_UseTheBaseSlotsAndTheInfoTone()
+    {
+        var cut = Render(@<Callout Title="Heads up">Your trial ends in 3 days.</Callout>);
+
+        var root = cut.Find("[data-slot=callout]");
+        Assert.Contains("border-info/30", root.ClassList);
+        Assert.Contains("p-4", root.ClassList);
+        Assert.Contains("font-semibold", cut.Find("[data-slot=callout-title]").ClassList);
+        Assert.Contains("text-muted-foreground", cut.Find("[data-slot=callout-body]").ClassList);
+    }
+
+    [Fact]
+    public void VariantsAndTheCompoundVariant_Apply()
+    {
+        var cut = Render(@<Callout Tone="Callout.Tones.Warning" Compact Title="Careful">This can't be undone.</Callout>);
+
+        var root = cut.Find("[data-slot=callout]");
+        Assert.Contains("bg-warning/10", root.ClassList);
+        Assert.Contains("p-2", root.ClassList);
+        Assert.DoesNotContain("p-4", root.ClassList);
+        var title = cut.Find("[data-slot=callout-title]");
+        Assert.Contains("text-warning", title.ClassList);
+        Assert.Contains("uppercase", title.ClassList);
+    }
+
+    [Fact]
+    public void TheClassAttributeAndClasses_OverrideTheDescriptor()
+    {
+        var cut = Render(@<Callout Title="Custom" class="p-6 shadow-md" Classes='@(new Callout.Slots { Title = "italic" })'>Body</Callout>);
+
+        var root = cut.Find("[data-slot=callout]");
+        Assert.Contains("p-6", root.ClassList);
+        Assert.DoesNotContain("p-4", root.ClassList);
+        Assert.Contains("shadow-md", root.ClassList);
+        Assert.Contains("italic", cut.Find("[data-slot=callout-title]").ClassList);
+    }
+
+    [Fact]
+    public void TheGeneratedNames_UseTheSlotAttribute()
+    {
+        Assert.Equal("callout-title", Callout.SlotNames.NameOf(Callout.SlotTypes.Title));
+        Assert.Equal(new[] { "Base", "Body", "Title" }, Callout.SlotNames.AllNames);
+    }
+}

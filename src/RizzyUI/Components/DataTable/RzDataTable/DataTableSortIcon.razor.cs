@@ -1,6 +1,6 @@
 using Blazicons;
 using Microsoft.AspNetCore.Components;
-using TailwindVariants.NET;
+using RizzyUI.Variants;
 
 namespace RizzyUI;
 

@@ -152,7 +152,7 @@ wins and the delegate is a defect to fix.
 |---|---|
 | `docs/agents/repository-structure.md` | Where things live: library, runtime package, generated output, tests, harness pages, templates, CI. |
 | `docs/agents/component-authoring.md` | Razor/C# structure, root element and state owner, attribute precedence, `AsChild`, ids, naming, icons. |
-| `docs/agents/styling.md` | TailwindVariants descriptors, slots, semantic tokens, variants. |
+| `docs/agents/styling.md` | Styling-engine (`RizzyUI.Variants`) descriptors, slots, semantic tokens, variants. |
 | `docs/agents/alpine.md` | CSP rules, factories, asset loading, bundle registration, code-behind modules, `Rizzy.$data`. |
 | `docs/agents/composability.md` **(new)** | Ownership, multiple and nested instances, teleports, events and commands, layers, shared document resources, synchronization, limits. |
 | `docs/agents/htmx-lifetime.md` **(new)** | Insertion, replacement and removal; disposal; late work; request ordering; server commands; readiness. |
