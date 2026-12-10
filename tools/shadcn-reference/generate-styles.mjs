@@ -76,12 +76,31 @@ function hook(name, style) {
     return classes;
 }
 
+// The utility a class applies, without its variants: "rounded-md" for "dark:focus-visible:rounded-md".
+function utilityOf(token) {
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < token.length; i++) {
+        const c = token[i];
+        if (c === '[' || c === '(') depth++;
+        else if (c === ']' || c === ')') depth--;
+        else if (c === ':' && depth === 0) start = i + 1;
+    }
+    return token.slice(start).replace(/^[!-]/, '');
+}
+
+// Keeps the classes whose utility starts with one of the prefixes ('rounded', 'shadow', 'ring'), with their variants.
+const keepUtilities = (classes, prefixes) =>
+    classes.split(' ').filter(t => t && prefixes.some(p => utilityOf(t).startsWith(p))).join(' ');
+
 // A spec resolves to { structure, style }: the classes every style shares, and the style's own.
 //   'cn-x'                       a hook: the style's classes for it
 //   { literal: 'cn-x' }          shadcn's class string for an element: its classes are structure, its hooks style
 //   { structure: '...' }         RizzyUI's own structural classes
 //   { classes: '...' }           literal style classes
-//   { from, replace, add }       style classes derived from another spec
+//   { from, keep, drop, replace, add }
+//                                style classes derived from another spec. keep: only the utilities that start with these
+//                                prefixes; drop: not the classes that contain these texts; then replace words, add classes
 //   [spec, ...]                  the specs joined
 function resolve(spec, style) {
     if (spec == null) return { structure: '', style: '' };
@@ -106,9 +125,14 @@ function resolve(spec, style) {
     if ('classes' in spec) return { structure: '', style: spec.classes };
     if ('from' in spec) {
         const from = resolve(spec.from, style);
+        const filter = classes => {
+            const kept = spec.keep ? keepUtilities(classes, spec.keep) : classes;
+            return spec.drop ? kept.split(' ').filter(t => !spec.drop.some(d => t.includes(d))).join(' ') : kept;
+        };
+        const kept = filter(from.style);
         return {
-            structure: from.structure,
-            style: join(spec.replace ? replaceWords(from.style, spec.replace) : from.style, spec.add),
+            structure: spec.keep || spec.drop ? filter(from.structure) : from.structure,
+            style: join(spec.replace ? replaceWords(kept, spec.replace) : kept, spec.add),
         };
     }
     throw new Error(`Unknown spec ${JSON.stringify(spec)}`);

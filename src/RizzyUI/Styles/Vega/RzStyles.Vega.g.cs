@@ -55,6 +55,7 @@ public static partial class RzStyles
         theme.TabsTrigger = TabsTrigger.DefaultDescriptor;
         theme.TabsContent = TabsContent.DefaultDescriptor;
         theme.RzProgress = RzProgress.DefaultDescriptor;
+        theme.ProgressLabel = ProgressLabel.DefaultDescriptor;
         theme.ProgressIndicator = ProgressIndicator.DefaultDescriptor;
         theme.RzAccordion = RzAccordion.DefaultDescriptor;
         theme.AccordionItem = AccordionItem.DefaultDescriptor;
@@ -241,6 +242,7 @@ public static partial class RzStyles
         theme.AttachmentTitle = AttachmentTitle.DefaultDescriptor;
         theme.AttachmentDescription = AttachmentDescription.DefaultDescriptor;
         theme.AttachmentActions = AttachmentActions.DefaultDescriptor;
+        theme.AttachmentAction = AttachmentAction.DefaultDescriptor;
         theme.AttachmentGroup = AttachmentGroup.DefaultDescriptor;
         theme.AttachmentTrigger = AttachmentTrigger.DefaultDescriptor;
         theme.RzTrace = RzTrace.DefaultDescriptor;
@@ -251,6 +253,10 @@ public static partial class RzStyles
         theme.TraceCollapsible = TraceCollapsible.DefaultDescriptor;
         theme.TraceCollapsibleTrigger = TraceCollapsibleTrigger.DefaultDescriptor;
         theme.TraceCollapsibleContent = TraceCollapsibleContent.DefaultDescriptor;
+        theme.RzMessageScroller = RzMessageScroller.DefaultDescriptor;
+        theme.MessageScrollerViewport = MessageScrollerViewport.DefaultDescriptor;
+        theme.MessageScrollerItem = MessageScrollerItem.DefaultDescriptor;
+        theme.MessageScrollerButton = MessageScrollerButton.DefaultDescriptor;
         theme.RzCodeBlock = RzCodeBlock.DefaultDescriptor;
         theme.CodeBlockHeader = CodeBlockHeader.DefaultDescriptor;
         theme.CodeBlockTitle = CodeBlockTitle.DefaultDescriptor;
@@ -288,6 +294,21 @@ public static partial class RzStyles
         theme.DrawerFooter = DrawerFooter.DefaultDescriptor;
         theme.DrawerTitle = DrawerTitle.DefaultDescriptor;
         theme.DrawerDescription = DrawerDescription.DefaultDescriptor;
+        theme.RzDarkModeToggle = RzDarkModeToggle.DefaultDescriptor;
+        theme.RzSearchButton = RzSearchButton.DefaultDescriptor;
+        theme.RzBackToTop = RzBackToTop.DefaultDescriptor;
+        theme.DataTableRowSelectCheckbox = DataTableRowSelectCheckbox.DefaultDescriptor;
+        theme.DataTableSelectAllCheckbox = DataTableSelectAllCheckbox.DefaultDescriptor;
+        theme.CheckboxGroupItemIndicator = CheckboxGroupItemIndicatorStyles.DefaultDescriptor;
+        theme.RzCheckboxGroup = RzCheckboxGroupStyles.DefaultDescriptor;
+        theme.RzFormSection = RzFormSection.DefaultDescriptor;
+        theme.RzDateEdit = RzDateEdit.DefaultDescriptor;
+        theme.RzColorSwatch = RzColorSwatch.DefaultDescriptor;
+        theme.RzInputColor = RzInputColor.DefaultDescriptor;
+        theme.RzFileInput = RzFileInput.DefaultDescriptor;
+        theme.RzEventViewer = RzEventViewer.DefaultDescriptor;
+        theme.RzBrowser = RzBrowser.DefaultDescriptor;
+        theme.RzCodeViewer = RzCodeViewer.DefaultDescriptor;
 
         VegaExtras(theme);
     }

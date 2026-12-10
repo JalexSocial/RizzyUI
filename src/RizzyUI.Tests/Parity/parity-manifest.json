@@ -5961,6 +5961,25 @@
     "variants": []
   },
   {
+    "property": "AttachmentAction",
+    "type": "RizzyUI.AttachmentAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AttachmentAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-ghost",
+          "cn-button-size-icon-xs",
+          "cn-attachment-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
     "property": "AttachmentGroup",
     "type": "RizzyUI.AttachmentGroup",
     "typeArguments": [],
@@ -6126,6 +6145,77 @@
           "cn-trace-collapsible-content"
         ],
         "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzMessageScroller",
+    "type": "RizzyUI.RzMessageScroller",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzMessageScroller+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerViewport",
+    "type": "RizzyUI.MessageScrollerViewport",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerViewport+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller-viewport"
+        ],
+        "extra": "outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-autoscrolling:scrollbar-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerItem",
+    "type": "RizzyUI.MessageScrollerItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-message-scroller-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "MessageScrollerButton",
+    "type": "RizzyUI.MessageScrollerButton",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.MessageScrollerButton+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-secondary",
+          "cn-button-size-icon-sm",
+          "cn-message-scroller-button"
+        ],
+        "extra": "border-border bg-background text-foreground hover:bg-muted hover:text-foreground"
+      },
+      "Label": {
+        "keys": [],
+        "extra": "sr-only"
       }
     },
     "variants": []

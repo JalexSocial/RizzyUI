@@ -35,24 +35,6 @@ public sealed partial class RzCheckboxGroupSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the RzCheckboxGroup component.
 /// </summary>
-public static class RzCheckboxGroupStyles
+public static partial class RzCheckboxGroupStyles
 {
-    /// <summary>
-    /// The default TvDescriptor for the RzCheckboxGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<RzCheckboxGroupSlots>, RzCheckboxGroupSlots> DefaultDescriptor = new(
-        @base: "gap-2",
-        slots: new()
-        {
-            [s => s.Legend] = "mb-2 text-sm leading-none font-medium"
-        },
-        variants: new()
-        {
-            [c => ((IHasCheckboxGroupStylingProperties)c).Orientation] = new Variant<Orientation, RzCheckboxGroupSlots>
-            {
-                [Orientation.Horizontal] = new() { [s => s.Base] = "flex flex-row space-x-4" },
-                [Orientation.Vertical] = new() { [s => s.Base] = "grid" },
-            }
-        }
-    );
 }

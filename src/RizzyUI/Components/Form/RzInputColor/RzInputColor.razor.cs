@@ -13,20 +13,6 @@ public partial class RzInputColor : InputBase<string, RzInputColor.Slots>
     protected override bool IdIsLabelTarget => false;
 
     /// <summary>
-    /// Defines the default styling for <see cref="RzInputColor"/>.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "w-full",
-        slots: new()
-        {
-            [s => s.InputGroup] = "w-full",
-            [s => s.Input] = "",
-            [s => s.ThumbnailContainer] = "p-0",
-            [s => s.Thumbnail] = "size-8 rounded-md border border-border shadow-sm ring-offset-background"
-        }
-    );
-
-    /// <summary>
     /// The id of the visible text input when this component has an explicit <c>Id</c>. Without one, the
     /// input takes the id registered for the field, so a <c>FieldLabel</c> rendered before it points at it.
     /// </summary>

@@ -10,36 +10,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzEventViewer : RzComponent<RzEventViewer.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the RzEventViewer component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "mt-4 overflow-hidden rounded-lg border border-outline bg-card text-card-foreground",
-        slots: new()
-        {
-            [s => s.Container] = "flex flex-col",
-            [s => s.Header] = "flex items-center justify-between gap-3 border-b border-outline/70 bg-secondary px-3 py-2 text-sm text-secondary-foreground",
-            [s => s.Title] = "text-foreground font-medium",
-            [s => s.Controls] = "flex items-center gap-1.5 py-0.5",
-            [s => s.IconButton] = "my-auto overflow-hidden rounded-full p-1.5 hover:bg-background/20 focus:outline-none focus:outline-offset-0 focus-visible:outline-2 active:-outline-offset-2",
-            [s => s.ActionIcon] = "text-foreground font-bold size-5 cursor-pointer",
-            [s => s.StatusBadge] = "rounded-full border border-outline/70 bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground",
-            [s => s.EntryCount] = "rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground",
-            [s => s.Error] = "border-b border-destructive/30 bg-destructive/10 px-4 py-2 font-mono text-xs text-destructive",
-            [s => s.Console] = "h-64 w-full overflow-y-auto bg-background p-2",
-            [s => s.Entry] = "border-b border-outline/50 py-1.5 text-foreground last:border-b-0",
-            [s => s.RowHeader] = "grid w-full grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-            [s => s.RowMeta] = "flex min-w-0 items-center gap-2",
-            [s => s.RowPreview] = "truncate text-xs text-muted-foreground",
-            [s => s.RowToggle] = "relative inline-flex size-6 items-center justify-center rounded transition-transform duration-150",
-            [s => s.RowExpanded] = "mx-2 mt-1 rounded-md border border-outline/70 bg-muted/30 p-2",
-            [s => s.PayloadPre] = "overflow-x-auto whitespace-pre text-xs font-mono text-foreground m-0",
-            [s => s.Timestamp] = "shrink-0 text-xs text-muted-foreground",
-            [s => s.EventName] = "truncate rounded-full border border-outline/70 bg-card px-2 py-0.5 text-xs font-semibold text-foreground",
-            [s => s.EntryBody] = "hidden"
-        }
-    );
-
     private string _assets = "[]";
 
     /// <summary>

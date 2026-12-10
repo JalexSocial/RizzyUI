@@ -104,6 +104,10 @@ export const attachmentAndTrace = [
     simple(attachment, 'AttachmentTitle', { literal: 'cn-attachment-title' }, { description: 'an attachment\'s title' }),
     simple(attachment, 'AttachmentDescription', { literal: 'cn-attachment-description' }, { description: 'an attachment\'s description' }),
     simple(attachment, 'AttachmentActions', { literal: 'cn-attachment-actions' }, { description: 'an attachment\'s actions' }),
+    // shadcn's AttachmentAction is its ghost icon-xs button with the cn-attachment-action hook.
+    simple(attachment, 'AttachmentAction', [
+        { literal: 'cn-button' }, { literal: 'cn-button-variant-ghost' }, { literal: 'cn-button-size-icon-xs' }, { literal: 'cn-attachment-action' },
+    ], { description: 'an attachment action' }),
     simple(attachment, 'AttachmentGroup', { literal: 'cn-attachment-group' }, { description: 'a group of attachments' }),
     simple(attachment, 'AttachmentTrigger', { literal: 'cn-attachment-trigger' }, { description: 'an attachment\'s trigger', owner: 'RzAsChildComponent<AttachmentTrigger.Slots>' }),
     simple(trace, 'RzTrace', { literal: 'cn-trace' }, { description: 'a trace' }),
@@ -124,5 +128,28 @@ export const attachmentAndTrace = [
     simple(trace, 'TraceCollapsibleContent', { literal: 'cn-trace-collapsible-content-inner' }, {
         description: 'a collapsible trace\'s content',
         slotSpecs: { Content: { literal: 'cn-trace-collapsible-content' } },
+    }),
+];
+
+const scroller = 'Chat/RzMessageScroller';
+
+// Message scroller <- shadcn message-scroller. Its button is shadcn's secondary icon-sm button with the scroller's
+// own classes after it.
+export const messageScroller = [
+    simple(scroller, 'RzMessageScroller', { literal: 'cn-message-scroller' }, { description: 'the message scroller' }),
+    // RizzyUI's viewport takes keyboard focus, so it shows a focus ring; scrollbar-none hides the scrollbar while it
+    // scrolls itself (shadcn's scrollbar-thumb-transparent utilities are not RizzyUI's).
+    simple(scroller, 'MessageScrollerViewport', {
+        literal: 'cn-message-scroller-viewport',
+        add: 'outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-autoscrolling:scrollbar-none',
+    }, { description: 'the message scroller viewport' }),
+    simple(scroller, 'MessageScrollerItem', { literal: 'cn-message-scroller-item' }, { description: 'a message scroller item' }),
+    simple(scroller, 'MessageScrollerButton', [
+        { literal: 'cn-button' }, { literal: 'cn-button-variant-secondary' }, { literal: 'cn-button-size-icon-sm' }, { literal: 'cn-message-scroller-button' },
+        // shadcn's own classes beat the secondary variant's (they follow its hook); repeated after the style layer.
+        { classes: 'border-border bg-background text-foreground hover:bg-muted hover:text-foreground' },
+    ], {
+        description: 'the message scroller\'s jump button',
+        slotSpecs: { Label: { structure: 'sr-only' } },
     }),
 ];

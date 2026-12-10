@@ -30,6 +30,11 @@
                 <code>RzStyles.&lt;Style&gt;</code> and then <code>RzStyles.Fonts.&lt;Style&gt;</code>. The colors are the
                 page's theme in every one. See <a href="/themes">Themes</a> for how to apply a style to an app.
             </RzParagraph>
+            <RzParagraph>
+                Components shadcn/ui doesn't have follow the style too: they take their look from the nearest shadcn/ui
+                control. The file input, color swatch and dark mode toggle below are examples: the toggle is the style's
+                outline icon button, and the swatch has the radius of its inputs.
+            </RzParagraph>
 
             <div class="not-prose my-8 grid gap-10 xl:grid-cols-2">
                 @foreach (var style in _styles)

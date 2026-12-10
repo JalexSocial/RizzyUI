@@ -210,6 +210,7 @@ All of these outputs are generated: change the mapping and rerun the generator; 
 | `{ structure: '…' }` | RizzyUI's own structural classes, the same in every style. |
 | `{ classes: '…' }` | Classes placed after the hooks, in the style layer. |
 | `{ from: spec, replace: { word: 'other' }, add }` | Another spec with words of its style classes replaced; the parity test does not compare such a slot. |
+| `{ from: spec, keep: ['rounded'], drop: ['img'] }` | Another spec cut down to the utilities that start with `keep`'s prefixes (variants such as `dark:` aside), without the classes that contain `drop`'s texts; `replace` and `add` then apply. |
 | `[spec, …]` | The specs joined in order. |
 
 The generator puts structure before style classes, and Tailwind merge keeps the **last** conflicting class.
@@ -217,6 +218,15 @@ Where shadcn's own class follows a hook and must win (a literal's `fixed` after 
 it with `{ classes }` after the literal; the parity test reports these as missing or extra classes.
 
 ### 8.4 Adapting shadcn's assumptions
+
+* **Components shadcn/ui does not have.** Every component with a descriptor follows the style, not only
+  shadcn's. A RizzyUI-only component keeps its layout as structure and takes its look from the nearest shadcn
+  control in `mapping/derived.mjs`: a button-like element takes `cn-button` and a variant and size hook
+  (`RzDarkModeToggle`, `RzBackToTop`), a frame takes the card's radius (`{ from: 'cn-card', keep: ['rounded'] }`,
+  `RzCodeViewer`), a small control the input's (`RzColorSwatch`), a box beside a hidden input the checkbox's
+  classes keyed to the input (`replace: { 'data-checked': 'group-has-[.peer:checked]' }`). These entries set
+  `skipParity: true`; `DerivedStyleTests` checks a sample of them in every style. Leave a component on its
+  hand-written descriptor only when it has no look of its own to change (layout, typography or an effect).
 
 * **State attributes.** shadcn's `data-open:` / `data-closed:` variants read RizzyUI's `data-state`
   (`packages/rizzyui/src/css/rizzyui-utilities.css` defines them; `data-checked:` also matches a native

@@ -244,6 +244,10 @@ public static partial class RzStyles
             extends: RzProgress.StructureDescriptor,
             @base: "bg-muted h-3 rounded-full");
 
+        theme.ProgressLabel = new(
+            extends: ProgressLabel.StructureDescriptor,
+            @base: "text-sm font-medium leading-none");
+
         theme.ProgressIndicator = new(
             extends: ProgressIndicator.StructureDescriptor,
             @base: "bg-primary",
@@ -1361,6 +1365,10 @@ public static partial class RzStyles
             extends: AttachmentActions.StructureDescriptor,
             @base: "group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 relative z-20 group-data-[orientation=vertical]/attachment:gap-1");
 
+        theme.AttachmentAction = new(
+            extends: AttachmentAction.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-6 [&_svg:not([class*='size-'])]:size-3");
+
         theme.AttachmentGroup = new(
             extends: AttachmentGroup.StructureDescriptor,
             @base: "gap-3 scroll-px-1 py-1");
@@ -1401,6 +1409,19 @@ public static partial class RzStyles
             {
                 [s => s.Content] = "duration-200"
             });
+
+        theme.RzMessageScroller = new(
+            extends: RzMessageScroller.StructureDescriptor);
+
+        theme.MessageScrollerViewport = new(
+            extends: MessageScrollerViewport.StructureDescriptor);
+
+        theme.MessageScrollerItem = new(
+            extends: MessageScrollerItem.StructureDescriptor);
+
+        theme.MessageScrollerButton = new(
+            extends: MessageScrollerButton.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground size-8 border-border bg-background text-foreground hover:bg-muted hover:text-foreground");
 
         theme.RzCodeBlock = new(
             extends: RzCodeBlock.StructureDescriptor,
@@ -1610,6 +1631,133 @@ public static partial class RzStyles
         theme.DrawerDescription = new(
             extends: DrawerDescription.StructureDescriptor,
             @base: "text-muted-foreground text-sm");
+
+        theme.RzDarkModeToggle = new(
+            extends: RzDarkModeToggle.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground size-9");
+
+        theme.RzSearchButton = new(
+            extends: RzSearchButton.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 font-normal text-muted-foreground");
+
+        theme.RzBackToTop = new(
+            extends: RzBackToTop.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4",
+            variants: new()
+            {
+                [c => ((RzBackToTop)c).Variant] = new Variant<ThemeVariant, RzBackToTop.Slots>
+                {
+                    [ThemeVariant.Default] = "bg-primary text-primary-foreground hover:bg-primary/90",
+                    [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                    [ThemeVariant.Ghost] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground"
+                },
+                [c => ((RzBackToTop)c).Size] = new Variant<Size, RzBackToTop.Slots>
+                {
+                    [Size.Small] = new() { [s => s.Base] = "size-8" },
+                    [Size.Medium] = new() { [s => s.Base] = "size-9" },
+                    [Size.Large] = new() { [s => s.Base] = "size-10" }
+                }
+            },
+            compoundVariants:
+            [
+                new(c => ((RzBackToTop)c).Outline) { Class = "border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground text-foreground" }
+            ]);
+
+        theme.DataTableRowSelectCheckbox = new(
+            extends: DataTableRowSelectCheckbox.StructureDescriptor,
+            @base: "focus-visible:ring-ring/30 size-4 rounded-[5px] focus-visible:ring-3");
+
+        theme.DataTableSelectAllCheckbox = new(
+            extends: DataTableSelectAllCheckbox.StructureDescriptor,
+            @base: "focus-visible:ring-ring/30 size-4 rounded-[5px] focus-visible:ring-3");
+
+        theme.CheckboxGroupItemIndicator = new(
+            extends: CheckboxGroupItemIndicatorStyles.StructureDescriptor,
+            @base: "bg-input/90 group-has-[.peer:checked]:bg-primary dark:group-has-[.peer:checked]:bg-primary group-has-[.peer:checked]:border-primary group-has-[.peer:focus-visible]:border-ring group-has-[.peer:focus-visible]:ring-ring/30 size-4 rounded-[5px] transition-shadow group-has-[.peer:focus-visible]:ring-3");
+
+        theme.RzCheckboxGroup = new(
+            extends: RzCheckboxGroupStyles.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Legend] = "mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base"
+            });
+
+        theme.RzFormSection = new(
+            extends: RzFormSection.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Title] = "mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base",
+                [s => s.Description] = "text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5"
+            });
+
+        theme.RzDateEdit = new(
+            extends: RzDateEdit.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Input] = "bg-input/50 border-transparent focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-3xl border px-3 py-1 text-base transition-[color,box-shadow,background-color] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm"
+            });
+
+        theme.RzColorSwatch = new(
+            extends: RzColorSwatch.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Swatch] = "rounded-3xl"
+            });
+
+        theme.RzInputColor = new(
+            extends: RzInputColor.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Thumbnail] = "rounded-3xl"
+            });
+
+        theme.RzFileInput = new(
+            extends: RzFileInput.StructureDescriptor,
+            slots: new()
+            {
+                [s => s.Trigger] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 border-border bg-background dark:bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+                [s => s.Item] = "rounded-3xl",
+                [s => s.PreviewImage] = "rounded-3xl",
+                [s => s.RemoveButton] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-8 text-muted-foreground"
+            },
+            variants: new()
+            {
+                [c => ((RzFileInput)c).Variant] = new Variant<FileInputVariant, RzFileInput.Slots>
+                {
+                    [FileInputVariant.Dropzone] = new() { [s => s.Trigger] = "h-auto border-2 border-dashed border-border bg-muted/20 hover:bg-muted/50 data-[dragging=true]:border-primary data-[dragging=true]:bg-accent" }
+                },
+                [c => ((RzFileInput)c).IsInvalid] = new Variant<bool, RzFileInput.Slots>
+                {
+                    [true] = new() { [s => s.Trigger] = "border-destructive ring-1 ring-destructive/40" }
+                }
+            });
+
+        theme.RzEventViewer = new(
+            extends: RzEventViewer.StructureDescriptor,
+            @base: "rounded-4xl",
+            slots: new()
+            {
+                [s => s.IconButton] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-8",
+                [s => s.StatusBadge] = "rounded-3xl",
+                [s => s.EntryCount] = "rounded-3xl",
+                [s => s.RowHeader] = "rounded-2xl",
+                [s => s.RowExpanded] = "rounded-2xl",
+                [s => s.EventName] = "rounded-3xl"
+            });
+
+        theme.RzBrowser = new(
+            extends: RzBrowser.StructureDescriptor,
+            @base: "rounded-4xl");
+
+        theme.RzCodeViewer = new(
+            extends: RzCodeViewer.StructureDescriptor,
+            @base: "rounded-4xl",
+            slots: new()
+            {
+                [s => s.Header] = "rounded-t-4xl",
+                [s => s.CopyButton] = "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-8",
+                [s => s.ExpandButton] = "rounded-b-4xl"
+            });
 
         LumaExtras(theme);
     }

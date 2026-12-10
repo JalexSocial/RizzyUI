@@ -12,61 +12,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzFileInput : RzComponent<RzFileInput.Slots>, IHasFormInputStylingProperties
 {
-    /// <summary>
-    /// Defines the default styling for the <see cref="RzFileInput"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "w-full",
-        slots: new()
-        {
-            [s => s.Container] = "w-full space-y-3",
-            [s => s.NativeInput] = "sr-only",
-            [s => s.Description] = "sr-only",
-            [s => s.Trigger] = "inline-flex min-h-9 cursor-pointer items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            [s => s.TriggerContent] = "text-sm leading-none",
-            [s => s.List] = "mt-2 space-y-2",
-            [s => s.Item] = "flex items-center gap-3 rounded-md border border-border bg-background p-2",
-            [s => s.PreviewImage] = "size-10 rounded-md border border-border object-cover",
-            [s => s.Info] = "min-w-0 flex-1",
-            [s => s.FileName] = "block truncate text-sm font-medium",
-            [s => s.FileSize] = "block text-xs text-muted-foreground",
-            [s => s.RemoveButton] = "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            [s => s.Status] = "sr-only"
-        },
-        variants: new()
-        {
-            [c => ((RzFileInput)c).Variant] = new Variant<FileInputVariant, Slots>
-            {
-                [FileInputVariant.Default] = new()
-                {
-                    [s => s.Trigger] = "inline-flex w-auto"
-                },
-                [FileInputVariant.Button] = new()
-                {
-                    [s => s.Trigger] = "inline-flex w-auto"
-                },
-                [FileInputVariant.Dropzone] = new()
-                {
-                    [s => s.Trigger] = "flex min-h-36 w-full flex-col justify-center border-2 border-dashed bg-muted/20 px-6 py-6 text-center hover:bg-muted/50 data-[dragging=true]:border-primary data-[dragging=true]:bg-accent"
-                }
-            },
-            [c => ((RzFileInput)c).Disabled] = new Variant<bool, Slots>
-            {
-                [true] = new()
-                {
-                    [s => s.Trigger] = "cursor-not-allowed opacity-60"
-                }
-            },
-            [c => ((RzFileInput)c).IsInvalid] = new Variant<bool, Slots>
-            {
-                [true] = new()
-                {
-                    [s => s.Trigger] = "border-destructive ring-1 ring-destructive/40"
-                }
-            }
-        }
-    );
-
     private string _assets = "[]";
 
     [CascadingParameter]

@@ -12,6 +12,13 @@ export default [
 // an animation while indeterminate; RizzyUI's status colors replace bg-primary.
 export const progress = [
     simple('Display/RzProgress', 'RzProgress', { literal: 'cn-progress' }, { description: 'the progress bar' }),
+    // RizzyUI's label sits inside the bar (shadcn's sits beside it): RizzyUI positions it, the style sets its type.
+    // leading-none follows the style's classes, whose text size would otherwise set a taller line.
+    simple('Display/RzProgress', 'ProgressLabel', [
+        { structure: 'pointer-events-none absolute inset-0 flex items-center justify-center text-foreground tabular-nums' },
+        'cn-progress-label',
+        { classes: 'leading-none' },
+    ], { description: 'the label inside the progress bar', skipParity: true }),
     simple('Display/RzProgress', 'ProgressIndicator', {
         literal: 'cn-progress-indicator',
         add: 'h-full w-full -translate-x-full duration-300 ease-out motion-reduce:transition-none '

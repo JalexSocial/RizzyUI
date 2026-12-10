@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class DataTableSelectAllCheckbox : RzComponent<DataTableSelectAllCheckbox.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the <see cref="DataTableSelectAllCheckbox"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "size-4 rounded border-border align-middle"
-    );
-
-    /// <summary>
     /// Gets or sets whether the checkbox acts on all rows or only the current page.
     /// </summary>
     [Parameter]

@@ -46,6 +46,12 @@
         <RzBadge Variant="ThemeVariant.Secondary">Secondary</RzBadge>
     </div>
 
+    <div class="flex flex-wrap items-center gap-3">
+        <RzFileInput Variant="FileInputVariant.Button" class="w-auto" Id="@($"specimen-{Name}-files")" Name="@($"specimen-{Name}-files")" />
+        <RzColorSwatch Value="#7c3aed" />
+        <RzDarkModeToggle />
+    </div>
+
     <RzTabs DefaultValue="overview">
         <TabsList>
             <TabsTrigger Value="overview">Overview</TabsTrigger>
