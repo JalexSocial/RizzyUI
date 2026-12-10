@@ -202,4 +202,26 @@ public class MergeOrderTests : BunitContext
         Assert.Empty(((ITvDescriptor)Parent).Overrides);
         Assert.Equal("px-4", ((ITvDescriptor)child).Overrides["base"]);
     }
+
+    [Fact]
+    public void AParentsBaseClasses_GoToAChildsDifferentlyNamedBaseSlot()
+    {
+        var parent = new TvDescriptor<ButtonComponent, ButtonSlots>(
+            @base: "rounded-md px-2",
+            slots: new() { [s => s.Icon] = "size-4" },
+            variants: new()
+            {
+                [b => b.Size] = new Variant<string, ButtonSlots> { ["medium"] = "h-9" }
+            },
+            compoundVariants: [new(b => b.Size == "medium") { Class = "gap-2" }],
+            overrides: new() { [s => s.Base] = "shadow-none" });
+        var child = new TvDescriptor<SearchButtonComponent, SearchButtonSlots>(extends: parent, @base: "px-4");
+
+        var result = Tv.Invoke(new SearchButtonComponent { Size = "medium" }, child);
+
+        result.ShouldEqual(s => s.Base, "rounded-md px-4 h-9 gap-2 shadow-none");
+        result.ShouldEqual(s => s.Icon, "size-4");
+        Assert.DoesNotContain("base", ((ITvDescriptor)child).Slots.Keys);
+        Assert.Equal("search-button", ((ITvDescriptor)child).BaseSlot);
+    }
 }

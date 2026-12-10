@@ -1,4 +1,4 @@
-using RizzyUI.Variants;
+﻿using RizzyUI.Variants;
 
 namespace RizzyUI;
 
@@ -257,9 +257,6 @@ public partial class RzTheme
     /// <summary> Gets or sets the style definitions for the <c>RzInput</c> component. </summary>
     public virtual TvDescriptor<RzComponent<FormInputSlots>, FormInputSlots> RzInput { get; set; }
 
-    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputText"/> component. </summary>
-    public virtual TvDescriptor<RzComponent<RzInputText.Slots>, RzInputText.Slots> RzInputText { get; set; }
-
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputTextArea"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzInputTextArea.Slots>, RzInputTextArea.Slots> RzInputTextArea { get; set; }
 
@@ -290,8 +287,6 @@ public partial class RzTheme
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.CheckboxGroupItemIndicator"/> component. </summary>
     public virtual TvDescriptor<RzComponent<CheckboxGroupItemIndicator.Slots>, CheckboxGroupItemIndicator.Slots> CheckboxGroupItemIndicator { get; set; }
 
-    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzInputNumber{TValue}"/> component. </summary>
-    public virtual TvDescriptor<RzComponent<RzInputNumberSlots>, RzInputNumberSlots> RzInputNumber { get; set; }
 
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzRadioGroup{TValue}"/> component. </summary>
     public virtual TvDescriptor<RzComponent<RzRadioGroupSlots>, RzRadioGroupSlots> RzRadioGroup { get; set; }
@@ -541,10 +536,6 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<SidebarSeparator.Slots>, SidebarSeparator.Slots> SidebarSeparator { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.SidebarTrigger"/> component. </summary>
     public virtual TvDescriptor<RzComponent<SidebarTrigger.Slots>, SidebarTrigger.Slots> SidebarTrigger { get; set; }
-    /// <summary>
-    /// Gets or sets the styling descriptor for the SidebarInput component.
-    /// </summary>
-    public virtual TvDescriptor<RzComponent<SidebarInput.Slots>, SidebarInput.Slots> SidebarInput { get; set; }
 
     /// <summary>
     /// Gets or sets the styling descriptor for the SidebarGroupAction component.

@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Bunit;
 using RizzyUI.Variants;
 
@@ -57,6 +57,11 @@ public class RzThemeCopyTests : BunitAlbaContext, IClassFixture<WebAppFixture>
             {
                 Assert.NotSame(expected, actual);
                 Assert.Equal(((RzComponentDefaults)expected!).Count, ((RzComponentDefaults)actual!).Count);
+            }
+            else if (property.Name is nameof(RzTheme.RzInputText) or nameof(RzTheme.RzInputNumber) or nameof(RzTheme.SidebarInput))
+            {
+                // Derived from RzInput: each theme builds its own, on the same RzInput.
+                Assert.Same(((ITvDescriptor)expected!).Extends, ((ITvDescriptor)actual!).Extends);
             }
             else if (property.Name == nameof(RzTheme.AdditionalProperties))
             {

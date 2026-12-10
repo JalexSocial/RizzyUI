@@ -43,11 +43,17 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
             kv => kv.Key,
             kv => new StringBuilder(kv.Value));
 
+        // Variants inherited from a descriptor whose base slot has another name add to it by that name.
+        var aliases = generic.BaseSlotAliases;
+        Action<string, string> add = aliases.Count == 0
+            ? (slot, value) => AddClass<TSlots>(builders, slot, value)
+            : (slot, value) => AddClass<TSlots>(builders, aliases.Contains(slot) ? generic.BaseSlot : slot, value);
+
         // 3. Apply variants
-        ApplyVariants<TOwner, TSlots>(owner, builders, generic.Variants, factory);
+        ApplyVariants<TOwner, TSlots>(owner, generic.Variants, add, factory);
 
         // 4. Apply compound variants
-        ApplyCompoundVariants<TOwner, TSlots>(owner, builders, generic.CompoundVariants, factory);
+        ApplyCompoundVariants<TOwner, TSlots>(owner, generic.CompoundVariants, add, factory);
 
         // 5. Apply the descriptor's overrides, which replace classes the variants added
         foreach (var (slot, classes) in generic.Overrides)
@@ -111,7 +117,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
     }
 
     private static void ApplyCompoundVariants<TOwner, TSlots>(
-        TOwner owner, Dictionary<string, StringBuilder> builders, IReadOnlyCollection<ICompiledCompoundVariant>? compounds, ILoggerFactory factory)
+        TOwner owner, IReadOnlyCollection<ICompiledCompoundVariant>? compounds, Action<string, string> add, ILoggerFactory factory)
         where TSlots : ISlots, new()
         where TOwner : ISlottable<TSlots>
     {
@@ -122,7 +128,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
 
         foreach (var cv in compounds)
         {
-            cv.Apply(owner, (slot, value) => AddClass<TSlots>(builders, slot, value), factory);
+            cv.Apply(owner, add, factory);
         }
     }
 
@@ -144,7 +150,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
     }
 
     private static void ApplyVariants<TOwner, TSlots>(
-        TOwner owner, Dictionary<string, StringBuilder> builders, IReadOnlyCollection<ICompiledVariant>? variants, ILoggerFactory factory)
+        TOwner owner, IReadOnlyCollection<ICompiledVariant>? variants, Action<string, string> add, ILoggerFactory factory)
         where TSlots : ISlots, new()
         where TOwner : ISlottable<TSlots>
     {
@@ -155,7 +161,7 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
 
         foreach (var variant in variants)
         {
-            variant.Apply(owner, (slot, value) => AddClass<TSlots>(builders, slot, value), factory);
+            variant.Apply(owner, add, factory);
         }
     }
 

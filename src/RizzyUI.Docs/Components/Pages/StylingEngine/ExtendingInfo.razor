@@ -67,6 +67,7 @@ The parent's classes always come first and the child's last, so the **child wins
 | Compound variants | Both apply: the parent's, then the child's. All compound variants come after all variants. |
 | Overrides | Both apply: the parent's, then the child's. All overrides come after all compound variants. |
 | Chains | A child can extend a descriptor that extends another. The farthest ancestor comes first, and each ancestor is included once. |
+| Base slot | The base slot can have another name in the child, such as `sidebar-input` extending an `input`. The parent's base classes, and its variants' base classes, go to the child's base slot. |
 
 This is the same rule as the JavaScript library tailwind-variants, where the child's options are applied last.
 

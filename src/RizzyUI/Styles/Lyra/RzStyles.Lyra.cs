@@ -43,8 +43,8 @@ public static partial class RzStyles
 
         const string input = "h-8 px-2.5 text-xs md:text-xs shadow-none transition-colors file:h-6 file:text-xs focus-visible:ring-1 aria-invalid:ring-1 disabled:bg-input/50 dark:disabled:bg-input/80";
         theme.RzInput = new(extends: theme.RzInput, @base: input);
-        theme.RzInputText = new(extends: theme.RzInputText, @base: input);
-        theme.RzInputNumber = new(extends: theme.RzInputNumber, @base: input);
+
+
         theme.RzInputTextArea = new(
             extends: theme.RzInputTextArea,
             @base: "px-2.5 py-2 text-xs md:text-xs shadow-none transition-colors focus-visible:ring-1 aria-invalid:ring-1 disabled:bg-input/50 dark:disabled:bg-input/80");

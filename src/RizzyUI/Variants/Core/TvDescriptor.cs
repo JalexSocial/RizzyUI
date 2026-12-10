@@ -39,6 +39,17 @@ public interface ITvDescriptor
     /// </summary>
     IReadOnlyDictionary<string, string> Overrides => EmptyOverrides;
 
+    /// <summary>
+    /// Gets the name of the base slot.
+    /// </summary>
+    string BaseSlot => "base";
+
+    /// <summary>
+    /// Gets the names of ancestors' base slots that differ from <see cref="BaseSlot"/>. Classes an ancestor gives its
+    /// base slot go to this descriptor's base slot.
+    /// </summary>
+    IReadOnlyCollection<string> BaseSlotAliases => [];
+
     private static readonly IReadOnlyDictionary<string, string> EmptyOverrides =
         new Dictionary<string, string>(StringComparer.Ordinal);
 }
@@ -54,6 +65,8 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 {
     private IReadOnlyCollection<ICompiledCompoundVariant>? _compounds;
     private IReadOnlyDictionary<string, string> _overrides = default!;
+    private string _baseSlot = default!;
+    private HashSet<string> _baseSlotAliases = default!;
     private IReadOnlyDictionary<string, string> _slots = default!;
     private IReadOnlyCollection<ICompiledVariant>? _variants;
 
@@ -138,6 +151,10 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 
     IReadOnlyDictionary<string, string> ITvDescriptor.Overrides => _overrides;
 
+    string ITvDescriptor.BaseSlot => _baseSlot;
+
+    IReadOnlyCollection<string> ITvDescriptor.BaseSlotAliases => _baseSlotAliases;
+
     #endregion Explicit Implementations
 
     #region Precompute helpers
@@ -148,23 +165,52 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
 
     private void Precompute()
     {
+        PrecomputeBaseSlot();
         _slots = PrecomputeBaseAndTopLevelSlots();
         _variants = PrecomputeVariantDefinitions();
         _compounds = PrecomputeCompoundVariantsDefinitions();
         _overrides = PrecomputeOverrides();
     }
 
+    // A parent's base slot may have another name, such as "input" under "sidebar-input". The parent's base classes
+    // belong to this descriptor's base slot, so its name and its ancestors' base slot names are aliases for it.
+    private void PrecomputeBaseSlot()
+    {
+        _baseSlot = GetSlot<TSlots>(s => s.Base);
+        _baseSlotAliases = new HashSet<string>(StringComparer.Ordinal);
+
+        if (Extends is null)
+        {
+            return;
+        }
+
+        _baseSlotAliases.Add(Extends.BaseSlot);
+        _baseSlotAliases.UnionWith(Extends.BaseSlotAliases);
+        _baseSlotAliases.Remove(_baseSlot);
+    }
+
+    // Returns the inherited classes with an ancestor's base slot renamed to this descriptor's.
+    private Dictionary<string, string> Inherited(IReadOnlyDictionary<string, string> inherited)
+    {
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (name, classes) in inherited)
+        {
+            var slot = _baseSlotAliases.Contains(name) ? _baseSlot : name;
+            map[slot] = map.TryGetValue(slot, out var existing) ? JoinClasses(existing, classes) : classes;
+        }
+
+        return map;
+    }
+
     private IReadOnlyDictionary<string, string> PrecomputeOverrides()
     {
-        var inherited = Extends?.Overrides;
+        var inherited = Extends?.Overrides is { Count: > 0 } parentOverrides ? Inherited(parentOverrides) : null;
         if (Overrides is null)
         {
             return inherited ?? new Dictionary<string, string>(StringComparer.Ordinal);
         }
 
-        var map = inherited is { Count: > 0 }
-            ? new Dictionary<string, string>(inherited, StringComparer.Ordinal)
-            : new Dictionary<string, string>(StringComparer.Ordinal);
+        var map = inherited ?? new Dictionary<string, string>(StringComparer.Ordinal);
 
         foreach (var (key, value) in Overrides)
         {
@@ -198,7 +244,7 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
             return own;
         }
 
-        var map = new Dictionary<string, string>(inherited, StringComparer.Ordinal);
+        var map = Inherited(inherited);
         foreach (var (name, classes) in own)
         {
             map[name] = map.TryGetValue(name, out var parentClasses)

@@ -1,4 +1,4 @@
-
+﻿
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
 using System.Reflection;
@@ -255,10 +255,8 @@ public partial class RzTheme
 
         // RzInput Family
         RzInput = RizzyUI.FormInputStyles.DefaultDescriptor;
-        RzInputText = RizzyUI.RzInputText.DefaultDescriptor;
         RzInputTextArea = RizzyUI.RzInputTextArea.DefaultDescriptor;
         RzFileInput = RizzyUI.RzFileInput.DefaultDescriptor;
-        RzInputNumber = RizzyUI.RzInputNumberStyles.DefaultDescriptor;
         RzInputOTP = RizzyUI.RzInputOTP.DefaultDescriptor;
         InputOTPGroup = RizzyUI.InputOTPGroup.DefaultDescriptor;
         InputOTPSlot = RizzyUI.InputOTPSlot.DefaultDescriptor;
@@ -366,7 +364,6 @@ public partial class RzTheme
         SidebarRail = RizzyUI.SidebarRail.DefaultDescriptor;
         SidebarSeparator = RizzyUI.SidebarSeparator.DefaultDescriptor;
         SidebarTrigger = RizzyUI.SidebarTrigger.DefaultDescriptor;
-        SidebarInput = RizzyUI.SidebarInput.DefaultDescriptor;
         SidebarGroupAction = RizzyUI.SidebarGroupAction.DefaultDescriptor;
         SidebarMenuSkeleton = RizzyUI.SidebarMenuSkeleton.DefaultDescriptor;
         SidebarMenuSubItem = RizzyUI.SidebarMenuSubItem.DefaultDescriptor;
@@ -562,6 +559,8 @@ public partial class RzTheme
         {
             property.SetValue(this, property.GetValue(source));
         }
+
+        CopyDerivedStyles(source);
     }
 
     /// <summary>
@@ -594,7 +593,8 @@ public partial class RzTheme
     private static readonly PropertyInfo[] StyleProviderProperties = typeof(RzTheme)
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)
         .Where(property => property is { CanRead: true, CanWrite: true, PropertyType.IsGenericType: true }
-                           && property.PropertyType.GetGenericTypeDefinition() == typeof(TvDescriptor<,>))
+                           && property.PropertyType.GetGenericTypeDefinition() == typeof(TvDescriptor<,>)
+                           && !IsDerivedStyle(property))
         .ToArray();
 
     /// <summary>
