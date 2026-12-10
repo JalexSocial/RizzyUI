@@ -40,6 +40,18 @@ public class RzButtonTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Contains(expectedClass, btn.ClassList);
     }
 
+    [Fact]
+    public void Destructive_TextIsDarkerThanTheTintForContrast()
+    {
+        // shadcn's text-destructive on bg-destructive/10 is 3.98:1; the darker mix replaces it in light mode.
+        var cut = Render<RzButton>(parameters => parameters.Add(p => p.Variant, ThemeVariant.Destructive));
+
+        var classes = cut.Find("button").ClassList;
+        Assert.Contains("text-[color:color-mix(in_oklab,var(--destructive)_85%,black)]", classes);
+        Assert.DoesNotContain("text-destructive", classes);
+        Assert.Contains("dark:text-destructive", classes);
+    }
+
     [Theory]
     [InlineData(Size.Small, "h-8")]
     [InlineData(Size.Large, "h-10")]

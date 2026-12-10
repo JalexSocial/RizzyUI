@@ -107,10 +107,15 @@ export const attachmentAndTrace = [
     simple(attachment, 'AttachmentGroup', { literal: 'cn-attachment-group' }, { description: 'a group of attachments' }),
     simple(attachment, 'AttachmentTrigger', { literal: 'cn-attachment-trigger' }, { description: 'an attachment\'s trigger', owner: 'RzAsChildComponent<AttachmentTrigger.Slots>' }),
     simple(trace, 'RzTrace', { literal: 'cn-trace' }, { description: 'a trace' }),
-    simple(trace, 'TraceLine', { literal: 'cn-trace-line' }, { description: 'a trace line' }),
+    // A pending step fades its icon, not its text: shadcn's opacity-60 on the line puts the title at 2.5:1.
+    simple(trace, 'TraceLine', {
+        literal: 'cn-trace-line',
+        add: 'data-[status=pending]:opacity-100 data-[status=pending]:**:data-[slot=trace-icon]:opacity-60',
+    }, { description: 'a trace line' }),
     simple(trace, 'TraceIcon', { literal: 'cn-trace-icon' }, { description: 'a trace icon' }),
     simple(trace, 'TraceTitle', { literal: 'cn-trace-title' }, { description: 'a trace title' }),
-    simple(trace, 'TraceDescription', { literal: 'cn-trace-description' }, { description: 'a trace description' }),
+    // text-muted-foreground: shadcn's text-muted-foreground/70 is below 4.5:1 on the background.
+    simple(trace, 'TraceDescription', { literal: 'cn-trace-description', add: 'text-muted-foreground' }, { description: 'a trace description' }),
     simple(trace, 'TraceCollapsible', { literal: 'cn-trace-collapsible' }, { description: 'a collapsible trace' }),
     simple(trace, 'TraceCollapsibleTrigger', { literal: 'cn-trace-collapsible-trigger' }, {
         description: 'a collapsible trace\'s trigger',

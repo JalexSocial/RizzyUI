@@ -39,7 +39,8 @@ export default [
                     Primary: 'cn-button-variant-default',
                     Secondary: 'cn-button-variant-secondary',
                     Ghost: 'cn-button-variant-ghost',
-                    Destructive: 'cn-button-variant-destructive',
+                    // shadcn's text-destructive on bg-destructive/10 is 3.98:1; a darker mix of the same token reaches 4.5:1.
+                    Destructive: { from: 'cn-button-variant-destructive', add: 'text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive' },
                     Link: 'cn-button-variant-link',
                     Accent: { from: 'cn-button-variant-secondary', replace: { secondary: 'accent' } },
                     Inverse: { from: 'cn-button-variant-default', replace: { 'primary-foreground': 'background', primary: 'foreground' } },

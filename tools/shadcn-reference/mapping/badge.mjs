@@ -28,7 +28,8 @@ export default [
                     Default: 'cn-badge-variant-outline',
                     Primary: 'cn-badge-variant-default',
                     Secondary: 'cn-badge-variant-secondary',
-                    Destructive: 'cn-badge-variant-destructive',
+                    // shadcn's text-destructive on bg-destructive/10 is 3.98:1; a darker mix of the same token reaches 4.5:1.
+                    Destructive: { from: 'cn-badge-variant-destructive', add: 'text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive' },
                     Ghost: 'cn-badge-variant-ghost',
                     Link: 'cn-badge-variant-link',
                     Accent: { from: 'cn-badge-variant-secondary', replace: { secondary: 'accent' } },

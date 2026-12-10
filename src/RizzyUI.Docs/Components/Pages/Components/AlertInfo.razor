@@ -415,6 +415,8 @@
                 </RzHeading>
                 <RzParagraph>
                     This page uses the <code>rzAlert</code> Alpine <code>x-data</code> component, on the alert's root element.
+                    Dismissing fades the alert out (<code>data-state="closed"</code>) and then hides it with the <code>hidden</code> attribute.
+                    The alert does not use <code>x-show</code>, so an application can show and hide it with its own <code>x-show</code> and <code>x-transition</code>.
                 </RzParagraph>
                 <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                     <table class="w-full text-sm">

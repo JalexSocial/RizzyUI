@@ -9,13 +9,8 @@
                  aria-atomic="true"
                  id="@Id"
                  class="@SlotClasses.GetBase()"
-                 x-data="rzAlert" x-load="@LoadStrategyOrNull" x-show="showAlert"
-                 x-transition:enter="transition ease-out duration-200 motion-reduce:transition-none"
-                 x-transition:enter-start="opacity-0"
-                 x-transition:enter-end="opacity-100"
-                 x-transition:leave="transition ease-in duration-100 motion-reduce:transition-none"
-                 x-transition:leave-start="opacity-100"
-                 x-transition:leave-end="opacity-0"
+                 x-data="rzAlert" x-load="@LoadStrategyOrNull"
+                 data-state="open" x-bind:data-state="dataState" x-bind:hidden="dismissed"
                  data-alpine-root="@Id">
         @if (Icon != null)
         {

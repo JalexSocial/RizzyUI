@@ -85,7 +85,11 @@ export default [
             },
         ],
     }),
-    simple(dir, 'SidebarMenuAction', { literal: 'cn-sidebar-menu-action' }, {
+    // 24px instead of shadcn's 20px (w-5), for the WCAG 2.2 minimum target size, centered in each button size.
+    simple(dir, 'SidebarMenuAction', {
+        from: { literal: 'cn-sidebar-menu-action' },
+        add: 'w-6 top-1 peer-data-[size=default]/menu-button:top-1 peer-data-[size=sm]/menu-button:top-0.5 peer-data-[size=lg]/menu-button:top-3',
+    }, {
         description: 'a sidebar menu action',
         ...asChild('SidebarMenuAction'),
         variants: [

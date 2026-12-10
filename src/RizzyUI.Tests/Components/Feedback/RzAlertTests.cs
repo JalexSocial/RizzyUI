@@ -27,7 +27,10 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.NotNull(alpineDiv);
         Assert.Equal("rzAlert", alpineDiv.GetAttribute("x-data"));
         Assert.Equal(id, alpineDiv.GetAttribute("data-alpine-root"));
-        Assert.Equal("showAlert", alpineDiv.GetAttribute("x-show"));
+        Assert.Null(alpineDiv.GetAttribute("x-show"));
+        Assert.Equal("open", alpineDiv.GetAttribute("data-state"));
+        Assert.Equal("dataState", alpineDiv.GetAttribute("x-bind:data-state"));
+        Assert.Equal("dismissed", alpineDiv.GetAttribute("x-bind:hidden"));
         Assert.Contains("Alert Content", alpineDiv.InnerHtml);
     }
 
@@ -183,5 +186,20 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.NotNull(action);
         Assert.Contains("absolute", action!.ClassName);
         Assert.NotNull(action.QuerySelector("button"));
+    }
+
+    [Fact]
+    public void ApplicationVisibility_XShowAndXTransitionAreAccepted()
+    {
+        // An application shows a flash alert with its own x-show; the alert's dismissal does not use x-show.
+        var cut = Render<RzAlert>(parameters => parameters
+            .AddUnmatched("x-show", "visible")
+            .AddUnmatched("x-transition", "")
+            .AddChildContent("Saved"));
+
+        var root = cut.Find("[data-slot='alert']");
+        Assert.Equal("visible", root.GetAttribute("x-show"));
+        Assert.True(root.HasAttribute("x-transition"));
+        Assert.Equal("rzAlert", root.GetAttribute("x-data"));
     }
 }

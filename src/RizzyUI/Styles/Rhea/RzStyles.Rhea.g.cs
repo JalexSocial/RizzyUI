@@ -70,7 +70,7 @@ public static partial class RzStyles
                     [ThemeVariant.Primary] = "bg-primary text-primary-foreground hover:bg-primary/80",
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
-                    [ThemeVariant.Destructive] = "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
+                    [ThemeVariant.Destructive] = "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                     [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
                     [ThemeVariant.Inverse] = "bg-foreground text-background hover:bg-foreground/80",
@@ -114,7 +114,7 @@ public static partial class RzStyles
                     [ThemeVariant.Default] = "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
                     [ThemeVariant.Primary] = "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-                    [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
+                    [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20 text-[color:color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
                     [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
@@ -1195,7 +1195,7 @@ public static partial class RzStyles
 
         theme.SidebarMenuAction = new(
             extends: SidebarMenuAction.StructureDescriptor,
-            @base: "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-xl p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-3 [&>svg]:size-4");
+            @base: "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-xl p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-3 [&>svg]:size-4 w-6 top-1 peer-data-[size=default]/menu-button:top-1 peer-data-[size=sm]/menu-button:top-0.5 peer-data-[size=lg]/menu-button:top-3");
 
         theme.SidebarMenuBadge = new(
             extends: SidebarMenuBadge.StructureDescriptor,

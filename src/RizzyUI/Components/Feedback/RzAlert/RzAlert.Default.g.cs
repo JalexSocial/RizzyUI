@@ -14,7 +14,7 @@ public partial class RzAlert
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<RzAlert.Slots>, RzAlert.Slots> StructureDescriptor = new(
-        @base: "group/alert relative w-full has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10",
+        @base: "group/alert relative w-full has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none",
         slots: new()
         {
             [s => s.IconContainer] = "relative row-span-2 inline-flex translate-y-0.5 [&>svg]:size-4",

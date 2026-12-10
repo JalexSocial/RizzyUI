@@ -14,7 +14,7 @@ public partial class TraceDescription
     /// theme style extends it with its own look, as <see cref="DefaultDescriptor"/> does with the default style.
     /// </summary>
     public static readonly TvDescriptor<RzComponent<TraceDescription.Slots>, TraceDescription.Slots> StructureDescriptor = new(
-        @base: "shrink-0 text-muted-foreground/70 tabular-nums");
+        @base: "shrink-0 text-muted-foreground/70 tabular-nums text-muted-foreground");
 
     /// <summary>
     /// The default styling for a trace description: <see cref="StructureDescriptor"/> with the default

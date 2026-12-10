@@ -1361,6 +1361,20 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>F:RizzyUI.RzAlert.SlotTypes.ContentContainer</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>F:RizzyUI.RzAlert.SlotTypes.InnerContainer</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>F:RizzyUI.RzAlertDialog.DefaultDescriptor</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
@@ -1418,6 +1432,13 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>F:RizzyUI.RzBadge.DefaultDescriptor</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>F:RizzyUI.RzBadge.SlotTypes.InnerSpan</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -2019,6 +2040,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>F:RizzyUI.RzSwitchSlotTypes.Track</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>F:RizzyUI.RzSwitchStyles.DefaultDescriptor</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
@@ -2538,6 +2566,13 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.AlertDialogCancelSlotExtensions.GetBase(TailwindVariants.NET.SlotsMap{RizzyUI.AlertDialogCancel.Slots})</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.AlertDialogContent.get_Size</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -3833,6 +3868,13 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.DialogCloseSlotExtensions.GetBase(TailwindVariants.NET.SlotsMap{RizzyUI.DialogClose.Slots})</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.DialogContent.get_Size</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -5687,6 +5729,34 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzAlert.Slots.get_ContentContainer</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzAlert.Slots.get_InnerContainer</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzAlert.Slots.set_ContentContainer(System.String)</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzAlert.Slots.set_InnerContainer(System.String)</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.RzAlertDialogSlotExtensions.Get(TailwindVariants.NET.SlotsMap{RizzyUI.RzAlertDialog.Slots},RizzyUI.RzAlertDialog.SlotTypes)</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
@@ -5940,6 +6010,20 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.RzBackToTopSlotExtensions.GetIcon(TailwindVariants.NET.SlotsMap{RizzyUI.RzBackToTop.Slots})</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzBadge.Slots.get_InnerSpan</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzBadge.Slots.set_InnerSpan(System.String)</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -8173,6 +8257,20 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.RzSwitchSlotExtensions.GetTrack(TailwindVariants.NET.SlotsMap{RizzyUI.RzSwitchSlots})</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzSwitchSlots.get_Track</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.RzSwitchSlots.set_Track(System.String)</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -11505,6 +11603,13 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:RizzyUI.TabsContentSlotExtensions.GetBase(TailwindVariants.NET.SlotsMap{RizzyUI.TabsContent.Slots})</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:RizzyUI.TabsList.get_Orientation</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -16601,6 +16706,55 @@
   <Suppression>
     <DiagnosticId>CP0008</DiagnosticId>
     <Target>T:RizzyUI.TraceTitle.Slots</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.CommandInput.SlotTypes.Base</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.CommandInput.SlotTypes.Icon</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.CommandInput.SlotTypes.Input</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.RzAlert.SlotTypes.IconContainer</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.RzAlert.SlotTypes.IconPulse</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.RzComboboxSlotTypes.Select</Target>
+    <Left>lib/net10.0/RizzyUI.dll</Left>
+    <Right>lib/net10.0/RizzyUI.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0011</DiagnosticId>
+    <Target>F:RizzyUI.RzInputOTP.SlotTypes.Input</Target>
     <Left>lib/net10.0/RizzyUI.dll</Left>
     <Right>lib/net10.0/RizzyUI.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>

@@ -10,7 +10,7 @@
         "keys": [
           "cn-alert"
         ],
-        "extra": "has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10"
+        "extra": "has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none"
       },
       "IconContainer": {
         "keys": [],
@@ -266,12 +266,7 @@
               "Variant": "Destructive"
             },
             "slots": {
-              "Base": {
-                "keys": [
-                  "hook:cn-button-variant-destructive"
-                ],
-                "extra": ""
-              }
+              "Base": null
             }
           },
           "Link": {
@@ -523,12 +518,7 @@
               "Variant": "Destructive"
             },
             "slots": {
-              "Base": {
-                "keys": [
-                  "hook:cn-badge-variant-destructive"
-                ],
-                "extra": ""
-              }
+              "Base": null
             }
           },
           "Ghost": {
@@ -1027,7 +1017,7 @@
         "keys": [
           "cn-tabs-trigger"
         ],
-        "extra": "cursor-pointer group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+        "extra": "cursor-pointer text-muted-foreground group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 aria-disabled:pointer-events-none aria-disabled:opacity-50"
       }
     },
     "variants": []
@@ -5211,12 +5201,7 @@
     "slotsType": "RizzyUI.SidebarMenuAction+Slots",
     "setup": {},
     "slots": {
-      "Base": {
-        "keys": [
-          "cn-sidebar-menu-action"
-        ],
-        "extra": ""
-      }
+      "Base": null
     },
     "variants": [
       {
@@ -6044,7 +6029,7 @@
         "keys": [
           "cn-trace-line"
         ],
-        "extra": ""
+        "extra": "data-[status=pending]:opacity-100 data-[status=pending]:**:data-[slot=trace-icon]:opacity-60"
       }
     },
     "variants": []
@@ -6092,7 +6077,7 @@
         "keys": [
           "cn-trace-description"
         ],
-        "extra": ""
+        "extra": "text-muted-foreground"
       }
     },
     "variants": []

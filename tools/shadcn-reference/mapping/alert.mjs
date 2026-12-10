@@ -11,7 +11,7 @@ const tinted = color => ({ from: 'cn-alert-variant-default', add: `border-${colo
 export default [
     simple('Feedback/RzAlert', 'RzAlert', [
         { literal: 'cn-alert' },
-        { structure: 'has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10' },
+        { structure: 'has-data-[slot=alert-icon-container]:grid-cols-[auto_1fr] has-data-[slot=alert-icon-container]:gap-x-2.5 has-data-[slot=alert-close-button]:pr-10 transition-opacity duration-100 ease-in data-[state=closed]:opacity-0 motion-reduce:transition-none' },
     ], {
         description: 'the alert',
         slotSpecs: {

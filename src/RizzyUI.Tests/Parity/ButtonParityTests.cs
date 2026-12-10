@@ -32,6 +32,8 @@ public class ButtonParityTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         (Size.Large, true, "cn-button-size-icon-lg"),
     ];
 
+    private const string DestructiveText = "text-[color:color-mix(in_oklab,var(--destructive)_85%,black)]";
+
     public static TheoryData<string, int, int> Cases()
     {
         var data = new TheoryData<string, int, int>();
@@ -59,8 +61,15 @@ public class ButtonParityTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         var expected = ShadcnReference.Classes(style, "cn-button", variantHook, sizeHook);
         var actual = cut.Find("button").GetAttribute("class");
+        string[] allowedExtra = ["cursor-pointer"];
+        if (variant == ThemeVariant.Destructive)
+        {
+            // RizzyUI darkens the light-mode text for 4.5:1 contrast on the tint (mapping/button.mjs).
+            expected = string.Join(' ', expected.Split(' ').Select(c => c == "text-destructive" ? DestructiveText : c));
+            allowedExtra = [.. allowedExtra, "dark:text-destructive"];
+        }
 
-        var difference = ShadcnReference.Difference(expected, actual, "cursor-pointer");
+        var difference = ShadcnReference.Difference(expected, actual, allowedExtra);
         Assert.True(difference is null, $"{style} {variant} {size}{(iconOnly ? " icon" : "")}:\n  {difference}");
     }
 }
