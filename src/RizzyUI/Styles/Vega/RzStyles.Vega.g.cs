@@ -85,6 +85,25 @@ public static partial class RzStyles
         theme.DropdownMenuShortcut = DropdownMenuShortcut.DefaultDescriptor;
         theme.DropdownMenuSubTrigger = DropdownMenuSubTrigger.DefaultDescriptor;
         theme.DropdownMenuSubContent = DropdownMenuSubContent.DefaultDescriptor;
+        theme.RzTable = RzTableStyles.DefaultDescriptor;
+        theme.TableHeader = TableHeaderStyles.DefaultDescriptor;
+        theme.TableBody = TableBodyStyles.DefaultDescriptor;
+        theme.TableFooter = TableFooterStyles.DefaultDescriptor;
+        theme.TableRow = TableRowStyles.DefaultDescriptor;
+        theme.TableHeaderCell = TableHeaderCellStyles.DefaultDescriptor;
+        theme.TableCell = TableCellStyles.DefaultDescriptor;
+        theme.TableCaption = TableCaptionStyles.DefaultDescriptor;
+        theme.RzAvatar = RzAvatar.DefaultDescriptor;
+        theme.AvatarBadge = AvatarBadge.DefaultDescriptor;
+        theme.AvatarGroup = AvatarGroup.DefaultDescriptor;
+        theme.AvatarGroupCount = AvatarGroupCount.DefaultDescriptor;
+        theme.RzBreadcrumb = RzBreadcrumb.DefaultDescriptor;
+        theme.BreadcrumbList = BreadcrumbList.DefaultDescriptor;
+        theme.BreadcrumbItem = BreadcrumbItem.DefaultDescriptor;
+        theme.BreadcrumbLink = BreadcrumbLink.DefaultDescriptor;
+        theme.BreadcrumbPage = BreadcrumbPage.DefaultDescriptor;
+        theme.BreadcrumbSeparator = BreadcrumbSeparator.DefaultDescriptor;
+        theme.BreadcrumbEllipsis = BreadcrumbEllipsis.DefaultDescriptor;
 
         VegaExtras(theme);
     }

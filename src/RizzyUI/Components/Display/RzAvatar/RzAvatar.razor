@@ -1,4 +1,4 @@
-
+﻿
 @namespace RizzyUI
 @using RizzyUI.Variants
 @inherits RzComponent<RzAvatar.Slots>
@@ -9,7 +9,7 @@
 	             aria-hidden="@(Decorative ? "true" : null)"
 	             id="@Id"
              class="@(SlotClasses.GetBase())"
-             data-size="@Size.ToString().ToKebabCase()">
+             data-size="@DataSize">
         @ChildContent
     </HtmlElement>
 </CascadingValue>

@@ -1917,5 +1917,515 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzTable",
+    "type": "RizzyUI.RzTable",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzTableSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-container"
+        ],
+        "extra": ""
+      },
+      "Table": {
+        "keys": [
+          "cn-table"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Border",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "rounded-lg border"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "relative overflow-y-auto"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableHeader",
+    "type": "RizzyUI.TableHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableHeaderSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sticky top-0 z-10 bg-card"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableBody",
+    "type": "RizzyUI.TableBody",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableBodySlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-body"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableFooter",
+    "type": "RizzyUI.TableFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableFooterSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "FixedHeader",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "sticky bottom-0 z-10"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableRow",
+    "type": "RizzyUI.TableRow",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableRowSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-row"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": [
+      {
+        "property": "Hoverable",
+        "values": {
+          "false": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "hover:bg-transparent"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "IsSelected",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "bg-muted hover:bg-muted"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "TableHeaderCell",
+    "type": "RizzyUI.TableHeaderCell",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableHeaderCellSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-head"
+        ],
+        "extra": ""
+      },
+      "TitleSpan": {
+        "keys": [],
+        "extra": "flex-grow"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableCell",
+    "type": "RizzyUI.TableCell",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableCellSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-cell"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "TableCaption",
+    "type": "RizzyUI.TableCaption",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.TableCaptionSlots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-table-caption"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzAvatar",
+    "type": "RizzyUI.RzAvatar",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzAvatar+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar"
+        ],
+        "extra": ""
+      },
+      "Image": {
+        "keys": [
+          "cn-avatar-image"
+        ],
+        "extra": ""
+      },
+      "InitialsContainer": {
+        "keys": [
+          "cn-avatar-fallback"
+        ],
+        "extra": ""
+      },
+      "PlaceholderContainer": {
+        "keys": [
+          "cn-avatar-fallback"
+        ],
+        "extra": ""
+      },
+      "PlaceholderIcon": {
+        "keys": [],
+        "extra": "size-3/5"
+      }
+    },
+    "variants": [
+      {
+        "property": "Shape",
+        "values": {
+          "Square": {
+            "set": {
+              "Shape": "Square"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "rounded-lg after:rounded-lg"
+              },
+              "Image": {
+                "keys": [],
+                "extra": "rounded-lg"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "rounded-lg"
+              },
+              "PlaceholderContainer": {
+                "keys": [],
+                "extra": "rounded-lg"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Size",
+        "values": {
+          "ExtraSmall": {
+            "set": {
+              "Size": "ExtraSmall"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "size-5"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "text-xs"
+              }
+            }
+          },
+          "ExtraLarge": {
+            "set": {
+              "Size": "ExtraLarge"
+            },
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "size-12"
+              },
+              "InitialsContainer": {
+                "keys": [],
+                "extra": "text-base"
+              }
+            }
+          }
+        }
+      },
+      {
+        "property": "Border",
+        "values": {
+          "true": {
+            "set": null,
+            "slots": {
+              "Base": {
+                "keys": [],
+                "extra": "border-2 border-background ring-2 ring-border"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "property": "AvatarBadge",
+    "type": "RizzyUI.AvatarBadge",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarBadge+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-badge"
+        ],
+        "extra": "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2 group-data-[size=xs]/avatar:size-2 group-data-[size=xs]/avatar:[&>svg]:hidden group-data-[size=xl]/avatar:size-3.5 group-data-[size=xl]/avatar:[&>svg]:size-2.5"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AvatarGroup",
+    "type": "RizzyUI.AvatarGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "AvatarGroupCount",
+    "type": "RizzyUI.AvatarGroupCount",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AvatarGroupCount+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-avatar-group-count"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "RzBreadcrumb",
+    "type": "RizzyUI.RzBreadcrumb",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzBreadcrumb+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbList",
+    "type": "RizzyUI.BreadcrumbList",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbList+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-list"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbItem",
+    "type": "RizzyUI.BreadcrumbItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbLink",
+    "type": "RizzyUI.BreadcrumbLink",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbLink+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-link"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbPage",
+    "type": "RizzyUI.BreadcrumbPage",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbPage+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-page"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbSeparator",
+    "type": "RizzyUI.BreadcrumbSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-separator"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "BreadcrumbEllipsis",
+    "type": "RizzyUI.BreadcrumbEllipsis",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.BreadcrumbEllipsis+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-breadcrumb-ellipsis"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

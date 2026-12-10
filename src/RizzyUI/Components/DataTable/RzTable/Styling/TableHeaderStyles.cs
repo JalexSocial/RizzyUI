@@ -17,19 +17,6 @@ public sealed partial class TableHeaderSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the TableHeader component.
 /// </summary>
-public static class TableHeaderStyles
+public static partial class TableHeaderStyles
 {
-    /// <summary>
-    /// The default TvDescriptor for the TableHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<TableHeaderSlots>, TableHeaderSlots> DefaultDescriptor = new(
-        @base: "[&_tr]:border-b",
-        variants: new()
-        {
-            [c => ((IHasTableHeaderStylingProperties)c).FixedHeader] = new Variant<bool, TableHeaderSlots>
-            {
-                [true] = new() { [s => s.Base] = "sticky top-0 z-10 bg-card" }
-            }
-        }
-    );
 }

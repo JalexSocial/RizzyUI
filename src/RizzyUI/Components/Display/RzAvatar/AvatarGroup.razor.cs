@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class AvatarGroup : RzComponent<AvatarGroup.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the AvatarGroup component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "*:data-[slot=avatar]:ring-background group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the avatar group.
     /// </summary>
     [Parameter]

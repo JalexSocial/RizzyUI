@@ -11,17 +11,6 @@ namespace RizzyUI;
 public partial class BreadcrumbSeparator : RzComponent<BreadcrumbSeparator.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BreadcrumbSeparator component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex items-center",
-        slots: new()
-        {
-            [s => s.Icon] = "size-3.5"
-        }
-    );
-
-    /// <summary>
     /// Gets or sets the custom content to be used as a separator, overriding the default icon.
     /// </summary>
     [Parameter]

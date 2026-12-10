@@ -441,6 +441,142 @@ public static partial class RzStyles
             extends: DropdownMenuSubContent.StructureDescriptor,
             @base: "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/5 dark:ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-3xl p-1.5 shadow-lg ring-1 duration-100");
 
+        theme.RzTable = new(
+            extends: RzTableStyles.StructureDescriptor,
+            @base: "relative w-full overflow-x-auto",
+            slots: new()
+            {
+                [s => s.Table] = "w-full caption-bottom text-sm"
+            },
+            variants: new()
+            {
+                [c => ((IHasTableStylingProperties)c).Border] = new Variant<bool, RzTableSlots>
+                {
+                    [true] = "rounded-lg border"
+                },
+                [c => ((IHasTableStylingProperties)c).FixedHeader] = new Variant<bool, RzTableSlots>
+                {
+                    [true] = "relative overflow-y-auto"
+                }
+            });
+
+        theme.TableHeader = new(
+            extends: TableHeaderStyles.StructureDescriptor,
+            @base: "[&_tr]:border-b",
+            variants: new()
+            {
+                [c => ((IHasTableHeaderStylingProperties)c).FixedHeader] = new Variant<bool, TableHeaderSlots>
+                {
+                    [true] = "sticky top-0 z-10 bg-card"
+                }
+            });
+
+        theme.TableBody = new(
+            extends: TableBodyStyles.StructureDescriptor,
+            @base: "[&_tr:last-child]:border-0");
+
+        theme.TableFooter = new(
+            extends: TableFooterStyles.StructureDescriptor,
+            @base: "bg-muted/50 border-t font-medium [&>tr]:last:border-b-0",
+            variants: new()
+            {
+                [c => ((IHasTableFooterStylingProperties)c).FixedHeader] = new Variant<bool, TableFooterSlots>
+                {
+                    [true] = "sticky bottom-0 z-10"
+                }
+            });
+
+        theme.TableRow = new(
+            extends: TableRowStyles.StructureDescriptor,
+            @base: "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors",
+            variants: new()
+            {
+                [c => ((IHasTableRowStylingProperties)c).Hoverable] = new Variant<bool, TableRowSlots>
+                {
+                    [false] = "hover:bg-transparent"
+                },
+                [c => ((IHasTableRowStylingProperties)c).IsSelected] = new Variant<bool, TableRowSlots>
+                {
+                    [true] = "bg-muted hover:bg-muted"
+                }
+            });
+
+        theme.TableHeaderCell = new(
+            extends: TableHeaderCellStyles.StructureDescriptor,
+            @base: "text-foreground h-12 px-3 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0");
+
+        theme.TableCell = new(
+            extends: TableCellStyles.StructureDescriptor,
+            @base: "p-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0");
+
+        theme.TableCaption = new(
+            extends: TableCaptionStyles.StructureDescriptor,
+            @base: "text-muted-foreground mt-4 text-sm");
+
+        theme.RzAvatar = new(
+            extends: RzAvatar.StructureDescriptor,
+            @base: "size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6",
+            slots: new()
+            {
+                [s => s.Image] = "rounded-full",
+                [s => s.InitialsContainer] = "bg-muted text-muted-foreground rounded-full",
+                [s => s.PlaceholderContainer] = "bg-muted text-muted-foreground rounded-full"
+            },
+            variants: new()
+            {
+                [a => ((RzAvatar)a).Shape] = new Variant<AvatarShape, RzAvatar.Slots>
+                {
+                    [AvatarShape.Square] = new() { [s => s.Base] = "rounded-lg after:rounded-lg", [s => s.Image] = "rounded-lg", [s => s.InitialsContainer] = "rounded-lg", [s => s.PlaceholderContainer] = "rounded-lg" }
+                },
+                [a => ((RzAvatar)a).Size] = new Variant<Size, RzAvatar.Slots>
+                {
+                    [Size.ExtraSmall] = new() { [s => s.Base] = "size-5", [s => s.InitialsContainer] = "text-xs" },
+                    [Size.ExtraLarge] = new() { [s => s.Base] = "size-12", [s => s.InitialsContainer] = "text-base" }
+                },
+                [a => ((RzAvatar)a).Border] = new Variant<bool, RzAvatar.Slots>
+                {
+                    [true] = "border-2 border-background ring-2 ring-border"
+                }
+            });
+
+        theme.AvatarBadge = new(
+            extends: AvatarBadge.StructureDescriptor,
+            @base: "bg-primary text-primary-foreground ring-background");
+
+        theme.AvatarGroup = new(
+            extends: AvatarGroup.StructureDescriptor);
+
+        theme.AvatarGroupCount = new(
+            extends: AvatarGroupCount.StructureDescriptor,
+            @base: "bg-muted text-muted-foreground size-8 rounded-full text-sm group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3");
+
+        theme.RzBreadcrumb = new(
+            extends: RzBreadcrumb.StructureDescriptor);
+
+        theme.BreadcrumbList = new(
+            extends: BreadcrumbList.StructureDescriptor,
+            @base: "text-muted-foreground gap-1.5 text-sm sm:gap-2.5");
+
+        theme.BreadcrumbItem = new(
+            extends: BreadcrumbItem.StructureDescriptor,
+            @base: "gap-1.5");
+
+        theme.BreadcrumbLink = new(
+            extends: BreadcrumbLink.StructureDescriptor,
+            @base: "hover:text-foreground transition-colors");
+
+        theme.BreadcrumbPage = new(
+            extends: BreadcrumbPage.StructureDescriptor,
+            @base: "text-foreground font-normal");
+
+        theme.BreadcrumbSeparator = new(
+            extends: BreadcrumbSeparator.StructureDescriptor,
+            @base: "[&>svg]:size-3.5");
+
+        theme.BreadcrumbEllipsis = new(
+            extends: BreadcrumbEllipsis.StructureDescriptor,
+            @base: "size-5 [&>svg]:size-4");
+
         LumaExtras(theme);
     }
 

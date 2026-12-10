@@ -27,5 +27,7 @@ import toggles, { radio } from './toggles.mjs';
 import { tabs, accordion } from './navigation.mjs';
 import overlays, { popups } from './overlays.mjs';
 import menus from './menus.mjs';
+import table from './table.mjs';
+import avatar from './avatar.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar];

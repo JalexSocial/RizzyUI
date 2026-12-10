@@ -1,4 +1,4 @@
-
+﻿
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,8 +28,8 @@ public class RzAvatarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.Null(avatar.GetAttribute("role"));
         Assert.Null(avatar.GetAttribute("aria-label"));
         Assert.Contains("rounded-full", avatar.ClassList); // Default shape
-        Assert.Contains("size-10", avatar.ClassList); // Default size (Medium)
-        Assert.Equal("medium", avatar.GetAttribute("data-size"));
+        Assert.Contains("size-8", avatar.ClassList); // Default size (Medium), shadcn/ui's default
+        Assert.Equal("default", avatar.GetAttribute("data-size"));
         Assert.DoesNotContain("overflow-hidden", avatar.ClassList);
     }
 
@@ -47,12 +47,13 @@ public class RzAvatarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.DoesNotContain("rounded-full", avatar.ClassList);
     }
 
+    // Sizes follow shadcn/ui's data-size (sm 24px, default 32px, lg 40px), with RizzyUI's xs and xl around them.
     [Theory]
-    [InlineData(Size.ExtraSmall, "size-6")]
-    [InlineData(Size.Small, "size-8")]
-    [InlineData(Size.Large, "size-12")]
-    [InlineData(Size.ExtraLarge, "size-16")]
-    public void SizeParameter_AppliesCorrectClasses(Size size, string expectedClass)
+    [InlineData(Size.ExtraSmall, "xs", "size-5")]
+    [InlineData(Size.Small, "sm", "data-[size=sm]:size-6")]
+    [InlineData(Size.Large, "lg", "data-[size=lg]:size-10")]
+    [InlineData(Size.ExtraLarge, "xl", "size-12")]
+    public void SizeParameter_AppliesCorrectClasses(Size size, string dataSize, string expectedClass)
     {
         // Act
         var cut = Render<RzAvatar>(parameters => parameters
@@ -61,6 +62,7 @@ public class RzAvatarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
 
         // Assert
         var avatar = cut.Find("[data-slot='avatar']");
+        Assert.Equal(dataSize, avatar.GetAttribute("data-size"));
         Assert.Contains(expectedClass, avatar.ClassList);
     }
 

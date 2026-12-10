@@ -10,13 +10,6 @@ namespace RizzyUI;
 public partial class BreadcrumbPage : RzComponent<BreadcrumbPage.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BreadcrumbPage component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "font-normal text-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the text content for the current page.
     /// </summary>
     [Parameter]

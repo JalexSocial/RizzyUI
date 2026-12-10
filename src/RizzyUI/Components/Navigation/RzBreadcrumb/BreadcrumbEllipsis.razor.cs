@@ -8,17 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class BreadcrumbEllipsis : RzComponent<BreadcrumbEllipsis.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the BreadcrumbEllipsis component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex h-9 w-9 items-center justify-center",
-        slots: new()
-        {
-            [s => s.Icon] = "size-4"
-        }
-    );
-
     /// <inheritdoc/>
     protected override string DefaultElement => "span";
 

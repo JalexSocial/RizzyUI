@@ -30,6 +30,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Tabs take their orientation from `RzTabs`.** `RzTabs.Orientation` renders `data-orientation` on the root, as Radix's Tabs root does, and lays the list out; `TabsList.Orientation` is now `Orientation?` and follows the tabs when unset. Move `Orientation="Orientation.Vertical"` from `TabsList` to `RzTabs`.
 - **The accordion's chevron is `data-slot="accordion-trigger-icon"`** (was `accordion-chevron-icon`), shadcn/ui's name, which its trigger classes size and color. Accordion items render `data-state="open"`/`"closed"`.
 - **`DialogContent.Size` and `AlertDialogContent.Size` are `ModalSize?`, unset by default,** so a dialog takes its style's own width (shadcn/ui's `max-w-md` in Vega) instead of `max-w-lg`. Set `Size` for a wider dialog.
+- **Avatars take shadcn/ui's sizes.** `Size.Medium` is 32px (was 40px); Small 24, Large 40, ExtraSmall 20 and ExtraLarge 48. `data-size` is now `xs`, `sm`, `default`, `lg` or `xl` (was the kebab-case size name).
 
 ### Added
 
@@ -53,6 +54,7 @@ Finding IDs (RZUI-0xx) refer to the
 ### Changed
 
 - **Badges, alerts, skeletons, keyboard keys and labels look like their shadcn/ui counterparts,** generated and parity-tested in every style. A default badge is shadcn/ui's outline badge, a destructive badge is a soft red, and a skeleton is `bg-muted`. Alerts are a grid with a card background; `Destructive` and `Primary` alerts color their text, and `Information`, `Success` and `Warning` alerts tint the background and color the icon and border. `AlertTitle` takes its color from the alert, so its `Variant` no longer changes the default styles.
+- **Tables, avatars and breadcrumbs look like shadcn/ui's** in every style, generated and parity-tested. Every Lyra style now comes from the generator except its square radius.
 - **Popovers, tooltips, hover cards and dropdown menus look like shadcn/ui's** in every style. Tooltips are inverted (`bg-foreground`) instead of primary-colored, menus use a ring instead of a border, and the dropdown's check and radio marks sit on the right (the radio mark is a check, as in shadcn/ui v4). shadcn/ui's opt-in translucent menu is not applied.
 - **Dialogs, alert dialogs and sheets look like shadcn/ui's** in every style: their close buttons and the alert dialog's action and cancel are shadcn/ui buttons, the sheet renders `data-side` and the alert dialog `data-size` (`Small` is shadcn/ui's small alert dialog).
 - **Tabs, progress bars and accordions look like shadcn/ui's** in every style, generated and parity-tested. The accordion chevron turns as the item opens before Alpine loads (`group-aria-expanded`).

@@ -39,27 +39,6 @@ public sealed partial class RzTableSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the <see cref="RzTable"/> component.
 /// </summary>
-public static class RzTableStyles
+public static partial class RzTableStyles
 {
-    /// <summary>
-    /// The default <see cref="TvDescriptor{TComponent,TSlots}"/> for table styling.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<RzTableSlots>, RzTableSlots> DefaultDescriptor = new(
-        @base: "relative w-full overflow-x-auto",
-        slots: new()
-        {
-            [s => s.Table] = "w-full caption-bottom text-sm"
-        },
-        variants: new()
-        {
-            [c => ((IHasTableStylingProperties)c).Border] = new Variant<bool, RzTableSlots>
-            {
-                [true] = new() { [s => s.Base] = "rounded-lg border" }
-            },
-            [c => ((IHasTableStylingProperties)c).FixedHeader] = new Variant<bool, RzTableSlots>
-            {
-                [true] = new() { [s => s.Base] = "relative overflow-y-auto" }
-            }
-        }
-    );
 }

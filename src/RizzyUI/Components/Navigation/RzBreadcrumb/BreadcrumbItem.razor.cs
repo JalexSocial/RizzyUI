@@ -11,13 +11,6 @@ namespace RizzyUI;
 public partial class BreadcrumbItem : RzComponent<BreadcrumbItem.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the BreadcrumbItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "inline-flex items-center gap-1.5"
-    );
-
-    /// <summary>
     /// Gets or sets the content of the breadcrumb item, such as a <see cref="BreadcrumbLink"/>
     /// or <see cref="BreadcrumbPage"/>.
     /// </summary>

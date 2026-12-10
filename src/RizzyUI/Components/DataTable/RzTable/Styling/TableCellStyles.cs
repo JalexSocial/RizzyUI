@@ -18,12 +18,6 @@ public sealed partial class TableCellSlots : ISlots
 /// <summary>
 /// Provides the default styling descriptor for the TableCell component.
 /// </summary>
-public static class TableCellStyles
+public static partial class TableCellStyles
 {
-    /// <summary>
-    /// The default TvDescriptor for the TableCell component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<TableCellSlots>, TableCellSlots> DefaultDescriptor = new(
-        @base: "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]"
-    );
 }
