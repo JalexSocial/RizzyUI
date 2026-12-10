@@ -57,6 +57,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Input OTP** generated from shadcn/ui in every style. A selected slot shows the focus ring while the input has focus, as in shadcn; the element that holds the slot groups is a new `Control` slot (`contents`), so the style's gap spaces the groups.
 - **Input group** generated from shadcn/ui in every style: addon padding, button sizes and the group's focus ring follow shadcn.
 - **Empty, item and pagination** generated from shadcn/ui in every style. `RzItem` sizes follow shadcn (`Size.ExtraSmall` renders `data-size="xs"`), item separators use `my-2`, and pagination links are ghost buttons with the current page outlined.
 - **Toggle, toggle group and button group** generated from shadcn/ui in every style. A pressed toggle is `bg-muted` (was `bg-accent`), joined toggle-group items use `px-2`, and button-group items keep their own shadow.
@@ -74,6 +75,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **The Themes page's button examples extend the existing descriptor** instead of copying its base, variants and slots: the component customization example extends `RzButton.DefaultDescriptor`, and the "Copying a Theme" example extends `theme.RzButton` inside `With()`. The old examples dropped the button's compound variants, so outline buttons lost their styling.
 
 ### Fixed
+- **Input OTP**: the visually hidden native input no longer takes `@tailwindcss/forms` padding.
 - **Checkbox, switch and native select** no longer show `@tailwindcss/forms` check marks and chevrons under their own indicator and icon.
 
 - **Size classes on icons take effect.** The rule that sizes Blazicon icons to the text (`svg[blazicon] { width: 1em; height: 1em }`) was outside Tailwind's layers, so it beat every utility: `<Blazicon class="size-4">` and a parent's `[&_svg]:size-4` did nothing. It is now in the base layer.

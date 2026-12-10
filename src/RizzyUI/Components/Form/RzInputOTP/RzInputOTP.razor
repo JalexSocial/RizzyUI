@@ -7,7 +7,8 @@
              class="@GetContainerClasses()">
     <div data-alpine-root="@Id"
          x-data="rzInputOTP" x-load="@LoadStrategyOrNull"
-         class="flex items-center gap-2"
+         class="@SlotClasses.GetControl()"
+         data-slot="@RzInputOTP.SlotNames.NameOf(SlotTypes.Control)"
          data-assets="@_assets"
          data-nonce="@Nonce"
          data-length="@Length"

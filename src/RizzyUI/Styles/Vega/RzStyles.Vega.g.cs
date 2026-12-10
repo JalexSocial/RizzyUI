@@ -150,6 +150,10 @@ public static partial class RzStyles
         theme.InputGroupText = InputGroupText.DefaultDescriptor;
         theme.InputGroupInput = InputGroupInput.DefaultDescriptor;
         theme.InputGroupTextarea = InputGroupTextarea.DefaultDescriptor;
+        theme.RzInputOTP = RzInputOTP.DefaultDescriptor;
+        theme.InputOTPGroup = InputOTPGroup.DefaultDescriptor;
+        theme.InputOTPSlot = InputOTPSlot.DefaultDescriptor;
+        theme.InputOTPSeparator = InputOTPSeparator.DefaultDescriptor;
 
         VegaExtras(theme);
     }

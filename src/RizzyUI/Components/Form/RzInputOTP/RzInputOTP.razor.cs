@@ -13,18 +13,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class RzInputOTP : RzComponent<RzInputOTP.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the <see cref="RzInputOTP"/> component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "relative flex items-center gap-2 has-disabled:opacity-50",
-        slots: new()
-        {
-            // SF-013: visually hidden by classes (an inline style is blocked by a strict style-src).
-            [s => s.Input] = "pointer-events-none absolute size-px opacity-0 disabled:cursor-not-allowed"
-        }
-    );
-
     private string _assets = "[]";
     private FieldIdentifier _fieldIdentifier;
 
@@ -206,6 +194,13 @@ public partial class RzInputOTP : RzComponent<RzInputOTP.Slots>
         /// </summary>
         [Slot("input-otp")]
         public string? Base { get; set; }
+
+        /// <summary>
+        /// Gets or sets classes for the element that holds the input and the slot groups (<c>contents</c> by default, so
+        /// the groups are laid out by the root).
+        /// </summary>
+        [Slot("input-otp-control")]
+        public string? Control { get; set; }
 
         /// <summary>
         /// Gets or sets classes for the native hidden input.

@@ -3986,7 +3986,7 @@ RizzyUI.RzInputCheckbox.SlotTypes: Base=0, Indicator=1, Wrapper=2
 RizzyUI.RzInputColor.SlotTypes: Base=0, Input=1, InputGroup=2, Thumbnail=3, ThumbnailContainer=4
 RizzyUI.RzInputGroup.SlotTypes: Base=0
 RizzyUI.RzInputNumberSlotTypes: Base=0
-RizzyUI.RzInputOTP.SlotTypes: Base=0, Input=1
+RizzyUI.RzInputOTP.SlotTypes: Base=0, Control=1, Input=2
 RizzyUI.RzInputSliderSlotTypes: Base=0
 RizzyUI.RzInputText.SlotTypes: Base=0
 RizzyUI.RzInputTextArea.SlotTypes: Base=0

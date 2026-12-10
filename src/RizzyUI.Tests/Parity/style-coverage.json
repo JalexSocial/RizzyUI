@@ -374,14 +374,14 @@
   },
   "input-otp": {
     "hooks": 5,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-input-otp",
       "cn-input-otp-caret-line",
       "cn-input-otp-group",
       "cn-input-otp-separator",
       "cn-input-otp-slot"
-    ]
+    ],
+    "unmapped": []
   },
   "item": {
     "hooks": 19,

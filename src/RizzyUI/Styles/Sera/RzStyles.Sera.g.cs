@@ -868,6 +868,26 @@ public static partial class RzStyles
             extends: InputGroupTextarea.StructureDescriptor,
             @base: "border-0 bg-transparent py-2.5 ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent");
 
+        theme.RzInputOTP = new(
+            extends: RzInputOTP.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.InputOTPGroup = new(
+            extends: InputOTPGroup.StructureDescriptor,
+            @base: "has-aria-invalid:border-b-destructive dark:has-aria-invalid:border-b-destructive/50 rounded-none gap-1");
+
+        theme.InputOTPSlot = new(
+            extends: InputOTPSlot.StructureDescriptor,
+            @base: "border-transparent border-b-input bg-transparent data-[active=true]:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 size-10 border text-sm transition-[color,border-color] outline-none first:rounded-none last:rounded-none",
+            slots: new()
+            {
+                [s => s.Caret] = "animate-caret-blink bg-foreground h-4 w-px duration-1000"
+            });
+
+        theme.InputOTPSeparator = new(
+            extends: InputOTPSeparator.StructureDescriptor,
+            @base: "[&_svg:not([class*='size-'])]:size-3.5");
+
         SeraExtras(theme);
     }
 

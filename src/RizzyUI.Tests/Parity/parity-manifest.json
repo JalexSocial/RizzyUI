@@ -3744,5 +3744,99 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzInputOTP",
+    "type": "RizzyUI.RzInputOTP",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzInputOTP+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp"
+        ],
+        "extra": "relative"
+      },
+      "Control": {
+        "keys": [],
+        "extra": "contents"
+      },
+      "Input": {
+        "keys": [
+          "cn-input-otp-input"
+        ],
+        "extra": "pointer-events-none absolute size-px border-0 p-0 opacity-0"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPGroup",
+    "type": "RizzyUI.InputOTPGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPSlot",
+    "type": "RizzyUI.InputOTPSlot",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPSlot+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-slot"
+        ],
+        "extra": ""
+      },
+      "Character": {
+        "keys": [],
+        "extra": ""
+      },
+      "CaretWrapper": {
+        "keys": [
+          "cn-input-otp-caret"
+        ],
+        "extra": ""
+      },
+      "Caret": {
+        "keys": [
+          "cn-input-otp-caret-line"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "InputOTPSeparator",
+    "type": "RizzyUI.InputOTPSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.InputOTPSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-input-otp-separator"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

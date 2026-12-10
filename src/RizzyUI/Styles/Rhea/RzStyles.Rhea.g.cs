@@ -871,6 +871,26 @@ public static partial class RzStyles
             extends: InputGroupTextarea.StructureDescriptor,
             @base: "rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent");
 
+        theme.RzInputOTP = new(
+            extends: RzInputOTP.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.InputOTPGroup = new(
+            extends: InputOTPGroup.StructureDescriptor,
+            @base: "has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive rounded-2xl has-aria-invalid:ring-3");
+
+        theme.InputOTPSlot = new(
+            extends: InputOTPSlot.StructureDescriptor,
+            @base: "bg-input/50 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-8 border-y border-r text-sm transition-[color,box-shadow] duration-200 outline-none first:rounded-l-2xl first:border-l last:rounded-r-2xl data-[active=true]:ring-3",
+            slots: new()
+            {
+                [s => s.Caret] = "animate-caret-blink bg-foreground h-4 w-px duration-1000"
+            });
+
+        theme.InputOTPSeparator = new(
+            extends: InputOTPSeparator.StructureDescriptor,
+            @base: "[&_svg:not([class*='size-'])]:size-4");
+
         RheaExtras(theme);
     }
 

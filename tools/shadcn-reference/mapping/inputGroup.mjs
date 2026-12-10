@@ -41,3 +41,28 @@ export default [
     simple('Form/InputGroup', 'InputGroupInput', { literal: 'cn-input-group-input' }, { description: 'an input group\'s input' }),
     simple('Form/InputGroup', 'InputGroupTextarea', { literal: 'cn-input-group-textarea' }, { description: 'an input group\'s textarea' }),
 ];
+
+// InputOTP (shadcn/ui input-otp.tsx). The native input is visually hidden by classes, as a strict style-src blocks
+// an inline style.
+export const otp = [
+    simple('Form/RzInputOTP', 'RzInputOTP', { literal: 'cn-input-otp', add: 'relative' }, {
+        description: 'a one-time password input',
+        slotSpecs: {
+            Control: { structure: 'contents' },
+            Input: { literal: 'cn-input-otp-input', add: 'pointer-events-none absolute size-px border-0 p-0 opacity-0' },
+        },
+    }),
+    simple('Form/RzInputOTP', 'InputOTPGroup', { literal: 'cn-input-otp-group' }, { description: 'a group of OTP slots' }),
+    simple('Form/RzInputOTP', 'InputOTPSlot', { literal: 'cn-input-otp-slot' }, {
+        description: 'one character of an OTP',
+        slotSpecs: {
+            Character: { structure: '' },
+            CaretWrapper: { literal: 'cn-input-otp-caret' },
+            Caret: { literal: 'cn-input-otp-caret-line' },
+        },
+    }),
+    simple('Form/RzInputOTP', 'InputOTPSeparator', { literal: 'cn-input-otp-separator' }, {
+        description: 'a separator between OTP groups',
+        slotSpecs: { Icon: { structure: '' } },
+    }),
+];

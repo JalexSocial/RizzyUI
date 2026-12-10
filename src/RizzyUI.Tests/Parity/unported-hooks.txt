@@ -125,13 +125,6 @@ cn-drawer-header
 cn-drawer-overlay
 cn-drawer-title
 
-[input-otp]
-cn-input-otp
-cn-input-otp-caret-line
-cn-input-otp-group
-cn-input-otp-separator
-cn-input-otp-slot
-
 [marker]
 cn-marker
 cn-marker-content
