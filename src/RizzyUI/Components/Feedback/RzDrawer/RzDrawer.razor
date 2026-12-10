@@ -1,0 +1,20 @@
+@namespace RizzyUI
+@inherits RzComponent<RzDrawer.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="drawer"
+                 @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 x-data="rzSheet" x-load="@LoadStrategyOrNull"
+                 data-alpine-root="@Id"
+                 data-default-open="@DefaultOpen.ToString().ToLowerInvariant()"
+                 data-modal="@Modal.ToString().ToLowerInvariant()"
+                 data-dismiss-on-outside-click="@DismissOnOutsideClick.ToString().ToLowerInvariant()"
+                 data-event-trigger-name="@EventTriggerName"
+                 data-close-event-name="@CloseEventName"
+                 data-initial-focus="@InitialFocus">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

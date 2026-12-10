@@ -1,0 +1,28 @@
+@namespace RizzyUI
+@using Blazicons
+@inherits RzComponent<SelectTrigger.Slots>
+
+<button type="button"
+        data-slot="select-trigger"
+        @attributes="@AdditionalAttributes"
+        id="@EffectiveId"
+        class="@SlotClasses.GetBase()"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-controls="@ParentSelect.ContentId"
+        aria-expanded="false"
+        x-bind:aria-expanded="ariaExpanded"
+        aria-invalid="@(ParentSelect.Invalid ? "true" : null)"
+        aria-required="@(ParentSelect.Required ? "true" : null)"
+        disabled="@ParentSelect.Disabled"
+        data-size="@DataSize"
+        data-state="closed"
+        x-bind:data-state="dataState"
+        data-placeholder="@(ParentSelect.HasValue ? null : string.Empty)"
+        x-bind:data-placeholder="placeholderState"
+        data-select-trigger=""
+        x-on:click="toggle"
+        x-on:keydown="onTriggerKeydown">
+    @ChildContent
+    <Blazicon Svg="Lucide.ChevronDown" class="@SlotClasses.GetIcon()" data-slot="@SelectTrigger.SlotNames.NameOf(SlotTypes.Icon)" aria-hidden="true" />
+</button>

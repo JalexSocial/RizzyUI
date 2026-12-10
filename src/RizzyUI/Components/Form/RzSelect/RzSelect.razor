@@ -1,0 +1,22 @@
+@namespace RizzyUI
+@inherits RzComponent<RzSelect.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="select"
+                 @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 x-data="rzSelect" x-load="@LoadStrategyOrNull"
+                 data-alpine-root="@Id"
+                 data-value="@(Value ?? string.Empty)"
+                 data-placeholder-text="@Placeholder"
+                 data-content-id="@ContentId"
+                 data-disabled="@(Disabled ? "true" : null)">
+        @if (!string.IsNullOrEmpty(Name))
+        {
+            <input type="hidden" name="@Name" value="@Value" disabled="@Disabled" data-select-input="" />
+        }
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

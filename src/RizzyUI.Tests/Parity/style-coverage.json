@@ -278,8 +278,7 @@
   },
   "drawer": {
     "hooks": 7,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-drawer-content",
       "cn-drawer-description",
       "cn-drawer-footer",
@@ -287,7 +286,8 @@
       "cn-drawer-header",
       "cn-drawer-overlay",
       "cn-drawer-title"
-    ]
+    ],
+    "unmapped": []
   },
   "dropdown-menu": {
     "hooks": 10,
@@ -580,18 +580,19 @@
   },
   "select": {
     "hooks": 10,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-select-content",
       "cn-select-group",
       "cn-select-item",
       "cn-select-item-indicator",
       "cn-select-label",
-      "cn-select-scroll-down-button",
-      "cn-select-scroll-up-button",
       "cn-select-separator",
       "cn-select-trigger",
       "cn-select-trigger-icon"
+    ],
+    "unmapped": [
+      "cn-select-scroll-down-button",
+      "cn-select-scroll-up-button"
     ]
   },
   "sheet": {

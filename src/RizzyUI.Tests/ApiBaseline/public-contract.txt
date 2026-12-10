@@ -821,6 +821,67 @@ RizzyUI.DialogTrigger
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
+RizzyUI.DrawerClose
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  AsChild: System.Boolean
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment [EditorRequired]
+  Classes: RizzyUI.DrawerClose.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerClose.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerContent
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  AriaDescribedBy: System.String
+  AriaLabel: System.String
+  AriaLabelledBy: System.String
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DrawerContent.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerContent.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerDescription
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DrawerDescription.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerDescription.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerFooter
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DrawerFooter.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerFooter.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerHeader
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DrawerHeader.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerHeader.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerTitle
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.DrawerTitle.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerTitle.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.DrawerTrigger
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  AsChild: System.Boolean
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment [EditorRequired]
+  Classes: RizzyUI.DrawerTrigger.Slots
+  ConfigureClasses: System.Action<RizzyUI.DrawerTrigger.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
 RizzyUI.DropdownMenuCheckboxItem
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   Checked: System.Boolean
@@ -2317,6 +2378,21 @@ RizzyUI.RzDialog
   Id: System.String
   InitialFocus: System.String
   LoadStrategy: System.String
+RizzyUI.RzDrawer
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment [EditorRequired]
+  Classes: RizzyUI.RzDrawer.Slots
+  CloseEventName: System.String
+  ConfigureClasses: System.Action<RizzyUI.RzDrawer.Slots>
+  DefaultOpen: System.Boolean
+  Direction: RizzyUI.DrawerDirection
+  DismissOnOutsideClick: System.Boolean
+  Element: System.String
+  EventTriggerName: System.String
+  Id: System.String
+  InitialFocus: System.String
+  LoadStrategy: System.String
+  Modal: System.Boolean
 RizzyUI.RzDropdownMenu
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   Anchor: RizzyUI.AnchorPoint
@@ -2941,6 +3017,20 @@ RizzyUI.RzSearchButton
   Id: System.String
   Label: System.String
   LoadStrategy: System.String
+RizzyUI.RzSelect
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment [EditorRequired]
+  Classes: RizzyUI.RzSelect.Slots
+  ConfigureClasses: System.Action<RizzyUI.RzSelect.Slots>
+  Disabled: System.Boolean
+  Element: System.String
+  Id: System.String
+  Invalid: System.Boolean
+  LoadStrategy: System.String
+  Name: System.String
+  Placeholder: System.String
+  Required: System.Boolean
+  Value: System.String
 RizzyUI.RzSeparator
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
@@ -3240,6 +3330,65 @@ RizzyUI.ScrollBar
   Id: System.String
   LoadStrategy: System.String
   Orientation: RizzyUI.Orientation
+RizzyUI.SelectContent
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectContent.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectContent.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.SelectGroup
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectGroup.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectGroup.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.SelectItem
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectItem.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectItem.Slots>
+  Disabled: System.Boolean
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  TextValue: System.String
+  Value: System.String [EditorRequired]
+RizzyUI.SelectLabel
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectLabel.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectLabel.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.SelectSeparator
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  Classes: RizzyUI.SelectSeparator.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectSeparator.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.SelectTrigger
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectTrigger.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectTrigger.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  Size: RizzyUI.Size
+RizzyUI.SelectValue
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.SelectValue.Slots
+  ConfigureClasses: System.Action<RizzyUI.SelectValue.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
 RizzyUI.SheetClose
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AsChild: System.Boolean
@@ -3833,6 +3982,14 @@ RizzyUI.DialogFooter.SlotTypes: Base=0
 RizzyUI.DialogHeader.SlotTypes: Base=0
 RizzyUI.DialogTitle.SlotTypes: Base=0
 RizzyUI.DialogTrigger.SlotTypes: Base=0
+RizzyUI.DrawerClose.SlotTypes: Base=0
+RizzyUI.DrawerContent.SlotTypes: Base=0, Handle=1, Overlay=2
+RizzyUI.DrawerDescription.SlotTypes: Base=0
+RizzyUI.DrawerDirection: Top=0, Right=1, Bottom=2, Left=3
+RizzyUI.DrawerFooter.SlotTypes: Base=0
+RizzyUI.DrawerHeader.SlotTypes: Base=0
+RizzyUI.DrawerTitle.SlotTypes: Base=0
+RizzyUI.DrawerTrigger.SlotTypes: Base=0
 RizzyUI.DropdownMenuCheckboxItem.SlotTypes: Base=0, Icon=1, Indicator=2
 RizzyUI.DropdownMenuContent.SlotTypes: Base=0, InnerContainer=1
 RizzyUI.DropdownMenuGroup.SlotTypes: Base=0
@@ -4013,6 +4170,7 @@ RizzyUI.RzDarkModeToggle.SlotTypes: Base=0, Icon=1
 RizzyUI.RzDataTableSlotTypes: Announcement=0, Base=1
 RizzyUI.RzDateEdit.SlotTypes: Base=0, Input=1, InputWrapper=2, PrependElement=3, PrependIconContainer=4
 RizzyUI.RzDialog.SlotTypes: Base=0
+RizzyUI.RzDrawer.SlotTypes: Base=0
 RizzyUI.RzDropdownMenu.SlotTypes: Base=0
 RizzyUI.RzEmbeddedPreview.SlotTypes: Base=0, IFrame=1
 RizzyUI.RzEmpty.SlotTypes: Base=0
@@ -4061,6 +4219,7 @@ RizzyUI.RzRadioGroupSlotTypes: Base=0
 RizzyUI.RzResizablePanelGroup.SlotTypes: Base=0
 RizzyUI.RzScrollArea.SlotTypes: Base=0, Corner=1, Scrollbar=2, ScrollbarHorizontal=3, ScrollbarVertical=4, Thumb=5, Viewport=6, ViewportContent=7
 RizzyUI.RzSearchButton.SlotTypes: Base=0, IconSpan=1, InnerContainer=2
+RizzyUI.RzSelect.SlotTypes: Base=0
 RizzyUI.RzSeparator.SlotTypes: Base=0
 RizzyUI.RzSheet.SlotTypes: Base=0
 RizzyUI.RzShineBorder.SlotTypes: Base=0, Overlay=1
@@ -4082,6 +4241,13 @@ RizzyUI.RzTypingAnimation.SlotTypes: AlpineRoot=0, Base=1, Cursor=2, NoScript=3,
 RizzyUI.ScrollAreaType: Hover=0, Always=1, Scroll=2, Auto=3
 RizzyUI.ScrollBar.SlotTypes: Base=0, Thumb=1
 RizzyUI.SectionLayout: Stacked=0, TwoColumn=1
+RizzyUI.SelectContent.SlotTypes: Base=0, Viewport=1
+RizzyUI.SelectGroup.SlotTypes: Base=0
+RizzyUI.SelectItem.SlotTypes: Base=0, Indicator=1, IndicatorIcon=2, Text=3
+RizzyUI.SelectLabel.SlotTypes: Base=0
+RizzyUI.SelectSeparator.SlotTypes: Base=0
+RizzyUI.SelectTrigger.SlotTypes: Base=0, Icon=1
+RizzyUI.SelectValue.SlotTypes: Base=0
 RizzyUI.SelectionDatesMode: Disabled=0, Single=1, Multiple=2, MultipleRanged=3
 RizzyUI.SelectionMode: Enabled=0, Disabled=1, OnlyArrows=2
 RizzyUI.SemanticColor: None=0, Background=1, Foreground=2, Card=3, CardForeground=4, Popover=5, PopoverForeground=6, Primary=7, PrimaryForeground=8, Secondary=9, SecondaryForeground=10, Muted=11, MutedForeground=12, Accent=13, AccentForeground=14, Destructive=15, DestructiveForeground=16, Border=17, Input=18, Ring=19, Info=20, InfoForeground=21, Warning=22, WarningForeground=23, Success=24, SuccessForeground=25

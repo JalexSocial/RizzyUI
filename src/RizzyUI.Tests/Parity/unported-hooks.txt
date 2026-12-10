@@ -18,15 +18,6 @@ cn-combobox-separator
 cn-combobox-trigger
 cn-combobox-trigger-icon
 
-[drawer]
-cn-drawer-content
-cn-drawer-description
-cn-drawer-footer
-cn-drawer-handle
-cn-drawer-header
-cn-drawer-overlay
-cn-drawer-title
-
 [navigation-menu]
 cn-navigation-menu-indicator
 cn-navigation-menu-indicator-arrow
@@ -36,16 +27,8 @@ cn-navigation-menu-viewport
 cn-radio-group-indicator
 
 [select]
-cn-select-content
-cn-select-group
-cn-select-item
-cn-select-item-indicator
-cn-select-label
 cn-select-scroll-down-button
 cn-select-scroll-up-button
-cn-select-separator
-cn-select-trigger
-cn-select-trigger-icon
 
 [sidebar]
 cn-sidebar-input

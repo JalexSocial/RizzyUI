@@ -37,6 +37,7 @@ export const componentBundleManifest = Object.freeze({
     rzScrollArea: 'advanced-input-runtime',
     rzSlider: 'advanced-input-runtime',
     rzQuestionnaire: 'advanced-input-runtime',
+    rzSelect: 'advanced-input-runtime',
 
     rzCalendar: 'calendar-runtime',
     rzCalendarProvider: 'calendar-runtime',

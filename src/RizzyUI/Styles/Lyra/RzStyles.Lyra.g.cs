@@ -1545,6 +1545,63 @@ public static partial class RzStyles
                 [s => s.Toast] = "rounded-none"
             });
 
+        theme.SelectTrigger = new(
+            extends: SelectTrigger.StructureDescriptor,
+            @base: "border-input data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-none border bg-transparent py-2 pr-2 pl-2.5 text-xs transition-colors select-none focus-visible:ring-1 aria-invalid:ring-1 data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-none *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4",
+            slots: new()
+            {
+                [s => s.Icon] = "text-muted-foreground size-4"
+            });
+
+        theme.SelectContent = new(
+            extends: SelectContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-none shadow-md ring-1 duration-100");
+
+        theme.SelectGroup = new(
+            extends: SelectGroup.StructureDescriptor,
+            @base: "scroll-my-1");
+
+        theme.SelectLabel = new(
+            extends: SelectLabel.StructureDescriptor,
+            @base: "text-muted-foreground px-2 py-2 text-xs");
+
+        theme.SelectItem = new(
+            extends: SelectItem.StructureDescriptor,
+            @base: "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2 rounded-none py-2 pr-8 pl-2 text-xs [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+            slots: new()
+            {
+                [s => s.Indicator] = "pointer-events-none absolute right-2 flex size-4 items-center justify-center"
+            });
+
+        theme.SelectSeparator = new(
+            extends: SelectSeparator.StructureDescriptor,
+            @base: "bg-border -mx-1 h-px");
+
+        theme.DrawerContent = new(
+            extends: DrawerContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground flex h-auto flex-col text-xs/relaxed data-[vaul-drawer-direction=bottom]:rounded-none data-[vaul-drawer-direction=bottom]:border-t data-[vaul-drawer-direction=left]:rounded-none data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=right]:rounded-none data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=top]:rounded-none data-[vaul-drawer-direction=top]:border-b fixed",
+            slots: new()
+            {
+                [s => s.Overlay] = "bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
+                [s => s.Handle] = "bg-muted mx-auto mt-4 hidden h-1 w-[100px] shrink-0 rounded-none"
+            });
+
+        theme.DrawerHeader = new(
+            extends: DrawerHeader.StructureDescriptor,
+            @base: "gap-0.5 p-4 md:gap-0.5 md:text-left");
+
+        theme.DrawerFooter = new(
+            extends: DrawerFooter.StructureDescriptor,
+            @base: "gap-2 p-4");
+
+        theme.DrawerTitle = new(
+            extends: DrawerTitle.StructureDescriptor,
+            @base: "text-foreground text-sm font-medium font-heading");
+
+        theme.DrawerDescription = new(
+            extends: DrawerDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-xs/relaxed");
+
         LyraExtras(theme);
     }
 

@@ -33,6 +33,8 @@ Finding IDs (RZUI-0xx) refer to the
 - **Avatars take shadcn/ui's sizes.** `Size.Medium` is 32px (was 40px); Small 24, Large 40, ExtraSmall 20 and ExtraLarge 48. `data-size` is now `xs`, `sm`, `default`, `lg` or `xl` (was the kebab-case size name).
 
 ### Added
+- **RzSelect** (`SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`): shadcn/ui's Select as a WAI-ARIA select-only combobox. Focus stays on the trigger, which points at the highlighted item with `aria-activedescendant`; arrows, Home/End, Page Up/Down, typing to search, Enter, Space, Tab and Escape work as documented. With `Name` a hidden input posts the value and raises `input` and `change`; choosing an item dispatches `rz:select:change`. The `rzSelect` Alpine component is in the advanced-input bundle. Styled from shadcn/ui in every style.
+- **RzDrawer** (`DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerFooter`, `DrawerTitle`, `DrawerDescription`, `DrawerClose`): shadcn/ui's Drawer, a panel that slides up from the bottom with a handle or in from another edge (`Direction`). It runs on the sheet's `rzSheet` component (modal dialog semantics, focus trap and restore, Escape and outside click) and closes on `rz:drawer-close`. Styled from shadcn/ui in every style.
 - `ThemeVariant.Link`: link-styled buttons and badges, as in shadcn/ui.
 - `PopoverHeader`, `PopoverTitle` and `PopoverDescription`, from shadcn/ui's popover.
 - `AlertAction`, a button in an alert's top-right corner, and `AlertDialogMedia`, an icon tile in an alert dialog header, from shadcn/ui.
@@ -60,6 +62,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- The agent authoring guides (`AGENTS.md`, `docs/agents/`) describe descriptors generated from shadcn/ui: the mapping, generator, theme styles, parity and coverage tests (`styling.md` §8), and the checklist item for them.
 - **Toast** corners follow the theme's style (shadcn/ui's toast radius): `rounded-2xl` in the default style, square in Lyra and Sera. Toast behavior, positions, tints and motion are unchanged. `RzToastProviderStyles.StructureDescriptor` holds the shared classes; `DefaultDescriptor` adds the radius.
 - The docs Styles gallery shows a toggle group, slider, item, pagination, chat messages and a range calendar in every style.
 - **Combobox** generated from shadcn/ui in every style. `RzComboboxSlots` gains `Control`, `Chip`, `Dropdown`, `List` and `Option`, which RzCombobox passes to Tom Select as its class names; the highlighted option carries `data-highlighted`, and a single combobox checks its selected option. The invalid state now follows the select's `aria-invalid`. The bundled Tom Select stylesheet keeps only behavior and plugin rules, in the `components` layer.

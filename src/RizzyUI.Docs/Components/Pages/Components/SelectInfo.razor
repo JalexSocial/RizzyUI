@@ -1,0 +1,389 @@
+@page "/components/select"
+@namespace RizzyUI.Pages
+@using RizzyUI
+@using Rizzy.Htmx
+@inherits RzComponent
+
+<PageTitle>Select</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Select</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Select" class="scroll-mt-20">Select</RzHeading>
+
+            <RzParagraph>
+                <code>RzSelect</code> shows a list of options for the user to pick from, styled like shadcn/ui's Select in
+                every theme style. <code>SelectTrigger</code> opens <code>SelectContent</code>, which holds
+                <code>SelectGroup</code>s of <code>SelectItem</code>s with optional <code>SelectLabel</code>s and
+                <code>SelectSeparator</code>s; <code>SelectValue</code> shows the chosen item in the trigger. The
+                <code>rzSelect</code> Alpine component runs the list, and with <code>Name</code> a hidden input carries the
+                value in form posts. When a plain native control is enough, use <a href="/components/native-select">Native Select</a>;
+                to search a long list, use <a href="/components/combobox">Combobox</a>.
+            </RzParagraph>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Basic Usage" class="scroll-mt-20">
+                    Basic Usage
+                </RzHeading>
+                <RzParagraph>
+                    Give the trigger its width with a class. The placeholder shows until an item is chosen.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-start min-h-80">
+                        <RzSelect Placeholder="Select a fruit">
+                            <SelectTrigger class="w-[180px]" aria-label="Fruit">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectGroup>
+                                    <SelectLabel>Fruits</SelectLabel>
+                                    <SelectItem Value="apple">Apple</SelectItem>
+                                    <SelectItem Value="banana">Banana</SelectItem>
+                                    <SelectItem Value="blueberry">Blueberry</SelectItem>
+                                    <SelectItem Value="grapes">Grapes</SelectItem>
+                                    <SelectItem Value="pineapple">Pineapple</SelectItem>
+                                </SelectGroup>
+                            </SelectContent>
+                        </RzSelect>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzSelect Placeholder="Select a fruit"&gt;
+    &lt;SelectTrigger class="w-[180px]" aria-label="Fruit"&gt;
+        &lt;SelectValue /&gt;
+    &lt;/SelectTrigger&gt;
+    &lt;SelectContent&gt;
+        &lt;SelectGroup&gt;
+            &lt;SelectLabel&gt;Fruits&lt;/SelectLabel&gt;
+            &lt;SelectItem Value="apple"&gt;Apple&lt;/SelectItem&gt;
+            &lt;SelectItem Value="banana"&gt;Banana&lt;/SelectItem&gt;
+            &lt;SelectItem Value="blueberry"&gt;Blueberry&lt;/SelectItem&gt;
+            &lt;SelectItem Value="grapes"&gt;Grapes&lt;/SelectItem&gt;
+            &lt;SelectItem Value="pineapple"&gt;Pineapple&lt;/SelectItem&gt;
+        &lt;/SelectGroup&gt;
+    &lt;/SelectContent&gt;
+&lt;/RzSelect&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Groups and Scrolling" class="scroll-mt-20">
+                    Groups and Scrolling
+                </RzHeading>
+                <RzParagraph>
+                    Separate groups with <code>SelectSeparator</code>. A long list scrolls inside the space below (or above)
+                    the trigger, and the highlighted item scrolls into view as the keyboard moves. A disabled item is skipped.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-start min-h-96">
+                        <RzSelect Value="est" Placeholder="Select a timezone">
+                            <SelectTrigger class="w-[280px]" aria-label="Timezone">
+                                <SelectValue>Eastern Standard Time (EST)</SelectValue>
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectGroup>
+                                    <SelectLabel>North America</SelectLabel>
+                                    <SelectItem Value="est">Eastern Standard Time (EST)</SelectItem>
+                                    <SelectItem Value="cst">Central Standard Time (CST)</SelectItem>
+                                    <SelectItem Value="mst">Mountain Standard Time (MST)</SelectItem>
+                                    <SelectItem Value="pst">Pacific Standard Time (PST)</SelectItem>
+                                    <SelectItem Value="akst">Alaska Standard Time (AKST)</SelectItem>
+                                    <SelectItem Value="hst" Disabled="true">Hawaii Standard Time (HST)</SelectItem>
+                                </SelectGroup>
+                                <SelectSeparator />
+                                <SelectGroup>
+                                    <SelectLabel>Europe &amp; Africa</SelectLabel>
+                                    <SelectItem Value="gmt">Greenwich Mean Time (GMT)</SelectItem>
+                                    <SelectItem Value="cet">Central European Time (CET)</SelectItem>
+                                    <SelectItem Value="eet">Eastern European Time (EET)</SelectItem>
+                                    <SelectItem Value="west">Western European Summer Time (WEST)</SelectItem>
+                                    <SelectItem Value="cat">Central Africa Time (CAT)</SelectItem>
+                                    <SelectItem Value="eat">East Africa Time (EAT)</SelectItem>
+                                </SelectGroup>
+                                <SelectSeparator />
+                                <SelectGroup>
+                                    <SelectLabel>Asia</SelectLabel>
+                                    <SelectItem Value="msk">Moscow Time (MSK)</SelectItem>
+                                    <SelectItem Value="ist">India Standard Time (IST)</SelectItem>
+                                    <SelectItem Value="cst_china">China Standard Time (CST)</SelectItem>
+                                    <SelectItem Value="jst">Japan Standard Time (JST)</SelectItem>
+                                    <SelectItem Value="kst">Korea Standard Time (KST)</SelectItem>
+                                </SelectGroup>
+                            </SelectContent>
+                        </RzSelect>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzSelect Value="est" Placeholder="Select a timezone"&gt;
+    &lt;SelectTrigger class="w-[280px]" aria-label="Timezone"&gt;
+        &lt;SelectValue&gt;Eastern Standard Time (EST)&lt;/SelectValue&gt;
+    &lt;/SelectTrigger&gt;
+    &lt;SelectContent&gt;
+        &lt;SelectGroup&gt;
+            &lt;SelectLabel&gt;North America&lt;/SelectLabel&gt;
+            &lt;SelectItem Value="est"&gt;Eastern Standard Time (EST)&lt;/SelectItem&gt;
+            &lt;SelectItem Value="cst"&gt;Central Standard Time (CST)&lt;/SelectItem&gt;
+            ...
+            &lt;SelectItem Value="hst" Disabled="true"&gt;Hawaii Standard Time (HST)&lt;/SelectItem&gt;
+        &lt;/SelectGroup&gt;
+        &lt;SelectSeparator /&gt;
+        &lt;SelectGroup&gt;
+            &lt;SelectLabel&gt;Europe &amp;amp; Africa&lt;/SelectLabel&gt;
+            &lt;SelectItem Value="gmt"&gt;Greenwich Mean Time (GMT)&lt;/SelectItem&gt;
+            ...
+        &lt;/SelectGroup&gt;
+    &lt;/SelectContent&gt;
+&lt;/RzSelect&gt;
+                </RzCodeViewer>
+                <RzParagraph>
+                    <code>SelectValue</code>'s content is the selected item's text, rendered by the server so the trigger
+                    shows it before the script starts. Without it the trigger shows the placeholder until then.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="In a Form" class="scroll-mt-20">
+                    In a Form
+                </RzHeading>
+                <RzParagraph>
+                    With <code>Name</code>, a hidden input posts the value, and choosing an item raises <code>input</code> and
+                    <code>change</code> on it, so <code>hx-trigger="change"</code> works. Label the trigger with a
+                    <code>&lt;label for&gt;</code> pointing at its id (the select's id followed by <code>-trigger</code>).
+                    <code>Invalid</code> shows the error state; <code>SelectTrigger Size="Size.Small"</code> renders the small trigger.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-start min-h-72">
+                        <div class="grid w-64 gap-4">
+                            <div class="grid gap-2">
+                                <Label for="docs-select-plan-trigger">Plan</Label>
+                                <RzSelect id="docs-select-plan" Name="Plan" Value="pro" Placeholder="Choose a plan">
+                                    <SelectTrigger class="w-full">
+                                        <SelectValue>Pro</SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectGroup>
+                                            <SelectItem Value="free">Free</SelectItem>
+                                            <SelectItem Value="pro">Pro</SelectItem>
+                                            <SelectItem Value="team">Team</SelectItem>
+                                        </SelectGroup>
+                                    </SelectContent>
+                                </RzSelect>
+                            </div>
+                            <div class="grid gap-2">
+                                <Label for="docs-select-region-trigger">Region</Label>
+                                <RzSelect id="docs-select-region" Name="Region" Placeholder="Choose a region" Invalid="true" Required="true">
+                                    <SelectTrigger class="w-full" Size="Size.Small">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectGroup>
+                                            <SelectItem Value="us">United States</SelectItem>
+                                            <SelectItem Value="eu">Europe</SelectItem>
+                                        </SelectGroup>
+                                    </SelectContent>
+                                </RzSelect>
+                                <p class="text-sm text-destructive">Choose a region.</p>
+                            </div>
+                        </div>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;Label for="plan-trigger"&gt;Plan&lt;/Label&gt;
+&lt;RzSelect id="plan" Name="Plan" Value="pro" Placeholder="Choose a plan"&gt;
+    &lt;SelectTrigger class="w-full"&gt;
+        &lt;SelectValue&gt;Pro&lt;/SelectValue&gt;
+    &lt;/SelectTrigger&gt;
+    &lt;SelectContent&gt;
+        &lt;SelectGroup&gt;
+            &lt;SelectItem Value="free"&gt;Free&lt;/SelectItem&gt;
+            &lt;SelectItem Value="pro"&gt;Pro&lt;/SelectItem&gt;
+            &lt;SelectItem Value="team"&gt;Team&lt;/SelectItem&gt;
+        &lt;/SelectGroup&gt;
+    &lt;/SelectContent&gt;
+&lt;/RzSelect&gt;
+
+&lt;Label for="region-trigger"&gt;Region&lt;/Label&gt;
+&lt;RzSelect id="region" Name="Region" Placeholder="Choose a region" Invalid="true" Required="true"&gt;
+    &lt;SelectTrigger class="w-full" Size="Size.Small"&gt;
+        &lt;SelectValue /&gt;
+    &lt;/SelectTrigger&gt;
+    ...
+&lt;/RzSelect&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Accessibility" class="scroll-mt-20">
+                    Accessibility
+                </RzHeading>
+                <RzParagraph>
+                    RzSelect follows the WAI-ARIA Authoring Practices <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/">select-only combobox</a> pattern.
+                    The trigger is a <code>&lt;button role="combobox"&gt;</code> with <code>aria-haspopup="listbox"</code>,
+                    <code>aria-expanded</code> and <code>aria-controls</code> pointing at the list. The list has
+                    <code>role="listbox"</code> and is labelled by the trigger; groups have <code>role="group"</code>, labelled by
+                    their <code>SelectLabel</code>; items have <code>role="option"</code> and <code>aria-selected</code>, and a disabled
+                    item <code>aria-disabled="true"</code>. Separators are hidden from assistive technology.
+                </RzParagraph>
+                <RzParagraph>
+                    Focus stays on the trigger while the list is open: <code>aria-activedescendant</code> points at the highlighted
+                    item, which screen readers announce as it moves, so the select makes no live-region announcements of its own.
+                    Choosing an item closes the list and keeps focus on the trigger, which then reads the new value. Give the
+                    trigger a name with a <code>&lt;label for&gt;</code> or <code>aria-label</code>.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/4 px-4 py-3">Key</th><th scope="col" class="w-1/4 px-4 py-3">List closed</th><th scope="col" class="px-4 py-3">List open</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Enter</code>, <code class="font-mono">Space</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the selected item (or the first).</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Chooses the highlighted item and closes. While typing to search, Space is part of the search.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Down Arrow</code>, <code class="font-mono">Up Arrow</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the selected item (or the first).</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Highlights the next or previous item; stops at the ends.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Alt+Up Arrow</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">—</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Chooses the highlighted item and closes.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Home</code>, <code class="font-mono">End</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the first or last item.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Highlights the first or last item.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Page Up</code>, <code class="font-mono">Page Down</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">—</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves the highlight ten items.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4">Letters</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the first item starting with the typed text.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Highlights the next item starting with the typed text; typing the same letter cycles.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Escape</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">—</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the list without changing the value.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono">Tab</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Moves focus on.</td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Chooses the highlighted item, closes, and moves focus on.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <RzParagraph>
+                    The pointer highlights the item under it, and a click chooses it; a click outside closes the list. Known
+                    limitations: the list opens below the trigger (or above it when there is no room) rather than over it, as
+                    shadcn/ui's item-aligned position does, and it has no scroll buttons: a long list scrolls. <code>Required</code>
+                    sets <code>aria-required</code> but the browser does not check it, since the value travels in a hidden input.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Styling" class="scroll-mt-20">
+                    Styling
+                </RzHeading>
+                <RzParagraph>
+                    Each part takes shadcn/ui's Select classes for the theme's style. The highlighted item carries
+                    <code>data-highlighted</code> (shadcn/ui's Radix items take focus instead), the trigger
+                    <code>data-placeholder</code> while the placeholder shows and <code>data-state</code> while open, and the list
+                    <code>data-side</code> for the side it opened on. <code>SelectItem</code>'s slots are <code>Base</code>,
+                    <code>Indicator</code>, <code>IndicatorIcon</code> and <code>Text</code>; <code>SelectTrigger</code>'s are
+                    <code>Base</code> and <code>Icon</code>; <code>SelectContent</code>'s are <code>Base</code> and <code>Viewport</code>.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Component Parameters" class="scroll-mt-20">
+                    Component Parameters
+                </RzHeading>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">RzSelect</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">A <code>SelectTrigger</code> and a <code>SelectContent</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment</code></td><td class="px-4 py-4"><span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">Required</span></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Name</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The form field name. When set, a hidden input with this name carries the value.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The selected item's <code>Value</code>.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Placeholder</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text the trigger shows while nothing is selected.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Disables the trigger; the value is not posted.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Required</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sets <code>aria-required</code> on the trigger. Validate on the server.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Invalid</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Sets <code>aria-invalid</code> on the trigger, which shows the error state.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">SelectTrigger</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The trigger's content, usually a <code>SelectValue</code>. A chevron follows it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Size</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400"><code>Small</code> and <code>ExtraSmall</code> render the small trigger; any other size the default one.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Size</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">Size.Medium</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">SelectValue</RzHeading>
+                <RzParagraph>
+                    <code>ChildContent</code> (optional) is the selected item's text, rendered by the server; without it the
+                    placeholder shows until the script reads the selected item.
+                </RzParagraph>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">SelectItem</RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Property</th><th scope="col" class="w-2/5 px-4 py-3">Description</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Default</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Value</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The value the select takes when this item is chosen.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4"><span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">Required</span></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">TextValue</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's text when its content is not plain text: the trigger shows it and typing matches it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string?</code></td><td class="px-4 py-4 text-zinc-500">the content's text</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Disabled</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item can't be chosen and the keyboard skips it.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">bool</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">false</code></td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The item's content.</td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td><td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">SelectContent, SelectGroup, SelectLabel, SelectSeparator</RzHeading>
+                <RzParagraph>These take <code>ChildContent</code> (the separator none) and pass through other attributes.</RzParagraph>
+
+                <RzHeading Level="HeadingLevel.H3" class="mt-6">Events</RzHeading>
+                <RzParagraph>
+                    Choosing a different item dispatches <code>rz:select:change</code> on the select's root (bubbling,
+                    <code>detail: { id, value }</code>), and with <code>Name</code> raises <code>input</code> and <code>change</code>
+                    on its hidden input.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Alpine API" class="scroll-mt-20">Alpine API</RzHeading>
+                <RzParagraph>
+                    The select uses the <code>rzSelect</code> Alpine <code>x-data</code> component. Its state is read-only: it
+                    changes through the methods and user interaction. Anything not listed here is internal.
+                </RzParagraph>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr><th scope="col" class="w-1/5 px-4 py-3">Member</th><th scope="col" class="w-1/5 px-4 py-3">Type</th><th scope="col" class="px-4 py-3">Description</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">open</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">boolean</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Whether the list is open.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">value</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The selected value, or an empty string.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">label</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The text the trigger shows.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">show()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens the list on the selected item.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">hide()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Closes the list.</td></tr>
+                            <tr class="align-top"><td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">toggle()</code></td><td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">method</code></td><td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Opens or closes the list.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>

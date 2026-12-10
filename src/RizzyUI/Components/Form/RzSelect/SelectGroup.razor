@@ -1,0 +1,14 @@
+@namespace RizzyUI
+@inherits RzComponent<SelectGroup.Slots>
+
+<CascadingValue Value="this" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement"
+                 data-slot="select-group"
+                 role="group"
+                 @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()"
+                 aria-labelledby="@LabelId">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>

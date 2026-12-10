@@ -1,0 +1,38 @@
+@namespace RizzyUI
+@inherits RzComponent<DrawerContent.Slots>
+
+<template x-teleport="body">
+    <div x-show="open" x-cloak>
+        <div class="@SlotClasses.GetOverlay()"
+             data-slot="@DrawerContent.SlotNames.NameOf(SlotTypes.Overlay)"
+             x-on:click="close"
+             x-bind:data-state="state"
+             x-transition:enter="ease-in-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="ease-in-out duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"></div>
+        <div data-slot="drawer-content"
+             @attributes="@AdditionalAttributes"
+             id="@Id"
+             class="@SlotClasses.GetBase()"
+             data-vaul-drawer-direction="@ParentDrawer.Direction.ToString().ToLowerInvariant()"
+             data-rz-sheet-panel="true"
+             x-ref="rzSheetPanel"
+             tabindex="-1"
+             x-trap.noreturn.noautofocus="nestedTrapActive"
+             x-bind:role="modal ? 'dialog' : 'complementary'"
+             x-bind:aria-modal="modal ? 'true' : null"
+             x-bind:aria-hidden="open ? 'false' : 'true'"
+             aria-labelledby="@EffectiveAriaLabelledBy"
+             aria-describedby="@EffectiveAriaDescribedBy"
+             aria-label="@AriaLabel"
+             x-bind:data-state="state"
+             x-transition:enter="transition ease-in-out duration-300"
+             x-transition:leave="transition ease-in-out duration-300">
+            <div class="@SlotClasses.GetHandle()" data-slot="@DrawerContent.SlotNames.NameOf(SlotTypes.Handle)" aria-hidden="true"></div>
+            @ChildContent
+        </div>
+    </div>
+</template>

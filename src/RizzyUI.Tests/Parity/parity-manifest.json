@@ -6870,5 +6870,208 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "SelectTrigger",
+    "type": "RizzyUI.SelectTrigger",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectTrigger+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-trigger"
+        ],
+        "extra": ""
+      },
+      "Icon": {
+        "keys": [
+          "cn-select-trigger-icon"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectContent",
+    "type": "RizzyUI.SelectContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-content"
+        ],
+        "extra": ""
+      },
+      "Viewport": {
+        "keys": [],
+        "extra": "data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectGroup",
+    "type": "RizzyUI.SelectGroup",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectGroup+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-group"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectLabel",
+    "type": "RizzyUI.SelectLabel",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectLabel+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-label"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectItem",
+    "type": "RizzyUI.SelectItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": null,
+      "Indicator": {
+        "keys": [
+          "cn-select-item-indicator"
+        ],
+        "extra": "invisible in-aria-selected:visible"
+      },
+      "IndicatorIcon": {
+        "keys": [],
+        "extra": "pointer-events-none"
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "SelectSeparator",
+    "type": "RizzyUI.SelectSeparator",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.SelectSeparator+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-select-separator"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerContent",
+    "type": "RizzyUI.DrawerContent",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerContent+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-content"
+        ],
+        "extra": "outline-none data-open:animate-in data-closed:animate-out duration-300 data-[vaul-drawer-direction=bottom]:data-open:slide-in-from-bottom data-[vaul-drawer-direction=bottom]:data-closed:slide-out-to-bottom data-[vaul-drawer-direction=top]:data-open:slide-in-from-top data-[vaul-drawer-direction=top]:data-closed:slide-out-to-top data-[vaul-drawer-direction=left]:data-open:slide-in-from-left data-[vaul-drawer-direction=left]:data-closed:slide-out-to-left data-[vaul-drawer-direction=right]:data-open:slide-in-from-right data-[vaul-drawer-direction=right]:data-closed:slide-out-to-right fixed"
+      },
+      "Overlay": {
+        "keys": [
+          "cn-drawer-overlay"
+        ],
+        "extra": "duration-300"
+      },
+      "Handle": {
+        "keys": [
+          "cn-drawer-handle"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerHeader",
+    "type": "RizzyUI.DrawerHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerFooter",
+    "type": "RizzyUI.DrawerFooter",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerFooter+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-footer"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerTitle",
+    "type": "RizzyUI.DrawerTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "DrawerDescription",
+    "type": "RizzyUI.DrawerDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.DrawerDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-drawer-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

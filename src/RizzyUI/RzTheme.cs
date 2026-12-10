@@ -293,6 +293,26 @@ public partial class RzTheme
         // RzNativeSelect Family
         RzNativeSelect = RizzyUI.RzNativeSelectStyles.DefaultDescriptor;
 
+        // RzSelect Family
+        RzSelect = RizzyUI.RzSelect.DefaultDescriptor;
+        SelectTrigger = RizzyUI.SelectTrigger.DefaultDescriptor;
+        SelectValue = RizzyUI.SelectValue.DefaultDescriptor;
+        SelectContent = RizzyUI.SelectContent.DefaultDescriptor;
+        SelectGroup = RizzyUI.SelectGroup.DefaultDescriptor;
+        SelectLabel = RizzyUI.SelectLabel.DefaultDescriptor;
+        SelectItem = RizzyUI.SelectItem.DefaultDescriptor;
+        SelectSeparator = RizzyUI.SelectSeparator.DefaultDescriptor;
+
+        // RzDrawer Family
+        RzDrawer = RizzyUI.RzDrawer.DefaultDescriptor;
+        DrawerTrigger = RizzyUI.DrawerTrigger.DefaultDescriptor;
+        DrawerContent = RizzyUI.DrawerContent.DefaultDescriptor;
+        DrawerHeader = RizzyUI.DrawerHeader.DefaultDescriptor;
+        DrawerFooter = RizzyUI.DrawerFooter.DefaultDescriptor;
+        DrawerTitle = RizzyUI.DrawerTitle.DefaultDescriptor;
+        DrawerDescription = RizzyUI.DrawerDescription.DefaultDescriptor;
+        DrawerClose = RizzyUI.DrawerClose.DefaultDescriptor;
+
         // RzNavigationMenu Family
         RzNavigationMenu = RizzyUI.RzNavigationMenu.DefaultDescriptor;
         NavigationMenuContent = RizzyUI.NavigationMenuContent.DefaultDescriptor;

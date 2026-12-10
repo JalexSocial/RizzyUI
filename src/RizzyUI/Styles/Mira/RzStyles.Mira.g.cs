@@ -1555,6 +1555,63 @@ public static partial class RzStyles
                 [s => s.Toast] = "rounded-md"
             });
 
+        theme.SelectTrigger = new(
+            extends: SelectTrigger.StructureDescriptor,
+            @base: "border-input data-placeholder:text-muted-foreground bg-input/20 dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-md border px-2 py-1.5 text-xs/relaxed transition-colors focus-visible:ring-2 aria-invalid:ring-2 data-[size=default]:h-7 data-[size=sm]:h-6 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+            slots: new()
+            {
+                [s => s.Icon] = "text-muted-foreground size-3.5"
+            });
+
+        theme.SelectContent = new(
+            extends: SelectContent.StructureDescriptor,
+            @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-32 rounded-lg shadow-md ring-1 duration-100");
+
+        theme.SelectGroup = new(
+            extends: SelectGroup.StructureDescriptor,
+            @base: "scroll-my-1 p-1");
+
+        theme.SelectLabel = new(
+            extends: SelectLabel.StructureDescriptor,
+            @base: "text-muted-foreground px-2 py-1.5 text-xs");
+
+        theme.SelectItem = new(
+            extends: SelectItem.StructureDescriptor,
+            @base: "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-xs/relaxed [&_svg:not([class*='size-'])]:size-3.5 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+            slots: new()
+            {
+                [s => s.Indicator] = "pointer-events-none absolute right-2 flex items-center justify-center"
+            });
+
+        theme.SelectSeparator = new(
+            extends: SelectSeparator.StructureDescriptor,
+            @base: "bg-border/50 -mx-1 my-1 h-px");
+
+        theme.DrawerContent = new(
+            extends: DrawerContent.StructureDescriptor,
+            @base: "before:bg-popover text-popover-foreground before:border-border relative flex h-auto flex-col bg-transparent p-2 text-xs/relaxed before:absolute before:inset-2 before:-z-10 before:rounded-xl before:border fixed",
+            slots: new()
+            {
+                [s => s.Overlay] = "bg-black/80 supports-backdrop-filter:backdrop-blur-xs",
+                [s => s.Handle] = "bg-muted mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full"
+            });
+
+        theme.DrawerHeader = new(
+            extends: DrawerHeader.StructureDescriptor,
+            @base: "gap-1 p-4 md:text-left");
+
+        theme.DrawerFooter = new(
+            extends: DrawerFooter.StructureDescriptor,
+            @base: "gap-2 p-4");
+
+        theme.DrawerTitle = new(
+            extends: DrawerTitle.StructureDescriptor,
+            @base: "text-foreground text-sm font-medium font-heading");
+
+        theme.DrawerDescription = new(
+            extends: DrawerDescription.StructureDescriptor,
+            @base: "text-muted-foreground text-xs/relaxed");
+
         MiraExtras(theme);
     }
 

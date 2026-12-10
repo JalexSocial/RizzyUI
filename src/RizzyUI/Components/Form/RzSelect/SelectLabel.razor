@@ -1,0 +1,10 @@
+@namespace RizzyUI
+@inherits RzComponent<SelectLabel.Slots>
+
+<HtmlElement Element="@EffectiveElement"
+             data-slot="select-label"
+             @attributes="@AdditionalAttributes"
+             id="@(ParentGroup?.LabelId ?? Id)"
+             class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

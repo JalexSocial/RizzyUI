@@ -277,6 +277,17 @@ public static partial class RzStyles
         theme.RzCalendar = RzCalendar.DefaultDescriptor;
         theme.RzCombobox = RzComboboxStyles.DefaultDescriptor;
         theme.RzToastProvider = RzToastProviderStyles.DefaultDescriptor;
+        theme.SelectTrigger = SelectTrigger.DefaultDescriptor;
+        theme.SelectContent = SelectContent.DefaultDescriptor;
+        theme.SelectGroup = SelectGroup.DefaultDescriptor;
+        theme.SelectLabel = SelectLabel.DefaultDescriptor;
+        theme.SelectItem = SelectItem.DefaultDescriptor;
+        theme.SelectSeparator = SelectSeparator.DefaultDescriptor;
+        theme.DrawerContent = DrawerContent.DefaultDescriptor;
+        theme.DrawerHeader = DrawerHeader.DefaultDescriptor;
+        theme.DrawerFooter = DrawerFooter.DefaultDescriptor;
+        theme.DrawerTitle = DrawerTitle.DefaultDescriptor;
+        theme.DrawerDescription = DrawerDescription.DefaultDescriptor;
 
         VegaExtras(theme);
     }

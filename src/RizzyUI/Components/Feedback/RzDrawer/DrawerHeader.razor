@@ -1,0 +1,6 @@
+@namespace RizzyUI
+@inherits RzComponent<DrawerHeader.Slots>
+
+<HtmlElement Element="@EffectiveElement" data-slot="drawer-header" @attributes="@AdditionalAttributes" id="@Id" class="@SlotClasses.GetBase()">
+    @ChildContent
+</HtmlElement>

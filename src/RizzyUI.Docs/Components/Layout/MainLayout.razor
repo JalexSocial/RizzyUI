@@ -110,6 +110,7 @@
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/dialog")'><a href="/components/dialog" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Dialog</span></a></SidebarMenuButton></SidebarMenuItem>
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/toast-provider")'><a href="/components/toast-provider" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Toast Provider</span></a></SidebarMenuButton></SidebarMenuItem>
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/tooltip")'><a href="/components/tooltip" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Tooltip</span></a></SidebarMenuButton></SidebarMenuItem>
+                            <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/drawer")'><a href="/components/drawer" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Drawer</span></a></SidebarMenuButton></SidebarMenuItem>
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/sheet")'><a href="/components/sheet" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Sheet</span></a></SidebarMenuButton></SidebarMenuItem>
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/empty")'><a href="/components/empty" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Empty</span></a></SidebarMenuButton></SidebarMenuItem>
                             <SidebarMenuItem><SidebarMenuButton AsChild IsActive='@IsCurrent("/components/spinner")'><a href="/components/spinner" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Spinner</span></a></SidebarMenuButton></SidebarMenuItem>
@@ -328,6 +329,11 @@
                                     <a href="/components/native-select" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Native Select</span></a>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>                            
+                            <SidebarMenuItem>
+                                <SidebarMenuButton AsChild IsActive='@IsCurrent("/components/select")'>
+                                    <a href="/components/select" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Select</span></a>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
                             <SidebarMenuItem>
                                 <SidebarMenuButton AsChild IsActive='@IsCurrent("/components/radiogroup")'>
                                     <a href="/components/radiogroup" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML show:top showTarget:window" x-on:click="close"><span>Radio Group</span></a>

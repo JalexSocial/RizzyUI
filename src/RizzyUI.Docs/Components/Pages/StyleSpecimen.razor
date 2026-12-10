@@ -76,6 +76,18 @@
             <ToggleGroupItem Value="underline" AriaLabel="Toggle underline"><Blazicon Svg="Lucide.Underline" /></ToggleGroupItem>
         </RzToggleGroup>
         <RzSlider Name="@($"specimen-{Name}-volume")" DefaultValue="@(new double[] { 35 })" Min="0" Max="100" Step="1" aria-label="Volume" class="w-40" />
+        <RzSelect Value="light" Placeholder="Theme">
+            <SelectTrigger class="w-32" aria-label="Theme">
+                <SelectValue>Light</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    <SelectItem Value="light">Light</SelectItem>
+                    <SelectItem Value="dark">Dark</SelectItem>
+                    <SelectItem Value="system">System</SelectItem>
+                </SelectGroup>
+            </SelectContent>
+        </RzSelect>
     </div>
 
     <RzItem Variant="ItemVariant.Outline">
