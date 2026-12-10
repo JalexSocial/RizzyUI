@@ -1,4 +1,4 @@
-// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
+﻿// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
 // See THIRD-PARTY-NOTICES.md at the repository root.
 
 using RizzyUI.Variants.Models;
@@ -32,6 +32,15 @@ public interface ITvDescriptor
     /// Gets the collection of compiled variants that define individual style variations.
     /// </summary>
     IReadOnlyCollection<ICompiledVariant>? Variants { get; }
+
+    /// <summary>
+    /// Gets the computed slot-to-CSS class mappings applied after variants and compound variants,
+    /// including inherited overrides.
+    /// </summary>
+    IReadOnlyDictionary<string, string> Overrides => EmptyOverrides;
+
+    private static readonly IReadOnlyDictionary<string, string> EmptyOverrides =
+        new Dictionary<string, string>(StringComparer.Ordinal);
 }
 
 /// <summary>
@@ -44,6 +53,7 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     where TOwner : ISlottable<TSlots>
 {
     private IReadOnlyCollection<ICompiledCompoundVariant>? _compounds;
+    private IReadOnlyDictionary<string, string> _overrides = default!;
     private IReadOnlyDictionary<string, string> _slots = default!;
     private IReadOnlyCollection<ICompiledVariant>? _variants;
 
@@ -60,13 +70,15 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
         ClassValue? @base = null,
         SlotCollection<TSlots>? slots = null,
         VariantCollection<TOwner, TSlots>? variants = null,
-        CompoundVariantCollection<TOwner, TSlots>? compoundVariants = null)
+        CompoundVariantCollection<TOwner, TSlots>? compoundVariants = null,
+        SlotCollection<TSlots>? overrides = null)
     {
         Extends = extends;
         Base = @base;
         Slots = slots;
         Variants = variants;
         CompoundVariants = compoundVariants;
+        Overrides = overrides;
 
         Precompute();
     }
@@ -96,6 +108,13 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     /// </summary>
     public VariantCollection<TOwner, TSlots>? Variants { get; }
 
+    /// <summary>
+    /// Gets the classes applied to each slot after the variants and compound variants, before the component's
+    /// own <c>Classes</c> and <c>class</c>. Use them to replace classes a variant adds, such as a shadow every
+    /// color variant sets: a slot's base classes come before the variants, so they lose to them.
+    /// </summary>
+    public SlotCollection<TSlots>? Overrides { get; }
+
     #region Explicit Implementations
 
     /// <summary>
@@ -117,6 +136,8 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
     /// </summary>
     IReadOnlyCollection<ICompiledVariant>? ITvDescriptor.Variants => _variants;
 
+    IReadOnlyDictionary<string, string> ITvDescriptor.Overrides => _overrides;
+
     #endregion Explicit Implementations
 
     #region Precompute helpers
@@ -130,6 +151,29 @@ public sealed class TvDescriptor<TOwner, TSlots> : ITvDescriptor
         _slots = PrecomputeBaseAndTopLevelSlots();
         _variants = PrecomputeVariantDefinitions();
         _compounds = PrecomputeCompoundVariantsDefinitions();
+        _overrides = PrecomputeOverrides();
+    }
+
+    private IReadOnlyDictionary<string, string> PrecomputeOverrides()
+    {
+        var inherited = Extends?.Overrides;
+        if (Overrides is null)
+        {
+            return inherited ?? new Dictionary<string, string>(StringComparer.Ordinal);
+        }
+
+        var map = inherited is { Count: > 0 }
+            ? new Dictionary<string, string>(inherited, StringComparer.Ordinal)
+            : new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var (key, value) in Overrides)
+        {
+            var name = GetSlot(key);
+            var classes = value.ToString();
+            map[name] = map.TryGetValue(name, out var parentClasses) ? JoinClasses(parentClasses, classes) : classes;
+        }
+
+        return map;
     }
 
     private Dictionary<string, string> PrecomputeBaseAndTopLevelSlots()

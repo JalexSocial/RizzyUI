@@ -65,6 +65,7 @@ The parent's classes always come first and the child's last, so the **child wins
 | Base and slots | Both apply: the parent's classes, then the child's. A child can also style a slot the parent doesn't. |
 | Variants | Both apply: the parent's, then the child's. The child can add values to a parameter the parent styles, or style a new one. |
 | Compound variants | Both apply: the parent's, then the child's. All compound variants come after all variants. |
+| Overrides | Both apply: the parent's, then the child's. All overrides come after all compound variants. |
 | Chains | A child can extend a descriptor that extends another. The farthest ancestor comes first, and each ancestor is included once. |
 
 This is the same rule as the JavaScript library tailwind-variants, where the child's options are applied last.
@@ -96,6 +97,22 @@ RzButton = new(
         new(b =&gt; ((RizzyUI.RzButton)b).Size == Size.Medium) { Class = "h-11" }
     ]);
 ```
+
+## Overriding what every variant sets
+
+A child's base classes come before every variant, so they can't replace a class the variants add. Each color variant of `RzButton` sets `shadow-xs`, for example, and `@@base: "shadow-none"` loses to it. Put the class in `overrides:` instead. Overrides are applied after the variants and compound variants, and before the component's own `Classes` and `class`:
+
+```csharp
+// Removes the shadow from every button variant, and makes every button's text smaller.
+RzButton = new(
+    extends: RizzyUI.RzButton.DefaultDescriptor,
+    overrides: new()
+    {
+        [s =&gt; s.Base] = "shadow-none text-xs"
+    });
+```
+
+Use overrides sparingly: a class in one beats every variant, so a variant can no longer change it.
 
 ## Writing a theme style
 

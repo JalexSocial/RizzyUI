@@ -1,4 +1,4 @@
-// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
+﻿// Derived from TailwindVariants.NET (https://github.com/Denny09310/tailwind-variants-dotnet), MIT License.
 // See THIRD-PARTY-NOTICES.md at the repository root.
 
 using System.Linq.Expressions;
@@ -49,13 +49,19 @@ public class TwVariants(ILoggerFactory factory, Tw merge)
         // 4. Apply compound variants
         ApplyCompoundVariants<TOwner, TSlots>(owner, builders, generic.CompoundVariants, factory);
 
-        // 5. Apply per-instance slot overrides (Classes property)
+        // 5. Apply the descriptor's overrides, which replace classes the variants added
+        foreach (var (slot, classes) in generic.Overrides)
+        {
+            AddClass<TSlots>(builders, slot, classes);
+        }
+
+        // 6. Apply per-instance slot overrides (Classes property)
         ApplySlotsOverrides<TOwner, TSlots>(owner, builders);
 
-        // 6. Apply 'class' attribute overrides
+        // 7. Apply 'class' attribute overrides
         ApplyClassOverride<TOwner, TSlots>(owner, builders);
 
-        // 7. Build final map
+        // 8. Build final map
         // Build the final map by trimming any leading or trailing whitespace prior to merging.
         return builders.ToDictionary(
             kv => kv.Key,

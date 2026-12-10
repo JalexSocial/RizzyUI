@@ -111,13 +111,15 @@ For each render, `TwVariants.Invoke` builds every slot's class string in this or
 | 1 | Base and `slots` classes. With `extends`, the ancestors' classes come first. | every slot |
 | 2 | Variants: inherited ones, then the descriptor's own | the slots each entry names |
 | 3 | Compound variants: inherited ones, then the descriptor's own | the slots each entry names |
-| 4 | The instance's `Classes` (and `ConfigureClasses`) | the slots they set |
-| 5 | The instance's `class` attribute | the base slot |
+| 4 | Overrides: inherited ones, then the descriptor's own | the slots each entry names |
+| 5 | The instance's `Classes` (and `ConfigureClasses`) | the slots they set |
+| 6 | The instance's `class` attribute | the base slot |
 
 In practice:
 
 - A variant beats the base, so `Size.Small`'s `px-3` replaces a base `px-4`.
 - A compound variant beats a variant. Use one to adjust a single combination.
+- An override beats both. Use one when every variant sets a class you want gone.
 - Whatever the caller passes beats the descriptor.
 
 With [extends](/docs/styling-engine/extending), each step applies the inherited classes first and the descriptor's own last, so a descriptor wins a conflict with the one it extends.

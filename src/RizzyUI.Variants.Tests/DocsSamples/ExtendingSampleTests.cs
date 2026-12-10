@@ -1,4 +1,4 @@
-namespace RizzyUI.Variants.Tests.DocsSamples;
+﻿namespace RizzyUI.Variants.Tests.DocsSamples;
 
 /// <summary>
 /// The examples on the "Extending Descriptors" docs page (/docs/styling-engine/extending), run against the
@@ -119,5 +119,23 @@ public class ExtendingSampleTests : BunitContext
 
         Assert.Contains("bg-primary", tokens);
         Assert.DoesNotContain("border-primary", tokens);
+    }
+
+    [Fact]
+    public void AnOverride_RemovesWhatEveryVariantSets()
+    {
+        var flat = new TvDescriptor<RzComponent<RzButton.Slots>, RzButton.Slots>(
+            extends: RzButton.DefaultDescriptor,
+            overrides: new()
+            {
+                [s => s.Base] = "shadow-none text-xs"
+            });
+
+        var tokens = Tokens(BaseClasses(new RzButton { Variant = ThemeVariant.Primary, Size = Size.ExtraLarge }, flat));
+
+        Assert.Contains("shadow-none", tokens);
+        Assert.Contains("text-xs", tokens);
+        Assert.DoesNotContain("shadow-xs", tokens);
+        Assert.DoesNotContain("text-lg", tokens);
     }
 }
