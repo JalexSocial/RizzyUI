@@ -359,3 +359,15 @@ test('Without a viewport, Tab keeps the normal document order', () => {
   assert.equal(tab.prevented, false);
   assert.equal(doc.activeElement, triggerOne);
 });
+
+test('Without a viewport, opening a panel hides one that is still closing, so two never overlap', () => {
+  const { doc, menu, contentOne, contentTwo } = createMenuFixture();
+  globalThis.document = doc;
+  contentOne.style.display = 'block';
+  contentOne.setAttribute('data-motion', 'fade-out');
+
+  menu.openMenu('item-two');
+
+  assert.equal(contentOne.style.display, 'none');
+  assert.equal(contentTwo.style.display, 'block');
+});

@@ -47,7 +47,7 @@
                 </RzParagraph>
 
                 <RzBrowser Layout="typeof(PreviewLayout)">
-                    <div class="mx-auto p-8 mb-5 flex justify-center items-center min-h-96">
+                    <div class="mx-auto p-8 mb-5 flex justify-center items-start min-h-96">
                         <RzNavigationMenu>
                             <NavigationMenuList>
 
@@ -88,18 +88,14 @@
                                 <NavigationMenuItem>
                                     <NavigationMenuTrigger>List</NavigationMenuTrigger>
                                     <NavigationMenuContent>
-                                        <ul class="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                                        <ul class="grid w-[500px] grid-cols-[.75fr_1fr] gap-2">
                                             <li class="row-span-3">
-                                                <NavigationMenuLink AsChild>
-                                                    <RzLink class="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
-                                                        <img src="/images/rizzy-logo-wb.svg" class="h-12 w-12" alt="RizzyUI Logo" />
-                                                        <div class="mt-4 mb-2 text-lg font-medium">
-                                                            RizzyUI
-                                                        </div>
-                                                        <p class="text-sm leading-tight text-muted-foreground">
-                                                            Beautifully designed components built with Blazor and Tailwind CSS.
-                                                        </p>
-                                                    </RzLink>
+                                                <NavigationMenuLink Href="/" class="h-full w-full select-none flex-col items-start justify-end gap-0 rounded-md bg-linear-to-b from-muted/50 to-muted p-4 no-underline outline-hidden focus:shadow-md md:p-6">
+                                                    <img src="/images/rizzy-logo-wb.svg" class="h-10 w-auto" alt="" />
+                                                    <div class="mt-4 mb-2 text-lg font-medium">RizzyUI</div>
+                                                    <p class="text-sm leading-tight text-muted-foreground">
+                                                        Beautifully designed components built with Blazor and Tailwind CSS.
+                                                    </p>
                                                 </NavigationMenuLink>
                                             </li>
                                             @ListItem("Introduction", "/docs",
@@ -190,18 +186,14 @@
                                 &lt;NavigationMenuItem&gt;
                                     &lt;NavigationMenuTrigger&gt;List&lt;/NavigationMenuTrigger&gt;
                                     &lt;NavigationMenuContent&gt;
-                                        &lt;ul class=&quot;grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]&quot;&gt;
+                                        &lt;ul class=&quot;grid w-[500px] grid-cols-[.75fr_1fr] gap-2&quot;&gt;
                                             &lt;li class=&quot;row-span-3&quot;&gt;
-                                                &lt;NavigationMenuLink AsChild&gt;
-                                                    &lt;RzLink class=&quot;flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md&quot;&gt;
-                                                        &lt;img src=&quot;/images/rizzy-logo-wb.svg&quot; class=&quot;h-12 w-12&quot; alt=&quot;RizzyUI Logo&quot; /&gt;
-                                                        &lt;div class=&quot;mt-4 mb-2 text-lg font-medium&quot;&gt;
-                                                            RizzyUI
-                                                        &lt;/div&gt;
-                                                        &lt;p class=&quot;text-sm leading-tight text-muted-foreground&quot;&gt;
-                                                            Beautifully designed components built with Blazor and Tailwind CSS.
-                                                        &lt;/p&gt;
-                                                    &lt;/RzLink&gt;
+                                                &lt;NavigationMenuLink Href=&quot;/&quot; class=&quot;h-full w-full select-none flex-col items-start justify-end gap-0 rounded-md bg-linear-to-b from-muted/50 to-muted p-4 no-underline outline-hidden focus:shadow-md md:p-6&quot;&gt;
+                                                    &lt;img src=&quot;/images/rizzy-logo-wb.svg&quot; class=&quot;h-10 w-auto&quot; alt=&quot;&quot; /&gt;
+                                                    &lt;div class=&quot;mt-4 mb-2 text-lg font-medium&quot;&gt;RizzyUI&lt;/div&gt;
+                                                    &lt;p class=&quot;text-sm leading-tight text-muted-foreground&quot;&gt;
+                                                        Beautifully designed components built with Blazor and Tailwind CSS.
+                                                    &lt;/p&gt;
                                                 &lt;/NavigationMenuLink&gt;
                                             &lt;/li&gt;
                                             @@ListItem(&quot;Introduction&quot;, &quot;/docs&quot;,
@@ -262,13 +254,11 @@
     };
 
     private RenderFragment ListItem(string title, string href, RenderFragment childContent) =&gt; @@&lt;li&gt;
-        &lt;NavigationMenuLink AsChild&gt;
-            &lt;RzLink Href=&quot;@@href&quot; class=&quot;block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground&quot;&gt;
-                &lt;div class=&quot;text-sm font-medium leading-none&quot;&gt;@@title&lt;/div&gt;
-                &lt;p class=&quot;line-clamp-2 text-sm leading-snug text-muted-foreground&quot;&gt;
-                    @@childContent
-                &lt;/p&gt;
-            &lt;/RzLink&gt;
+        &lt;NavigationMenuLink Href=&quot;@@href&quot; class=&quot;flex-col items-start gap-1&quot;&gt;
+            &lt;div class=&quot;text-sm font-medium leading-none&quot;&gt;@@title&lt;/div&gt;
+            &lt;p class=&quot;line-clamp-2 text-sm leading-snug text-muted-foreground&quot;&gt;
+                @@childContent
+            &lt;/p&gt;
         &lt;/NavigationMenuLink&gt;
     &lt;/li&gt;;
     
@@ -558,13 +548,11 @@
     };
 
     private RenderFragment ListItem(string title, string href, RenderFragment childContent) => @<li>
-        <NavigationMenuLink AsChild>
-            <RzLink Href="@href" class="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
-                <div class="text-sm font-medium leading-none">@title</div>
-                <p class="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                    @childContent
-                </p>
-            </RzLink>
+        <NavigationMenuLink Href="@href" class="flex-col items-start gap-1">
+            <div class="text-sm font-medium leading-none">@title</div>
+            <p class="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                @childContent
+            </p>
         </NavigationMenuLink>
     </li>;
     

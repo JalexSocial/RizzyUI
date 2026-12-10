@@ -398,12 +398,20 @@ export default function rzNavigationMenu() {
         this._showViewport();
         this._sizeViewport(newContentEl);
       } else {
+        // Each panel sits under its own trigger, so a panel still closing (one left a moment ago, or closed by
+        // moving onto a plain link) would overlap the new one: hide it now.
+        this.$el.querySelectorAll?.('[data-slot="navigation-menu-content"]').forEach(panel => {
+          if (panel !== newContentEl && panel.style.display !== 'none') panel.style.display = 'none';
+        });
+
         // Position first
         computePosition(newControl, newContentEl, {
           placement: 'bottom-start',
           middleware: [offset(6), flip(), shift({ padding: 8 })],
         }).then(({ x, y }) => {
           Object.assign(newContentEl.style, { left: `${x}px`, top: `${y}px` });
+        }).catch(() => {
+          // The menu was removed (an htmx swap) before the panel could be measured: nothing to place.
         });
 
         // Then make visible and animate
