@@ -93,8 +93,7 @@
   },
   "bubble": {
     "hooks": 15,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-bubble",
       "cn-bubble-content",
       "cn-bubble-group",
@@ -110,7 +109,8 @@
       "cn-bubble-variant-outline",
       "cn-bubble-variant-secondary",
       "cn-bubble-variant-tinted"
-    ]
+    ],
+    "unmapped": []
   },
   "button": {
     "hooks": 15,
@@ -421,14 +421,14 @@
   },
   "marker": {
     "hooks": 5,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-marker",
       "cn-marker-content",
       "cn-marker-icon",
       "cn-marker-variant-border",
       "cn-marker-variant-separator"
-    ]
+    ],
+    "unmapped": []
   },
   "menubar": {
     "hooks": 13,
@@ -451,22 +451,22 @@
   },
   "message": {
     "hooks": 6,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-message",
       "cn-message-avatar",
       "cn-message-content",
       "cn-message-footer",
       "cn-message-group",
       "cn-message-header"
-    ]
+    ],
+    "unmapped": []
   },
   "message-scroller": {
     "hooks": 1,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-message-scroller-content"
-    ]
+    ],
+    "unmapped": []
   },
   "native-select": {
     "hooks": 2,

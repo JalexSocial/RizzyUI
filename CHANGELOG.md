@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Bubble**, **Message**, **Marker** and the message scroller's content generated from shadcn/ui, so each style gives them its own radius, spacing and type.
 - **Sidebar** generated from shadcn/ui in every style. A floating sidebar is ringed rather than bordered, the plain sidebar's edge border is drawn only for the `Sidebar` variant (as in shadcn), and `SidebarTrigger` is shadcn's small ghost icon button.
 - **Scroll area**, **Resizable** handle and **Carousel** buttons generated from shadcn/ui in every style. A resizable grip is shadcn's plain bar (the grip icon is hidden), and carousel buttons are shadcn's small outline icon buttons.
 - **Navigation menu** generated from shadcn/ui in every style, as shadcn's menu without a viewport (the root carries `data-viewport="false"`): each panel opens under its trigger. The trigger's chevron is a new `Icon` slot.

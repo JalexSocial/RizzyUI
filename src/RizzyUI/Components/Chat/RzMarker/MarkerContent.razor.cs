@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class MarkerContent : RzComponent<MarkerContent.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the MarkerContent component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class MessageAvatar : RzComponent<MessageAvatar.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the MessageAvatar component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted group-has-data-[slot=message-footer]/message:-translate-y-8"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

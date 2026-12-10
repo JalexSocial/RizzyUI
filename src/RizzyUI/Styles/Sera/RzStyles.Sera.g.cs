@@ -1223,6 +1223,96 @@ public static partial class RzStyles
             extends: SidebarTrigger.StructureDescriptor,
             @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9");
 
+        theme.RzBubble = new(
+            extends: RzBubble.StructureDescriptor,
+            @base: "gap-1 data-[align=end]:self-end max-w-[80%] data-[variant=ghost]:max-w-full group-data-[align=end]/message:self-end",
+            variants: new()
+            {
+                [c => ((RzBubble)c).Variant] = new Variant<BubbleVariant, RzBubble.Slots>
+                {
+                    [BubbleVariant.Default] = "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
+                    [BubbleVariant.Secondary] = "*:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
+                    [BubbleVariant.Muted] = "*:data-[slot=bubble-content]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)]",
+                    [BubbleVariant.Tinted] = "*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] dark:*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
+                    [BubbleVariant.Outline] = "*:data-[slot=bubble-content]:bg-background *:data-[slot=bubble-content]:border-border [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
+                    [BubbleVariant.Ghost] = "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50 border-none",
+                    [BubbleVariant.Destructive] = "*:data-[slot=bubble-content]:bg-destructive/10 dark:*:data-[slot=bubble-content]:bg-destructive/20 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30"
+                }
+            });
+
+        theme.BubbleContent = new(
+            extends: BubbleContent.StructureDescriptor,
+            @base: "rounded-none border border-transparent px-4 py-3 text-sm leading-relaxed [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-2 [button,a]:focus-visible:ring-ring/30 group-data-[align=end]/bubble:self-end");
+
+        theme.BubbleGroup = new(
+            extends: BubbleGroup.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.BubbleReactions = new(
+            extends: BubbleReactions.StructureDescriptor,
+            @base: "rounded-none ring-3 ring-card bg-muted shrink-0 gap-1 px-2 py-0.5 has-[button]:p-0 text-sm",
+            variants: new()
+            {
+                [c => ((BubbleReactions)c).Side] = new Variant<BubbleReactionsSide, BubbleReactions.Slots>
+                {
+                    [BubbleReactionsSide.Top] = "top-0 -translate-y-3/4",
+                    [BubbleReactionsSide.Bottom] = "bottom-0 translate-y-3/4"
+                },
+                [c => ((BubbleReactions)c).Align] = new Variant<MessageAlign, BubbleReactions.Slots>
+                {
+                    [MessageAlign.Start] = "left-3",
+                    [MessageAlign.End] = "right-3"
+                }
+            });
+
+        theme.RzMessage = new(
+            extends: RzMessage.StructureDescriptor,
+            @base: "text-sm gap-2");
+
+        theme.MessageAvatar = new(
+            extends: MessageAvatar.StructureDescriptor,
+            @base: "min-w-8 group-has-data-[slot=message-footer]/message:-translate-y-8");
+
+        theme.MessageContent = new(
+            extends: MessageContent.StructureDescriptor,
+            @base: "gap-2.5 group-data-[align=end]/message:*:data-slot:self-end");
+
+        theme.MessageHeader = new(
+            extends: MessageHeader.StructureDescriptor,
+            @base: "text-xs font-medium text-muted-foreground px-4 group-has-data-[variant=ghost]/message:px-0 uppercase tracking-wide");
+
+        theme.MessageFooter = new(
+            extends: MessageFooter.StructureDescriptor,
+            @base: "text-xs font-medium text-muted-foreground px-4 group-has-data-[variant=ghost]/message:px-0 uppercase tracking-wide");
+
+        theme.MessageGroup = new(
+            extends: MessageGroup.StructureDescriptor,
+            @base: "gap-2");
+
+        theme.RzMarker = new(
+            extends: RzMarker.StructureDescriptor,
+            @base: "gap-2 text-xs text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-left uppercase tracking-wide",
+            variants: new()
+            {
+                [c => ((RzMarker)c).Variant] = new Variant<MarkerVariant, RzMarker.Slots>
+                {
+                    [MarkerVariant.Separator] = "before:h-px before:min-w-0 before:flex-1 before:bg-border after:h-px after:min-w-0 after:flex-1 after:bg-border before:mr-1 after:ml-1",
+                    [MarkerVariant.Border] = "border-b border-border pb-2"
+                }
+            });
+
+        theme.MarkerContent = new(
+            extends: MarkerContent.StructureDescriptor,
+            @base: "group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:hover:text-foreground *:[a]:underline *:[a]:underline-offset-3");
+
+        theme.MarkerIcon = new(
+            extends: MarkerIcon.StructureDescriptor,
+            @base: "size-4 [&_svg:not([class*='size-'])]:size-4");
+
+        theme.MessageScrollerContent = new(
+            extends: MessageScrollerContent.StructureDescriptor,
+            @base: "gap-8");
+
         SeraExtras(theme);
     }
 

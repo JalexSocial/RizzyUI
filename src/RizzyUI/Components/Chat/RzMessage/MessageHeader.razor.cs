@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class MessageHeader : RzComponent<MessageHeader.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the MessageHeader component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground group-has-data-[variant=ghost]/message:px-0"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

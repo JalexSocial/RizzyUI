@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class MarkerIcon : RzComponent<MarkerIcon.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the MarkerIcon component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

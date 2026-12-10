@@ -28,6 +28,7 @@ import { tabs, accordion } from './navigation.mjs';
 import overlays, { popups } from './overlays.mjs';
 import misc from './misc.mjs';
 import sidebar from './sidebar.mjs';
+import chat from './chat.mjs';
 import menus, { command, contextMenu, menubar, navigationMenu } from './menus.mjs';
 import table from './table.mjs';
 import avatar from './avatar.mjs';
@@ -36,4 +37,4 @@ import groups from './groups.mjs';
 import layout from './layout.mjs';
 import inputGroup, { otp, slider } from './inputGroup.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp, ...slider, ...contextMenu, ...menubar, ...command, ...navigationMenu, ...misc, ...sidebar];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp, ...slider, ...contextMenu, ...menubar, ...command, ...navigationMenu, ...misc, ...sidebar, ...chat];

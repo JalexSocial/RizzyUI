@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class MessageFooter : RzComponent<MessageFooter.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the MessageFooter component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

@@ -221,6 +221,20 @@ public static partial class RzStyles
         theme.SidebarMenuSubButton = SidebarMenuSubButton.DefaultDescriptor;
         theme.SidebarRail = SidebarRail.DefaultDescriptor;
         theme.SidebarTrigger = SidebarTrigger.DefaultDescriptor;
+        theme.RzBubble = RzBubble.DefaultDescriptor;
+        theme.BubbleContent = BubbleContent.DefaultDescriptor;
+        theme.BubbleGroup = BubbleGroup.DefaultDescriptor;
+        theme.BubbleReactions = BubbleReactions.DefaultDescriptor;
+        theme.RzMessage = RzMessage.DefaultDescriptor;
+        theme.MessageAvatar = MessageAvatar.DefaultDescriptor;
+        theme.MessageContent = MessageContent.DefaultDescriptor;
+        theme.MessageHeader = MessageHeader.DefaultDescriptor;
+        theme.MessageFooter = MessageFooter.DefaultDescriptor;
+        theme.MessageGroup = MessageGroup.DefaultDescriptor;
+        theme.RzMarker = RzMarker.DefaultDescriptor;
+        theme.MarkerContent = MarkerContent.DefaultDescriptor;
+        theme.MarkerIcon = MarkerIcon.DefaultDescriptor;
+        theme.MessageScrollerContent = MessageScrollerContent.DefaultDescriptor;
 
         VegaExtras(theme);
     }
