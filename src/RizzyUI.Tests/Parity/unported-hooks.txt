@@ -2,12 +2,6 @@
 # style-coverage.json, which the generator writes: remove a hook here when a mapping uses it, and list new ones
 # here until they are mapped.
 
-[alert]
-cn-alert-action
-
-[alert-dialog]
-cn-alert-dialog-media
-
 [attachment]
 cn-attachment
 cn-attachment-actions
@@ -23,9 +17,6 @@ cn-attachment-size-sm
 cn-attachment-size-xs
 cn-attachment-title
 cn-attachment-trigger
-
-[badge]
-cn-badge-variant-link
 
 [bubble]
 cn-bubble
@@ -43,9 +34,6 @@ cn-bubble-variant-muted
 cn-bubble-variant-outline
 cn-bubble-variant-secondary
 cn-bubble-variant-tinted
-
-[button]
-cn-button-variant-link
 
 [calendar]
 cn-calendar
@@ -130,11 +118,6 @@ cn-navigation-menu-viewport
 
 [other]
 cn-toast
-
-[popover]
-cn-popover-description
-cn-popover-header
-cn-popover-title
 
 [questionnaire]
 cn-questionnaire

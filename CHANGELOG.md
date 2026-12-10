@@ -33,6 +33,9 @@ Finding IDs (RZUI-0xx) refer to the
 - **Avatars take shadcn/ui's sizes.** `Size.Medium` is 32px (was 40px); Small 24, Large 40, ExtraSmall 20 and ExtraLarge 48. `data-size` is now `xs`, `sm`, `default`, `lg` or `xl` (was the kebab-case size name).
 
 ### Added
+- `ThemeVariant.Link`: link-styled buttons and badges, as in shadcn/ui.
+- `PopoverHeader`, `PopoverTitle` and `PopoverDescription`, from shadcn/ui's popover.
+- `AlertAction`, a button in an alert's top-right corner, and `AlertDialogMedia`, an icon tile in an alert dialog header, from shadcn/ui.
 
 - **Copying a theme.** `RzTheme.With(Action<RzTheme>)` returns a changed copy and leaves the original alone, so a shared instance such as `RzTheme.VercelTheme` or a theme from `ThemeLoader` can be adjusted safely. A protected copy constructor, `RzTheme(RzTheme source)`, lets a derived theme start from an existing one and set its own `Name` and `ThemeCode`. Every component style definition is copied; `Light`, `Dark` and `AdditionalProperties` are copied rather than shared.
 - **Styling Engine docs:** a new sidebar section replaces the offline TailwindVariants.NET site, with six pages: Introduction, Your First Styled Component, Slots and the Source Generator, Variants and Compound Variants, Extending Descriptors, and API Reference. The examples are compiled and run by tests in `RizzyUI.Variants.Tests`, which also documents the order in which classes are merged. The Extending Descriptors page shows how to write a theme style as an `Action<RzTheme>` that extends the theme's current descriptors, so styles stack with `With()`.

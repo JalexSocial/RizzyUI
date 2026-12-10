@@ -29,6 +29,7 @@ public static partial class RzStyles
         theme.RzAlert = RzAlert.DefaultDescriptor;
         theme.AlertTitle = AlertTitle.DefaultDescriptor;
         theme.AlertDescription = AlertDescription.DefaultDescriptor;
+        theme.AlertAction = AlertAction.DefaultDescriptor;
         theme.RzButton = RzButton.DefaultDescriptor;
         theme.RzBadge = RzBadge.DefaultDescriptor;
         theme.RzCard = RzCard.DefaultDescriptor;
@@ -64,6 +65,7 @@ public static partial class RzStyles
         theme.DialogDescription = DialogDescription.DefaultDescriptor;
         theme.AlertDialogContent = AlertDialogContent.DefaultDescriptor;
         theme.AlertDialogHeader = AlertDialogHeader.DefaultDescriptor;
+        theme.AlertDialogMedia = AlertDialogMedia.DefaultDescriptor;
         theme.AlertDialogFooter = AlertDialogFooter.DefaultDescriptor;
         theme.AlertDialogTitle = AlertDialogTitle.DefaultDescriptor;
         theme.AlertDialogDescription = AlertDialogDescription.DefaultDescriptor;
@@ -75,6 +77,9 @@ public static partial class RzStyles
         theme.SheetTitle = SheetTitle.DefaultDescriptor;
         theme.SheetDescription = SheetDescription.DefaultDescriptor;
         theme.PopoverContent = PopoverContent.DefaultDescriptor;
+        theme.PopoverHeader = PopoverHeader.DefaultDescriptor;
+        theme.PopoverTitle = PopoverTitle.DefaultDescriptor;
+        theme.PopoverDescription = PopoverDescription.DefaultDescriptor;
         theme.TooltipContent = TooltipContent.DefaultDescriptor;
         theme.HoverCardContent = HoverCardContent.DefaultDescriptor;
         theme.DropdownMenuContent = DropdownMenuContent.DefaultDescriptor;

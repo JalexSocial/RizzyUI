@@ -50,6 +50,44 @@
             </section>
 
             <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="With Media" class="scroll-mt-20">With Media</RzHeading>
+                <RzParagraph>
+                    Add an <code>AlertDialogMedia</code> to the header for an icon tile, as in shadcn/ui. It sits above the title, and beside the title and description in a default-size dialog on wider screens.
+                </RzParagraph>
+                <div class="mx-auto p-8 mb-5 flex justify-center items-center min-h-40">
+                    <RzAlertDialog>
+                        <AlertDialogTrigger AsChild>
+                            <RzButton>Share Project</RzButton>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogMedia>
+                                    <Blazicon Svg="Lucide.CircleFadingPlus" aria-hidden="true" />
+                                </AlertDialogMedia>
+                                <AlertDialogTitle>Share this project?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    Anyone with the link can view this project.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction>Share</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </RzAlertDialog>
+                </div>
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;AlertDialogHeader&gt;
+    &lt;AlertDialogMedia&gt;
+        &lt;Blazicon Svg=&quot;Lucide.CircleFadingPlus&quot; aria-hidden=&quot;true&quot; /&gt;
+    &lt;/AlertDialogMedia&gt;
+    &lt;AlertDialogTitle&gt;Share this project?&lt;/AlertDialogTitle&gt;
+    &lt;AlertDialogDescription&gt;Anyone with the link can view this project.&lt;/AlertDialogDescription&gt;
+&lt;/AlertDialogHeader&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Triggers" class="scroll-mt-20">Triggers</RzHeading>
                 <RzParagraph>
                     Use <code>AlertDialogTrigger</code> with <code>AsChild</code> to wrap any trigger element.

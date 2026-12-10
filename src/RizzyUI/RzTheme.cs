@@ -35,6 +35,7 @@ public partial class RzTheme
         RzAlert = RizzyUI.RzAlert.DefaultDescriptor;
         AlertTitle = RizzyUI.AlertTitle.DefaultDescriptor;
         AlertDescription = RizzyUI.AlertDescription.DefaultDescriptor;
+        AlertAction = RizzyUI.AlertAction.DefaultDescriptor;
         RzToastProvider = RizzyUI.RzToastProviderStyles.DefaultDescriptor;
 
         // RzArticle Family
@@ -176,6 +177,7 @@ public partial class RzTheme
         RzAlertDialog = RizzyUI.RzAlertDialog.DefaultDescriptor;
         AlertDialogContent = RizzyUI.AlertDialogContent.DefaultDescriptor;
         AlertDialogHeader = RizzyUI.AlertDialogHeader.DefaultDescriptor;
+        AlertDialogMedia = RizzyUI.AlertDialogMedia.DefaultDescriptor;
         AlertDialogFooter = RizzyUI.AlertDialogFooter.DefaultDescriptor;
         AlertDialogTitle = RizzyUI.AlertDialogTitle.DefaultDescriptor;
         AlertDialogDescription = RizzyUI.AlertDialogDescription.DefaultDescriptor;
@@ -305,6 +307,9 @@ public partial class RzTheme
         RzPopover = RizzyUI.RzPopover.DefaultDescriptor;
         PopoverTrigger = RizzyUI.PopoverTrigger.DefaultDescriptor;
         PopoverContent = RizzyUI.PopoverContent.DefaultDescriptor;
+        PopoverHeader = RizzyUI.PopoverHeader.DefaultDescriptor;
+        PopoverTitle = RizzyUI.PopoverTitle.DefaultDescriptor;
+        PopoverDescription = RizzyUI.PopoverDescription.DefaultDescriptor;
 
         // RzTooltip Family
         RzTooltip = RizzyUI.RzTooltip.DefaultDescriptor;

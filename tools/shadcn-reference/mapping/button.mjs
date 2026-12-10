@@ -40,6 +40,7 @@ export default [
                     Secondary: 'cn-button-variant-secondary',
                     Ghost: 'cn-button-variant-ghost',
                     Destructive: 'cn-button-variant-destructive',
+                    Link: 'cn-button-variant-link',
                     Accent: { from: 'cn-button-variant-secondary', replace: { secondary: 'accent' } },
                     Inverse: { from: 'cn-button-variant-default', replace: { 'primary-foreground': 'background', primary: 'foreground' } },
                     ...solid,

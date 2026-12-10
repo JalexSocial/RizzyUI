@@ -160,6 +160,22 @@
     "variants": []
   },
   {
+    "property": "AlertAction",
+    "type": "RizzyUI.AlertAction",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertAction+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-action"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
     "property": "RzButton",
     "type": "RizzyUI.RzButton",
     "typeArguments": [],
@@ -253,6 +269,19 @@
               "Base": {
                 "keys": [
                   "hook:cn-button-variant-destructive"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Link": {
+            "set": {
+              "Variant": "Link"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-button-variant-link"
                 ],
                 "extra": ""
               }
@@ -510,6 +539,19 @@
               "Base": {
                 "keys": [
                   "hook:cn-badge-variant-ghost"
+                ],
+                "extra": ""
+              }
+            }
+          },
+          "Link": {
+            "set": {
+              "Variant": "Link"
+            },
+            "slots": {
+              "Base": {
+                "keys": [
+                  "hook:cn-badge-variant-link"
                 ],
                 "extra": ""
               }
@@ -1501,6 +1543,22 @@
     "variants": []
   },
   {
+    "property": "AlertDialogMedia",
+    "type": "RizzyUI.AlertDialogMedia",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.AlertDialogMedia+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-alert-dialog-media"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
     "property": "AlertDialogFooter",
     "type": "RizzyUI.AlertDialogFooter",
     "typeArguments": [],
@@ -1695,6 +1753,54 @@
       "Base": {
         "keys": [
           "cn-popover-content"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverHeader",
+    "type": "RizzyUI.PopoverHeader",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverHeader+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-header"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverTitle",
+    "type": "RizzyUI.PopoverTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "PopoverDescription",
+    "type": "RizzyUI.PopoverDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.PopoverDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-popover-description"
         ],
         "extra": ""
       }

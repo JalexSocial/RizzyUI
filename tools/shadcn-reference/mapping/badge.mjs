@@ -30,6 +30,7 @@ export default [
                     Secondary: 'cn-badge-variant-secondary',
                     Destructive: 'cn-badge-variant-destructive',
                     Ghost: 'cn-badge-variant-ghost',
+                    Link: 'cn-badge-variant-link',
                     Accent: { from: 'cn-badge-variant-secondary', replace: { secondary: 'accent' } },
                     Inverse: { from: 'cn-badge-variant-default', replace: { 'primary-foreground': 'background', primary: 'foreground' } },
                     Information: solid('info'),

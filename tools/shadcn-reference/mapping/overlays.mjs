@@ -40,6 +40,7 @@ export default [
         variants: [sizeVariant('AlertDialogContent')],
     }),
     simple(alert, 'AlertDialogHeader', { literal: 'cn-alert-dialog-header' }, { description: 'the alert dialog header' }),
+    simple(alert, 'AlertDialogMedia', { literal: 'cn-alert-dialog-media' }, { description: 'an alert dialog media tile' }),
     simple(alert, 'AlertDialogFooter', { literal: 'cn-alert-dialog-footer' }, { description: 'the alert dialog footer' }),
     simple(alert, 'AlertDialogTitle', { literal: 'cn-alert-dialog-title' }, { description: 'the alert dialog title' }),
     simple(alert, 'AlertDialogDescription', { literal: 'cn-alert-dialog-description' }, { description: 'the alert dialog description' }),
@@ -68,6 +69,9 @@ export default [
 // keep RizzyUI's absolute positioning; the tooltip's arrow is a rotated square on the edge, placed by rzTooltip.
 export const popups = [
     simple('Feedback/RzPopover', 'PopoverContent', { literal: 'cn-popover-content' }, { description: 'the popover panel' }),
+    simple('Feedback/RzPopover', 'PopoverHeader', { literal: 'cn-popover-header' }, { description: 'a popover header' }),
+    simple('Feedback/RzPopover', 'PopoverTitle', { literal: 'cn-popover-title' }, { description: 'a popover title' }),
+    simple('Feedback/RzPopover', 'PopoverDescription', { literal: 'cn-popover-description' }, { description: 'a popover description' }),
     simple('Feedback/RzTooltip', 'TooltipContent', { literal: 'cn-tooltip-content', add: 'absolute data-[state=closed]:hidden' }, {
         description: 'the tooltip',
         slotSpecs: {

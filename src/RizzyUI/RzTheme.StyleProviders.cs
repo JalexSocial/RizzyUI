@@ -117,6 +117,10 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<AlertDialogFooter.Slots>, AlertDialogFooter.Slots> AlertDialogFooter { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogHeader"/> component. </summary>
     public virtual TvDescriptor<RzComponent<AlertDialogHeader.Slots>, AlertDialogHeader.Slots> AlertDialogHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogMedia"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AlertDialogMedia.Slots>, AlertDialogMedia.Slots> AlertDialogMedia { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertAction"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<AlertAction.Slots>, AlertAction.Slots> AlertAction { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogTitle"/> component. </summary>
     public virtual TvDescriptor<RzComponent<AlertDialogTitle.Slots>, AlertDialogTitle.Slots> AlertDialogTitle { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.AlertDialogTrigger"/> component. </summary>
@@ -149,6 +153,12 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<EmptyTitle.Slots>, EmptyTitle.Slots> EmptyTitle { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverContent"/> component. </summary>
     public virtual TvDescriptor<RzComponent<PopoverContent.Slots>, PopoverContent.Slots> PopoverContent { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverHeader"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverHeader.Slots>, PopoverHeader.Slots> PopoverHeader { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverTitle"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverTitle.Slots>, PopoverTitle.Slots> PopoverTitle { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverDescription"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<PopoverDescription.Slots>, PopoverDescription.Slots> PopoverDescription { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.PopoverTrigger"/> component. </summary>
     public virtual TvDescriptor<RzAsChildComponent<PopoverTrigger.Slots>, PopoverTrigger.Slots> PopoverTrigger { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzAlert"/> component. </summary>

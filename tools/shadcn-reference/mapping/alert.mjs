@@ -46,4 +46,5 @@ export default [
     }),
     simple('Feedback/RzAlert', 'AlertTitle', { literal: 'cn-alert-title' }, { description: 'the alert title' }),
     simple('Feedback/RzAlert', 'AlertDescription', { literal: 'cn-alert-description' }, { description: 'the alert description' }),
+    simple('Feedback/RzAlert', 'AlertAction', { literal: 'cn-alert-action' }, { description: 'an alert action' }),
 ];

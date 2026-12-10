@@ -32,6 +32,7 @@ public partial class RzBadge
                 [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
                 [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
                 [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+                [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                 [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
                 [ThemeVariant.Inverse] = "bg-foreground text-background [a]:hover:bg-foreground/80",
                 [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/80",

@@ -14,14 +14,13 @@
     "hooks": 6,
     "mapped": [
       "cn-alert",
+      "cn-alert-action",
       "cn-alert-description",
       "cn-alert-title",
       "cn-alert-variant-default",
       "cn-alert-variant-destructive"
     ],
-    "unmapped": [
-      "cn-alert-action"
-    ]
+    "unmapped": []
   },
   "alert-dialog": {
     "hooks": 7,
@@ -30,12 +29,11 @@
       "cn-alert-dialog-description",
       "cn-alert-dialog-footer",
       "cn-alert-dialog-header",
+      "cn-alert-dialog-media",
       "cn-alert-dialog-overlay",
       "cn-alert-dialog-title"
     ],
-    "unmapped": [
-      "cn-alert-dialog-media"
-    ]
+    "unmapped": []
   },
   "attachment": {
     "hooks": 14,
@@ -75,12 +73,11 @@
       "cn-badge-variant-default",
       "cn-badge-variant-destructive",
       "cn-badge-variant-ghost",
+      "cn-badge-variant-link",
       "cn-badge-variant-outline",
       "cn-badge-variant-secondary"
     ],
-    "unmapped": [
-      "cn-badge-variant-link"
-    ]
+    "unmapped": []
   },
   "breadcrumb": {
     "hooks": 6,
@@ -130,12 +127,11 @@
       "cn-button-variant-default",
       "cn-button-variant-destructive",
       "cn-button-variant-ghost",
+      "cn-button-variant-link",
       "cn-button-variant-outline",
       "cn-button-variant-secondary"
     ],
-    "unmapped": [
-      "cn-button-variant-link"
-    ]
+    "unmapped": []
   },
   "button-group": {
     "hooks": 5,
@@ -515,13 +511,12 @@
   "popover": {
     "hooks": 4,
     "mapped": [
-      "cn-popover-content"
-    ],
-    "unmapped": [
+      "cn-popover-content",
       "cn-popover-description",
       "cn-popover-header",
       "cn-popover-title"
-    ]
+    ],
+    "unmapped": []
   },
   "progress": {
     "hooks": 2,

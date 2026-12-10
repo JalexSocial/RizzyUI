@@ -55,6 +55,10 @@ public static partial class RzStyles
             extends: AlertDescription.StructureDescriptor,
             @base: "text-muted-foreground text-xs/relaxed text-balance md:text-pretty [&_p:not(:last-child)]:mb-4");
 
+        theme.AlertAction = new(
+            extends: AlertAction.StructureDescriptor,
+            @base: "absolute top-1.5 right-2");
+
         theme.RzButton = new(
             extends: RzButton.StructureDescriptor,
             @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4",
@@ -67,6 +71,7 @@ public static partial class RzStyles
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
                     [ThemeVariant.Destructive] = "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
+                    [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
                     [ThemeVariant.Inverse] = "bg-foreground text-background hover:bg-foreground/80",
                     [ThemeVariant.Information] = "bg-info text-info-foreground hover:bg-info/80",
@@ -111,6 +116,7 @@ public static partial class RzStyles
                     [ThemeVariant.Secondary] = "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
                     [ThemeVariant.Destructive] = "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
                     [ThemeVariant.Ghost] = "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+                    [ThemeVariant.Link] = "text-primary underline-offset-4 hover:underline",
                     [ThemeVariant.Accent] = "bg-accent text-accent-foreground [a]:hover:bg-accent/80",
                     [ThemeVariant.Inverse] = "bg-foreground text-background [a]:hover:bg-foreground/80",
                     [ThemeVariant.Information] = "bg-info text-info-foreground [a]:hover:bg-info/80",
@@ -338,6 +344,10 @@ public static partial class RzStyles
             extends: AlertDialogHeader.StructureDescriptor,
             @base: "grid grid-rows-[auto_1fr] place-items-center gap-1 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]");
 
+        theme.AlertDialogMedia = new(
+            extends: AlertDialogMedia.StructureDescriptor,
+            @base: "bg-muted mb-2 inline-flex size-8 items-center justify-center rounded-md sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-4");
+
         theme.AlertDialogFooter = new(
             extends: AlertDialogFooter.StructureDescriptor);
 
@@ -385,6 +395,18 @@ public static partial class RzStyles
         theme.PopoverContent = new(
             extends: PopoverContent.StructureDescriptor,
             @base: "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 flex flex-col gap-4 rounded-lg p-2.5 text-xs shadow-md ring-1 duration-100");
+
+        theme.PopoverHeader = new(
+            extends: PopoverHeader.StructureDescriptor,
+            @base: "flex flex-col gap-1 text-xs");
+
+        theme.PopoverTitle = new(
+            extends: PopoverTitle.StructureDescriptor,
+            @base: "text-sm font-medium");
+
+        theme.PopoverDescription = new(
+            extends: PopoverDescription.StructureDescriptor,
+            @base: "text-muted-foreground");
 
         theme.TooltipContent = new(
             extends: TooltipContent.StructureDescriptor,

@@ -169,4 +169,19 @@ public class RzAlertTests : BunitAlbaContext, IClassFixture<WebAppFixture>
         Assert.DoesNotContain($"text-{status}-foreground", root.ClassList);
         Assert.Contains($"bg-{status}/10", root.ClassList);
     }
+
+    [Fact]
+    public void AlertAction_RendersInTheAlertAndMakesRoomForItself()
+    {
+        var cut = Render<RzAlert>(p => p
+            .AddChildContent<AlertTitle>(t => t.AddChildContent("Draft saved"))
+            .AddChildContent<AlertAction>(a => a.AddChildContent("<button type=\"button\">Undo</button>")));
+
+        var alert = cut.Find("[data-slot='alert']");
+        Assert.Contains("has-data-[slot=alert-action]:pr-18", alert.ClassName);
+        var action = alert.QuerySelector(":scope > div[data-slot='alert-action']");
+        Assert.NotNull(action);
+        Assert.Contains("absolute", action!.ClassName);
+        Assert.NotNull(action.QuerySelector("button"));
+    }
 }

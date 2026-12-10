@@ -10,6 +10,14 @@ RizzyUI.AccordionItem
   Id: System.String
   LoadStrategy: System.String
   Title: System.String
+RizzyUI.AlertAction
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.AlertAction.Slots
+  ConfigureClasses: System.Action<RizzyUI.AlertAction.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
 RizzyUI.AlertDescription
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
@@ -66,6 +74,14 @@ RizzyUI.AlertDialogHeader
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
   Classes: RizzyUI.AlertDialogHeader.Slots
   ConfigureClasses: System.Action<RizzyUI.AlertDialogHeader.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.AlertDialogMedia
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.AlertDialogMedia.Slots
+  ConfigureClasses: System.Action<RizzyUI.AlertDialogMedia.Slots>
   Element: System.String
   Id: System.String
   LoadStrategy: System.String
@@ -1534,6 +1550,30 @@ RizzyUI.PopoverContent
   Id: System.String
   LoadStrategy: System.String
   Role: System.String
+RizzyUI.PopoverDescription
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.PopoverDescription.Slots
+  ConfigureClasses: System.Action<RizzyUI.PopoverDescription.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.PopoverHeader
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.PopoverHeader.Slots
+  ConfigureClasses: System.Action<RizzyUI.PopoverHeader.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+RizzyUI.PopoverTitle
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.PopoverTitle.Slots
+  ConfigureClasses: System.Action<RizzyUI.PopoverTitle.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
 RizzyUI.PopoverTrigger
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   AsChild: System.Boolean
@@ -3657,6 +3697,7 @@ RizzyUI.TraceTitle
 RizzyUI.AccentColor: Inherit=0, Gray=1, Emerald=2, Teal=3, Blue=4, Indigo=5, Purple=6, Pink=7, Red=8, Orange=9, Yellow=10
 RizzyUI.AccordionItem.SlotTypes: Base=0, Button=1, ChevronIcon=2, ChevronIconExpanded=3, ContentContainer=4, ContentContainerWrapper=5, Header=6
 RizzyUI.AccordionType: Single=0, Multiple=1
+RizzyUI.AlertAction.SlotTypes: Base=0
 RizzyUI.AlertDescription.SlotTypes: Base=0
 RizzyUI.AlertDialogAction.SlotTypes: Base=0
 RizzyUI.AlertDialogCancel.SlotTypes: Base=0
@@ -3664,6 +3705,7 @@ RizzyUI.AlertDialogContent.SlotTypes: Backdrop=0, Base=1
 RizzyUI.AlertDialogDescription.SlotTypes: Base=0
 RizzyUI.AlertDialogFooter.SlotTypes: Base=0
 RizzyUI.AlertDialogHeader.SlotTypes: Base=0
+RizzyUI.AlertDialogMedia.SlotTypes: Base=0
 RizzyUI.AlertDialogTitle.SlotTypes: Base=0
 RizzyUI.AlertDialogTrigger.SlotTypes: Base=0
 RizzyUI.AlertTitle.SlotTypes: Base=0
@@ -3903,6 +3945,9 @@ RizzyUI.PaginationList.SlotTypes: Base=0
 RizzyUI.PaginationNext.SlotTypes: Base=0, Icon=1, Label=2
 RizzyUI.PaginationPrevious.SlotTypes: Base=0, Icon=1, Label=2
 RizzyUI.PopoverContent.SlotTypes: Base=0
+RizzyUI.PopoverDescription.SlotTypes: Base=0
+RizzyUI.PopoverHeader.SlotTypes: Base=0
+RizzyUI.PopoverTitle.SlotTypes: Base=0
 RizzyUI.PopoverTrigger.SlotTypes: Base=0
 RizzyUI.Position: Auto=0, Left=1, Center=2, Right=3, TopLeft=4, TopCenter=5, TopRight=6, BottomLeft=7, BottomCenter=8, BottomRight=9
 RizzyUI.ProgressIndicator.SlotTypes: Base=0
@@ -4100,7 +4145,7 @@ RizzyUI.TextSize: Small=0, Medium=1, Large=2, ExtraLarge=3, TwoXL=4, ThreeXL=5, 
 RizzyUI.TextTransform: None=0, Uppercase=1, Lowercase=2, Capitalize=3
 RizzyUI.TextWeight: Thin=0, Normal=1, Bold=2, ExtraBold=3
 RizzyUI.TextWidth: Long=0, Short=1, Narrow=2
-RizzyUI.ThemeVariant: Default=0, Primary=1, Secondary=2, Accent=3, Inverse=4, Information=5, Destructive=6, Warning=7, Success=8, Ghost=9
+RizzyUI.ThemeVariant: Default=0, Primary=1, Secondary=2, Accent=3, Inverse=4, Information=5, Destructive=6, Warning=7, Success=8, Ghost=9, Link=10
 RizzyUI.TimeControl: All=0, Range=1
 RizzyUI.TimeMode: Disabled=0, TwelveHour=1, TwentyFourHour=2
 RizzyUI.TimeZoneNameStyle: Short=0, Long=1, ShortOffset=2, LongOffset=3, ShortGeneric=4, LongGeneric=5
