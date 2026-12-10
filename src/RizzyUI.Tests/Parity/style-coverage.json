@@ -529,8 +529,7 @@
   },
   "questionnaire": {
     "hooks": 17,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-questionnaire",
       "cn-questionnaire-actions",
       "cn-questionnaire-choice",
@@ -548,7 +547,8 @@
       "cn-questionnaire-progress",
       "cn-questionnaire-shortcut",
       "cn-questionnaire-title"
-    ]
+    ],
+    "unmapped": []
   },
   "radio-group": {
     "hooks": 4,

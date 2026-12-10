@@ -259,6 +259,21 @@ public static partial class RzStyles
         theme.CodeBlockContent = CodeBlockContent.DefaultDescriptor;
         theme.CodeBlockLine = CodeBlockLine.DefaultDescriptor;
         theme.CodeBlockCopyButton = CodeBlockCopyButton.DefaultDescriptor;
+        theme.RzQuestionnaire = RzQuestionnaire.DefaultDescriptor;
+        theme.QuestionnaireItem = QuestionnaireItem.DefaultDescriptor;
+        theme.QuestionnaireTitle = QuestionnaireTitle.DefaultDescriptor;
+        theme.QuestionnaireDescription = QuestionnaireDescription.DefaultDescriptor;
+        theme.QuestionnaireError = QuestionnaireError.DefaultDescriptor;
+        theme.QuestionnaireProgress = QuestionnaireProgress.DefaultDescriptor;
+        theme.QuestionnaireChoices = QuestionnaireChoices.DefaultDescriptor;
+        theme.QuestionnaireChoice = QuestionnaireChoice.DefaultDescriptor;
+        theme.QuestionnaireChoiceDescription = QuestionnaireChoiceDescription.DefaultDescriptor;
+        theme.QuestionnaireInput = QuestionnaireInput.DefaultDescriptor;
+        theme.QuestionnaireActions = QuestionnaireActions.DefaultDescriptor;
+        theme.QuestionnairePrevious = QuestionnairePrevious.DefaultDescriptor;
+        theme.QuestionnaireSkip = QuestionnaireSkip.DefaultDescriptor;
+        theme.QuestionnaireNext = QuestionnaireNext.DefaultDescriptor;
+        theme.QuestionnaireSubmit = QuestionnaireSubmit.DefaultDescriptor;
 
         VegaExtras(theme);
     }

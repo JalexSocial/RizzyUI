@@ -10,13 +10,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class QuestionnaireItem : RzComponent<QuestionnaireItem.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the QuestionnaireItem component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "flex min-w-0 flex-col gap-5 border-0 p-0 outline-none"
-    );
-
     private int _choiceCount;
 
     [CascadingParameter]

@@ -80,3 +80,41 @@ export const slider = [
         },
     }),
 ];
+
+const questionnaire = 'Form/RzQuestionnaire';
+const questionnaireButton = (type, variant, hook) =>
+    simple(questionnaire, type, [{ literal: 'cn-button' }, { literal: `cn-button-variant-${variant}` }, { literal: 'cn-button-size-default' }, { literal: hook }], {
+        description: `the questionnaire's ${hook.slice('cn-questionnaire-'.length)} button`,
+    });
+
+// Questionnaire <- shadcn questionnaire. Its navigation buttons are shadcn buttons.
+export const questionnaireMappings = [
+    simple(questionnaire, 'RzQuestionnaire', { literal: 'cn-questionnaire' }, { description: 'a questionnaire' }),
+    simple(questionnaire, 'QuestionnaireItem', { literal: 'cn-questionnaire-item' }, { description: 'a questionnaire item' }),
+    simple(questionnaire, 'QuestionnaireTitle', { literal: 'cn-questionnaire-title' }, { description: 'a questionnaire title' }),
+    simple(questionnaire, 'QuestionnaireDescription', { literal: 'cn-questionnaire-description' }, { description: 'a questionnaire description' }),
+    simple(questionnaire, 'QuestionnaireError', { literal: 'cn-questionnaire-error' }, { description: 'a questionnaire error' }),
+    simple(questionnaire, 'QuestionnaireProgress', { literal: 'cn-questionnaire-progress' }, { description: 'the questionnaire progress' }),
+    simple(questionnaire, 'QuestionnaireChoices', { literal: 'cn-questionnaire-choices' }, { description: 'a questionnaire\'s choices' }),
+    simple(questionnaire, 'QuestionnaireChoice', { literal: 'cn-questionnaire-choice' }, {
+        description: 'a questionnaire choice',
+        slotSpecs: {
+            Input: { literal: 'cn-questionnaire-choice-input' },
+            Indicator: { literal: 'cn-questionnaire-choice-indicator' },
+            IndicatorDot: { literal: 'cn-questionnaire-choice-indicator-dot' },
+            IndicatorCheck: { literal: 'cn-questionnaire-choice-indicator-check' },
+            Label: { literal: 'cn-questionnaire-choice-label' },
+            Shortcut: { literal: 'cn-questionnaire-choice-shortcut' },
+        },
+    }),
+    simple(questionnaire, 'QuestionnaireChoiceDescription', { literal: 'cn-questionnaire-choice-description' }, { description: 'a questionnaire choice\'s description' }),
+    simple(questionnaire, 'QuestionnaireInput', { literal: 'cn-questionnaire-input' }, {
+        description: 'a questionnaire input',
+        slotSpecs: { Wrapper: { literal: 'cn-questionnaire-input-wrapper' } },
+    }),
+    simple(questionnaire, 'QuestionnaireActions', { literal: 'cn-questionnaire-actions' }, { description: 'the questionnaire actions' }),
+    questionnaireButton('QuestionnairePrevious', 'outline', 'cn-questionnaire-previous'),
+    questionnaireButton('QuestionnaireSkip', 'outline', 'cn-questionnaire-skip'),
+    questionnaireButton('QuestionnaireNext', 'default', 'cn-questionnaire-next'),
+    questionnaireButton('QuestionnaireSubmit', 'default', 'cn-questionnaire-submit'),
+];

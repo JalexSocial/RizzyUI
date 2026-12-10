@@ -60,6 +60,7 @@ Finding IDs (RZUI-0xx) refer to the
 - **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
+- **Questionnaire** generated from shadcn/ui in every style; its previous, skip, next and submit buttons are shadcn buttons.
 - **Code block** generated from shadcn/ui in every style; its copy button is shadcn's extra-small ghost icon button.
 - **Attachment** and **Trace** generated from shadcn/ui in every style.
 - **Bubble**, **Message**, **Marker** and the message scroller's content generated from shadcn/ui, so each style gives them its own radius, spacing and type.

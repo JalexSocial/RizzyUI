@@ -6397,5 +6397,299 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzQuestionnaire",
+    "type": "RizzyUI.RzQuestionnaire",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzQuestionnaire+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireItem",
+    "type": "RizzyUI.QuestionnaireItem",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireItem+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-item"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireTitle",
+    "type": "RizzyUI.QuestionnaireTitle",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireTitle+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-title"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireDescription",
+    "type": "RizzyUI.QuestionnaireDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireError",
+    "type": "RizzyUI.QuestionnaireError",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireError+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-error"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireProgress",
+    "type": "RizzyUI.QuestionnaireProgress",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireProgress+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-progress"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoices",
+    "type": "RizzyUI.QuestionnaireChoices",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoices+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choices"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoice",
+    "type": "RizzyUI.QuestionnaireChoice",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoice+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choice"
+        ],
+        "extra": ""
+      },
+      "Input": {
+        "keys": [
+          "cn-questionnaire-choice-input"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-questionnaire-choice-indicator"
+        ],
+        "extra": ""
+      },
+      "IndicatorDot": {
+        "keys": [
+          "cn-questionnaire-choice-indicator-dot"
+        ],
+        "extra": ""
+      },
+      "IndicatorCheck": {
+        "keys": [
+          "cn-questionnaire-choice-indicator-check"
+        ],
+        "extra": ""
+      },
+      "Label": {
+        "keys": [
+          "cn-questionnaire-choice-label"
+        ],
+        "extra": ""
+      },
+      "Shortcut": {
+        "keys": [
+          "cn-questionnaire-choice-shortcut"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireChoiceDescription",
+    "type": "RizzyUI.QuestionnaireChoiceDescription",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireChoiceDescription+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-choice-description"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireInput",
+    "type": "RizzyUI.QuestionnaireInput",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireInput+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-input"
+        ],
+        "extra": ""
+      },
+      "Wrapper": {
+        "keys": [
+          "cn-questionnaire-input-wrapper"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireActions",
+    "type": "RizzyUI.QuestionnaireActions",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireActions+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-questionnaire-actions"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnairePrevious",
+    "type": "RizzyUI.QuestionnairePrevious",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnairePrevious+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-default",
+          "cn-questionnaire-previous"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireSkip",
+    "type": "RizzyUI.QuestionnaireSkip",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireSkip+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-outline",
+          "cn-button-size-default",
+          "cn-questionnaire-skip"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireNext",
+    "type": "RizzyUI.QuestionnaireNext",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireNext+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-default",
+          "cn-button-size-default",
+          "cn-questionnaire-next"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
+  },
+  {
+    "property": "QuestionnaireSubmit",
+    "type": "RizzyUI.QuestionnaireSubmit",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.QuestionnaireSubmit+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-button",
+          "cn-button-variant-default",
+          "cn-button-size-default",
+          "cn-questionnaire-submit"
+        ],
+        "extra": ""
+      }
+    },
+    "variants": []
   }
 ]

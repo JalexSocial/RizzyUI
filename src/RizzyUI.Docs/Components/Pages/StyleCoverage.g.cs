@@ -55,7 +55,7 @@ public static class StyleCoverage
         new("pagination", 4, 4),
         new("popover", 4, 4),
         new("progress", 2, 2),
-        new("questionnaire", 17, 0),
+        new("questionnaire", 17, 17),
         new("radio-group", 4, 3),
         new("resizable", 1, 1),
         new("scroll-area", 2, 2),

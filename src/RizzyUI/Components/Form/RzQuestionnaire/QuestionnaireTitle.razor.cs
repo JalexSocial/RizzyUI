@@ -9,13 +9,6 @@ namespace RizzyUI;
 public partial class QuestionnaireTitle : RzComponent<QuestionnaireTitle.Slots>
 {
     /// <summary>
-    /// Defines the default styling for the QuestionnaireTitle component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-base font-semibold text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-5"
-    );
-
-    /// <summary>
     /// Gets or sets the content.
     /// </summary>
     [Parameter]

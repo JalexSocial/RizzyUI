@@ -1448,6 +1448,78 @@ public static partial class RzStyles
             extends: CodeBlockCopyButton.StructureDescriptor,
             @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 [&_svg:not([class*='size-'])]:size-3");
 
+        theme.RzQuestionnaire = new(
+            extends: RzQuestionnaire.StructureDescriptor,
+            @base: "gap-6");
+
+        theme.QuestionnaireItem = new(
+            extends: QuestionnaireItem.StructureDescriptor,
+            @base: "flex flex-col gap-5");
+
+        theme.QuestionnaireTitle = new(
+            extends: QuestionnaireTitle.StructureDescriptor,
+            @base: "text-xs font-semibold uppercase tracking-wide [&:not(:has(~[data-slot=questionnaire-description]))]:mb-5 font-heading");
+
+        theme.QuestionnaireDescription = new(
+            extends: QuestionnaireDescription.StructureDescriptor,
+            @base: "text-sm normal-case tracking-normal");
+
+        theme.QuestionnaireError = new(
+            extends: QuestionnaireError.StructureDescriptor,
+            @base: "mt-2 text-sm");
+
+        theme.QuestionnaireProgress = new(
+            extends: QuestionnaireProgress.StructureDescriptor,
+            @base: "text-xs uppercase tracking-wide");
+
+        theme.QuestionnaireChoices = new(
+            extends: QuestionnaireChoices.StructureDescriptor,
+            @base: "gap-3");
+
+        theme.QuestionnaireChoice = new(
+            extends: QuestionnaireChoice.StructureDescriptor,
+            @base: "hover:bg-muted/50 data-checked:bg-primary/5 data-checked:border-primary/30 dark:data-checked:border-primary/20 dark:data-checked:bg-primary/10 data-invalid:border-destructive has-[>input:focus-visible]:ring-ring/30 gap-3 rounded-none border border-input bg-transparent px-4 py-4 text-sm has-[>input:focus-visible]:ring-2",
+            slots: new()
+            {
+                [s => s.Indicator] = "border-input group-data-checked/questionnaire-choice:border-foreground group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:bg-primary group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:text-primary-foreground group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:border-primary size-4.5 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5",
+                [s => s.IndicatorDot] = "bg-foreground size-2",
+                [s => s.IndicatorCheck] = "size-3.5",
+                [s => s.Label] = "gap-1",
+                [s => s.Shortcut] = "border-input bg-background text-muted-foreground size-5 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 items-center justify-center rounded-none border font-mono text-[0.625rem] font-medium leading-none"
+            });
+
+        theme.QuestionnaireChoiceDescription = new(
+            extends: QuestionnaireChoiceDescription.StructureDescriptor,
+            @base: "text-muted-foreground");
+
+        theme.QuestionnaireInput = new(
+            extends: QuestionnaireInput.StructureDescriptor,
+            @base: "border-transparent border-b-input bg-transparent focus-visible:border-b-ring aria-invalid:border-b-destructive dark:aria-invalid:border-b-destructive/50 h-10 border px-0 py-1 text-base md:text-sm",
+            slots: new()
+            {
+                [s => s.Wrapper] = "w-full"
+            });
+
+        theme.QuestionnaireActions = new(
+            extends: QuestionnaireActions.StructureDescriptor,
+            @base: "gap-2 sm:min-h-10");
+
+        theme.QuestionnairePrevious = new(
+            extends: QuestionnairePrevious.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 border-border bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4");
+
+        theme.QuestionnaireSkip = new(
+            extends: QuestionnaireSkip.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 border-border bg-transparent hover:bg-muted hover:text-foreground dark:hover:bg-input/30 aria-expanded:bg-muted aria-expanded:text-foreground h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4");
+
+        theme.QuestionnaireNext = new(
+            extends: QuestionnaireNext.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 bg-primary text-primary-foreground hover:bg-primary/80 h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4");
+
+        theme.QuestionnaireSubmit = new(
+            extends: QuestionnaireSubmit.StructureDescriptor,
+            @base: "focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-none border border-transparent bg-clip-padding text-xs font-semibold uppercase tracking-widest focus-visible:ring-2 aria-invalid:ring-2 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-3.5 bg-primary text-primary-foreground hover:bg-primary/80 h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4");
+
         SeraExtras(theme);
     }
 

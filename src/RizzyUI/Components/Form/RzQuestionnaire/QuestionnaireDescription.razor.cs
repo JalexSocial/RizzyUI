@@ -8,13 +8,6 @@ namespace RizzyUI;
 /// </summary>
 public partial class QuestionnaireDescription : RzComponent<QuestionnaireDescription.Slots>
 {
-    /// <summary>
-    /// Defines the default styling for the QuestionnaireDescription component.
-    /// </summary>
-    public static readonly TvDescriptor<RzComponent<Slots>, Slots> DefaultDescriptor = new(
-        @base: "text-sm text-pretty text-muted-foreground"
-    );
-
     [CascadingParameter]
     internal QuestionnaireItem? Item { get; set; }
 
