@@ -66,3 +66,17 @@ export const otp = [
         slotSpecs: { Icon: { structure: '' } },
     }),
 ];
+
+// Slider (shadcn/ui slider.tsx). The track, range and thumb carry data-orientation, as Radix's do; rzSlider positions
+// the range and thumbs.
+export const slider = [
+    simple('Form/RzSlider', 'RzSlider', { literal: 'cn-slider', add: 'data-[disabled=true]:pointer-events-none' }, {
+        description: 'a slider with one or more thumbs',
+        slotSpecs: {
+            Track: { literal: 'cn-slider-track' },
+            Range: { literal: 'cn-slider-range' },
+            Thumb: { literal: 'cn-slider-thumb', add: 'aria-disabled:pointer-events-none' },
+            Input: { structure: 'hidden' },
+        },
+    }),
+];

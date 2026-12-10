@@ -891,6 +891,16 @@ public static partial class RzStyles
             extends: InputOTPSeparator.StructureDescriptor,
             @base: "[&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzSlider = new(
+            extends: RzSlider.StructureDescriptor,
+            @base: "data-vertical:min-h-40",
+            slots: new()
+            {
+                [s => s.Track] = "bg-muted rounded-4xl data-horizontal:h-3 data-horizontal:w-full data-vertical:h-full data-vertical:w-3",
+                [s => s.Range] = "bg-primary",
+                [s => s.Thumb] = "border-primary ring-ring/50 size-4 rounded-4xl border bg-white shadow-sm transition-colors hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden"
+            });
+
         MaiaExtras(theme);
     }
 

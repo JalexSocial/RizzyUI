@@ -247,12 +247,6 @@ cn-sidebar-menu-sub-button
 cn-sidebar-rail
 cn-sidebar-separator
 
-[slider]
-cn-slider
-cn-slider-range
-cn-slider-thumb
-cn-slider-track
-
 [trace]
 cn-trace
 cn-trace-collapsible-content

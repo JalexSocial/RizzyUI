@@ -892,6 +892,16 @@ public static partial class RzStyles
             extends: InputOTPSeparator.StructureDescriptor,
             @base: "[&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzSlider = new(
+            extends: RzSlider.StructureDescriptor,
+            @base: "data-vertical:min-h-40",
+            slots: new()
+            {
+                [s => s.Track] = "bg-muted rounded-md data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1",
+                [s => s.Range] = "bg-primary",
+                [s => s.Thumb] = "border-ring ring-ring/30 relative size-3 rounded-md border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-2 focus-visible:ring-2 focus-visible:outline-hidden active:ring-2"
+            });
+
         MiraExtras(theme);
     }
 

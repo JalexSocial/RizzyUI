@@ -891,6 +891,16 @@ public static partial class RzStyles
             extends: InputOTPSeparator.StructureDescriptor,
             @base: "[&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzSlider = new(
+            extends: RzSlider.StructureDescriptor,
+            @base: "data-vertical:min-h-40",
+            slots: new()
+            {
+                [s => s.Track] = "bg-input/90 rounded-full data-horizontal:h-2 data-horizontal:w-full data-vertical:h-full data-vertical:w-2",
+                [s => s.Range] = "bg-primary",
+                [s => s.Thumb] = "ring-black/10 not-dark:bg-clip-padding ring-1 h-4 w-6 rounded-full bg-white shadow-md transition-[color,box-shadow,background-color] hover:ring-4 hover:ring-ring/30 focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-hidden data-vertical:h-6 data-vertical:w-4"
+            });
+
         LumaExtras(theme);
     }
 

@@ -154,6 +154,7 @@ public static partial class RzStyles
         theme.InputOTPGroup = InputOTPGroup.DefaultDescriptor;
         theme.InputOTPSlot = InputOTPSlot.DefaultDescriptor;
         theme.InputOTPSeparator = InputOTPSeparator.DefaultDescriptor;
+        theme.RzSlider = RzSlider.DefaultDescriptor;
 
         VegaExtras(theme);
     }

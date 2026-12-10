@@ -651,13 +651,13 @@
   },
   "slider": {
     "hooks": 4,
-    "mapped": [],
-    "unmapped": [
+    "mapped": [
       "cn-slider",
       "cn-slider-range",
       "cn-slider-thumb",
       "cn-slider-track"
-    ]
+    ],
+    "unmapped": []
   },
   "switch": {
     "hooks": 2,

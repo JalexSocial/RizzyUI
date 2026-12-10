@@ -32,6 +32,6 @@ import avatar from './avatar.mjs';
 import field from './field.mjs';
 import groups from './groups.mjs';
 import layout from './layout.mjs';
-import inputGroup, { otp } from './inputGroup.mjs';
+import inputGroup, { otp, slider } from './inputGroup.mjs';
 
-export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp];
+export default [...alert, ...button, ...badge, ...card, ...display, ...inputs, ...toggles, ...radio, ...tabs, ...progress, ...accordion, ...overlays, ...popups, ...menus, ...table, ...avatar, ...field, ...groups, ...layout, ...inputGroup, ...otp, ...slider];

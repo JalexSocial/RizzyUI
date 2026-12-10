@@ -891,6 +891,16 @@ public static partial class RzStyles
             extends: InputOTPSeparator.StructureDescriptor,
             @base: "[&_svg:not([class*='size-'])]:size-4");
 
+        theme.RzSlider = new(
+            extends: RzSlider.StructureDescriptor,
+            @base: "data-vertical:min-h-40",
+            slots: new()
+            {
+                [s => s.Track] = "bg-input/90 rounded-2xl data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1",
+                [s => s.Range] = "bg-primary",
+                [s => s.Thumb] = "ring-black/10 not-dark:bg-clip-padding ring-1 size-4 rounded-2xl bg-white shadow-md transition-[color,box-shadow] duration-200 hover:ring-4 hover:ring-ring/30 focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-hidden"
+            });
+
         RheaExtras(theme);
     }
 

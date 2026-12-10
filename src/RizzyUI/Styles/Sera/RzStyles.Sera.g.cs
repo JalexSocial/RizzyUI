@@ -888,6 +888,16 @@ public static partial class RzStyles
             extends: InputOTPSeparator.StructureDescriptor,
             @base: "[&_svg:not([class*='size-'])]:size-3.5");
 
+        theme.RzSlider = new(
+            extends: RzSlider.StructureDescriptor,
+            @base: "data-vertical:min-h-40",
+            slots: new()
+            {
+                [s => s.Track] = "bg-input/50 data-horizontal:h-0.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-0.5",
+                [s => s.Range] = "bg-primary",
+                [s => s.Thumb] = "size-3 border-none bg-primary transition-colors hover:ring-2 hover:ring-ring/30 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-hidden"
+            });
+
         SeraExtras(theme);
     }
 

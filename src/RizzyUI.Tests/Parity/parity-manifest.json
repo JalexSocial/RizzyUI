@@ -3838,5 +3838,43 @@
       }
     },
     "variants": []
+  },
+  {
+    "property": "RzSlider",
+    "type": "RizzyUI.RzSlider",
+    "typeArguments": [],
+    "slotsType": "RizzyUI.RzSlider+Slots",
+    "setup": {},
+    "slots": {
+      "Base": {
+        "keys": [
+          "cn-slider"
+        ],
+        "extra": "data-[disabled=true]:pointer-events-none"
+      },
+      "Track": {
+        "keys": [
+          "cn-slider-track"
+        ],
+        "extra": ""
+      },
+      "Range": {
+        "keys": [
+          "cn-slider-range"
+        ],
+        "extra": ""
+      },
+      "Thumb": {
+        "keys": [
+          "cn-slider-thumb"
+        ],
+        "extra": "aria-disabled:pointer-events-none"
+      },
+      "Input": {
+        "keys": [],
+        "extra": "hidden"
+      }
+    },
+    "variants": []
   }
 ]
