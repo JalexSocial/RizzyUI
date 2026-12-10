@@ -19,6 +19,7 @@
             </RzBreadcrumb>
             <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Embedded Preview" class="scroll-mt-20">Embedded Preview</RzHeading>
             <RzParagraph>Renders its content into an <code>iframe</code>, isolated from the page's styles and scripts, with an optional layout around it. <code>RzBrowser</code> uses it for the previews on these pages; use it directly for an isolated preview without the browser frame.</RzParagraph>
+            <RzParagraph>The iframe is as tall as its content, and it follows the content when that changes size later, for example once stylesheets, fonts or Alpine components load. Content sized to the iframe's own height, such as <code>h-screen</code>, has no height of its own to follow: give it a fixed height instead.</RzParagraph>
 
             <section class="my-8 py-2">
                 <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Example" class="scroll-mt-20">Example</RzHeading>
