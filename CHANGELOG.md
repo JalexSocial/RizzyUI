@@ -28,6 +28,9 @@ Finding IDs (RZUI-0xx) refer to the
 
 - **Copying a theme.** `RzTheme.With(Action<RzTheme>)` returns a changed copy and leaves the original alone, so a shared instance such as `RzTheme.VercelTheme` or a theme from `ThemeLoader` can be adjusted safely. A protected copy constructor, `RzTheme(RzTheme source)`, lets a derived theme start from an existing one and set its own `Name` and `ThemeCode`. Every component style definition is copied; `Light`, `Dark` and `AdditionalProperties` are copied rather than shared.
 - **Styling Engine docs:** a new sidebar section replaces the offline TailwindVariants.NET site, with six pages: Introduction, Your First Styled Component, Slots and the Source Generator, Variants and Compound Variants, Extending Descriptors, and API Reference. The examples are compiled and run by tests in `RizzyUI.Variants.Tests`, which also documents the order in which classes are merged. The Extending Descriptors page shows how to write a theme style as an `Action<RzTheme>` that extends the theme's current descriptors, so styles stack with `With()`.
+- **Theme fonts and spacing.** `RzTheme` has `FontSans`, `FontSerif`, `FontMono` and `Spacing` settings that can be changed on a copy with `With()`. They are written as `--font-sans`, `--font-serif`, `--font-mono` and `--spacing` for light and dark mode, over the fonts in `Light` and `Dark`. `Spacing` is Tailwind's spacing unit (`0.25rem` by default), so a smaller value makes every component more compact. Settings left `null` keep the current values.
+- **Component defaults in a theme.** `RzTheme.Defaults` sets a component's default parameter values, for example `theme.Defaults.Set((RzButton b) => b.Size, Size.Small)`. A default applies only when the markup does not set the parameter, applies to derived components, and works for any `[Parameter]` of any component derived from `RzComponent`. `RzComponent` applies them in `SetParametersAsync`, before the markup's values.
+- **Themes page:** new "Fonts, Spacing and Radius" and "Component Defaults" sections, and the Extending Descriptors page shows a theme style that sets them.
 
 ### Changed
 
@@ -35,6 +38,7 @@ Finding IDs (RZUI-0xx) refer to the
 
 ### Fixed
 
+- **`RzTheme.Radius` takes effect.** The theme's radius was written before the light and dark variants' own `Radius`, which replaced it, so setting `theme.Radius` (as the Themes page showed) changed nothing in themes such as `ArcticTheme` that set both. It is now written after them, in both modes. A theme whose variants deliberately use a different radius from the theme's should set the theme's `Radius` to that value, or to an empty string to keep the variants' values.
 - **Builds of projects without `.razor` files:** a project that references RizzyUI but has no `.razor` files (a class library of plain C# helpers, for example) no longer fails with `MSB4184: The expression "[System.IO.File]::ReadAllText('')" cannot be evaluated` from `RizzyUI.targets`. The `[RzAlpineCodeBehind]` module check now skips an empty set of `.razor` files, as it already did for `.razor.cs` files.
 
 ## [1.0.0-preview.6] - 2026-12-07

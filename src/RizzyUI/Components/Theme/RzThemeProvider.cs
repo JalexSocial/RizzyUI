@@ -128,8 +128,6 @@ public class RzThemeProvider : ComponentBase
 
         // --- Light Theme (:root) ---
         sb.AppendLine(":root {");
-        // Radius from the root theme
-        sb.AppendLine($"  --radius: {theme.Radius};");
 
         // Global theme properties
         if (theme.AdditionalProperties != null)
@@ -141,6 +139,7 @@ public class RzThemeProvider : ComponentBase
         }
         // All variables from the Light variant
         AppendVariantVariables(sb, theme.Light);
+        AppendThemeSettings(sb, theme);
         sb.AppendLine("}");
 
         // --- Dark Theme (.dark) ---
@@ -149,6 +148,7 @@ public class RzThemeProvider : ComponentBase
         // from nested elements that may use a "dark" class for other purposes.
         sb.AppendLine(":root.dark {");
         AppendVariantVariables(sb, theme.Dark);
+        AppendThemeSettings(sb, theme);
         sb.AppendLine("}");
 
         // Base page styling to ensure the earliest paint uses the tokenized background/foreground.
@@ -160,6 +160,27 @@ public class RzThemeProvider : ComponentBase
         sb.AppendLine("}");
 
         return sb.ToString();
+    }
+
+    /// <summary>
+    ///     Writes the theme's mode-independent settings after a variant's variables, so they apply in both light and
+    ///     dark mode over the variant's own radius and fonts. Settings that are not set are left out.
+    /// </summary>
+    private static void AppendThemeSettings(StringBuilder sb, RzTheme theme)
+    {
+        AppendIfSet(sb, "radius", theme.Radius);
+        AppendIfSet(sb, "font-sans", theme.FontSans);
+        AppendIfSet(sb, "font-serif", theme.FontSerif);
+        AppendIfSet(sb, "font-mono", theme.FontMono);
+        AppendIfSet(sb, "spacing", theme.Spacing);
+    }
+
+    private static void AppendIfSet(StringBuilder sb, string name, string? value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            sb.AppendLine($"  --{name}: {value};");
+        }
     }
 
     private void AppendVariantVariables(StringBuilder sb, RzThemeVariant variant)

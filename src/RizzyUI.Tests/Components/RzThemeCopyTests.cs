@@ -53,6 +53,11 @@ public class RzThemeCopyTests : BunitAlbaContext, IClassFixture<WebAppFixture>
                 Assert.NotSame(expected, actual);
                 AssertSameVariant((RzThemeVariant)expected!, (RzThemeVariant)actual!);
             }
+            else if (property.Name == nameof(RzTheme.Defaults))
+            {
+                Assert.NotSame(expected, actual);
+                Assert.Equal(((RzComponentDefaults)expected!).Count, ((RzComponentDefaults)actual!).Count);
+            }
             else if (property.Name == nameof(RzTheme.AdditionalProperties))
             {
                 Assert.NotSame(expected, actual);

@@ -396,6 +396,58 @@ builder.Services.AddRizzyUI(config =&gt; config.AvailableThemes.Add(new RoundedT
 `base(RzTheme.VercelTheme)` is the protected copy constructor. It copies the same way `With` does, so the derived
 theme starts with everything the original has and changing it never touches the original.
 
+## Fonts, Spacing and Radius
+
+Besides colors, a theme has four settings that change every component at once. Each one is written as a CSS
+variable for light and dark mode, over the values in `Light` and `Dark`.
+
+| Setting | CSS variable | What it changes |
+|---|---|---|
+| `Radius` | `--radius` | Corner rounding. `rounded-sm` to `rounded-xl` are calculated from it. |
+| `FontSans`, `FontSerif`, `FontMono` | `--font-sans`, `--font-serif`, `--font-mono` | The font families. `FontSans` is the default text font; `FontMono` is used for code and keyboard keys. |
+| `Spacing` | `--spacing` | Tailwind's spacing unit, `0.25rem` by default. Every padding, margin, gap, width and height utility is a multiple of it. |
+
+```csharp
+config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
+{
+    theme.Radius = "0";
+    theme.FontSans = "\"JetBrains Mono\", monospace";
+    theme.Spacing = "0.22rem";
+});
+```
+
+- **Fonts** are names, not files. Load the font on the page, for example with a `&lt;link&gt;` to a font service or
+  an `@@font-face` rule. Leave a font `null` to keep the one in `Light` and `Dark`.
+- **Spacing** makes a theme more compact (a smaller value) or more open (a larger one). `p-4` is four units, so at
+  `0.22rem` it is `0.88rem` instead of `1rem`. Text sizes don't change. Small changes go a long way: values between
+  `0.2rem` and `0.3rem` keep components usable. Leave it `null` to keep the stylesheet's `0.25rem`.
+
+## Component Defaults
+
+A theme can also change a component's default parameter values, for example to make every button small unless the
+markup says otherwise:
+
+```csharp
+config.DefaultTheme = RzTheme.VercelTheme.With(theme =&gt;
+{
+    theme.Defaults
+        .Set((RzButton b) =&gt; b.Size, Size.Small)
+        .Set((RzBadge b) =&gt; b.Soft, true);
+});
+```
+
+- **The markup always wins.** `&lt;RzButton Size="Size.Large"&gt;` stays large. A default applies only to
+  components that don't set the parameter.
+- **Any `[Parameter]` works,** on any RizzyUI component or one of your own. The lambda names the component and the
+  parameter, and `Set` checks that it is a parameter.
+- **Base classes count.** A default set for a base class applies to every component derived from it, and a default
+  set for the derived component wins over it. `Set((RzComponent c) =&gt; c.Element, "section")` would change every
+  component.
+- **`Set` replaces** an earlier default for the same parameter, and `Remove` takes one away.
+
+Use this for choices a design makes everywhere, such as a compact default size. Combined with descriptors that
+[extend the theme's own](/docs/styling-engine/extending), a set of changes can be packaged as a theme style.
+
 ## Runtime Theme Switching &amp; Dark Mode
 
 RizzyUI handles dark mode toggling automatically, but switching entire theme definitions (e.g. Blue vs Red) requires explicit state management in SSR.

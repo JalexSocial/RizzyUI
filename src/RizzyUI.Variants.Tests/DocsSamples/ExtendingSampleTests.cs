@@ -91,6 +91,23 @@ public class ExtendingSampleTests : BunitContext
     }
 
     [Fact]
+    public void AThemeStyle_CanSetSpacingAndDefaults()
+    {
+        static void Compact(RzTheme t)
+        {
+            t.Spacing = "0.22rem";
+            t.Defaults.Set((RzButton b) => b.Size, Size.Small);
+        }
+
+        var theme = RzTheme.ArcticTheme.With(Compact);
+
+        Assert.Equal("0.22rem", theme.Spacing);
+        Assert.Equal(1, theme.Defaults.Count);
+        Assert.Null(RzTheme.ArcticTheme.Spacing);
+        Assert.Equal(0, RzTheme.ArcticTheme.Defaults.Count);
+    }
+
+    [Fact]
     public void ADescriptorCanReuseTheDefaultVariants()
     {
         var defaults = RzButton.DefaultDescriptor;
