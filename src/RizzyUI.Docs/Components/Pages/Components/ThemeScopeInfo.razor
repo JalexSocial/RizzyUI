@@ -1,0 +1,165 @@
+﻿@page "/components/theme-scope"
+@using RizzyUI
+
+<PageTitle>Theme Scope</PageTitle>
+
+<RzQuickReferenceContainer>
+    <RzArticle ProseWidth="ProseWidth.UltraWide">
+        <SideContent>
+            <RzQuickReference />
+        </SideContent>
+        <MainContent>
+            <RzBreadcrumb class="mb-4 not-prose">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Docs</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink Href="/components" hx-boost="true" hx-select="#content" hx-target="#content" hx-swap="outerHTML">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Theme Scope</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </RzBreadcrumb>
+
+            <RzHeading Level="HeadingLevel.H1" QuickReferenceTitle="Theme Scope" class="scroll-mt-20">Theme Scope</RzHeading>
+            <RzParagraph>
+                Applies a different theme to part of a page. The scope writes the theme's colors, radius and fonts as CSS
+                variables for its own element, in light and dark mode, and cascades the theme to the components inside,
+                so their styles change too. Use it to preview a theme or a style beside the page's own, or to theme one
+                region differently.
+            </RzParagraph>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Style Preview" class="scroll-mt-20">
+                    Style Preview
+                </RzHeading>
+                <RzParagraph>
+                    <code>Configure</code> changes a copy of the surrounding theme. Here the right-hand card takes the
+                    Lyra style and its square corners; the page around it keeps its own look.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="grid gap-6 p-8 md:grid-cols-2">
+                        <ThemeStylePreview />
+                        <RzThemeScope Configure="RzStyles.Lyra">
+                            <ThemeStylePreview />
+                        </RzThemeScope>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;div class="grid gap-6 md:grid-cols-2"&gt;
+    &lt;DeployCard /&gt;
+    &lt;RzThemeScope Configure="RzStyles.Lyra"&gt;
+        &lt;DeployCard /&gt;
+    &lt;/RzThemeScope&gt;
+&lt;/div&gt;
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Theme and Settings" class="scroll-mt-20">
+                    Theme and Settings
+                </RzHeading>
+                <RzParagraph>
+                    <code>ScopeTheme</code> starts the scope from another theme, and <code>Configure</code> can change any
+                    of its settings. This scope uses the Maia style with a larger radius.
+                </RzParagraph>
+
+                <RzBrowser Layout="typeof(PreviewLayout)">
+                    <div class="max-w-md p-8">
+                        <RzThemeScope ScopeTheme="RzTheme.VercelTheme" Configure="_maiaRounded">
+                            <ThemeStylePreview />
+                        </RzThemeScope>
+                    </div>
+                </RzBrowser>
+
+                <RzCodeViewer Language="@CodeLanguage.Razor" class="mb-10">
+&lt;RzThemeScope ScopeTheme="RzTheme.VercelTheme" Configure="_maiaRounded"&gt;
+    &lt;DeployCard /&gt;
+&lt;/RzThemeScope&gt;
+
+@@code {
+    private readonly Action&lt;RzTheme&gt; _maiaRounded = theme =&gt;
+    {
+        RzStyles.Maia(theme);
+        theme.Radius = "1rem";
+    };
+}
+                </RzCodeViewer>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Limitations" class="scroll-mt-20">
+                    Limitations
+                </RzHeading>
+                <RzParagraph>
+                    Content that leaves the scope's element, such as a dialog or popover teleported to
+                    <code>&lt;body&gt;</code>, keeps the scope's component styles but takes the page's CSS variables.
+                    A style's classes must also be in the page's CSS: import its stylesheet, or link its prebuilt
+                    <code>rizzyui.&lt;style&gt;.min.css</code> (see <a href="/themes">Themes</a>).
+                </RzParagraph>
+                <RzParagraph>
+                    The scope renders a plain element with no role and no interactive behavior, so it adds nothing for
+                    keyboard or screen reader users.
+                </RzParagraph>
+            </section>
+
+            <section class="my-8 py-2">
+                <RzHeading Level="HeadingLevel.H2" QuickReferenceTitle="Component Parameters" class="scroll-mt-20">
+                    RzThemeScope Component Parameters
+                </RzHeading>
+                <div class="not-prose mt-6 mb-10 overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead class="text-left bg-zinc-100/75 font-semibold text-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300">
+                            <tr>
+                                <th scope="col" class="w-1/5 px-4 py-3">Property</th>
+                                <th scope="col" class="w-2/5 px-4 py-3">Description</th>
+                                <th scope="col" class="w-1/5 px-4 py-3">Type</th>
+                                <th scope="col" class="px-4 py-3">Default</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ScopeTheme</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The theme for the scope. Leave it unset to start from the theme around the scope.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RzTheme?</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Configure</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">Changes applied to a copy of the scope's theme, such as a style: <code>Configure="RzStyles.Lyra"</code>.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">Action&lt;RzTheme&gt;?</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">ChildContent</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The content rendered with the scope's theme.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">RenderFragment?</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">null</code></td>
+                            </tr>
+                            <tr class="align-top">
+                                <td class="px-4 py-4"><code class="font-mono font-medium text-sky-700 dark:text-sky-400">Element</code></td>
+                                <td class="px-4 py-4 text-zinc-600 dark:text-zinc-400">The element the scope renders as.</td>
+                                <td class="px-4 py-4"><code class="font-mono text-violet-600 dark:text-violet-400">string</code></td>
+                                <td class="px-4 py-4 text-zinc-500"><code class="font-mono">div</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </MainContent>
+    </RzArticle>
+</RzQuickReferenceContainer>
+
+@code {
+    private readonly Action<RzTheme> _maiaRounded = theme =>
+    {
+        RzStyles.Maia(theme);
+        theme.Radius = "1rem";
+    };
+}

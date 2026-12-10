@@ -1,6 +1,5 @@
 ﻿@page "/themes"
 
-@using Microsoft.Extensions.Options
 
 <PageTitle>Themes</PageTitle>
 
@@ -514,16 +513,16 @@ strict, or self-host the fonts and leave the stylesheet out.
                     <p class="mb-2 text-sm font-medium text-muted-foreground">Default</p>
                     <ThemeStylePreview />
                 </div>
-                <div style="--radius: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0;">
+                <div>
                     <p class="mb-2 text-sm font-medium text-muted-foreground">Lyra</p>
-                    <CascadingValue Value="_lyra">
+                    <RzThemeScope Configure="RzStyles.Lyra">
                         <ThemeStylePreview />
-                    </CascadingValue>
+                    </RzThemeScope>
                 </div>
             </div>
             <RzMarkdown ProseWidth="ProseWidth.UltraWide">
-The preview sets the radius variables on its own container because a theme's settings are written for the whole
-page; the descriptors come from a cascaded copy of the theme with `RzStyles.Lyra` applied.
+The Lyra preview is an [`RzThemeScope`](/components/theme-scope): it applies the style, and its radius, to the
+components inside it only.
 
 ## Runtime Theme Switching &amp; Dark Mode
 
@@ -588,10 +587,3 @@ Thanks for reading—now go build something beautiful!
     </RzArticle>
 </RzQuickReferenceContainer>
 
-@code {
-    [Inject] private IOptions<RizzyUIConfig> Config { get; set; } = default!;
-
-    private RzTheme _lyra = default!;
-
-    protected override void OnInitialized() => _lyra = Config.Value.DefaultTheme.With(RzStyles.Lyra);
-}

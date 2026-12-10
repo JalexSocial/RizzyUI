@@ -518,6 +518,9 @@ public partial class RzTheme
         QuestionnaireNext = RizzyUI.QuestionnaireNext.DefaultDescriptor;
         QuestionnaireSubmit = RizzyUI.QuestionnaireSubmit.DefaultDescriptor;
 
+        // RzThemeScope Family
+        RzThemeScope = RizzyUI.RzThemeScope.DefaultDescriptor;
+
         // Typography Family
         RzAnimatedGradientText = RizzyUI.RzAnimatedGradientText.DefaultDescriptor;
         RzHeading = RizzyUI.RzHeading.DefaultDescriptor;

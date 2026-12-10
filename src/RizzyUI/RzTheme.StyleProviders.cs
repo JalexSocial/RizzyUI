@@ -772,4 +772,6 @@ public partial class RzTheme
     public virtual TvDescriptor<RzComponent<QuestionnaireNext.Slots>, QuestionnaireNext.Slots> QuestionnaireNext { get; set; }
     /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.QuestionnaireSubmit"/> component. </summary>
     public virtual TvDescriptor<RzComponent<QuestionnaireSubmit.Slots>, QuestionnaireSubmit.Slots> QuestionnaireSubmit { get; set; }
+    /// <summary> Gets or sets the style definitions for the <see cref="RizzyUI.RzThemeScope"/> component. </summary>
+    public virtual TvDescriptor<RzComponent<RzThemeScope.Slots>, RzThemeScope.Slots> RzThemeScope { get; set; }
 }

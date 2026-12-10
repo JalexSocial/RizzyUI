@@ -3053,6 +3053,16 @@ RizzyUI.RzThemeHeadOutlet
 RizzyUI.RzThemeProvider
   ChildContent: Microsoft.AspNetCore.Components.RenderFragment
   Theme: RizzyUI.RzTheme
+RizzyUI.RzThemeScope
+  AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
+  ChildContent: Microsoft.AspNetCore.Components.RenderFragment
+  Classes: RizzyUI.RzThemeScope.Slots
+  Configure: System.Action<RizzyUI.RzTheme>
+  ConfigureClasses: System.Action<RizzyUI.RzThemeScope.Slots>
+  Element: System.String
+  Id: System.String
+  LoadStrategy: System.String
+  ScopeTheme: RizzyUI.RzTheme
 RizzyUI.RzToastProvider
   AdditionalAttributes: System.Collections.Generic.Dictionary<System.String, System.Object> [CaptureUnmatchedValues]
   Animation: RizzyUI.ToastAnimation
@@ -4017,6 +4027,7 @@ RizzyUI.RzSteps.SlotTypes: Base=0, Caption=1, CircleCompleted=2, CircleCompleted
 RizzyUI.RzSwitchSlotTypes: Base=0, Input=1, Thumb=2
 RizzyUI.RzTableSlotTypes: Base=0, Table=1
 RizzyUI.RzTabs.SlotTypes: Base=0
+RizzyUI.RzThemeScope.SlotTypes: Base=0
 RizzyUI.RzToastProviderSlotTypes: ActionButton=0, ActionContainer=1, Base=2, CloseButton=3, CloseButtonIcon=4, ContentContainer=5, Description=6, IconContainer=7, IconPulse=8, InnerContainer=9, LoadingIndicator=10, ProgressIndicator=11, ProgressTrack=12, SrOnly=13, Stack=14, Title=15, Toast=16, Viewport=17
 RizzyUI.RzToggle.SlotTypes: Base=0
 RizzyUI.RzToggleGroup.SlotTypes: Base=0

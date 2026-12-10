@@ -1,0 +1,11 @@
+@namespace RizzyUI
+@inherits RzComponent<RzThemeScope.Slots>
+
+<style nonce="@Nonce">@((MarkupString)ScopeCss)</style>
+<CascadingValue Value="ScopedTheme" IsFixed="true">
+    <HtmlElement Element="@EffectiveElement" data-slot="theme-scope" data-theme-scope="@Id" @attributes="@AdditionalAttributes"
+                 id="@Id"
+                 class="@SlotClasses.GetBase()">
+        @ChildContent
+    </HtmlElement>
+</CascadingValue>
