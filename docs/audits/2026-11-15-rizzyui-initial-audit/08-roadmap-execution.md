@@ -50,20 +50,20 @@ RZUI-061, RZUI-062 and the RZUI-015 encoding follow-up) were done before 1.0 at 
 on 2026-11-18; see [Deferred items done before 1.0](#deferred-items-done-before-10-2026-11-18).
 
 Not deferrable: the manual screen-reader pass and RZUI-060 (toast announcements) are 1.0 gates
-(see [Release readiness](#release-readiness-assessment-2026-11-18)).
+(see [Release readiness](#release-readiness-assessment-2026-12-11)).
 
 ## Owner actions
 
 Only the owner can do these; nothing in the repository can substitute for them.
 
-| # | Action | Why | Blocks |
-|---|---|---|---|
-| 1 | Review and merge PR #81 (`roadmap/1.0-readiness`), then the stacked PR for `roadmap/deferred-before-1.0`, or ask for changes to any delegated decision (D-9 to D-21) | Everything below builds on them | All |
-| 2 | Add a required reviewer to the `release` GitHub environment (Settings → Environments → release) | A pushed tag publishes to NuGet and npm without approval today (RM-0.2, RZUI-019) | 1.0 |
-| 3 | Publish 1.0.0-preview.2 from `main` (`docs/contributing/releasing.md`); then link it and the migration guide from `rizzy.docs` | preview.2 contains breaking changes (D-9, D-11, D-15, D-18 to D-20), so the two-preview clock starts after it | 1.0 |
-| 4 | Run the manual NVDA + Chrome and VoiceOver + Safari pass, including the 1.0 focus scenarios and RZUI-060, and record it in `docs/accessibility/manual-testing.md` | Screen-reader behavior cannot be automated here | 1.0 |
-| 5 | Publish two more previews (or release candidates) with no "Breaking" changelog entries, no new `CompatibilitySuppressions.xml` entries and no removed `public-contract.txt` lines | Stable-release criterion 4 | 1.0 |
-| 6 | Tag 1.0.0 when the checklist in `releasing.md` → "Stable release (1.0.0) criteria" holds; update README and `rizzy.docs` to drop `--prerelease` / `@next` | | 1.0 |
+| # | Action | Why | Blocks | Status (2026-12-11) |
+|---|---|---|---|---|
+| 1 | Review and merge PR #81 (`roadmap/1.0-readiness`), then the stacked PR for `roadmap/deferred-before-1.0`, or ask for changes to any delegated decision (D-9 to D-21) | Everything below builds on them | All | **Done.** PR #81 merged 2026-11-18 |
+| 2 | Add a required reviewer to the `release` GitHub environment (Settings → Environments → release) | A pushed tag publishes to NuGet and npm without approval today (RM-0.2, RZUI-019) | 1.0 | **Open.** The environment has no protection rules; the 1.0.0-preview.7 run started 4 s after the tag push and published with no approval |
+| 3 | Publish 1.0.0-preview.2 from `main` (`docs/contributing/releasing.md`); then link it and the migration guide from `rizzy.docs` | preview.2 contains breaking changes (D-9, D-11, D-15, D-18 to D-20), so the two-preview clock starts after it | 1.0 | **Done.** preview.2 published 2026-11-19; preview.3 to preview.7 followed |
+| 4 | Run the manual NVDA + Chrome and VoiceOver + Safari pass, including the 1.0 focus scenarios and RZUI-060, and record it in `docs/accessibility/manual-testing.md` | Screen-reader behavior cannot be automated here | 1.0 | **Open.** "Recorded runs" is still empty |
+| 5 | Publish two more previews (or release candidates) with no "Breaking" changelog entries, no new `CompatibilitySuppressions.xml` entries and no removed `public-contract.txt` lines | Stable-release criterion 4 | 1.0 | **Open, clock reset.** preview.5 and preview.6 were clean, but preview.7 has breaking changes; preview.8 and preview.9 must both be clean |
+| 6 | Tag 1.0.0 when the checklist in `releasing.md` → "Stable release (1.0.0) criteria" holds; update README and `rizzy.docs` to drop `--prerelease` / `@next` | | 1.0 | Waiting on 2, 4 and 5 |
 
 ## Evidence log
 
@@ -218,7 +218,44 @@ RZUI-015 is reclassified from "mitigated" to resolved for security (the deferral
 fidelity follow-up). RZUI-019's remaining part is owner action 2. GitHub has one open issue
 (#72, a support question, answered); no open bug is P0/P1.
 
+## Release readiness assessment (2026-12-11)
+
+**Verdict: not ready for 1.0.0.** Main is at `1.0.0-preview.8-dev` (`2434213d`); the last release is
+1.0.0-preview.7 (2026-12-11). Three owner actions remain: 2, 4 and 5.
+
+| Stable criterion (`releasing.md`) | Status | Evidence / what is left |
+|---|---|---|
+| 1. No open P0/P1 defects | **Met in the repository**; one owner step | No open issues or PRs on GitHub. Later audits are remediated: CAC-001–015 in #104, RZUI-063–066 in #110. The `release` environment still has no required reviewer (owner action 2) |
+| 2. Real-component accessibility coverage | **Automated part met; manual part open** | CI runs the real-component accessibility specs (`src/RizzyUI.Docs/tests/integration/*.a11y*.ts`, 4 files) under both runtimes; `npm run check-accessibility-inventory` passes (2026-12-11). NVDA/VoiceOver pass and RZUI-060 not performed (owner action 4) |
+| 3. Public API baseline | **Met** | Package validation against 1.0.0-preview.7 passes with no suppressions (#128); `PublicContractTests` in CI |
+| 4. Two previews without breaking changes | **Not met; clock reset** | preview.5 and preview.6 had no "Breaking" entry and no new suppressions. preview.7 has breaking changes (RizzyUI.Variants vendoring #121, theme copy #119, style parity #123: 2,424 suppressions against preview.6, 16 removed `public-contract.txt` lines). preview.8 and preview.9 must both be clean (owner action 5) |
+
+| Preview | Published | "Breaking" entry | New suppressions | Removed contract lines |
+|---|---|---|---|---|
+| 1.0.0-preview.2 | 2026-11-19 | Yes | — | — |
+| 1.0.0-preview.3 | 2026-11-20 | Yes | — | — |
+| 1.0.0-preview.4 | 2026-12-02 | Yes | — | — |
+| 1.0.0-preview.5 | 2026-12-07 | No | None | None |
+| 1.0.0-preview.6 | 2026-12-08 | No | None | None (879 added) |
+| 1.0.0-preview.7 | 2026-12-11 | Yes | 2,424 | 16 |
+
+**Verification on the last feature branch** (#126, local, Windows, .NET 10, 2026-12-10): `dotnet test`
+4,401 + 83 passed; `npm test` (packages/rizzyui) 311 passed; integration suite 266 passed;
+accessibility fixture suite 63 passed. The 1.0.0-preview.7 release run passed the template test for
+net10.0 and net11.0. CI is the authority for Linux, pack and consumer smoke tests.
+
+**Risk carried into the next previews:** screen-reader behavior is still unverified (toast live
+regions in particular, RZUI-060); any public API change in preview.8 or preview.9 restarts the
+two-preview clock; a pushed tag publishes without approval until owner action 2 is done.
+
+**Recommended next action:** add the `release` environment reviewer; run the manual screen-reader
+pass against preview.7 so any fix lands in preview.8; keep preview.8 and preview.9 free of breaking
+changes (additive features only), then cut 1.0.0.
+
 ## Release readiness assessment (2026-11-18)
+
+Superseded by the [2026-12-11 assessment](#release-readiness-assessment-2026-12-11); kept as the
+record at preview.1.
 
 **Verdict: not ready for 1.0.0. Ready for 1.0.0-preview.2** once PR #81 is merged.
 

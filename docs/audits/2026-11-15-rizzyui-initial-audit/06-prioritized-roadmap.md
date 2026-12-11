@@ -159,4 +159,4 @@ remaining P1 runtime defect (`rzDateEdit`) and pin the CDN assets. Together with
 release setup (RM-0.1/0.2), that is everything between this branch and a first Rizzy 6 preview.
 
 *(Superseded 2026-11-18: that slice and Phases 1–5 are done on `roadmap/1.0-readiness`. What is
-left before 1.0 is in [08, Release readiness assessment](08-roadmap-execution.md#release-readiness-assessment-2026-11-18).)*
+left before 1.0 is in [08, Release readiness assessment](08-roadmap-execution.md#release-readiness-assessment-2026-12-11).)*
