@@ -9,7 +9,9 @@ Packing compares the public API of the new `RizzyUI` package with the baseline r
 and fails on a removed or changed public type or member (for example `CP0002` when a component
 property is renamed).
 
-- After each release, set `PackageValidationBaselineVersion` to the version just released.
+- After each release, set `PackageValidationBaselineVersion` to the version just released. Then
+  run the suppression command below: entries written against the old baseline are no longer needed,
+  and the pack fails on unnecessary suppressions until they are removed.
 - To accept an intentional break, generate a suppression file and commit it with the change:
   ```bash
   dotnet pack src/RizzyUI/RizzyUI.csproj -c Release -p:ApiCompatGenerateSuppressionFile=true
