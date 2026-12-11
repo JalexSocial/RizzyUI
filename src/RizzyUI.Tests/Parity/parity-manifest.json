@@ -4556,6 +4556,30 @@
           "cn-navigation-menu"
         ],
         "extra": ""
+      },
+      "ViewportWrapper": {
+        "keys": [
+          "cn-navigation-menu-viewport-wrapper"
+        ],
+        "extra": "max-md:w-full"
+      },
+      "Viewport": {
+        "keys": [
+          "cn-navigation-menu-viewport"
+        ],
+        "extra": ""
+      },
+      "Indicator": {
+        "keys": [
+          "cn-navigation-menu-indicator"
+        ],
+        "extra": "absolute left-0"
+      },
+      "IndicatorArrow": {
+        "keys": [
+          "cn-navigation-menu-indicator-arrow"
+        ],
+        "extra": ""
       }
     },
     "variants": []
@@ -6839,6 +6863,26 @@
           "cn-calendar-day-button"
         ],
         "extra": "rounded-(--cell-radius) border-0 p-0 text-sm font-normal group-data-[vc-date-today]:bg-muted group-data-[vc-date-today]:text-foreground group-data-[vc-date-selected='']:bg-primary! group-data-[vc-date-selected='']:text-primary-foreground! group-data-[vc-date-month=prev]:text-muted-foreground! group-data-[vc-date-month=next]:text-muted-foreground! group-data-[vc-date-disabled]:text-muted-foreground group-data-[vc-date-disabled]:opacity-50 group-data-[vc-date-selected=middle]:rounded-none group-data-[vc-date-selected=middle]:bg-muted! group-data-[vc-date-selected=middle]:text-foreground! group-data-[vc-date-selected=first]:bg-primary! group-data-[vc-date-selected=first]:text-primary-foreground! group-data-[vc-date-selected=last]:bg-primary! group-data-[vc-date-selected=last]:text-primary-foreground! group-data-[vc-date-selected=first-and-last]:bg-primary! group-data-[vc-date-selected=first-and-last]:text-primary-foreground!"
+      },
+      "Dropdowns": {
+        "keys": [],
+        "extra": "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium"
+      },
+      "DropdownRoot": {
+        "keys": [
+          "hook:cn-calendar-dropdown-root"
+        ],
+        "extra": "relative rounded-(--cell-radius)"
+      },
+      "Dropdown": {
+        "keys": [],
+        "extra": "absolute inset-0 cursor-pointer bg-popover opacity-0"
+      },
+      "CaptionLabel": {
+        "keys": [
+          "hook:cn-calendar-caption-label"
+        ],
+        "extra": "flex items-center gap-1 select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground rounded-(--cell-radius) text-sm font-medium"
       },
       "Months": {
         "keys": [],

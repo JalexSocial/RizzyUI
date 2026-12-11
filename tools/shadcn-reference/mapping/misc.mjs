@@ -147,6 +147,18 @@ export const calendarMappings = [
                 structure: 'group/day group relative aspect-square size-full p-0 text-center select-none focus-within:z-20 data-[vc-date-selected=first]:rounded-l-(--cell-radius) data-[vc-date-selected=first]:bg-muted data-[vc-date-selected=middle]:bg-muted data-[vc-date-selected=last]:rounded-r-(--cell-radius) data-[vc-date-selected=last]:bg-muted data-[vc-date-selected=first-and-last]:bg-transparent',
             },
             DayButton: [{ literal: 'cn-button' }, { literal: 'cn-button-variant-ghost' }, { literal: 'cn-calendar-day-button' }, { classes: dayState }],
+            // CaptionLayout dropdowns, which rzCalendar builds: shadcn's dropdowns, dropdown_root, dropdown and the
+            // dropdown caption_label. The native list lies transparent over the label, so the platform picker opens.
+            Dropdowns: { structure: 'flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium' },
+            // shadcn's own utilities on these elements beat the style's hook classes (its radius and text size), so
+            // the ones a style also sets follow the hook.
+            DropdownRoot: [{ structure: 'relative' }, 'cn-calendar-dropdown-root', { classes: 'rounded-(--cell-radius)' }],
+            Dropdown: { structure: 'absolute inset-0 cursor-pointer bg-popover opacity-0' },
+            CaptionLabel: [
+                { structure: 'flex items-center gap-1 select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground' },
+                'cn-calendar-caption-label',
+                { classes: 'rounded-(--cell-radius) text-sm font-medium' },
+            ],
             Months: { structure: 'grid grid-cols-3 gap-2 w-full sm:w-64' },
             MonthsMonth: { structure: pick },
             Years: { structure: 'grid grid-cols-4 gap-2 w-full sm:w-64' },

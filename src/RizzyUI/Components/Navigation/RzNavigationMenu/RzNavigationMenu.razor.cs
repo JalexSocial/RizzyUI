@@ -33,11 +33,29 @@ public partial class RzNavigationMenu : RzComponent<RzNavigationMenu.Slots>
     [Parameter]
     public string? AriaLabel { get; set; }
 
+    /// <summary>
+    /// Whether panels open in one shared viewport below the menu, as in shadcn/ui's default navigation menu.
+    /// The viewport resizes to fit each panel, and moving between items slides the panels inside it.
+    /// When <c>false</c> (the default), each panel opens below its own trigger.
+    /// </summary>
+    [Parameter]
+    public bool Viewport { get; set; }
+
+    /// <summary>
+    /// Whether to show a small arrow under the trigger of the open panel, pointing at the panel.
+    /// It is decorative and hidden from assistive technology.
+    /// </summary>
+    [Parameter]
+    public bool Indicator { get; set; }
+
     /// <inheritdoc/>
     protected override string DefaultElement => "nav";
 
     /// <summary>The <see cref="AriaLabel"/> parameter, or its localized default.</summary>
     protected string EffectiveAriaLabel => AriaLabel ?? Localizer["RzNavigationMenu.DefaultAriaLabel"];
+
+    /// <summary>The id of the shared viewport, rendered when <see cref="Viewport"/> is <c>true</c>.</summary>
+    protected string ViewportId => $"{Id}-viewport";
 
     /// <inheritdoc/>
     protected override TvDescriptor<RzComponent<Slots>, Slots> GetDescriptor() => Theme.RzNavigationMenu;
@@ -59,5 +77,29 @@ public partial class RzNavigationMenu : RzComponent<RzNavigationMenu.Slots>
         /// The base slot for the component's root element.
         /// </summary>
         public string? Base { get; set; }
+
+        /// <summary>
+        /// The element that places the viewport below the menu.
+        /// </summary>
+        [Slot("navigation-menu-viewport-wrapper")]
+        public string? ViewportWrapper { get; set; }
+
+        /// <summary>
+        /// The shared viewport the open panel shows in, when <see cref="RzNavigationMenu.Viewport"/> is <c>true</c>.
+        /// </summary>
+        [Slot("navigation-menu-viewport")]
+        public string? Viewport { get; set; }
+
+        /// <summary>
+        /// The strip under the open panel's trigger that holds the arrow, when <see cref="RzNavigationMenu.Indicator"/> is <c>true</c>.
+        /// </summary>
+        [Slot("navigation-menu-indicator")]
+        public string? Indicator { get; set; }
+
+        /// <summary>
+        /// The arrow inside the indicator.
+        /// </summary>
+        [Slot("navigation-menu-indicator-arrow")]
+        public string? IndicatorArrow { get; set; }
     }
 }

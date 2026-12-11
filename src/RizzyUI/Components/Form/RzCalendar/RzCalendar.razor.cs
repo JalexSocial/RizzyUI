@@ -76,6 +76,14 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
     [Parameter] public CalendarType Type { get; set; } = CalendarType.Default;
 
     /// <summary>
+    /// Gets or sets how the header shows the month and year: as labels (the default), or as dropdown lists to jump to
+    /// another month or year, as in shadcn/ui's calendar with <c>captionLayout="dropdown"</c>. Dropdowns apply to a
+    /// calendar that shows one month; the year list covers <see cref="MinDate"/> to <see cref="MaxDate"/>, or 100 years
+    /// either side of the current year where those are not set.
+    /// </summary>
+    [Parameter] public CalendarCaptionLayout CaptionLayout { get; set; } = CalendarCaptionLayout.Label;
+
+    /// <summary>
     /// Gets or sets advanced configuration options for Vanilla Calendar Pro.
     /// These options allow fine-grained control over behavior and appearance.
     /// </summary>
@@ -220,7 +228,8 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
         var configWrapper = new
         {
             options = config,
-            styles = cleanCssClasses // Renamed from cssClasses to styles to match VCP config structure
+            styles = cleanCssClasses, // Renamed from cssClasses to styles to match VCP config structure
+            caption = CaptionConfig(config)
         };
 
         _serializedConfig = JsonSerializer.Serialize(configWrapper, new JsonSerializerOptions
@@ -230,6 +239,32 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
         });
 
         _assets = SerializeAssetUrls(ComponentAssetKeys);
+    }
+
+    // The dropdown caption rzCalendar builds into the header, or null for the library's own month and year labels.
+    private object? CaptionConfig(VanillaCalendarOptions config)
+    {
+        if (CaptionLayout == CalendarCaptionLayout.Label || config.Type != CalendarType.Default)
+            return null;
+
+        return new
+        {
+            layout = CaptionLayout switch
+            {
+                CalendarCaptionLayout.DropdownMonths => "dropdown-months",
+                CalendarCaptionLayout.DropdownYears => "dropdown-years",
+                _ => "dropdown"
+            },
+            monthLabel = Localizer["RzCalendar.ChooseMonth"].Value,
+            yearLabel = Localizer["RzCalendar.ChooseYear"].Value,
+            styles = new
+            {
+                dropdowns = SlotClasses.GetDropdowns(),
+                dropdownRoot = SlotClasses.GetDropdownRoot(),
+                dropdown = SlotClasses.GetDropdown(),
+                captionLabel = SlotClasses.GetCaptionLabel()
+            }
+        };
     }
 
     /// <inheritdoc/>
@@ -317,6 +352,32 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
         /// <summary> The slot for an individual year item (mapped to VCP 'yearsYear'). </summary>
         [Slot("years-year")]
         public string? YearsYear { get; set; }
+
+        // --- Dropdown caption (CaptionLayout) ---
+
+        /// <summary>
+        /// The row in the header that holds the month and year dropdowns.
+        /// </summary>
+        [Slot("dropdowns")]
+        public string? Dropdowns { get; set; }
+
+        /// <summary>
+        /// The frame of one dropdown: its visible label, with the native list laid over it.
+        /// </summary>
+        [Slot("dropdown-root")]
+        public string? DropdownRoot { get; set; }
+
+        /// <summary>
+        /// The native list, transparent over its label so the platform's own picker opens.
+        /// </summary>
+        [Slot("dropdown")]
+        public string? Dropdown { get; set; }
+
+        /// <summary>
+        /// The label a dropdown shows: the month or year and a chevron.
+        /// </summary>
+        [Slot("caption-label")]
+        public string? CaptionLabel { get; set; }
 
         // --- Time Picker ---
 

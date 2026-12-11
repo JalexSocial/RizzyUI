@@ -129,7 +129,7 @@ public abstract partial class RzAsChildComponent : RzComponent
 
             var mergedMarkup = HtmlUtils.MergeRootElementAttributes(
                 TwMerge,
-                root.MarkupContent,
+                root.MarkupContent ?? string.Empty,
                 markupAttributes,
                 new HtmlUtils.MergeOptions
                 {

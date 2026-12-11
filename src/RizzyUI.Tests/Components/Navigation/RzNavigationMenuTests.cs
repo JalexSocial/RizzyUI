@@ -43,6 +43,51 @@ public class RzNavigationMenuTests : BunitAlbaContext, IClassFixture<WebAppFixtu
     }
 
     [Fact]
+    public void RzNavigationMenu_RendersNoViewportOrIndicatorByDefault()
+    {
+        var cut = Render<RzNavigationMenu>(p => p.AddChildContent("Items"));
+
+        Assert.Equal("false", cut.Find("[data-slot='navigation-menu']").GetAttribute("data-viewport"));
+        Assert.Empty(cut.FindAll("[data-slot='navigation-menu-viewport']"));
+        Assert.Empty(cut.FindAll("[data-slot='navigation-menu-indicator']"));
+    }
+
+    [Fact]
+    public void RzNavigationMenu_WithViewport_RendersAHiddenViewportTheScriptOpensPanelsIn()
+    {
+        var cut = Render<RzNavigationMenu>(p => p
+            .Add(x => x.Viewport, true)
+            .AddChildContent("Items"));
+
+        var root = cut.Find("[data-slot='navigation-menu']");
+        var viewport = cut.Find("[data-slot='navigation-menu-viewport']");
+
+        Assert.Equal("true", root.GetAttribute("data-viewport"));
+        Assert.Equal("viewport", viewport.GetAttribute("x-ref"));
+        Assert.Equal($"{root.Id}-viewport", viewport.Id);
+        Assert.Equal("closed", viewport.GetAttribute("data-state"));
+        Assert.True(viewport.HasAttribute("hidden"));
+        Assert.Equal("navigation-menu-viewport-wrapper", viewport.ParentElement!.GetAttribute("data-slot"));
+        Assert.Contains("h-(--radix-navigation-menu-viewport-height)", viewport.ClassList);
+    }
+
+    [Fact]
+    public void RzNavigationMenu_WithIndicator_RendersADecorativeArrow()
+    {
+        var cut = Render<RzNavigationMenu>(p => p
+            .Add(x => x.Indicator, true)
+            .AddChildContent("Items"));
+
+        var indicator = cut.Find("[data-slot='navigation-menu-indicator']");
+
+        Assert.Equal("true", indicator.GetAttribute("aria-hidden"));
+        Assert.Equal("indicator", indicator.GetAttribute("x-ref"));
+        Assert.Equal("hidden", indicator.GetAttribute("data-state"));
+        Assert.True(indicator.HasAttribute("hidden"));
+        Assert.NotNull(indicator.QuerySelector("[data-slot='navigation-menu-indicator-arrow']"));
+    }
+
+    [Fact]
     public void RzNavigationMenu_PartialConfigurationStillRenders()
     {
         var cut = Render<RzNavigationMenu>(p => p

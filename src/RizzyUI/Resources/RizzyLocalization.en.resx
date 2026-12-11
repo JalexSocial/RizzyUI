@@ -390,6 +390,14 @@
   <data name="RzCalendar.DefaultAriaLabel" xml:space="preserve">
     <value>Calendar</value>
     <comment>Default ARIA label for the calendar component.</comment>
+  </data>
+  <data name="RzCalendar.ChooseMonth" xml:space="preserve">
+    <value>Choose the month</value>
+    <comment>Accessible name of the month dropdown in RzCalendar's header (CaptionLayout).</comment>
+  </data>
+  <data name="RzCalendar.ChooseYear" xml:space="preserve">
+    <value>Choose the year</value>
+    <comment>Accessible name of the year dropdown in RzCalendar's header (CaptionLayout).</comment>
   </data>  
   <data name="RzPagination.AriaLabel" xml:space="preserve">
     <value>Pagination</value>

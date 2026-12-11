@@ -7,6 +7,8 @@
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <!-- BL0005: tests build components directly (new RzButton { Size = ... }) to check their styling without rendering. -->
+        <NoWarn>$(NoWarn);BL0005</NoWarn>
         <RootNamespace>RizzyUI</RootNamespace>        
     </PropertyGroup>
 

@@ -56,6 +56,7 @@ internal static partial class RzDirectiveRules
         ["DropdownMenuTrigger"] = new(false, ["aria-expanded"], []),
         ["MenubarContent"] = new(true, [], []),
         ["NavigationMenuList"] = new(false, [], ["list"]),
+        ["RzNavigationMenu"] = new(false, [], ["indicator", "viewport"]),
         ["RzScrollArea"] = new(false, [], ["content", "corner", "scrollbarX", "scrollbarY", "thumbX", "thumbY", "viewport"]),
         ["Sidebar"] = new(false, ["data-collapsible", "data-state"], []),
         ["SidebarTrigger"] = new(false, ["aria-expanded"], []),
