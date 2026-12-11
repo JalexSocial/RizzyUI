@@ -77,8 +77,8 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
 
     /// <summary>
     /// Gets or sets how the header shows the month and year: as labels (the default), or as dropdown lists to jump to
-    /// another month or year, as in shadcn/ui's calendar with <c>captionLayout="dropdown"</c>. Dropdowns apply to a
-    /// calendar that shows one month; the year list covers <see cref="MinDate"/> to <see cref="MaxDate"/>, or 100 years
+    /// another month or year, as in shadcn/ui's calendar with <c>captionLayout="dropdown"</c>. A calendar showing several
+    /// months gets dropdowns in each month's header (month and year pickers keep their labels); the year list covers <see cref="MinDate"/> to <see cref="MaxDate"/>, or 100 years
     /// either side of the current year where those are not set.
     /// </summary>
     [Parameter] public CalendarCaptionLayout CaptionLayout { get; set; } = CalendarCaptionLayout.Label;
@@ -244,7 +244,7 @@ public partial class RzCalendar : RzComponent<RzCalendar.Slots>
     // The dropdown caption rzCalendar builds into the header, or null for the library's own month and year labels.
     private object? CaptionConfig(VanillaCalendarOptions config)
     {
-        if (CaptionLayout == CalendarCaptionLayout.Label || config.Type != CalendarType.Default)
+        if (CaptionLayout == CalendarCaptionLayout.Label || config.Type is not (CalendarType.Default or CalendarType.Multiple))
             return null;
 
         return new

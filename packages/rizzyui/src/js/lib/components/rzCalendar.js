@@ -135,20 +135,22 @@ export default function rzCalendar() {
 
         /**
          * Builds the month and year dropdowns of a dropdown caption into the calendar's header, hiding the labels
-         * they replace. Each is a native select laid transparent over a label, as in shadcn/ui's calendar.
+         * they replace. Each is a native select laid transparent over a label, as in shadcn/ui's calendar. A
+         * calendar showing several months gets dropdowns in each month's header.
          * @param {any} self The vanilla-calendar-pro instance.
          */
         renderCaptionDropdowns(self) {
             const caption = this.caption;
-            const content = self?.context?.mainElement?.querySelector('[data-vc-header="content"]');
-            if (!caption || !content) return;
+            const contents = self?.context?.mainElement?.querySelectorAll('[data-vc-header="content"]') ?? [];
+            if (!caption || !contents.length) return;
 
             const withMonths = caption.layout !== 'dropdown-years';
             const withYears = caption.layout !== 'dropdown-months';
 
-            let row = content.querySelector('[data-slot="dropdowns"]');
-            if (!row) {
-                row = document.createElement('div');
+            Array.from(contents).forEach((content, column) => {
+                if (content.querySelector('[data-slot="dropdowns"]')) return;
+
+                const row = document.createElement('div');
                 row.dataset.slot = 'dropdowns';
                 row.className = caption.styles.dropdowns ?? '';
                 content.prepend(row);
@@ -161,9 +163,9 @@ export default function rzCalendar() {
                 if (!withMonths && month) row.prepend(month);
                 if (!withYears && year) row.append(year);
 
-                if (withMonths) row.insertBefore(this._captionDropdown('month', caption.monthLabel, self), year && !withYears ? year : null);
-                if (withYears) row.append(this._captionDropdown('year', caption.yearLabel, self));
-            }
+                if (withMonths) row.insertBefore(this._captionDropdown('month', caption.monthLabel, self, column), year && !withYears ? year : null);
+                if (withYears) row.append(this._captionDropdown('year', caption.yearLabel, self, column));
+            });
 
             this.syncCaptionDropdowns(self);
         },
@@ -173,9 +175,10 @@ export default function rzCalendar() {
          * @param {'month'|'year'} kind Which dropdown.
          * @param {string} label The select's accessible name.
          * @param {any} self The vanilla-calendar-pro instance.
+         * @param {number} column Which displayed month the dropdown belongs to, counting from 0.
          * @returns {HTMLElement} The dropdown's frame.
          */
-        _captionDropdown(kind, label, self) {
+        _captionDropdown(kind, label, self, column = 0) {
             const styles = this.caption.styles;
             const root = document.createElement('span');
             root.dataset.slot = 'dropdown-root';
@@ -184,9 +187,10 @@ export default function rzCalendar() {
             const select = document.createElement('select');
             select.dataset.slot = 'dropdown';
             select.dataset.rzCalendarDropdown = kind;
+            select.dataset.rzCalendarColumn = String(column);
             select.className = styles.dropdown ?? '';
             select.setAttribute('aria-label', label);
-            select.addEventListener('change', () => this._onCaptionChange(self, kind, Number(select.value)));
+            select.addEventListener('change', () => this._onCaptionChange(self, kind, Number(select.value), column));
 
             const text = document.createElement('span');
             text.dataset.slot = 'caption-label';
@@ -221,8 +225,9 @@ export default function rzCalendar() {
             const now = new Date().getFullYear();
             const min = Math.max(Number(String(ctx.dateMin).slice(0, 4)) || now - 100, now - 100);
             const max = Math.min(Number(String(ctx.dateMax).slice(0, 4)) || now + 100, now + 100);
-            const selected = ctx.selectedYear;
-            return { min: Math.min(min, selected), max: Math.max(max, selected) };
+            const first = ctx.selectedYear;
+            const last = this._columnMonth(self, this._columnCount(self) - 1).year;
+            return { min: Math.min(min, first), max: Math.max(max, last) };
         },
 
         /**
@@ -233,8 +238,6 @@ export default function rzCalendar() {
             const root = self?.context?.mainElement;
             if (!this.caption || !root) return;
             const ctx = self.context;
-            const month = ctx.selectedMonth;
-            const year = ctx.selectedYear;
             const monthNames = ctx.locale?.months?.short ?? [];
             const longNames = ctx.locale?.months?.long ?? monthNames;
             const minDate = String(ctx.dateMin ?? '');
@@ -242,6 +245,7 @@ export default function rzCalendar() {
 
             root.querySelectorAll('select[data-rz-calendar-dropdown]').forEach((select) => {
                 const kind = select.dataset.rzCalendarDropdown;
+                const { month, year } = this._columnMonth(self, Number(select.dataset.rzCalendarColumn) || 0);
                 const options = [];
                 if (kind === 'month') {
                     for (let m = 0; m < 12; m++) {
@@ -274,20 +278,38 @@ export default function rzCalendar() {
             });
         },
 
-        // Moves the calendar to the chosen month or year, keeping the selected dates.
-        _onCaptionChange(self, kind, value) {
+        // How many months the calendar shows side by side.
+        _columnCount(self) {
+            const headers = self?.context?.mainElement?.querySelectorAll?.('[data-vc-header="content"]')?.length ?? 0;
+            return Math.max(1, headers, Number(self?.context?.displayMonthsCount) || 0);
+        },
+
+        // The month and year a column shows: the calendar's first month, plus the column's index.
+        _columnMonth(self, column) {
+            const index = self.context.selectedYear * 12 + self.context.selectedMonth + column;
+            return { month: ((index % 12) + 12) % 12, year: Math.floor(index / 12) };
+        },
+
+        // Moves the calendar so the column shows the chosen month or year, keeping the selected dates and the
+        // calendar's min and max dates.
+        _onCaptionChange(self, kind, value, column = 0) {
             const ctx = self.context;
-            let month = kind === 'month' ? value : ctx.selectedMonth;
-            const year = kind === 'year' ? value : ctx.selectedYear;
+            const shown = this._columnMonth(self, column);
+            const month = kind === 'month' ? value : shown.month;
+            const year = kind === 'year' ? value : shown.year;
+            const count = this._columnCount(self);
 
-            // Keep the month within the min and max dates when the year changes.
-            const key = m => `${year}-${String(m + 1).padStart(2, '0')}`;
-            const minMonth = String(ctx.dateMin ?? '').slice(0, 7);
-            const maxMonth = String(ctx.dateMax ?? '').slice(0, 7);
-            if (minMonth && key(month) < minMonth) month = Number(minMonth.slice(5, 7)) - 1;
-            if (maxMonth && key(month) > maxMonth) month = Number(maxMonth.slice(5, 7)) - 1;
+            const toIndex = text => (text ? Number(text.slice(0, 4)) * 12 + Number(text.slice(5, 7)) - 1 : NaN);
+            const minIndex = toIndex(String(ctx.dateMin ?? '').slice(0, 7));
+            const maxIndex = toIndex(String(ctx.dateMax ?? '').slice(0, 7));
 
-            self.set({ selectedMonth: month, selectedYear: year }, { dates: false, month: true, year: true, time: false, locale: false });
+            // The first month to show, so the column lands on the choice; then kept within the min and max dates
+            // (the last column no later than the max, the first no earlier than the min).
+            let first = year * 12 + month - column;
+            if (!Number.isNaN(maxIndex) && first + count - 1 > maxIndex) first = maxIndex - count + 1;
+            if (!Number.isNaN(minIndex) && first < minIndex) first = minIndex;
+
+            self.set({ selectedMonth: ((first % 12) + 12) % 12, selectedYear: Math.floor(first / 12) }, { dates: false, month: true, year: true, time: false, locale: false });
             this.syncCaptionDropdowns(self);
             this.dispatchCalendarEvent(kind === 'month' ? 'click-month' : 'click-year', {
                 event: null,
