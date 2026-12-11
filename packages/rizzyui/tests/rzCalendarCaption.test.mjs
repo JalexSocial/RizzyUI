@@ -8,10 +8,10 @@ const styles = { dropdowns: 'row', dropdownRoot: 'frame', dropdown: 'list', capt
 const short = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // The header vanilla-calendar-pro renders, and an instance whose set() moves it to another month, as the library does.
-function setup(layout, { dateMin = '2024-03-15', dateMax = '2026-06-30' } = {}) {
+function setup(layout, { dateMin = '2024-03-15', dateMax = '2026-06-30', columns = 1 } = {}) {
     const main = document.createElement('div');
-    main.innerHTML = '<div data-vc="header"><div data-vc-header="content">'
-        + '<button data-vc="month">December</button><button data-vc="year">2025</button></div></div>';
+    main.innerHTML = Array.from({ length: columns }, () => '<div data-vc="column"><div data-vc="header"><div data-vc-header="content">'
+        + '<button data-vc="month">December</button><button data-vc="year">2025</button></div></div></div>').join('');
     document.body.append(main);
 
     const self = {
@@ -132,5 +132,41 @@ test('rendering again after the library rebuilt nothing adds no second row', () 
     const { component, self, main, remove } = setup('dropdown');
     component.renderCaptionDropdowns(self);
     assert.equal(main.querySelectorAll('[data-slot="dropdowns"]').length, 1);
+    remove();
+});
+
+test('a calendar showing several months gets dropdowns in each month, each showing its own month', () => {
+    const { main, remove } = setup('dropdown', { columns: 2 });
+    const [month1, year1, month2, year2] = selects(main);
+
+    assert.equal(main.querySelectorAll('[data-slot="dropdowns"]').length, 2);
+    assert.deepEqual([month1.value, year1.value, month2.value, year2.value], ['11', '2025', '0', '2026']);
+    assert.deepEqual(labels(main), ['Dec', '2025', 'Jan', '2026']);
+    remove();
+});
+
+test('choosing a month in a later column moves the calendar so that column shows it', () => {
+    const { self, main, events, remove } = setup('dropdown', { columns: 2 });
+    const month2 = selects(main)[2];
+
+    month2.value = '2';
+    month2.dispatchEvent(new Event('change'));
+
+    assert.deepEqual(self.calls.at(-1).options, { selectedMonth: 1, selectedYear: 2026 });
+    assert.deepEqual(labels(main), ['Feb', '2026', 'Mar', '2026']);
+    assert.deepEqual(events, [['month', 1, 2026]]);
+    remove();
+});
+
+test('with several months, the last month shown stays within the max date', () => {
+    const { self, main, remove } = setup('dropdown', { columns: 2 });
+    const year1 = selects(main)[1];
+
+    year1.value = '2026';
+    year1.dispatchEvent(new Event('change'));
+
+    // December 2026 would show January 2027 beside it, past the June 2026 max: the calendar stops at May and June.
+    assert.deepEqual(self.calls.at(-1).options, { selectedMonth: 4, selectedYear: 2026 });
+    assert.deepEqual(labels(main), ['May', '2026', 'Jun', '2026']);
     remove();
 });

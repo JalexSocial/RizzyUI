@@ -55,11 +55,25 @@ public class RzCalendarTests : BunitAlbaContext, IClassFixture<WebAppFixture>
     }
 
     [Fact]
-    public void RzCalendar_WithSeveralMonths_KeepsItsLabelsEvenWithADropdownCaption()
+    public void RzCalendar_WithSeveralMonths_GivesTheScriptADropdownCaption()
     {
         var cut = Render<global::RizzyUI.RzCalendar>(p => p
             .Add(x => x.CaptionLayout, CalendarCaptionLayout.Dropdown)
             .Add(x => x.Type, CalendarType.Multiple));
+
+        using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
+
+        Assert.Equal("dropdown", config.RootElement.GetProperty("caption").GetProperty("layout").GetString());
+    }
+
+    [Theory]
+    [InlineData(CalendarType.Month)]
+    [InlineData(CalendarType.Year)]
+    public void RzCalendar_AsAMonthOrYearPicker_KeepsItsLabelsEvenWithADropdownCaption(CalendarType type)
+    {
+        var cut = Render<global::RizzyUI.RzCalendar>(p => p
+            .Add(x => x.CaptionLayout, CalendarCaptionLayout.Dropdown)
+            .Add(x => x.Type, type));
 
         using var config = System.Text.Json.JsonDocument.Parse(cut.Find($"script#{cut.Instance.Id}-config").TextContent);
 

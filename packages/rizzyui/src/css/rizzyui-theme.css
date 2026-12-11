@@ -500,6 +500,18 @@
     height: 1rem;
 }
 
+/* Showing several months, the library lays the arrows in a bar over the top of the calendar rather than in a month's
+   header. Given the calendar's padding, the bar's row lines up with the month headers, and the arrows sit in it. */
+[data-slot=calendar] [data-vc=calendar][data-vc-type=multiple] > [data-vc=controls] {
+    box-sizing: border-box;
+    padding: inherit;
+    align-items: flex-start;
+}
+
+[data-slot=calendar] [data-vc=calendar][data-vc-type=multiple] > [data-vc=controls] > [data-vc-arrow] {
+    position: relative;
+}
+
 [data-slot=calendar] [data-vc=week] {
     margin-bottom: revert-layer;
 }

@@ -11379,6 +11379,14 @@ pre:has(> code) {
   width: 1rem;
   height: 1rem;
 }
+[data-slot=calendar] [data-vc=calendar][data-vc-type=multiple] > [data-vc=controls] {
+  box-sizing: border-box;
+  padding: inherit;
+  align-items: flex-start;
+}
+[data-slot=calendar] [data-vc=calendar][data-vc-type=multiple] > [data-vc=controls] > [data-vc-arrow] {
+  position: relative;
+}
 [data-slot=calendar] [data-vc=week] {
   margin-bottom: revert-layer;
 }
