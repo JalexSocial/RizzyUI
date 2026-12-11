@@ -127,10 +127,17 @@ export function defineCompositionSpecs(runtime: string) {
       });
       let release!: () => void;
       const held = new Promise<void>(resolve => (release = resolve));
-      await page.route(/embla-carousel@[^/]+\/embla-carousel\.umd\.js/, async route => {
-        const response = await route.fetch();
-        await held;
-        await route.fulfill({ response });
+      // Each held request, so the test can wait until the asset has really been served: the fetch from the CDN can
+      // take longer than the test's own pauses.
+      const served: Promise<void>[] = [];
+      await page.route(/embla-carousel@[^/]+\/embla-carousel\.umd\.js/, route => {
+        const done = (async () => {
+          const response = await route.fetch();
+          await held;
+          await route.fulfill({ response });
+        })();
+        served.push(done);
+        return done;
       });
 
       // The held asset would also hold the load event.
@@ -139,7 +146,9 @@ export function defineCompositionSpecs(runtime: string) {
       await page.evaluate(() => document.getElementById('carousel-wrapper')!.remove());
       await page.waitForTimeout(100);
       release();
+      await Promise.all(served);
       await page.waitForTimeout(500);
+      expect(served.length).toBeGreaterThan(0);
       expect(await page.evaluate(() => (window as any).__embla)).toEqual([]);
 
       // Control: a fresh page with the asset available builds exactly one attached widget.
