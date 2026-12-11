@@ -52,8 +52,9 @@ app reference it.
    ```
 8. **Bump** `<Version>` to the next development version (for example `X.Y.(Z+1)-dev`) so CI builds
    never carry a published version number, and set `PackageValidationBaselineVersion` in
-   `src/RizzyUI/RizzyUI.csproj` to the version just released (see
-   [api-compatibility.md](api-compatibility.md)).
+   `src/RizzyUI/RizzyUI.csproj` to the version just released. Suppressions written against the old
+   baseline now fail the pack as unnecessary, so regenerate `CompatibilitySuppressions.xml` in the
+   same PR (see [api-compatibility.md](api-compatibility.md)).
 
 ## Stable release (1.0.0) criteria
 
